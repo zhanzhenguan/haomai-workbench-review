@@ -1,11 +1,10 @@
-import {permissionFlags,isolatedSql,isolatedParams} from './permission-flags.js';
-import {loginBackoff} from './login-backoff.js';
-import {installPerfHooks,registerPerf,perfEnabled} from './perf.js';
-import {installCooperativeReads} from './cooperative-reads.js';
-import {DashboardWorkers} from './dashboard-workers.js';
-import {accountDisplay,accountUserSql,addAccountUser,syncUserAccounts,userAccounts} from './account-identity.js';
-import {saveTeam, teamState, teamAssignments, teamAssignmentChanges} from "./team-users.js";
-import {registerTeam} from "./team.js";
+import { permissionFlags, isolatedSql, isolatedParams } from './permission-flags.js';
+import { loginBackoff } from './login-backoff.js';
+import { installPerfHooks, registerPerf, perfEnabled } from './perf.js';
+import { installCooperativeReads } from './cooperative-reads.js';
+import { DashboardWorkers } from './dashboard-workers.js';
+import { accountDisplay, accountUserSql, addAccountUser, syncUserAccounts, userAccounts } from './account-identity.js';
+import { saveTeam, teamState, teamAssignments, teamAssignmentChanges } from "./team-users.js";
 import Fastify, { type FastifyRequest, type FastifyReply } from "fastify";
 import cookie from "@fastify/cookie";
 import helmet from "@fastify/helmet";
@@ -22,35 +21,11 @@ import { z, ZodError } from "zod";
 import ExcelJS from "exceljs";
 import { parse } from "csv-parse/sync";
 import { openDatabase, type LedgerDatabase } from "./db.js";
-import { registerAvatars } from "./avatars.js";
-import { registerIngest } from "./ingest.js";
-import { registerDashboard } from "./dashboard.js";
-import {registerBacklog} from './backlog.js';
-import { registerHotSettings } from "./hot-ranking.js";
-import {registerVideoData,registerRiseSettings} from './video-data.js';
-import {primeVideoHistory} from './video-data-history.js';
-import { registerMobilePublish } from "./mobile-publish.js";
-import { registerWorkspace } from "./workspace.js";
-import { AiSettingsStore } from "./ai-settings.js";
-import { RelayClient, type RelayFetch } from "./ai-client.js";
-import { registerAiRoutes } from "./ai-routes.js";
-import { registerCoverRoutes } from "./cover-routes.js";
-import {registerMake} from "./make.js";
-import {registerBenchmarks} from './benchmark-routes.js';
-import {registerCopyLibrary} from './copy-library-routes.js';
-import {registerProducerJobs} from './producer-jobs.js';
-import {registerAd} from './modules/ads/ad-routes.js';
-import {registerQihao} from './qihao-routes.js';
-import {registerDeviceDiagnostics} from './device-diagnostics.js';
-import {registerDeviceLogPulls} from './device-log-pulls.js';
-import {DeviceDiagnosticQueue} from './device-diagnostic-queue.js';
-import {registerManage} from './manage.js';
-import {registerLauncher} from './launcher.js';
-import {registerLibrary} from './library-routes.js';
-import {renameEditingGroupConfig} from './editing-dist-config.js';
-import {registerIntros} from './modules/intro/intros.js';
-import {videoPreviewEnabled, type Config} from "./config.js";
-import {signStableImage,signVideoPlay} from "./video-preview-storage.js";
+import { primeVideoHistory } from './video-data-history.js';
+import { type RelayFetch } from "./ai-client.js";
+import { renameEditingGroupConfig } from './editing-dist-config.js';
+import { type Config } from "./config.js";
+import { signStableImage } from "./video-preview-storage.js";
 import {
   ApiError,
   audit,
@@ -78,6 +53,8 @@ import {
 } from "../shared/schema.js";
 import { checkLibraryRoot } from "../shared/library-root.js";
 import { groupLibraryRootsOverlap } from "./group-library-roots.js";
+import { createServerContext } from "./context.js";
+import { createServerModules } from "./modules/index.js";
 
 interface AppOptions {
   config: Config;
@@ -1040,46 +1017,12 @@ export async function buildApp(options: AppOptions) {
     enableVideoDownload: config.enableVideoDownload,
     enableVideoReport: config.enableVideoReport,
   }));
-  // ── 账户 / 头像 ──
-  registerAvatars(app, db, config, auth);
-  // ── 设备诊断 / 数据接入 ──
-  const diagnostics=new DeviceDiagnosticQueue(db.memory?':memory:':resolve(config.dataDir,'device-diagnostics.sqlite'));
-  registerIngest(app, db, config, now, auth,diagnostics);
-  // ── 看板 / 待办 / 团队 / 热点 / 视频数据 ──
-  registerDashboard(app, db, config, now, auth,dashboardWorkers);
-  registerBacklog(app,db,now,auth,admin,config);
-  registerTeam(app, db, config, now, auth,dashboardWorkers);
-  registerHotSettings(app, db, now, admin);
-  registerVideoData(app,db,now,auth,actor=>videoPreviewEnabled(config,actor.phone),key=>key&&config.videoStorage?signStableImage(config.videoStorage,key,now()):null);
-  // ── 设备诊断与日志回传 ──
-  registerDeviceDiagnostics(app,db,diagnostics,now,authenticate(false,false,false),config.minClientVersion);
-  registerDeviceLogPulls(app,db,resolve(config.dataDir,'device-log-pulls'),now,authenticate(false,false,false),config);
-  // ── 管理 / 启动器 / 曝光设置 / AI 与封面 ──
-  registerManage(app,db,now,auth,key=>key&&config.videoStorage?signStableImage(config.videoStorage,key,now()):null);
-  registerLauncher(app,db,config,now,auth);
-  registerRiseSettings(app,db,now,admin);
-  const aiSettings = new AiSettingsStore(db, config, now);
-  const relayClient = new RelayClient(aiSettings, options.relayFetch, options.relayTimeoutMs);
-  registerAiRoutes(app, aiSettings, relayClient, auth, admin);
-  registerCoverRoutes(app,db,config,now,auth);
-  // ── 发布 / 工作台 / 制作 / 投放 / 素材库 ──
-  registerMobilePublish(app, db, config, now, auth);
-  registerWorkspace(app, db, config, now, auth, relayClient);
-  registerMake(app,db,now,auth,relayClient);
-  registerProducerJobs(app,db,config,now,auth,admin);
-  registerAd(app,db,config,now,auth,admin);
-  registerLibrary(app,db,config,now,auth);
-  // ── 检索 / 人员 / 发布日历 / 单点登录 ──
-  await app.register(import("./search.js"), { db, auth });
-  await app.register(import("./staff.js"), { db, config, now, auth: authenticate(false, false, false) });
-  await app.register(import("./publish-calendar.js"), { db, now, auth: authenticate(false, false, false) });
-  await app.register(import("./lite-sso.js"), { db, config, now, auth: admin });
-  // ── 片头 / 对标 / 复刻 ──
-  registerIntros(app,db,config,now,auth);
-  registerBenchmarks(app,db,config,now,auth,admin,relayClient);
-  const copyLibrary=registerCopyLibrary(app,db,config,now,auth,relayClient);
-  registerQihao(app,db,now,auth,key=>key&&config.videoStorage?signStableImage(config.videoStorage,key,now()):null,
-    config.videoStorage,copyLibrary,config.qihaoDouyin);
+  const ctx = createServerContext({
+    db, config, now, auth, admin, dashboardWorkers,
+    systemAuth: authenticate(false, false, false),
+    signImage: key => key && config.videoStorage ? signStableImage(config.videoStorage, key, now()) : null,
+  });
+  for (const module of createServerModules(options)) await module.register(app, ctx);
 
   if (options.staticFiles !== false && existsSync(webRoot)) {
     const sendPage = (_req: FastifyRequest, reply: FastifyReply) => {

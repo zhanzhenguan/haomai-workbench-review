@@ -19,9 +19,9 @@
 | POST | `(动态) (demoRoute ? "/api/workspace/mock-" : "/api/ingest/") + kind` | `ingest.ts:821` |
 | POST | `(动态) `${base}/${path}/:uploadId/finish`` | `editing-dist-routes.ts:292` |
 | GET | `(动态) management?'/api/manage/stats-covers/:accountId':'/api/stats-covers/:accountId'` | `video-data-covers.ts:38` |
-| GET | `/` | `app.ts:1094` |
+| GET | `/` | `app.ts:1037` |
 | GET | `/api/account-avatars/:accountId` | `account-ingest.ts:68` |
-| GET | `/api/accounts` | `app.ts:1016` |
+| GET | `/api/accounts` | `app.ts:993` |
 | POST | `/api/ad/analyze` | `modules/ads/ad-plan-routes.ts:90` |
 | GET | `/api/ad/change-log` | `modules/ads/ad-plan-routes.ts:113` |
 | GET | `/api/ad/film` | `modules/ads/ad-routes.ts:75` |
@@ -49,7 +49,7 @@
 | GET | `/api/admin/ai-settings/models` | `ai-routes.ts:45` |
 | POST | `/api/admin/ai-settings/test` | `ai-routes.ts:46` |
 | POST | `/api/admin/ai-settings/test-result` | `ai-routes.ts:51` |
-| GET | `/api/admin/audit` | `app.ts:853` |
+| GET | `/api/admin/audit` | `app.ts:830` |
 | GET | `/api/admin/backup-status` | `perf.ts:99` |
 | PUT | `/api/admin/benchmarks/:id/preview-source` | `benchmark-previews.ts:34` |
 | GET | `/api/admin/channel-notifications` | `make.ts:44` |
@@ -63,7 +63,7 @@
 | DELETE | `/api/admin/festivals/:id` | `benchmark-routes.ts:157` |
 | PATCH | `/api/admin/festivals/:id` | `benchmark-routes.ts:152` |
 | POST | `/api/admin/festivals/rematch` | `benchmark-routes.ts:158` |
-| PATCH | `/api/admin/groups/:id` | `app.ts:657` |
+| PATCH | `/api/admin/groups/:id` | `app.ts:634` |
 | GET | `/api/admin/hot-settings` | `hot-ranking.ts:165` |
 | PUT | `/api/admin/hot-settings` | `hot-ranking.ts:166` |
 | GET | `/api/admin/make-settings` | `make.ts:42` |
@@ -80,19 +80,19 @@
 | DELETE | `/api/admin/producer/workers/:id` | `producer-jobs.ts:669` |
 | GET | `/api/admin/rise-settings` | `video-data.ts:37` |
 | PUT | `/api/admin/rise-settings` | `video-data.ts:38` |
-| DELETE | `/api/admin/tokens/:id` | `app.ts:834` |
-| GET | `/api/admin/users` | `app.ts:673` |
-| POST | `/api/admin/users` | `app.ts:698` |
-| GET | `/api/admin/users/:id` | `app.ts:693` |
-| PATCH | `/api/admin/users/:id` | `app.ts:716` |
-| POST | `/api/admin/users/:id/reset-password` | `app.ts:791` |
-| GET | `/api/admin/users/:id/tokens` | `app.ts:823` |
-| POST | `/api/admin/users/import` | `app.ts:866` |
-| POST | `/api/auth/login` | `app.ts:429` |
-| POST | `/api/auth/logout` | `app.ts:449` |
-| GET | `/api/auth/me` | `app.ts:439` |
-| POST | `/api/auth/password` | `app.ts:466` |
-| POST | `/api/auth/token/login` | `app.ts:434` |
+| DELETE | `/api/admin/tokens/:id` | `app.ts:811` |
+| GET | `/api/admin/users` | `app.ts:650` |
+| POST | `/api/admin/users` | `app.ts:675` |
+| GET | `/api/admin/users/:id` | `app.ts:670` |
+| PATCH | `/api/admin/users/:id` | `app.ts:693` |
+| POST | `/api/admin/users/:id/reset-password` | `app.ts:768` |
+| GET | `/api/admin/users/:id/tokens` | `app.ts:800` |
+| POST | `/api/admin/users/import` | `app.ts:843` |
+| POST | `/api/auth/login` | `app.ts:406` |
+| POST | `/api/auth/logout` | `app.ts:426` |
+| GET | `/api/auth/me` | `app.ts:416` |
+| POST | `/api/auth/password` | `app.ts:443` |
+| POST | `/api/auth/token/login` | `app.ts:411` |
 | GET | `/api/benchmark-covers/:id` | `benchmark-routes.ts:141` |
 | GET | `/api/benchmarks` | `benchmark-routes.ts:76` |
 | POST | `/api/benchmarks` | `benchmark-routes.ts:100` |
@@ -105,7 +105,7 @@
 | POST | `/api/benchmarks/:id/preview/prepare` | `benchmark-previews.ts:53` |
 | POST | `/api/benchmarks/check` | `benchmark-routes.ts:95` |
 | GET | `/api/benchmarks/ranking` | `benchmark-routes.ts:85` |
-| GET | `/api/config` | `app.ts:1039` |
+| GET | `/api/config` | `app.ts:1016` |
 | GET | `/api/dashboard` | `dashboard.ts:417` |
 | POST | `/api/dashboard/assignments` | `dashboard.ts:509` |
 | GET | `/api/dashboard/export` | `dashboard.ts:583` |
@@ -169,9 +169,9 @@
 | GET | `/api/editing/styles` | `talent-style-routes.ts:152` |
 | POST | `/api/editing/styles/import` | `talent-style-routes.ts:220` |
 | POST | `/api/editing/styles/import/files/:uploadId/finish` | `talent-style-routes.ts:246` |
-| GET | `/api/groups` | `app.ts:604` |
-| PATCH | `/api/groups/:id/library` | `app.ts:617` |
-| GET | `/api/health` | `app.ts:424` |
+| GET | `/api/groups` | `app.ts:581` |
+| PATCH | `/api/groups/:id/library` | `app.ts:594` |
+| GET | `/api/health` | `app.ts:401` |
 | GET | `/api/hot-source-covers/:id` | `cover-routes.ts:27` |
 | POST | `/api/ingest/account-avatar` | `account-ingest.ts:42` |
 | POST | `/api/ingest/account-reads` | `ingest.ts:795` |
@@ -316,9 +316,9 @@
 | POST | `/api/video-data/preview` | `video-preview.ts:186` |
 | GET | `/api/video-data/read-summary` | `video-data.ts:527` |
 | GET | `/api/video-data/talents` | `video-data.ts:528` |
-| GET | `/api/videos` | `app.ts:1027` |
+| GET | `/api/videos` | `app.ts:1004` |
 | POST | `/api/videos/:id/restore-publishing` | `backlog.ts:118` |
-| GET | `/api/web-build` | `app.ts:428` |
+| GET | `/api/web-build` | `app.ts:405` |
 | GET | `/api/workflow/reviews` | `workflow-review-routes.ts:231` |
 | GET | `/api/workflow/reviews/:id` | `workflow-review-routes.ts:259` |
 | POST | `/api/workflow/reviews/:id/approve` | `workflow-review-routes.ts:283` |
@@ -388,7 +388,7 @@
 | POST | `/api/workspace/submission-hashes` | `workspace.ts:1060` |
 | POST | `/api/workspace/video-names` | `workspace.ts:1011` |
 | PATCH | `/api/workspace/videos/:id` | `workspace.ts:1291` |
-| GET | `/index.html` | `app.ts:1095` |
+| GET | `/index.html` | `app.ts:1038` |
 
 ## 按文件归属
 

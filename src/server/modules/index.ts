@@ -1,0 +1,128 @@
+// 领域模块集中装配清单：调用顺序、依赖创建时机、传参与重构前 app.ts 注册区逐项等价。
+import { resolve } from "node:path";
+import type { ServerModule } from "../context.js";
+import type { RelayFetch } from "../ai-client.js";
+import { videoPreviewEnabled } from "../config.js";
+import { DeviceDiagnosticQueue } from "../device-diagnostic-queue.js";
+import { AiSettingsStore } from "../ai-settings.js";
+import { RelayClient } from "../ai-client.js";
+import { registerAvatars } from "../avatars.js";
+import { registerIngest } from "../ingest.js";
+import { registerDashboard } from "../dashboard.js";
+import { registerBacklog } from "../backlog.js";
+import { registerTeam } from "../team.js";
+import { registerHotSettings } from "../hot-ranking.js";
+import { registerVideoData, registerRiseSettings } from "../video-data.js";
+import { registerDeviceDiagnostics } from "../device-diagnostics.js";
+import { registerDeviceLogPulls } from "../device-log-pulls.js";
+import { registerManage } from "../manage.js";
+import { registerLauncher } from "../launcher.js";
+import { registerAiRoutes } from "../ai-routes.js";
+import { registerCoverRoutes } from "../cover-routes.js";
+import { registerMobilePublish } from "../mobile-publish.js";
+import { registerWorkspace } from "../workspace.js";
+import { registerMake } from "../make.js";
+import { registerProducerJobs } from "../producer-jobs.js";
+import { registerAd } from "./ads/ad-routes.js";
+import { registerLibrary } from "../library-routes.js";
+import { registerIntros } from "./intro/intros.js";
+import { registerBenchmarks } from "../benchmark-routes.js";
+import { registerCopyLibrary } from "../copy-library-routes.js";
+import { registerQihao } from "../qihao-routes.js";
+
+export function createServerModules(options: {
+  relayFetch?: RelayFetch;
+  relayTimeoutMs?: number;
+}): ServerModule[] {
+  return [
+    // ── 账户 / 头像 ──
+    { name: "accounts", register(app, ctx) {
+      registerAvatars(app, ctx.db, ctx.config, ctx.auth);
+    } },
+    // ── 设备诊断 / 数据接入 ──
+    { name: "ingest", register(app, ctx) {
+      ctx.diagnostics = new DeviceDiagnosticQueue(ctx.db.memory ? ':memory:' : resolve(ctx.config.dataDir,'device-diagnostics.sqlite'));
+      registerIngest(app, ctx.db, ctx.config, ctx.now, ctx.auth, ctx.diagnostics);
+    } },
+    // ── 看板 / 待办 / 团队 / 热点 / 视频数据 ──
+    { name: "dashboard", register(app, ctx) {
+      registerDashboard(app, ctx.db, ctx.config, ctx.now, ctx.auth, ctx.dashboardWorkers);
+    } },
+    { name: "backlog", register(app, ctx) {
+      registerBacklog(app, ctx.db, ctx.now, ctx.auth, ctx.admin, ctx.config);
+    } },
+    { name: "team", register(app, ctx) {
+      registerTeam(app, ctx.db, ctx.config, ctx.now, ctx.auth, ctx.dashboardWorkers);
+    } },
+    { name: "hot", register(app, ctx) {
+      registerHotSettings(app, ctx.db, ctx.now, ctx.admin);
+    } },
+    { name: "video-data", register(app, ctx) {
+      registerVideoData(app, ctx.db, ctx.now, ctx.auth, actor => videoPreviewEnabled(ctx.config, actor.phone), ctx.signImage);
+    } },
+    // ── 设备诊断与日志回传 ──
+    { name: "device", register(app, ctx) {
+      registerDeviceDiagnostics(app, ctx.db, ctx.diagnostics, ctx.now, ctx.systemAuth, ctx.config.minClientVersion);
+      registerDeviceLogPulls(app, ctx.db, resolve(ctx.config.dataDir,'device-log-pulls'), ctx.now, ctx.systemAuth, ctx.config);
+    } },
+    // ── 管理 / 启动器 / 曝光设置 / AI 与封面 ──
+    { name: "manage", register(app, ctx) {
+      registerManage(app, ctx.db, ctx.now, ctx.auth, ctx.signImage);
+    } },
+    { name: "launcher", register(app, ctx) {
+      registerLauncher(app, ctx.db, ctx.config, ctx.now, ctx.auth);
+    } },
+    { name: "rise", register(app, ctx) {
+      registerRiseSettings(app, ctx.db, ctx.now, ctx.admin);
+    } },
+    { name: "ai", register(app, ctx) {
+      const aiSettings = new AiSettingsStore(ctx.db, ctx.config, ctx.now);
+      ctx.relayClient = new RelayClient(aiSettings, options.relayFetch, options.relayTimeoutMs);
+      registerAiRoutes(app, aiSettings, ctx.relayClient, ctx.auth, ctx.admin);
+      registerCoverRoutes(app, ctx.db, ctx.config, ctx.now, ctx.auth);
+    } },
+    // ── 发布 / 工作台 / 制作 / 投放 / 素材库 ──
+    { name: "publish", register(app, ctx) {
+      registerMobilePublish(app, ctx.db, ctx.config, ctx.now, ctx.auth);
+    } },
+    { name: "workspace", register(app, ctx) {
+      registerWorkspace(app, ctx.db, ctx.config, ctx.now, ctx.auth, ctx.relayClient);
+    } },
+    { name: "making", register(app, ctx) {
+      registerMake(app, ctx.db, ctx.now, ctx.auth, ctx.relayClient);
+    } },
+    { name: "producer", register(app, ctx) {
+      registerProducerJobs(app, ctx.db, ctx.config, ctx.now, ctx.auth, ctx.admin);
+    } },
+    { name: "ads", register(app, ctx) {
+      registerAd(app, ctx.db, ctx.config, ctx.now, ctx.auth, ctx.admin);
+    } },
+    { name: "library", register(app, ctx) {
+      registerLibrary(app, ctx.db, ctx.config, ctx.now, ctx.auth);
+    } },
+    // ── 检索 / 人员 / 发布日历 / 单点登录 ──
+    { name: "search", async register(app, ctx) {
+      await app.register(import("../search.js"), { db: ctx.db, auth: ctx.auth });
+    } },
+    { name: "staff", async register(app, ctx) {
+      await app.register(import("../staff.js"), { db: ctx.db, config: ctx.config, now: ctx.now, auth: ctx.systemAuth });
+    } },
+    { name: "publish-calendar", async register(app, ctx) {
+      await app.register(import("../publish-calendar.js"), { db: ctx.db, now: ctx.now, auth: ctx.systemAuth });
+    } },
+    { name: "sso", async register(app, ctx) {
+      await app.register(import("../lite-sso.js"), { db: ctx.db, config: ctx.config, now: ctx.now, auth: ctx.admin });
+    } },
+    // ── 片头 / 对标 / 复刻 ──
+    { name: "intro", register(app, ctx) {
+      registerIntros(app, ctx.db, ctx.config, ctx.now, ctx.auth);
+    } },
+    { name: "benchmark", register(app, ctx) {
+      registerBenchmarks(app, ctx.db, ctx.config, ctx.now, ctx.auth, ctx.admin, ctx.relayClient);
+    } },
+    { name: "qihao", register(app, ctx) {
+      ctx.copyLibrary = registerCopyLibrary(app, ctx.db, ctx.config, ctx.now, ctx.auth, ctx.relayClient);
+      registerQihao(app, ctx.db, ctx.now, ctx.auth, ctx.signImage, ctx.config.videoStorage, ctx.copyLibrary, ctx.config.qihaoDouyin);
+    } },
+  ];
+}
