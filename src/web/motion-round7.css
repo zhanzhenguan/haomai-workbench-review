@@ -1,0 +1,10 @@
+/* Optional adapter: apply after online patches 1–4 + Round 7 + shared motion. */
+.hb.hb .extract-select input {transform-origin:center;transition:transform .2s var(--motion-ease),box-shadow .35s var(--motion-ease)}
+.hb.hb .extract-select input:hover {transform:scale(1.08)}
+.hb.hb .extract-select input:checked {animation:motion-pop .45s var(--motion-ease)}
+.hb.hb .extract-select input:focus-visible {outline:2px solid var(--gold-ink);outline-offset:2px}
+.hb.hb .extract-batch select {transition:border-color .25s,box-shadow .35s var(--motion-ease)}
+.hb.hb .extract-batch select:focus {border-color:var(--ink);box-shadow:0 0 0 3px var(--gold-soft)}
+@media (prefers-reduced-motion:reduce) {
+  .hb.hb .extract-select input,.hb.hb .extract-batch select {animation:none!important;transition:none!important}
+}

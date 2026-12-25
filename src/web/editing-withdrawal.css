@@ -1,0 +1,7 @@
+.hb .editing-withdraw{position:absolute;z-index:4;right:12px;top:12px;box-shadow:0 2px 12px #0002;background:var(--paper);color:var(--ink)}
+.hb .editing-confirm-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:flex-end}
+.hb.editing-dialogs{min-height:0;padding:0}
+.hb.editing-dialogs .sh-bd{gap:12px}
+.hb.editing-dialogs .sheet p{margin:0;line-height:1.75;overflow-wrap:anywhere}
+.hb.editing-dialogs textarea{display:block;width:100%;min-height:5em;margin-top:6px;resize:vertical;font:inherit}
+.hb .card .editing-recut{display:block;align-self:flex-start;width:fit-content;margin:6px 0 2px;text-align:left}

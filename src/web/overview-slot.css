@@ -1,0 +1,44 @@
+
+.ov-slot{box-sizing:border-box;max-width:1440px;margin:0 auto;padding:16px var(--company-gutter,24px) 0}
+.ov-board-frame{box-sizing:border-box;min-height:1060px;border-radius:10px;background:#121211;color:#f1f0eb;padding:16px}
+.ov-board-frame h1{font-size:21px;margin:0 0 16px}
+.ov-board-frame [role=status]{font-size:13px;color:#9c9a92}
+@media(max-width:565px){.ov-board-frame{min-height:650px}}
+
+.pm-frame .pm-root .hero-no-publish {align-items:start;padding-block:16px}
+.pm-frame .pm-root .hero-no-publish > .team {justify-content:flex-start;padding-top:18px}
+.pm-frame .pm-root .hero-no-publish .alive-dash-stage .alive-dash-wave {height:auto}
+.pm-frame .pm-root .hero-no-publish .alive-dash-wave > :is(.wb,.cl) {height:auto}
+.pm-frame .pm-root .hero-no-publish .look-needs-footer .rd-acts {margin-top:0;padding-top:0}
+@media(min-width:761px){
+ .pm-frame .pm-root .hero-no-publish > .up:first-child {align-self:stretch;display:grid}
+ .pm-frame .pm-root .hero-no-publish .meta {grid-template-columns:1fr;grid-template-rows:repeat(3,1fr)}
+ .pm-frame .pm-root .hero-no-publish .meta > * {justify-content:center;padding:6px 0;border-right:0}
+ .pm-frame .pm-root .hero-no-publish .meta > *+* {border-top:1px solid var(--hair2)}
+}
+@media(min-width:761px) and (max-width:1320px){
+ .pm-frame .pm-root .hero-no-publish {grid-template-columns:160px minmax(0,1fr);gap:24px}
+}
+@media(min-width:1321px){
+ .pm-frame .pm-root .hero-no-publish {grid-template-columns:160px minmax(0,1fr) minmax(0,640px);gap:24px}
+}
+@media(min-width:601px){
+ .pm-frame .pm-root .hero-no-publish .look-needs-host {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto 1fr;
+  column-gap:12px;padding:12px;align-items:start
+ }
+ .pm-frame .pm-root .hero-no-publish .look-needs-footer {display:contents}
+ .pm-frame .pm-root .hero-no-publish .look-needs-you {grid-area:1/1;padding:8px 10px 10px}
+ .pm-frame .pm-root .hero-no-publish .festival-reminders {grid-area:2/1;margin:0 10px}
+ .pm-frame .pm-root .hero-no-publish .rd-acts {grid-area:3/1;margin-inline:10px}
+ .pm-frame .pm-root .hero-no-publish .alive-battle {grid-area:1/2/4;margin-top:0}
+}
+@media(max-width:600px){
+ .pm-frame .pm-root .hero-no-publish {gap:16px}
+}
+@media(min-width:1321px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .pm-frame .pm-root .hero-no-publish .alive-dash-wave {display:grid}
+ .pm-frame .pm-root .hero-no-publish .alive-dash-wave > :is(.wb,.cl) {
+  grid-area:1/1;place-self:end center;position:relative;left:auto;bottom:auto;translate:none
+ }
+}

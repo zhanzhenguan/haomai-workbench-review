@@ -1,0 +1,476 @@
+
+.company-shell .g2-view-mount :is(.pm-Admin,.pm-Leader) .pm-root:not(.data-page) {
+  min-height: 0;
+  padding-bottom: 0;
+}
+.company-shell .g2-view-mount :is(.pm-Admin,.pm-Leader) .pm-root > .wrap {padding-block: 0}
+.company-shell .g2-view-mount :is(.gridbg,.alive-background) {display: none}
+.company-shell :is(.gemini-2,.wallboard) {
+  min-width: 0;
+  box-sizing: border-box;
+  font-variant-numeric: tabular-nums;
+}
+.company-shell .gemini-2 {
+  display: grid;
+  gap: 15px;
+  width: 100%;
+  max-width: 1560px;
+  margin: 0 auto;
+  padding: 16px var(--company-gutter) 40px;
+}
+.company-shell :is(.gemini-2,.wallboard) * {box-sizing: border-box}
+.company-shell .gemini-2 .g2-kpi-host {display: grid;gap: 12px;min-width: 0}
+.company-shell :is(.gemini-2,.wallboard) :is(h2,h3,h4,p,dd,dl,ol) {margin: 0}
+.company-shell :is(.gemini-2,.wallboard) :is(button,input,select) {font: inherit}
+.company-shell :is(.gemini-2,.wallboard) :is(button,input,select,a):focus-visible {outline: 2px solid var(--company-accent); outline-offset: 2px}
+.company-shell :is(.gemini-2,.wallboard) :is(button,summary) {cursor: pointer}
+.company-shell :is(.gemini-2,.wallboard) button:disabled {cursor: default; opacity: .65}
+.company-shell :is(.gemini-2,.wallboard) .toolbar,
+.company-shell :is(.gemini-2,.wallboard) :is(.g2-tags,.g2-row-actions) {display: flex; flex-wrap: wrap; align-items: center; gap: 8px}
+.company-shell :is(.gemini-2,.wallboard) .toolbar {gap: 10px; min-width: 0}
+.company-shell :is(.gemini-2,.wallboard) .seg {
+  display: inline-flex;
+  align-items: stretch;
+  flex-wrap: wrap;
+  gap: 3px;
+  padding: 3px;
+  max-width: 100%;
+  border: 1px solid var(--company-line);
+  border-radius: 9px;
+  background: var(--company-segments);
+}
+.company-shell :is(.gemini-2,.wallboard) .seg button {
+  border: 0;
+  border-radius: 6px;
+  padding: 5px 10px;
+  background: transparent;
+  color: var(--company-text);
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.company-shell :is(.gemini-2,.wallboard) .seg button[aria-pressed="true"] {
+  background: var(--company-card);
+  color: var(--company-selected);
+  box-shadow: 0 1px 3px #160d0920;
+}
+.company-shell :is(.gemini-2,.wallboard) .seg button:hover:not([aria-pressed="true"]) {background: var(--company-hover); color: var(--company-ink)}
+.company-shell .gemini-2 .seg small {color: inherit; margin-left: 6px; font-size: 11px}
+.company-shell .gemini-2 input[type="search"] {
+  min-width: 0;
+  max-width: 100%;
+  min-height: 34px;
+  border: 1px solid var(--company-border);
+  border-radius: 8px;
+  padding: 5px 10px;
+  background: var(--company-field);
+  color: var(--company-ink);
+}
+.company-shell :is(.gemini-2,.wallboard,.company-page-actions) .g2-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 32px;
+  border: 1px solid var(--company-border);
+  border-radius: 7px;
+  padding: 4px 10px;
+  background: var(--company-card);
+  color: var(--company-ink);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.company-shell :is(.gemini-2,.wallboard,.company-page-actions) .g2-button:hover {
+  background: var(--company-tint);
+  color: var(--company-selected);
+  border-color: var(--company-outline);
+}
+.company-shell :is(.gemini-2,.wallboard,.company-page-actions) .g2-button.primary {background: #ed5919; border-color: #ed5919; color: #fff}
+.company-shell :is(.gemini-2,.wallboard,.company-page-actions) .g2-button.primary:hover {background: #c6420e; color: #fff}
+.company-shell .gemini-2 .g2-button.danger {background: var(--company-red-bg); color: var(--company-alert-red); border-color: currentColor}
+.company-shell :is(.gemini-2,.wallboard) .tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 22px;
+  max-width: 100%;
+  width: fit-content;
+  padding: 2px 8px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: var(--company-field);
+  color: var(--company-text);
+  font-size: 11.5px;
+  font-weight: 650;
+}
+.company-shell :is(.gemini-2,.wallboard) .tag.green {color: var(--company-green); background: color-mix(in srgb,var(--company-green) 13%,var(--company-card))}
+.company-shell :is(.gemini-2,.wallboard) .tag.amber {color: var(--company-alert-amber); background: var(--company-amber-bg)}
+.company-shell :is(.gemini-2,.wallboard) .tag.red {color: var(--company-alert-red); background: var(--company-red-bg)}
+.company-shell :is(.gemini-2,.wallboard) .tag.orange {color: var(--company-selected); background: var(--company-tint)}
+.company-shell :is(.gemini-2,.wallboard) .g2-read-tags {margin-left: auto}
+.company-shell :is(.gemini-2,.wallboard) .live-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.company-shell :is(.gemini-2,.wallboard) .live-dot::before {content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--company-green); flex: none}
+.company-shell .gemini-2 .live-dot.muted::before {background: var(--company-small)}
+.company-shell .gemini-2 .live-dot.warn {color: var(--company-alert-red)}
+.company-shell .gemini-2 .live-dot.warn::before {background: currentColor}
+.company-shell :is(.gemini-2,.wallboard) .panel {min-width: 0; border: 1px solid var(--company-line); border-radius: 12px; background: var(--company-card); color: var(--company-ink)}
+.company-shell :is(.gemini-2,.wallboard) .panel-head {
+  display: flex;
+  align-items: center;
+  gap: 8px 14px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--company-line);
+}
+.company-shell :is(.gemini-2,.wallboard) .panel-head h2 {font-size: 15px; line-height: 1.35; font-weight: 750}
+.company-shell :is(.gemini-2,.wallboard) .panel-head small {color: var(--company-small)}
+.company-shell .gemini-2 .panel > .toolbar {padding: 10px 16px}
+.company-shell :is(.gemini-2,.wallboard) .table-wrap {max-width: 100%; min-width: 0; overflow-x: auto}
+.company-shell :is(.gemini-2,.wallboard) .data-table {width: 100%; border-spacing: 0; text-align: left; color: var(--company-ink); font-size: 13px}
+.company-shell :is(.gemini-2,.wallboard) .data-table :is(td,th) {min-width: 64px; padding: 10px 14px; border-bottom: 1px solid var(--company-line); vertical-align: middle}
+.company-shell :is(.gemini-2,.wallboard) .data-table th[scope="row"] {font-weight: 720}
+.company-shell :is(.gemini-2,.wallboard) .data-table thead th {background: var(--company-field); color: var(--company-small); white-space: nowrap; font-size: 12px}
+.company-shell :is(.gemini-2,.wallboard) .data-table tbody tr:hover {background: var(--company-hover)}
+.company-shell :is(.gemini-2,.wallboard) .data-table tbody tr:last-child > * {border-bottom: 0}
+.company-shell :is(.gemini-2,.wallboard) .data-table small {display: block; margin-top: 2px; color: var(--company-small); font-size: 11.5px}
+.company-shell :is(.gemini-2,.wallboard) .g2-red {color: var(--company-alert-red)}
+.company-shell :is(.gemini-2,.wallboard) .g2-money {color: var(--company-selected); font-weight: 750}
+.company-shell :is(.gemini-2,.wallboard) .g2-state {padding: 12px 16px; color: var(--company-small)}
+.company-shell :is(.gemini-2,.wallboard) .g2-read-retry {
+  border: 0;
+  padding: 2px 4px;
+  background: transparent;
+  color: var(--company-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.company-shell .gemini-2 .g2-progress,.company-shell .wallboard .g2-progress {display: flex; width: 82px; height: 5px; overflow: hidden; margin-top: 4px; border-radius: 3px; background: var(--company-segments)}
+.company-shell :is(.gemini-2,.wallboard) .g2-progress [data-stage="make"] {background: #a4a099}
+.company-shell :is(.gemini-2,.wallboard) .g2-progress [data-stage="ready"] {background: #f9a453}
+.company-shell :is(.gemini-2,.wallboard) .g2-progress [data-stage="jy"] {background: #db7746}
+.company-shell :is(.gemini-2,.wallboard) .g2-progress [data-stage="pub"] {background: #65a879}
+.company-shell .gemini-2 .kpi-grid {display: grid; gap: 12px; grid-template-columns: repeat(4,minmax(0,1fr))}
+.company-shell .gemini-2 .kpi-card {
+  min-height: 106px;
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  border: 1px solid var(--company-line);
+  border-radius: 11px;
+  padding: 13px 15px;
+  background: var(--company-card);
+}
+.company-shell .gemini-2 .kpi-card > span {font-weight: 650; color: var(--company-text)}
+.company-shell .gemini-2 .kpi-card > strong {font: 800 clamp(24px,3vw,35px)/1.05 var(--company-num); overflow-wrap: anywhere}
+.company-shell .gemini-2 .kpi-card > small {color: var(--company-small); font-size: 11.5px}
+.company-shell .gemini-2 .kpi-card em {font: 650 12px/1.25 inherit; font-style: normal; color: var(--company-small)}
+.company-shell .gemini-2 .kpi-card.accent {background: linear-gradient(130deg,#211711,#3e271b); color: #ffd291; border-color: #4b3325}
+.company-shell .gemini-2 .kpi-card.accent :is(span,small) {color: #ead3bc}
+.company-shell .gemini-2 .panel .g2-secondary-metrics {padding: 12px 16px}
+.company-shell .gemini-2 .g2-overview-columns {display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px}
+.company-shell .gemini-2 :is(.g2-needs,.g2-battle,.g2-sources) {padding: 12px 15px}
+.company-shell .gemini-2 .g2-festival-reminder {display: flex; gap: 5px; align-items: center; justify-content: space-between; margin: 4px 0}
+.company-shell .gemini-2 .g2-festival-reminder small {display: block; color: var(--company-small)}
+.company-shell .gemini-2 .board-alerts {
+  --board-radius: 12px;
+  --board-rule: 1px solid var(--company-line);
+  --board-red: var(--company-alert-red);
+  --board-amber: var(--company-alert-amber);
+  margin: 0;
+}
+.company-shell .gemini-2 .g2-overview-legacy {
+  --black: var(--company-card);
+  --on-black: var(--company-ink);
+  --on-mut: var(--company-small);
+  --on-mut2: var(--company-small);
+  --on-warnc: var(--company-alert-amber);
+  --hair: var(--company-line);
+  --hair2: var(--company-line);
+  min-height: 0;
+  color: var(--company-ink);
+}
+.company-shell .g2-needs .look-needs-you {padding: 0 0 10px}
+.company-shell .g2-needs .look-needs-you::after {display: none}
+.company-shell .g2-needs .look-needs-you :is(.td,.tbtn) {border-color: var(--company-line)}
+.company-shell .g2-sources .make-source-counts {padding-block: 0 !important}
+.company-shell .g2-sources .sh2 {display: flex;align-items: baseline;justify-content: space-between;gap: 8px;flex-wrap: wrap}
+.company-shell .g2-sources .sh2 h2 {font-size: 16px}
+.company-shell .g2-sources .note {margin-block: 8px;color: var(--company-small);font-size: 13px}
+.company-shell .g2-sources :is(.link,.make-field) {color: var(--company-selected)}
+.company-shell .gemini-2 .g2-trend .chart {
+  position: relative;
+  min-height: 176px;
+  margin: 14px 14px 4px;
+  padding-right: 75px;
+}
+.company-shell .gemini-2 .g2-trend svg {display: block; width: 100%; height: 145px; background: repeating-linear-gradient(to bottom,transparent 0 34px,var(--company-line) 35px 36px)}
+.company-shell .gemini-2 .g2-trend .ln {fill: none; vector-effect: non-scaling-stroke; stroke-width: 2; stroke: #eb661e}
+.company-shell .gemini-2 .g2-trend .ln:nth-child(2) {stroke: #679a75}
+.company-shell .gemini-2 .g2-trend .ln:nth-child(3) {stroke: #7194b0}
+.company-shell .gemini-2 .g2-trend .ln:nth-child(4) {stroke: #a77c96}
+.company-shell .gemini-2 .g2-trend .elab {position: absolute; right: 0; color: var(--company-text); white-space: nowrap; font-size: 11px}
+.company-shell .gemini-2 .g2-trend .xl {display: flex; justify-content: space-between; gap: 3px; color: var(--company-small); font-size: 10px}
+.company-shell .gemini-2 .g2-trend .pm-chart-cross {stroke: var(--company-small); vector-effect: non-scaling-stroke}
+.company-shell .gemini-2 .g2-trend .pm-chart-tip {top: 0; left: 0}
+.company-shell .gemini-2 .g2-group-bars-grid {display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; padding: 12px 16px}
+.company-shell .gemini-2 .g2-group-bars-grid > button {display: grid; gap: 4px; min-width: 0; padding: 4px; border-radius: 7px; border: 1px solid transparent; background: transparent; color: var(--company-ink); text-align: center}
+.company-shell .gemini-2 .g2-group-bars-grid > button:hover,
+.company-shell .gemini-2 .g2-group-bars-grid > button[aria-pressed="true"] {border-color: var(--company-outline); background: var(--company-tint)}
+.company-shell .g2-overview-data > .alive-ticker[data-dialog-open="true"] {display: none}
+.company-shell .gemini-2 .g2-sort-tag:hover,
+.company-shell .gemini-2 .g2-sort-tag[aria-pressed="true"] {background: var(--company-tint); color: var(--company-selected)}
+.company-shell[data-theme="dark"] .g2-overview-data > .alive-ticker {color: var(--company-ink); background: var(--company-card)}
+.company-shell .gemini-2 .g2-group-bars-grid small {color: var(--company-small)}
+.company-shell .gemini-2 .g2-bar-stack {display: flex; justify-content: center; align-items: end; gap: 4px; height: 86px; overflow: hidden; border-bottom: 1px solid var(--company-line)}
+.company-shell .gemini-2 .g2-bar-stack > span {position: relative; flex: 1; max-width: 22px; min-width: 3px; border-radius: 3px 3px 0 0; background: var(--company-outline)}
+.company-shell .gemini-2 .g2-bar-stack i {position: absolute; bottom: 0; inset-inline: 0; border-radius: inherit; background: #e76c2c}
+.company-shell .gemini-2 .g2-link,.company-shell .gemini-2 .data-table th > button {
+  border: 0; padding: 0; background: transparent; color: inherit; font-weight: inherit; text-decoration: underline; text-underline-offset: 3px;
+}
+.company-shell .gemini-2 .data-table th > button[aria-pressed="true"] {color: var(--company-selected)}
+.company-shell .gemini-2 .g2-team-head {background: var(--company-field)}
+.company-shell .gemini-2 .g2-wave {overflow: auto; padding: 8px 16px; border-bottom: 1px solid var(--company-line)}
+.company-shell .gemini-2 .g2-wave .alive-dash-wave {display: flex; align-items: stretch; width: max-content; min-width: 100%; gap: 6px; height: auto; min-height: 110px}
+.company-shell .gemini-2 .g2-wave button {display: flex; flex-direction: column; justify-content: end; align-items: center; gap: 3px; min-width: 52px; max-width: 90px; border: 0; background: none; color: var(--company-text); font-size: 11px}
+.company-shell .gemini-2 .g2-wave button:hover {color: var(--company-selected)}
+.company-shell .gemini-2 .g2-wave .alive-dash-count {position: static; display: block; margin: 0; transform: none; color: var(--company-small)}
+.company-shell .gemini-2 .g2-wave[data-counts-crowded] .alive-dash-count:not([data-count-selected]) {visibility: hidden}
+.company-shell .gemini-2 .g2-wave-bar {width: 17px; max-height: 95px; border-radius: 4px 4px 0 0; background: #e1844e}
+.company-shell .gemini-2 .g2-wave-bar[data-kind="bad"] {background: var(--company-alert-red)}
+.company-shell .gemini-2 .g2-roster-lines {display: grid; gap: 5px; padding: 5px 0; min-width: 135px}
+.company-shell .gemini-2 .g2-roster-lines small:empty {display: none}
+.company-shell .gemini-2.g2-roster .data-table :is(th,td) {white-space: nowrap}
+.company-shell .gemini-2.g2-roster .g2-row-actions {flex-wrap: nowrap}
+.company-shell .gemini-2.at-people {padding: 14px; width: calc(100% - 2 * var(--company-gutter))}
+.company-shell .gemini-2.at-people .company-people-tools {margin: 0}
+
+.company-shell .staff-wall.gemini-2 {gap: 13px; padding-bottom: 66px}
+.company-shell .gemini-2 .emp-group h2 {font-size: 15px; margin-block: 5px 9px}
+.company-shell .gemini-2 .emp-group h2 small {color: var(--company-small); font-weight: 500}
+.company-shell .gemini-2 .emp-grid {grid-template-columns: repeat(auto-fill,minmax(min(100%,300px),1fr)); padding: 0; gap: 12px}
+.company-shell .gemini-2 .emp-card {padding: 13px; gap: 10px}
+.company-shell .gemini-2 .emp-card.stuck {background: color-mix(in srgb,var(--company-red-bg) 21%,var(--company-card))}
+.company-shell .gemini-2 .emp-head {gap: 8px; align-items: start; flex-wrap: nowrap}
+.company-shell .gemini-2 .emp-head h3 {font-size: 15px; line-height: 1.3}
+.company-shell .gemini-2 .emp-head .staff-avatar {width: 36px; height: 36px}
+.company-shell .gemini-2 .emp-head .staff-card-name {min-width: 0}
+.company-shell .gemini-2 .emp-head small {display: block; margin-top: 3px; font-size: 11.5px}
+.company-shell .gemini-2 .emp-metrics .emp-metric {padding: 7px}
+.company-shell .gemini-2 .emp-metric dt {font-size: 11px}
+.company-shell .gemini-2 .emp-metric dd {font-size: 19px}
+.company-shell .gemini-2 .emp-timeline .emp-log-row {grid-template-columns: 40px auto minmax(0,1fr); gap: 5px; font-size: 12px}
+.company-shell .gemini-2 .emp-log-row time,.company-shell .gemini-2 .emp-log-row .tag {font-size: 10.5px}
+.company-shell .gemini-2 .emp-log-row .tag {min-height: 18px; padding: 0 5px}
+.company-shell .gemini-2 .emp-foot {min-height: 31px}
+.company-shell .gemini-2 .emp-foot .staff-button {background: var(--company-tint); color: var(--company-selected); border-color: var(--company-outline)}
+.company-shell .gemini-2 .emp-foot .staff-button:hover {background: var(--company-hover)}
+.company-shell .gemini-2 .g2-dialog-overlay {position: fixed; inset: 0; z-index: 70; background: #170e0893; animation: g2-fade-in .16s ease-out}
+.company-shell .gemini-2 :is(.drawer,.g2-modal) {
+  position: fixed;
+  z-index: 71;
+  padding: 0;
+  border: 1px solid var(--company-line);
+  background: var(--company-card);
+  color: var(--company-ink);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 14px 46px #140b0564;
+}
+.company-shell .gemini-2 .drawer {inset: 0 0 0 auto; width: min(760px,100%); animation: g2-slide-in .20s ease-out}
+.company-shell .gemini-2 .g2-modal {top: 50%; left: 50%; transform: translate(-50%,-50%); width: min(680px,calc(100% - 24px)); max-height: 85dvh; border-radius: 13px}
+.company-shell .gemini-2 .drawer-head,
+.company-shell .gemini-2 .drawer-foot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--company-line);
+}
+.company-shell .gemini-2 .drawer-head h2 {font-size: 19px; line-height: 1.3; overflow-wrap: anywhere}
+.company-shell .gemini-2 .drawer-head p {font-size: 12px; color: var(--company-small); margin-top: 3px}
+.company-shell .gemini-2 .drawer-head > button {
+  width: 34px; height: 34px; flex: none;
+  border: 1px solid var(--company-line); border-radius: 7px; background: var(--company-field); color: var(--company-ink);
+  font-size: 23px; line-height: 1;
+}
+.company-shell .gemini-2 .drawer-head > button:hover {background: var(--company-tint)}
+.company-shell .gemini-2 .drawer-body {overflow: auto; min-height: 0; flex: 1; padding: 16px 18px; overscroll-behavior: contain}
+.company-shell .gemini-2 .drawer-foot {justify-content: end; flex-wrap: wrap; border-bottom: 0; border-top: 1px solid var(--company-line)}
+.company-shell .gemini-2 .drawer-foot [role="status"] {flex-basis: 100%; text-align: right}
+.company-shell .gemini-2 .drawer-body .staff-metrics {grid-template-columns: repeat(5,minmax(0,1fr)); gap: 6px}
+.company-shell .gemini-2 .drawer-body .staff-metric {padding: 8px; min-width: 0}
+.company-shell .gemini-2 .drawer-body .staff-metric-label {font-size: 11px}
+.company-shell .gemini-2 .drawer-body .staff-metric-label svg {display: none}
+.company-shell .gemini-2 .drawer-body .staff-metric-value b {font-size: 18px}
+.company-shell .gemini-2 .drawer-body .staff-drawer-activity {margin: 12px 0; padding: 12px}
+.company-shell .gemini-2 .drawer-body .staff-drawer-activity :is(h3,small) {margin-bottom: 5px}
+.company-shell .gemini-2 .drawer-body .staff-drawer-activity .staff-recent-text {white-space: normal; overflow-wrap: anywhere}
+.company-shell .gemini-2 .drawer-body .staff-readonly {align-items: start}
+.company-shell .gemini-2 .staff-readonly-details {flex: 1; min-width: 0}
+.company-shell .gemini-2 .staff-readonly-actions {display: flex; align-items: center; gap: 10px; flex-wrap: wrap}
+.company-shell .gemini-2 .drawer-body .staff-columns {grid-template-columns: minmax(0,1fr)}
+.company-shell .gemini-2 .drawer-body .staff-side {grid-template-columns: repeat(2,minmax(0,1fr))}
+@keyframes g2-slide-in {from {transform: translateX(100%)} to {transform: translateX(0)}}
+@keyframes g2-fade-in {from {opacity: 0} to {opacity: 1}}
+
+.company-shell .gemini-2 .calendar-title {display: flex; align-items: center; gap: 8px; min-width: 0}
+.company-shell .gemini-2 .calendar-grid {display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); border-bottom-left-radius: 12px; border-bottom-right-radius: 12px; overflow: hidden}
+.company-shell .gemini-2 .cal-weekday {text-align: center; background: var(--company-field); color: var(--company-small); font-size: 11.5px; font-weight: 650; padding: 7px 0}
+.company-shell .gemini-2 .cal-cell {
+  display: flex;
+  min-width: 0;
+  min-height: 87px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 3px;
+  padding: 7px 8px;
+  border: 0;
+  border-inline-end: 1px solid var(--company-line);
+  border-top: 1px solid var(--company-line);
+  background: var(--company-card);
+  color: var(--company-ink);
+  text-align: left;
+}
+.company-shell .gemini-2 .cal-cell:nth-child(7n) {border-inline-end: 0}
+.company-shell .gemini-2 .cal-cell.other {background: var(--company-field); color: var(--company-small)}
+.company-shell .gemini-2 .cal-cell.today {background: var(--company-tint); box-shadow: inset 0 0 0 1px var(--company-outline)}
+.company-shell .gemini-2 .cal-cell:hover {background: var(--company-hover)}
+.company-shell .gemini-2 .cal-cell:focus-visible {outline-offset: -2px}
+.company-shell .gemini-2 .cal-day-num {display: flex; justify-content: space-between; align-items: center; font-weight: 750}
+.company-shell .gemini-2 .cal-day-num small {color: var(--company-selected); font-size: 10px}
+.company-shell .gemini-2 .cal-event {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  padding: 1px 4px;
+  border-left: 2px solid currentColor;
+  border-radius: 3px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 10.5px;
+  font-weight: 650;
+}
+.company-shell .gemini-2 .cal-event.orange {background: var(--company-tint); color: var(--company-selected)}
+.company-shell .gemini-2 .cal-event.red {background: var(--company-red-bg); color: var(--company-alert-red)}
+.company-shell .gemini-2 .cal-event.green {background: color-mix(in srgb,var(--company-green) 12%,var(--company-card)); color: var(--company-green)}
+.company-shell .gemini-2 .calendar-group {padding-bottom: 10px}
+.company-shell .gemini-2 .calendar-group h3 {margin-bottom: 5px}
+.company-shell .gemini-2 .calendar-group h4 {padding: 4px 6px; background: var(--company-field); color: var(--company-text); font-size: 12px}
+.company-shell .gemini-2 .calendar-festivals {scroll-margin-top: calc(var(--company-top) + var(--company-notice,0px) + 8px)}
+.company-shell .gemini-2 .calendar-festivals .data-table {min-width: 625px}
+.company-shell .gemini-2 .g2-festival-layer {height: 0; min-height: 0; padding: 0}
+.company-shell .gemini-2 .g2-switch {width: 32px; height: 18px; border: 1px solid var(--company-border); border-radius: 12px; padding: 1px; background: var(--company-segments)}
+.company-shell .gemini-2 .g2-switch i {display: block; width: 13px; height: 13px; border-radius: 50%; background: var(--company-small)}
+.company-shell .gemini-2 .g2-switch.on {background: color-mix(in srgb,var(--company-green) 21%,var(--company-card)); border-color: var(--company-green)}
+.company-shell .gemini-2 .g2-switch.on i {margin-left: auto; background: var(--company-green)}
+
+.company-shell .wallboard {
+  --company-card: #201713;
+  --company-field: #261b16;
+  --company-line: #422e24;
+  --company-border: #5a3b25;
+  --company-ink: #fff4e5;
+  --company-text: #dbc7b4;
+  --company-small: #c2ac98;
+  --company-hover: #35251c;
+  --company-selected: #ffd079;
+  --company-segments: #2c211a;
+  --company-green: #95d6a6;
+  --company-amber-bg: #422d1b;
+  --company-red-bg: #462925;
+  --company-alert-red: #ffaea2;
+  --company-alert-amber: #ffd08b;
+  --ov-card: #211712;
+  --ov-paper: #17100d;
+  --ov-ink: #ffefdc;
+  --ov-muted: #c2ac98;
+  --ov-border: #5a3b25;
+  --ov-hover: #35251c;
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  background: radial-gradient(ellipse at 30% 0,#422719 0,transparent 48%),#17100d;
+}
+.company-shell .wallboard:fullscreen {display: block; overflow: auto; width: 100%; height: 100%}
+.company-shell .wallboard:fullscreen > * + * {margin-top: 14px}
+.company-shell .wallboard .wall-top {display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 7px 12px; min-width: 0}
+.company-shell .wallboard .wall-top > div:first-child {display: flex; flex-wrap: wrap; align-items: center; gap: 5px 10px; min-width: 0}
+.company-shell .wallboard .wall-top small,.company-shell .wallboard :is(.wall-label,.roi-labels) {color: var(--company-small)}
+.company-shell .wallboard .tag.dark {border: 1px solid #a96e32; background: #35251c; color: #ffd079}
+.company-shell .wallboard .ov-board-status {width: auto; flex-wrap: wrap}
+.company-shell .wallboard .ov-wall-button {background: #38261c; color: #ffe0a2}
+.company-shell .wallboard .ov-wall-button:hover {background: #4d3222}
+.company-shell .wallboard .wall-toolbar .ov-filters {width: auto; min-width: 0; gap: 5px; flex-wrap: wrap}
+.company-shell .wallboard .ov-read-tags {display: block}
+.company-shell .wallboard .wall-read-notice {min-height: 18px}
+.company-shell .wallboard .wall-read-notice .ov-wall-error {padding: 0; border: 0; background: none; color: #f5a623}
+.company-shell .wallboard .wall-read-notice .ov-wall-error[data-status="loading"] {color: #9c9a92}
+.company-shell .wallboard .wall-hero-grid,
+.company-shell .wallboard .wall-sub-grid,
+.company-shell .wallboard .wall-more-grid {display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 11px}
+.company-shell .wallboard .wall-more-grid {grid-template-columns: minmax(0,2fr) minmax(0,1fr)}
+.company-shell .wallboard .wall-hero-grid > div,.company-shell .wallboard .wall-box {
+  min-width: 0;
+  border: 1px solid var(--company-line);
+  border-radius: 9px;
+  padding: 12px;
+  background: #241a15;
+}
+.company-shell .wallboard .wall-label {display: flex; flex-wrap: wrap; align-items: center; gap: 4px 7px; font-size: 12px; font-weight: 650}
+.company-shell .wallboard .wall-big-num {display: block; color: #ffcc74; font: 800 clamp(26px,3.8vw,52px)/1.12 var(--company-num); overflow-wrap: anywhere}
+.company-shell .wallboard .wall-big-num.white {color: #fff3e6}
+.company-shell .wallboard .wall-hero-grid > div > small {display: block; color: var(--company-small); margin-top: 4px; overflow-wrap: anywhere}
+.company-shell .wallboard .wall-hero-grid > div > .g2-wall-output-warning {color: #f5a623}
+.company-shell .wallboard .wall-big-num small {font-size: 12px; color: var(--company-small); font-weight: 650}
+.company-shell .wallboard .roi-ruler {position: relative; height: 7px; margin-top: 8px; border-radius: 9px; background: linear-gradient(90deg,#9d4440,#ba873b 50%,#73a974)}
+.company-shell .wallboard .roi-break-mark {position: absolute; top: -3px; bottom: -3px; left: 50%; border-left: 2px solid #fff3e6}
+.company-shell .wallboard .roi-dot {position: absolute; top: -2px; width: 11px; height: 11px; border-radius: 50%; transform: translateX(-50%); background: #ffe5a6; outline: 2px solid #38261a}
+.company-shell .wallboard .roi-labels {display: flex; justify-content: space-between; font-size: 10px; margin-top: 3px}
+.company-shell .wallboard .wall-box h2 {margin-bottom: 8px}
+.company-shell .wallboard .wall-rank-row {display: flex; align-items: center; gap: 6px; min-width: 0; padding: 5px 0; border-bottom: 1px solid var(--company-line); font-size: 12px}
+.company-shell .wallboard .wall-rank-row:last-child {border-bottom: 0}
+.company-shell .wallboard .wall-rank-row > span:not(.wall-rank-idx,.ov-placeholder) {flex: 1; min-width: 0}
+.company-shell .wallboard .wall-rank-row :is(strong,small) {display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap}
+.company-shell .wallboard .wall-rank-row small {font-size: 10.5px; color: var(--company-small)}
+.company-shell .wallboard .wall-rank-row > b {color: #ffd381; white-space: nowrap}
+.company-shell .wallboard .wall-rank-row :is(.ov-photo,.ov-square) {width: 25px; height: 25px; flex: none}
+.company-shell .wallboard .wall-film .ov-square {height: 30px}
+.company-shell .wallboard .wall-rank-idx {min-width: 13px; color: #ffd381; font-weight: 800}
+.company-shell .wallboard .wall-alert-summary {margin: 8px 0 0; color: var(--company-alert-red); font-size: 12px}
+.company-shell .wallboard .ov-chart-panel {min-height: 330px}
+.company-shell .wallboard .ov-graph {min-height: 190px}
+.company-shell .wallboard .ov-podium b {color: var(--company-ink)}
+
+@media (max-width: 980px) {
+  .company-shell .gemini-2 .kpi-grid {grid-template-columns: repeat(2,minmax(0,1fr))}
+  .company-shell .wallboard .wall-more-grid {grid-template-columns: minmax(0,1fr)}
+}
+@media (max-width: 650px) {
+  .company-shell .gemini-2 {padding-top: 9px; gap: 10px}
+  .company-shell .gemini-2 .g2-overview-columns {grid-template-columns: minmax(0,1fr)}
+  .company-shell .gemini-2 .kpi-card {padding: 10px; min-height: 94px}
+  .company-shell .gemini-2 .toolbar .g2-read-tags,.company-shell .gemini-2 .staff-search-tools {margin-left: 0}
+  .company-shell .gemini-2 .cal-cell {min-height: 50px; padding: 4px; align-items: center; justify-content: start; gap: 2px}
+  .company-shell .gemini-2 .cal-day-num small {display: none}
+  .company-shell .gemini-2 .cal-event {font-size: 0; padding: 0; width: 7px; height: 4px; border-radius: 4px; background: currentColor}
+  .company-shell .gemini-2 .calendar-title h2 {font-size: 13px}
+  .company-shell .gemini-2 .drawer-body,.company-shell .gemini-2 :is(.drawer-head,.drawer-foot) {padding: 10px}
+  .company-shell .gemini-2 .drawer-body .staff-metrics {grid-template-columns: repeat(3,minmax(0,1fr))}
+  .company-shell .gemini-2 .drawer-body .staff-side {grid-template-columns: minmax(0,1fr)}
+  .company-shell .wallboard :is(.wall-hero-grid,.wall-sub-grid) {grid-template-columns: minmax(0,1fr)}
+  .company-shell .gemini-2 .g2-trend .xl span:nth-child(2n) {display: none}
+}
+@media (prefers-reduced-motion: reduce) {
+  .company-shell .gemini-2 :is(.g2-dialog-overlay,.drawer) {animation: none}
+}

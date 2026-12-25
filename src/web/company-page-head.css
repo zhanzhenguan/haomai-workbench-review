@@ -1,0 +1,91 @@
+.company-shell-head {padding-block:18px 0}
+.company-shell .company-page-head {
+  display:flex;
+  align-items:flex-end;
+  flex-wrap:wrap;
+  gap:12px 16px;
+  margin:0 0 16px;
+  color:var(--company-ink);
+  text-align:left;
+}
+.company-shell .company-page-intro {flex:1 1 auto;min-width:0}
+.company-shell .company-page-heading {display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px}
+.company-shell .company-page-heading h1 {margin:0;font-family:inherit;font-size:20px;font-weight:800;line-height:1.5;letter-spacing:-.01em;color:var(--company-ink)}
+.company-shell .company-page-heading > span {padding:2px 8px;border-radius:5px;background:var(--espresso);color:#ffd9a0;font-size:11px;font-weight:700}
+.company-shell :is(.company-page-description,.company-page-default) {margin-top:3px;color:var(--company-small);font-size:12.5px;line-height:1.5}
+.company-shell .company-page-description:empty,.company-shell .company-page-description:not(:empty) + .company-page-default {display:none}
+.company-shell .company-page-description .xp-description {margin:0;font:inherit;letter-spacing:inherit}
+.company-shell :is(.company-page-right,.company-page-controls,.company-page-actions) {display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.company-shell :is(.company-page-right,.company-page-controls) {justify-content:flex-end}
+.company-shell :is(.company-page-right,.company-header-summary,.company-page-controls,.company-page-actions):empty,
+.company-shell .company-page-right:not(:has(.company-header-summary > *,.company-page-controls > *)) {display:none}
+.company-header-summary {padding:3px 8px;border:1px solid var(--company-line);border-radius:6px;color:var(--company-small);font-size:12px}
+.company-shell .company-page-metric {color:var(--company-ink);font-size:17px;font-weight:650;line-height:1.4;font-variant-numeric:tabular-nums}
+.company-shell .company-page-metric b {font-size:26px;line-height:1}
+.company-shell .company-page-metric small {margin-inline-start:4px;font-size:12px;font-weight:500}
+.company-shell .company-page-actions > button {margin:0;padding:7px 12px;border:1px solid transparent;border-radius:8px;background:#bf480f;color:white;font-family:inherit;font-size:13px;font-weight:700;line-height:1.4;cursor:pointer}
+.company-shell .company-page-actions > button:hover:enabled {filter:brightness(1.08)}
+.company-shell .company-page-actions > button:disabled {opacity:.6;cursor:default}
+.company-shell .company-page-actions > button:focus-visible {outline:2px solid var(--company-selected);outline-offset:3px}
+.company-shell .company-page-badge {min-width:17px;padding:1px 5px;border-radius:99px;background:#d72c2c;color:white;text-align:center;font:700 11px/1.4 var(--company-num);font-variant-numeric:tabular-nums}
+.company-shell :is(.board-period,.xp-range) {display:inline-flex;padding:3px;border:1px solid var(--company-border);border-radius:8px;background:var(--company-field)}
+.company-shell .company-page-actions :is(.board-period button,.xp-range button) {border:0;border-radius:5px;background:transparent;padding:5px 10px;color:var(--company-small);font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.company-shell .company-page-actions :is(.board-period,.xp-range) button[aria-pressed="true"] {background:var(--company-tint);color:var(--company-selected)}
+.company-shell .company-page-actions :is(.board-export,.company-people-import) {border-color:var(--company-border);background:var(--company-card);color:var(--company-ink);font-weight:600}
+.company-shell .company-page-actions :is(.board-export,.company-people-import):hover {background:var(--company-hover)}
+.company-shell .company-page-actions .xp-meta {margin:3px 0 0;color:var(--company-small);font-size:12px}
+.company-tabs {display:flex;width:max-content;max-width:100%;box-sizing:border-box;align-items:center;gap:2px;padding:3px;border-radius:9px;background:var(--company-segments);overflow-x:auto;scrollbar-width:thin;overscroll-behavior-inline:contain}
+.company-tabs a {display:inline-flex;flex:none;align-items:center;gap:5px;height:28px;padding:0 11px;border-radius:6.5px;color:var(--company-text);font-size:12.5px;font-weight:600;text-decoration:none;white-space:nowrap;transition:background .14s ease,color .14s ease}
+.company-tabs a:hover {color:var(--company-ink);background:var(--company-hover)}
+.company-shell[data-theme="dark"] .company-tabs a:not([aria-current]):not(:hover) {color:var(--company-small)}
+.company-tabs a[aria-current] {background:var(--company-card);color:var(--company-ink);box-shadow:0 1px 3px rgba(35,24,18,.1)}
+.company-tabs a:focus-visible {outline:2px solid var(--company-accent);outline-offset:-2px}
+.company-tabs .company-page-badge {background:var(--company-tint);color:var(--company-selected)}
+.company-shell :is(.manage-page,.copy-library) > .wrap:has(> .company-page-head),
+.company-shell .pm-AdminSettings .wrap:has(> .company-page-head),
+.company-shell :is(.qi-wrap,.intro-wrap,.lib):has(> .company-page-head) {padding-top:22px}
+.company-shell .company-page-head + .intro-head {margin-top:0}
+.company-shell .company-cut-group {display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.company-shell .company-cut-link {font-weight:600}
+.company-shell .wrap:has(> #people, > #account-talents) {padding-top:20px}
+.company-shell #people {display:block;padding:0}
+.company-shell #account-talents {margin-top:0}
+.company-shell #people > .tools,
+.company-shell #account-talents > .company-people-tools {display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;margin:0;padding:12px 14px;border:1px solid var(--company-line);border-bottom:0;border-radius:10px 10px 0 0;background:var(--company-card)}
+.company-shell .company-people-pills {display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.company-shell .company-people-pills button {display:inline-flex;align-items:center;gap:5px;min-height:32px;padding:4px 12px;border:1px solid var(--company-border);border-radius:999px;background:var(--company-card);color:var(--company-small);font:inherit;font-size:14px;line-height:1.4;cursor:pointer}
+.company-shell .company-people-pills button:hover {background:var(--company-field);color:var(--company-ink)}
+.company-shell .company-people-pills button[aria-pressed="true"] {border-color:transparent;background:#bf480f;color:#fff;font-weight:700}
+.company-shell .company-people-pills button[data-old]::before {content:"";width:7px;height:7px;border-radius:50%;background:#c03429}
+.company-shell .company-people-pills button[data-old][aria-pressed="true"]::before {box-shadow:0 0 0 1px #fff}
+.company-shell .company-people-pills button:focus-visible {outline:2px solid var(--company-selected);outline-offset:2px}
+.company-shell .company-people-count {font-size:12px;font-weight:650;font-variant-numeric:tabular-nums}
+.company-shell #people .srch,
+.company-shell #account-talents .company-people-tools input {box-sizing:border-box;width:min(242px,100%);height:36px;margin-left:auto;padding:0 12px;border:1px solid var(--company-border);border-radius:7px;background:var(--company-field);color:var(--company-ink);font:inherit;font-size:14px}
+.company-shell #people .srch input {color:var(--company-ink);font:inherit}
+.company-shell #people .srch input::placeholder,
+.company-shell #account-talents .company-people-tools input::placeholder {color:var(--company-small)}
+.company-shell #people .srch:focus-within,
+.company-shell #account-talents .company-people-tools input:focus-visible {outline:2px solid var(--company-selected);outline-offset:1px}
+.company-shell #people + .tbl {border:1px solid var(--company-line);border-radius:0 0 10px 10px;background:var(--company-card)}
+.company-shell #people + .tbl .pcols {padding:10px 14px;border-bottom-color:var(--company-line);color:var(--company-ink);font-size:14px}
+.company-shell #people + .tbl .pcols:last-child {border-bottom:0}
+.company-shell #people + .tbl .pcols.th {min-height:40px;padding-block:8px;background:var(--company-field);color:var(--company-small);font-size:13px;font-weight:500}
+.company-shell #account-talents > .company-people-tools input {margin-left:0}
+.company-shell #account-talents > .company-people-tools ~ :is(p,.at-people-table) {margin:0;border:1px solid var(--company-line);border-bottom:0;background:var(--company-card);color:var(--company-ink)}
+.company-shell #account-talents > .company-people-tools ~ p {padding:10px 14px}
+.company-shell #account-talents > .company-people-tools ~ :last-child {border-bottom:1px solid var(--company-line);border-radius:0 0 10px 10px}
+.company-shell #account-talents .company-people-tools ~ .at-people-table .at-person {padding-inline:14px;border-bottom-color:var(--company-line)}
+.company-shell #account-talents .company-people-tools ~ .at-people-table .at-table-head {background:var(--company-field);color:var(--company-small)}
+@media (min-width:901px) and (max-width:1350px) {
+  .company-shell #people + .tbl .pcols {column-gap:8px;padding-inline:12px}
+}
+@media (max-width:640px) {
+  .company-shell #people .srch,.company-shell #account-talents .company-people-tools input {width:100%}
+  .company-shell .company-page-head {align-items:flex-start;gap:8px 14px}
+  .company-shell .company-page-intro {flex-basis:100%}
+  .company-shell :is(.company-page-right,.company-page-controls) {justify-content:flex-start}
+  .company-shell .company-page-metric {align-self:center;margin-right:auto}
+  .company-shell .company-page-metric b {font-size:22px}
+  .company-tabs a {height:34px}
+}

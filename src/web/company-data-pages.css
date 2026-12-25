@@ -1,0 +1,17 @@
+.company-shell .hb.company-data-page {
+  min-height:0;
+  padding-block:22px 48px;
+  background:var(--company-paper);
+}
+.company-data-period {display:inline-flex;flex-wrap:wrap;border:1px solid var(--company-border);border-radius:7px;overflow:hidden}
+.company-data-period button {padding:6px 12px;border:0;background:var(--company-card);color:var(--company-small);font:inherit;cursor:pointer}
+.company-data-period button[aria-pressed="true"] {background:var(--company-tint);color:var(--company-selected);font-weight:700}
+.company-data-period button:focus-visible {outline:2px solid var(--company-selected);outline-offset:-2px}
+.company-ad-layout {display:grid;grid-template-columns:minmax(380px,1fr) minmax(0,2fr);align-items:start;gap:20px}
+.company-ad-layout .ad-films {margin-top:0}
+.company-data-overlays .hb.data-page {min-height:0}
+.company-data-overlays .hb.data-page .frame {padding:0}
+@media (max-width:1100px) {
+  .company-ad-layout {grid-template-columns:minmax(0,1fr)}
+  .company-ad-layout .ad-receipt {width:min(100%,480px)}
+}

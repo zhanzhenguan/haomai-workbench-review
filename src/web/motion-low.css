@@ -1,0 +1,90 @@
+html[data-motion="low"] .hb :is(.top,.benchmark-block .top),
+html[data-motion="low"] :is(.hb.manage-page .adbar,.copy-library .top,.intro-scope > .top,.company-ui .bar),
+html[data-motion="low"] .pm-frame > .alive-ticker {
+  background-color:color-mix(in srgb,var(--paper,#eeede8) 97%,transparent);
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+}
+html[data-motion="low"] .pm-frame[data-alive-dark="true"] > .alive-ticker {
+  background-color:rgb(24 24 24 / .97);
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  /* Generated rise and page-specific entrances keep their original last frame. */
+  html[data-motion="low"] .hb :is(.up,.card,.tr,.batch,.stats),
+  html[data-motion="low"] .hb .card[data-wf-fade="true"] .cw,
+  html[data-motion="low"] .hb.manage-page :is(.mg-enter .tileA,.mg-enter .seats i,.mg-enter .person,.pbar,.mg-issue-event),
+  html[data-motion="low"] .hb.manage-page :is(.mg-enter .lamp,.mg-enter .col)::before,
+  html[data-motion="low"] .intro-scope :is(.team .mem .pc,.trow),
+  html[data-motion="low"] .hb.data-page .talent-board .list.tb-go .rk {
+    animation-duration:0s!important;
+    animation-delay:0s!important;
+  }
+
+  html[data-motion="low"] .alive-background {display:none}
+  html[data-motion="low"] [data-alive-card]:hover,
+  html[data-motion="low"] [data-alive-card]:hover :is(.p,.hm,.vm) {
+    transform:none;
+    transition:none;
+  }
+  html[data-motion="low"] [data-alive-card]::after {content:none}
+  html[data-motion="low"] .hb.hb :is(.card,.ecard):has(.shot:is(button,[role="button"])):hover:not(:active) .shot {
+    transform:none;
+    box-shadow:none;
+    transition:none;
+  }
+  html[data-motion="low"] .hb.hb :is(.card,.ecard):has(.shot:is(button,[role="button"])):hover .shot :is(img,video) {
+    transform:none;
+    transition:none;
+  }
+  html[data-motion="low"] .intro-scope .intro-head::before {
+    transform:translate(75cqw,0);
+    transition:none;
+  }
+  html[data-motion="low"] .company-ui :is(.d2.a,.d2.b .band,.lib .lhd)::before,
+  html[data-motion="low"] .company-ui :is(.d2.a,.lib .lhd)::after {
+    --mx:initial;
+    --my:initial;
+    transition:none;
+  }
+
+  html[data-motion="low"] :is(.logo-pet .strip,.pub-pet-strip) {
+    animation-name:none;
+    transform:translateX(var(--logo-last-frame,0px));
+    will-change:auto;
+  }
+
+  /* These effects are ornamental, including while the underlying status is visible. */
+  html[data-motion="low"] .hb.hb :is(.go,.bp.gold):not(:disabled):not(.off):hover::after,
+  html[data-motion="low"] .alive-holiday::after,
+  html[data-motion="low"] .alive-embers i,
+  html[data-motion="low"] .pm-empty::before,
+  html[data-motion="low"] .alive-heat i,
+  html[data-motion="low"] [data-alive-rank="1"]::before,
+  html[data-motion="low"] .alive-title-cover,
+  html[data-motion="low"] .hb.data-page .alive-title-row::before,
+  html[data-motion="low"] .pm-frame .pm-root .alive-dash-stage .alive-dash-wave,
+  html[data-motion="low"] .hb .stk svg,
+  html[data-motion="low"] .hb .big > :is(em,i),
+  html[data-motion="low"] .hb .download-button:hover .download-arrow,
+  html[data-motion="low"] .hb .beads i {
+    animation-duration:0s!important;
+    animation-delay:0s!important;
+    animation-iteration-count:1!important;
+    animation-fill-mode:forwards!important;
+    animation-play-state:running!important;
+    will-change:auto;
+  }
+
+  html[data-motion="low"] .hb.data-page .talent-board .top3.done :is(.gl,.gl i,.heat,.tc,.tc-in,.rays,.foil,.emb,.tw,.crown,.zw,.zap),
+  html[data-motion="low"] .hb.data-page .talent-board .top3.done .tc::before,
+  html[data-motion="low"] .hb.data-page .talent-board .top3.done .tc::after,
+  html[data-motion="low"] .hb.data-page .talent-board .top3.done .tc-in::after {
+    animation-duration:0s!important;
+    animation-delay:0s!important;
+    animation-iteration-count:1!important;
+    animation-fill-mode:forwards!important;
+    animation-play-state:running!important;
+    will-change:auto;
+  }
+}

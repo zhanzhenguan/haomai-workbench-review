@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "kind": "dedup",
+  "version": "20261026.1",
+  "downloadBytes": 245792293,
+  "files": [
+    {
+      "path": "assets/preset-1.webm",
+      "bytes": 18077579,
+      "sha256": "18d07fbf53d14332a2e7ec4b744ae4fb3ffeabafcf9743edebd3e8bfcd83dd45",
+      "download": "files/assets/preset-1.webm.gz",
+      "downloadBytes": 17701614,
+      "downloadSha256": "ee3a30a0be31cd240d638ed12ff2e5788d8732a076e6f4cc1138623cbe976639"
+    },
+    {
+      "path": "assets/preset-2.webm",
+      "bytes": 20732193,
+      "sha256": "5954f7c0438bf0f48134fc48bd1324f83b46d093029f393f51cccfef4b350106",
+      "download": "files/assets/preset-2.webm.gz",
+      "downloadBytes": 20333627,
+      "downloadSha256": "302b5a223ec6c1d104e72496188411a7ca66ee0550df75cc3027a1921c9f5208"
+    },
+    {
+      "path": "assets/preset-3.webm",
+      "bytes": 51630348,
+      "sha256": "f0b189df04b86c1600636ebaf9c13684bdb1cff9fbf2d1e58b743e365737cdc2",
+      "download": "files/assets/preset-3.webm.gz",
+      "downloadBytes": 50873663,
+      "downloadSha256": "a073305a6a570260d046489ce9b53454ff9236f69d47d58f3deced723818bb5f"
+    },
+    {
+      "path": "assets/preset-4.webm",
+      "bytes": 20764927,
+      "sha256": "3900b78365094766172cc978eb504abc7cf0a2223444155f2ce2c21809c8ed5d",
+      "download": "files/assets/preset-4.webm.gz",
+      "downloadBytes": 20034620,
+      "downloadSha256": "86fa2a21053e788be4c06f069d33bdbc47eb7abba81fe2065d0c0a0dba89ca84"
+    },
+    {
+      "path": "assets/preset-5.webm",
+      "bytes": 17012978,
+      "sha256": "730cb831abcf61ee8cd1439f712d23470392fe921df2f795081d54923721e06d",
+      "download": "files/assets/preset-5.webm.gz",
+      "downloadBytes": 16389131,
+      "downloadSha256": "eef604a69b7dd22eb95459e35201a2f5bebac11a2f6729446c1a46f29f72535e"
+    },
+    {
+      "path": "assets/preset-6.webm",
+      "bytes": 28697508,
+      "sha256": "2e6a7f9270b2a5e46fa78c0158ee53bf42871f5ad2210ad3c1fff7f69da3e36d",
+      "download": "files/assets/preset-6.webm.gz",
+      "downloadBytes": 28230962,
+      "downloadSha256": "9ed31218769474153a64f13e4987adb9fd2cf912f709d1be1fd578d62e2fdb92"
+    },
+    {
+      "path": "assets/preset-7.webm",
+      "bytes": 18837607,
+      "sha256": "ae98530dcb4943a23740006e69d5a0f57756103ba8ed575e97bbad48bdc6f636",
+      "download": "files/assets/preset-7.webm.gz",
+      "downloadBytes": 18265661,
+      "downloadSha256": "0a1f2145e2f205572593472d42e1657c658553c54b141a3c12e6edc0cfabbb46"
+    },
+    {
+      "path": "assets/preset-8.webm",
+      "bytes": 35315205,
+      "sha256": "374d327c61fae75b802a7e70cf334eabc49127898deb553f6383eb8c6cf0089d",
+      "download": "files/assets/preset-8.webm.gz",
+      "downloadBytes": 34519915,
+      "downloadSha256": "ed6c374e837dafa5b8dc3bd25a1349edb4239d1c692191100e5327afa05a6370"
+    },
+    {
+      "path": "assets/preset-9.webm",
+      "bytes": 40069898,
+      "sha256": "4d38c8cc4d4493dc456e5ac456bfe52dc83711f0c10fb625f096fca397029aae",
+      "download": "files/assets/preset-9.webm.gz",
+      "downloadBytes": 39442792,
+      "downloadSha256": "44cf00e2d76e2a87e16488c61a0e525ecd3965efdd0ba11b6da3095d3853ced5"
+    },
+    {
+      "path": "pack.json",
+      "bytes": 2550,
+      "sha256": "b0f46e9efc09fc087134a7a1ef510f332c8dd9577564466d46ac32bde447da3c",
+      "download": "files/pack.json.gz",
+      "downloadBytes": 308,
+      "downloadSha256": "1dc0740567d51c09952ad5ab6dffd371d061a0d81c5db4a701a16feba3dc033d"
+    }
+  ]
+}

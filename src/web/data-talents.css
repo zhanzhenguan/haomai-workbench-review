@@ -1,0 +1,11 @@
+/* 11-10 达人跑量: the 达人's own photo beside the name, so a row is recognised at a glance. */
+.hb.data-page .mem .nm:has(> .tav){display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:10px;align-items:center}
+.hb.data-page .mem .nm > .tav{grid-row:1 / span 2;width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:50% 18%;background:rgba(127,127,127,.14);box-shadow:0 0 0 1px rgba(127,127,127,.18)}
+.hb.data-page .mem .nm:has(> .tav) > b,.hb.data-page .mem .nm:has(> .tav) > small{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* The 没配达人 row has no counts; its empty cells must not show the phone labels (起量 / 发了). */
+.hb.data-page .mem .n:empty::before{content:none}
+/* Phones hide the header row, so the rate says what it is. */
+@media (max-width:900px){.hb.data-page .mem .talent-rate::before{content:"起量率 · 近 30 天 ";color:var(--ink-soft,#8a8a8a)}}
+/* Under the rate: which account and film carry this 达人 yesterday. */
+.hb.data-page .mem .talent-rate{min-width:0}
+.hb.data-page .mem .talent-rate .tbest{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;margin-top:3px;font-size:12px;line-height:1.4;color:var(--ink-soft,#8a8a8a);overflow:hidden;overflow-wrap:anywhere}

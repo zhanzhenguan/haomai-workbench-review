@@ -1,0 +1,5 @@
+/* 11-29 牌子对不上的确认弹窗 */
+.brand-confirm{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;max-height:min(52vh,420px);overflow-y:auto}
+.brand-confirm li{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:10px;background:var(--warn-soft);color:var(--warn-ink);font-size:14px;line-height:22px}
+.brand-confirm li b{font-size:13px;font-weight:600}
+.brand-confirm-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}

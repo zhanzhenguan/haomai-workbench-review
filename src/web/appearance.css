@@ -1,0 +1,9 @@
+.hb .appearance-setting{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;font-size:13px}
+.hb .appearance-setting .seg{display:inline-flex;border:1px solid var(--hair2);border-radius:4px;padding:2px;gap:2px}
+.hb .appearance-setting button{font:inherit;color:var(--ink);background:transparent;border:0;border-radius:3px;padding:5px 9px;white-space:nowrap;cursor:pointer}
+.hb .appearance-setting .seg-thumb{inset-block:2px}
+@media(prefers-reduced-motion:no-preference){
+  :root[data-appearance-changing] .hb,:root[data-appearance-changing] .hb *,:root[data-appearance-changing] .hb *::before,:root[data-appearance-changing] .hb *::after{
+    transition:background-color 300ms,color 300ms,border-color 300ms!important
+  }
+}

@@ -1,0 +1,155 @@
+.swarm-opening {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483646;
+  overflow: hidden;
+  isolation: isolate;
+  --swarm-paper: #eeede8;
+  --swarm-ink: #141414;
+  --swarm-gray: #dcdde1;
+  --swarm-ruler: #252c3b;
+  --swarm-ticks: #c0c6d1;
+  --swarm-blue: #267dff;
+  --swarm-red: #f36b6d;
+  cursor: none;
+  user-select: none;
+  touch-action: none;
+}
+.swarm-opening + .login-door-startup { z-index: 2147483647; }
+.swarm-opening[hidden] { display: none; }
+.swarm-opening[data-swarm-theme="dark"] {
+  --swarm-paper: #151514;
+  --swarm-ink: #f1f0eb;
+  --swarm-gray: #383b43;
+  --swarm-blue: #579aff;
+  --swarm-red: #fb6872;
+}
+.swarm-opening *, .swarm-opening *::before, .swarm-opening *::after { box-sizing: border-box; pointer-events: none; }
+.swarm-logo {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  fill: var(--swarm-ink);
+}
+.swarm-logo .swarm-logo-gold { fill: #f5a623; }
+.swarm-paper, .swarm-scene-host, .swarm-scene, .swarm-tail, .swarm-overlays, .swarm-chrome, .swarm-crew, .swarm-tools-layer, .swarm-tools, .swarm-piece-host {
+  position: absolute;
+  inset: 0;
+}
+.swarm-paper, .swarm-canvas-surface { background-color: var(--swarm-paper); }
+.swarm-scene-host { z-index: 0; }
+.swarm-canvas-surface { position: absolute; inset: 0; opacity: 0; }
+.swarm-scene { z-index: 1; }
+.swarm-overlays { z-index: 2; }
+.swarm-crew { z-index: 3; }
+.swarm-flock {
+  position: fixed;
+  z-index: 2147483646;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.swarm-flock * { pointer-events: none; }
+.swarm-tools-layer { z-index: 2; }
+.swarm-piece-host, .swarm-tail { opacity: 0; transform-origin: top left; }
+.swarm-piece { position: absolute; }
+.swarm-surface, .swarm-shutter, .swarm-art, .swarm-placeholder { position: absolute; inset: 0; }
+.swarm-piece-art { overflow: hidden; }
+.swarm-shutter { transform: translateY(-100%); overflow: hidden; }
+.swarm-art { transform: translateY(100%); }
+.swarm-art > :is(img, svg) { display: block; width: 100%; height: 100%; max-width: none; }
+.swarm-placeholder { display: grid; place-items: center; background: var(--swarm-gray); color: #80899a; }
+.swarm-placeholder svg { width: min(26%,28px); height: auto; fill: none; stroke: currentColor; stroke-width: 1.35; stroke-linejoin: round; }
+.swarm-text { white-space: pre; }
+.swarm-text i { display: inline-block; width: 1px; height: .86em; margin-left: 1px; background: var(--swarm-blue); }
+.swarm-cursor {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  overflow: visible;
+  filter: drop-shadow(0 1px 2px rgb(21 31 55 / 40%));
+  will-change: transform;
+}
+.swarm-cursor path {
+  display: none;
+  fill: var(--cursor-ink);
+  stroke: white;
+  stroke-width: 1.45;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  paint-order: stroke fill;
+}
+.swarm-cursor[data-tool="arrow"] path:nth-child(1), .swarm-cursor[data-tool="cross"] path:nth-child(2),
+.swarm-cursor[data-tool="text"] path:nth-child(3), .swarm-cursor[data-tool="pen"] path:nth-child(4) { display: block; }
+.swarm-cursor :is(path:nth-child(2),path:nth-child(3)) {
+  fill: none;
+  stroke: var(--cursor-ink);
+  stroke-width: 2;
+  filter: drop-shadow(0 0 1px white);
+}
+.swarm-tools > * { position: absolute; top: 0; left: 0; opacity: 0; transform-origin: top left; }
+.swarm-tools[data-tool="draw"] > [class^="swarm-selection"],
+.swarm-tools[data-tool="outline"] > [class^="swarm-selection"]:not(.swarm-selection-fill),
+.swarm-tools[data-tool="duplicate"] > :is([class^="swarm-measure"],[class^="swarm-copy"]),
+.swarm-tools[data-tool="pen"] > :is(.swarm-pen-line,.swarm-anchor) { opacity: 1; }
+.swarm-selection-fill { width: 1px; height: 1px; background: color-mix(in srgb,var(--swarm-gray) 63%,transparent); }
+.swarm-selection-edge, .swarm-pen-line, .swarm-measure { width: 1px; height: 1px; background: var(--swarm-blue); }
+.swarm-selection-handle, .swarm-anchor { width: 5px; height: 5px; border: 1px solid var(--swarm-blue); background: white; }
+.swarm-selection-badge, .swarm-measure-badge {
+  padding: 1px 4px;
+  border-radius: 2px;
+  color: white;
+  background: #2064d1;
+  font: 10px/14px Inter, sans-serif;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.swarm-measure, .swarm-measure-cap { background: var(--swarm-red); }
+.swarm-copy-source { width: 1px; height: 1px; background: var(--swarm-red); }
+.swarm-copy-caption { white-space: pre; }
+.swarm-tools:not([data-tool="duplicate"]) > .swarm-copy-caption { visibility: hidden; }
+.swarm-measure-cap { width: 1px; height: 8px; }
+.swarm-measure-badge { background: #c9324a; }
+.swarm-ruler, .swarm-ruler-corner {
+  position: absolute;
+  background-color: var(--swarm-ruler);
+  z-index: 1;
+  box-shadow: 0 0 0 1px color-mix(in srgb,var(--swarm-ticks) 32%,transparent);
+  color: var(--swarm-ticks);
+  font: 8px/1 Inter, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.swarm-ruler-top {
+  inset: 0 0 auto;
+  height: 20px;
+  transform: translateY(-20px);
+  background-image: repeating-linear-gradient(90deg,var(--swarm-ticks) 0 1px,transparent 1px 10px),repeating-linear-gradient(90deg,var(--swarm-ticks) 0 1px,transparent 1px 50px);
+  background-size: 100% 4px,100% 8px;
+  background-position: bottom;
+  background-repeat: no-repeat;
+}
+.swarm-ruler-left {
+  inset: 0 auto 0 0;
+  width: 20px;
+  transform: translateX(-20px);
+  background-image: repeating-linear-gradient(var(--swarm-ticks) 0 1px,transparent 1px 10px),repeating-linear-gradient(var(--swarm-ticks) 0 1px,transparent 1px 50px);
+  background-size: 4px 100%,8px 100%;
+  background-position: right;
+  background-repeat: no-repeat;
+}
+.swarm-ruler-number { position: absolute; }
+.swarm-ruler-top .swarm-ruler-number { top: 3px; transform: translateX(3px); }
+.swarm-ruler-left .swarm-ruler-number { left: 3px; writing-mode: vertical-rl; transform: translateY(3px); }
+.swarm-ruler-corner { width: 20px; height: 20px; background: #555e70; transform: translate(-20px,-20px); }
+.swarm-guide {
+  position: absolute;
+  width: 1px;
+  height: 100%;
+  background: var(--swarm-red);
+  transform-origin: top left;
+  opacity: 0;
+  z-index: 1;
+}
+.swarm-guide[data-axis="y"] { width: 100%; height: 1px; }

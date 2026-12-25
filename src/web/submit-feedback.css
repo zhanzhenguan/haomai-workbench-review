@@ -1,0 +1,9 @@
+.hb .submit-feedback{position:relative;margin:0 0 20px;padding:18px 60px 18px 20px;border:1px solid var(--hair);border-left:3px solid var(--gold);border-radius:4px;background:var(--paper-2);color:var(--ink);font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+.hb .submit-feedback strong{display:flex;align-items:center;gap:9px;font-size:17px;font-weight:500}
+.hb .submit-feedback p{margin:6px 0 0}.hb .submit-feedback .pm-wait{color:var(--ink)}
+.hb .submit-transfer{font-variant-numeric:tabular-nums}.hb .submit-transfer .pm-progress{display:block;width:100%;margin-top:10px}
+.hb .submit-feedback.failed{border-left-color:var(--bad)}.hb .submit-binding-warning{margin-top:10px;color:var(--warn-ink)}.hb .submit-binding-warning button{margin-top:8px}
+.hb .submit-feedback .submit-dismiss{position:absolute;right:16px;top:18px}.hb .submit-action{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:100px}
+.hb .submit-action:disabled{cursor:default}.hb .submit-action:disabled:not([aria-busy=true]){opacity:.65}
+.hb article[data-pm-submit-arrival=true]{animation:none;opacity:1;transform:none}
+@media(max-width:600px){.hb .submit-feedback{padding-left:14px;padding-right:48px}.hb .submit-feedback .submit-dismiss{right:10px}}

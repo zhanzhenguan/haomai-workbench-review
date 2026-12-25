@@ -1,0 +1,7 @@
+.company-shell .admin-audit {padding-block:22px 48px}
+.admin-audit-list {padding:4px 20px;border:1px solid var(--company-border);border-radius:10px;background:var(--company-card)}
+.admin-audit-list .pm-history {padding:12px 0}
+.admin-audit-list .pm-history + .pm-history {border-top:1px solid var(--company-line)}
+.admin-audit-list .pm-history > div {display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 16px}
+.admin-audit-list .note {margin:4px 0;color:var(--company-small);overflow-wrap:anywhere}
+.admin-audit-list > .note {margin:12px 0}

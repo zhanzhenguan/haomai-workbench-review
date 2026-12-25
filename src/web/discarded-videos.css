@@ -1,0 +1,37 @@
+.hb .recent-discards {overflow: clip; font-size: 13px; background: var(--sheet)}
+.hb .recent-discards h3 {margin: 0 0 12px; font-size: 16px}
+.hb .recent-discards h3 span {margin-left: 6px; color: var(--mut); font-weight: 400; font-size: 13px}
+.hb .discard-day {border-top: 1px solid var(--hair)}
+.hb .discard-day-heading {display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px 0}
+.hb .discard-day-heading label {display: inline-flex; align-items: center; gap: 6px; cursor: pointer}
+.hb .discard-day-heading b,.hb .discard-video b {font-size: 14px}
+.hb .discard-day-expiry {margin-left: auto; color: var(--mut)}
+.hb .discard-day input[type=checkbox] {width: 18px; height: 18px; accent-color: var(--gold); margin: 0; cursor: pointer}
+.hb .discard-video {display: grid; grid-template-columns: 28px minmax(0,1fr) max-content max-content 52px;
+  align-items: center; column-gap: 12px; min-height: 44px; margin: 0 -8px; padding: 5px 8px; box-sizing: border-box;
+  border-top: 1px solid var(--hair); border-radius: 4px}
+.hb .discard-video[data-selected=true] {background: color-mix(in srgb,var(--gold) 16%,transparent)}
+.hb .discard-video b {overflow: hidden; text-overflow: ellipsis; white-space: nowrap}
+.hb .discard-video-reason,.hb .discard-video-delivery {color: var(--mut)}
+.hb .discard-video .link {justify-self: end; font-size: 13px}
+.hb .discard-restore-batch {position: fixed; inset: auto 0 28px; width: max-content; max-width: calc(100% - 24px);
+  margin: auto; z-index: 12; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  padding: 8px 8px 8px 18px; border-radius: 4px; color: #f5f3eb; background: #151514;
+  box-shadow: var(--sh-pop); font-size: 13px}
+.hb .discard-restore-batch .ghost {color: #f5f3eb; font-size: 13px}
+.hb .discard-restore-batch .bp {background: #f5f3eb; color: #151514; font-size: 13px}
+.hb:has(.discard-restore-batch) .batch[aria-label="已选的片子"] {visibility: hidden}
+.hb .toast.discard-restored {top: auto; bottom: 28px; background: #151514; color: #f5f3eb; animation-name: discard-toast-in}
+@keyframes discard-toast-in {from {opacity: 0; transform: translate(-50%,8px)}}
+@media (max-width: 760px) {
+  .hb .recent-discards {padding-inline: 12px}
+  .hb .discard-day-heading {gap: 6px 10px}
+  .hb .discard-day-expiry {width: 100%; margin-left: 32px}
+  .hb .discard-video {grid-template-columns: 24px minmax(0,1fr) auto; grid-template-rows: auto auto;
+    column-gap: 10px; row-gap: 3px; padding-block: 9px}
+  .hb .discard-video input,.hb .discard-video button {grid-row: 1 / 3}
+  .hb .discard-video button {grid-column: 3}
+  .hb .discard-video-delivery {grid-row: 2; grid-column: 2}
+  .hb .discard-video-reason {display: none}
+  .hb .discard-restore-batch,.hb .toast.discard-restored {bottom: 12px}
+}

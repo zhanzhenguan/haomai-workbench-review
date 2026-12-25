@@ -1,0 +1,48 @@
+.hb.dedup-page :is(.reelbar,.dedup-date-navigation,.reel){max-width:1264px;margin-inline:auto}
+.hb.dedup-page .reelbar{margin-bottom:0;border-bottom:1px solid var(--hair)}
+.hb.dedup-page .reel{gap:24px 22px}
+.hb .dedup-date-navigation .draft-folders{gap:16px;padding-top:40px;scrollbar-width:none}
+.hb .dedup-date-navigation .draft-folder-pocket{z-index:2;transition:none}
+.hb .dedup-date-navigation .draft-folder::after{z-index:3}
+.hb .dedup-date-navigation .draft-folder-status{display:flex;flex-wrap:wrap;gap:6px}
+.hb .dedup-date-navigation .draft-folder-pill{padding-inline:8px;white-space:nowrap}
+.hb .dedup-date-navigation .draft-folder-pill[data-tone=failed]{background:var(--paper2)}
+.hb .dedup-date-navigation .draft-date-bar{flex-wrap:wrap;gap:8px 14px}
+.hb .dedup-date-navigation .pub-date-selection,.hb .dedup-date-navigation .pub-date-actions{flex-basis:auto}
+.hb .dedup-date-navigation .pub-date-select:disabled,.hb .dedup-date-navigation .bp:disabled{opacity:.4;cursor:default}
+.hb.dedup-page[data-download-running=true] .dedup-date-navigation :is(.pub-date-select,.bp):disabled{opacity:1}
+.hb .dedup-date-navigation .pub-date-actions .bp{height:36px;margin:0;font-size:13px}
+.hb .dedup-date-navigation .pub-download-text,.hb .dedup-batch .pub-download-text{white-space:normal;overflow-wrap:anywhere}
+.hb.dedup-page .dedup-date-navigation .pub-download-link:disabled{cursor:default;opacity:.4}
+.hb.dedup-page .card:has(.pub-download-card) .shot{transform:none}
+.hb.dedup-page .card[data-download-failed=true] .shot>video{opacity:.55}
+.hb.dedup-page .card[data-download-failed=true] .dur{opacity:0}
+.hb.dedup-page .card .pub-download-why{border-radius:0 0 3px 3px}
+.hb.dedup-page .dedup-batch{max-width:calc(100% - 24px);width:max-content}
+.hb .dedup-batch .dedup-batch-cancel{padding-left:14px;border-left:1px solid rgba(255,255,255,.18)}
+.hb .dedup-batch .pub-download-link:disabled,.hb .dedup-batch .dedup-batch-cancel:disabled{opacity:.5}
+.hb .dedup-batch .pub-download-text:empty,.hb .dedup-date-navigation .pub-download-text:empty{display:none}
+
+@media(max-width:760px){
+  .hb.dedup-page .reelbar .tools{display:none}
+  .hb.dedup-page .reel{gap:16px 12px}
+  .hb.dedup-page .dedup-batch{display:grid;width:auto;grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;
+    padding:10px 10px 10px 14px;animation:pub-download-batch-in .5s var(--ease) both}
+  .hb .dedup-batch .t{grid-column:1;grid-row:1}
+  .hb .dedup-batch .dedup-batch-cancel{grid-column:2;grid-row:1;justify-self:end;padding-left:0;border-left:0}
+  .hb .dedup-batch>.bp{grid-column:1/-1;grid-row:3;width:100%;justify-content:center}
+}
+@media(max-width:600px){
+  .hb .dedup-date-navigation .draft-folders{--draft-folder-width:150px;--draft-folder-height:132px;gap:12px;padding-top:30px}
+  .hb .dedup-date-navigation .draft-folder-pocket{height:78px;padding:8px 10px}
+  .hb .dedup-date-navigation .draft-folder-stack{top:10px}
+  .hb .dedup-date-navigation .draft-folder-stack>*{width:46px;height:78px;left:-23px}
+  .hb .dedup-date-navigation .draft-folder-title>b{font-size:24px}
+  .hb .dedup-date-navigation .draft-folder-title>span:not(.draft-folder-count),
+  .hb .dedup-date-navigation .draft-folder-pill:not([data-tone=days]){display:none}
+  .hb .dedup-date-navigation .draft-date-bar h3{flex-basis:100%}
+  .hb .dedup-date-navigation .pub-date-actions .bp{height:40px}
+}
+@media(prefers-reduced-motion:reduce){
+  .hb.dedup-page .dedup-batch{animation:none}
+}

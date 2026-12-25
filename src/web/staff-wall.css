@@ -1,0 +1,163 @@
+.company-shell .staff-page {
+  --staff-green: #28744b;
+  --staff-red: var(--company-alert-red);
+  --staff-rule: 1px solid var(--company-line);
+  max-width: 1560px;
+  min-width: 0;
+  margin: 0 auto;
+  padding: 20px var(--company-gutter) 100px;
+  color: var(--company-ink);
+  font-variant-numeric: tabular-nums;
+}
+.company-shell[data-theme="dark"] .staff-page {--staff-green: #83c99a}
+.company-shell .staff-page *, .company-shell .staff-page {box-sizing: border-box}
+.company-shell .staff-page :is(h2, p, dl, dd, ol, ul) {margin: 0}
+.company-shell .staff-page :is(ol, ul) {list-style: none; padding: 0}
+.company-shell .staff-page small {color: var(--company-small); font-size: 13px}
+.company-shell .staff-page :is(button, input, select) {font: inherit; color: inherit}
+.company-shell .staff-page :is(button, select) {cursor: pointer}
+.company-shell .staff-page button:disabled {cursor: default; opacity: .6}
+.company-shell .staff-page :is(button, a, select, input):focus-visible {outline: 2px solid var(--company-selected); outline-offset: 2px}
+.company-shell .staff-wall .company-page-metric {text-align: right}
+.company-shell .staff-wall .company-page-metric small {display: block; margin-top: 3px; font-weight: 500}
+.company-shell .staff-panel, .company-shell .staff-metric, .company-shell .staff-card {
+  border: var(--staff-rule); border-radius: 12px; background: var(--company-card);
+}
+.company-shell .staff-metrics {display: grid; gap: 12px; margin-bottom: 14px}
+.company-shell .staff-wall-metrics {grid-template-columns: repeat(4, minmax(0, 1fr))}
+.company-shell .staff-work-metrics {grid-template-columns: repeat(5, minmax(0, 1fr))}
+.company-shell .staff-metric {display: flex; min-width: 0; flex-direction: column; gap: 4px; padding: 12px 14px}
+.company-shell .staff-metric[data-accent] {border-color: var(--company-outline); background: linear-gradient(120deg, var(--company-tint), var(--company-card) 78%)}
+.company-shell .staff-metric-label {display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 14px; color: var(--company-small)}
+.company-shell .staff-metric-label svg {width: 25px; height: 25px; padding: 4px; background: var(--company-field); border-radius: 7px}
+.company-shell .staff-metric[data-accent] svg {color: var(--company-selected)}
+.company-shell .staff-metric-value {color: var(--company-small); font-size: 14px}
+.company-shell .staff-metric-value b {font-size: 25px; font-weight: 750; line-height: 1.2; color: var(--company-ink)}
+.company-shell .staff-page .staff-link {padding: 2px 0; border: 0; background: transparent; color: var(--company-selected); font-size: 13px; font-weight: 650}
+.company-shell .staff-link:hover {text-decoration: underline}
+.company-shell .staff-page .staff-button, .company-shell .staff-crumb a {
+  display: inline-flex; align-items: center; justify-content: center; padding: 5px 11px; border: 1px solid var(--company-border);
+  border-radius: 7px; background: var(--company-card); color: var(--company-ink); text-decoration: none; font-size: 13px; font-weight: 600;
+}
+.company-shell .staff-page .staff-button:hover, .company-shell .staff-crumb a:hover {border-color: var(--company-selected); color: var(--company-selected)}
+.company-shell .staff-toolbar {display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; padding: 13px 16px; border-bottom: var(--staff-rule)}
+.company-shell .staff-filters, .company-shell .staff-search-tools {min-width: 0; display: flex; align-items: center; gap: 7px; flex-wrap: wrap}
+.company-shell .staff-filters button {border: 1px solid var(--company-border); border-radius: 20px; padding: 4px 11px; background: var(--company-card); font-size: 13px}
+.company-shell .staff-filters button:hover {border-color: var(--company-selected)}
+.company-shell .staff-filters button[aria-pressed="true"] {background: var(--company-selected); border-color: var(--company-selected); color: var(--company-card)}
+.company-shell .staff-filters small {color: inherit; opacity: .85}
+.company-shell .staff-filters [data-nudge]::before, .company-shell .staff-status::before {
+  content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 5px; background: var(--staff-red); vertical-align: 1px;
+}
+.company-shell .staff-search-tools {margin-left: auto}
+.company-shell .staff-search-tools :is(label, input) {
+  display: flex; align-items: center; gap: 5px; border: 1px solid var(--company-border); border-radius: 8px;
+  padding: 6px 10px; background: var(--company-field); color: var(--company-small); font-size: 13px;
+}
+.company-shell .staff-search-tools select {max-width: 100%; border: 0; background: var(--company-field); color: var(--company-ink); font-weight: 600}
+.company-shell .staff-search-tools input {width: clamp(125px, 12vw, 180px); min-width: 0; color: var(--company-ink)}
+.company-shell .staff-grid {display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 14px; padding: 16px}
+.company-shell .staff-card {min-width: 0; display: flex; flex-direction: column; gap: 12px; padding: 14px 16px}
+.company-shell .staff-card[data-needs-nudge="true"] {border-color: color-mix(in srgb, var(--staff-red) 47%, var(--company-card)); box-shadow: 0 0 0 2px color-mix(in srgb, var(--staff-red) 12%, transparent)}
+.company-shell .staff-card-head, .company-shell .staff-card footer, .company-shell .staff-card-actions {display: flex; align-items: center; gap: 10px; flex-wrap: wrap}
+.company-shell .staff-avatar {display: grid; place-items: center; width: 42px; height: 42px; flex: none; border-radius: 50%; background: var(--company-tint); color: var(--company-selected); font-size: 17px; font-weight: 700}
+.company-shell .staff-card-name {flex: 1; min-width: 100px; overflow-wrap: anywhere}
+.company-shell .staff-card-name > div, .company-shell .staff-person-tags {display: flex; flex-wrap: wrap; align-items: center; gap: 6px}
+.company-shell .staff-card h2, .company-shell .staff-side h2 {color: var(--company-ink); font-weight: 700; font-size: 16px}
+.company-shell .staff-status {font-size: 13px; font-weight: 550}
+.company-shell .staff-status::before {background: var(--company-small)}
+.company-shell .staff-status[data-tone="warn"]::before {background: var(--company-alert-amber)}
+.company-shell .staff-status[data-tone="ok"]::before {background: var(--staff-green)}
+.company-shell .staff-status[data-tone="bad"]::before {background: var(--staff-red)}
+.company-shell .staff-tag {display: inline-block; max-width: 100%; padding: 2px 7px; border-radius: 5px; color: var(--company-small); background: var(--company-field); font-size: 12px; font-weight: 550}
+.company-shell .staff-tag[data-tone="ok"] {color: var(--staff-green); background: color-mix(in srgb, var(--staff-green) 12%, var(--company-card))}
+.company-shell .staff-tag[data-tone="bad"] {color: var(--staff-red); background: color-mix(in srgb, var(--staff-red) 12%, var(--company-card))}
+.company-shell .staff-card-metrics {display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--company-line); border-radius: 9px; overflow: hidden}
+.company-shell .staff-card-metrics > div {background: var(--company-field); padding: 8px 11px}
+.company-shell .staff-page dt {color: var(--company-small); font-size: 13px}
+.company-shell .staff-page dd {font-size: 22px; line-height: 1.3; font-weight: 700; overflow-wrap: anywhere}
+.company-shell .staff-card-metrics dd[data-tone="bad"] {color: var(--staff-red)}
+.company-shell .staff-card-metrics dd[data-tone="accent"] {color: var(--company-selected)}
+.company-shell .staff-recent {padding-top: 10px; border-top: 1px dashed var(--company-line)}
+.company-shell .staff-recent ol {display: grid; gap: 6px}
+.company-shell .staff-recent li {display: grid; grid-template-columns: 48px auto minmax(0, 1fr); align-items: baseline; gap: 8px; font-size: 14px}
+.company-shell .staff-recent time, .company-shell .staff-assignments time {color: var(--company-small); font-size: 13px}
+.company-shell .staff-recent-text {overflow: hidden; text-overflow: ellipsis; white-space: nowrap}
+.company-shell .staff-card footer {margin-top: auto}
+.company-shell .staff-card-actions {justify-content: flex-end; margin-left: auto}
+.company-shell .staff-empty {padding: 24px 16px; text-align: center; color: var(--company-small)}
+.company-shell .staff-toast {
+  position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%); z-index: 12; max-width: 90vw; width: max-content; padding: 10px 18px;
+  border: 1px solid var(--company-border); border-radius: 9px; background: var(--company-ink); color: var(--company-card); box-shadow: 0 4px 16px #0002;
+}
+.company-shell .staff-crumb, .company-shell .staff-readonly, .company-shell .staff-person {display: flex; align-items: center; gap: 12px; margin-bottom: 14px}
+.company-shell .staff-crumb {font-size: 14px; color: var(--company-small)}
+.company-shell .staff-readonly {padding: 11px 15px; border: var(--staff-rule); border-radius: 10px; background: var(--company-field); color: var(--company-small); font-size: 14px}
+.company-shell .staff-readonly svg {width: 20px; height: 20px; flex: none}
+.company-shell .staff-readonly b {color: var(--company-ink)}
+.company-shell .staff-readonly > span {flex: 1; min-width: 0}
+.company-shell .staff-readonly time {font-size: 13px}
+.company-shell .staff-readonly .staff-link {color: var(--company-ink); flex: none}
+.company-shell .staff-person {gap: 16px; padding: 16px 20px}
+.company-shell .staff-person .staff-avatar {width: 66px; height: 66px; font-size: 28px; background: var(--company-field); color: var(--company-small)}
+.company-shell .staff-person .company-page-head {margin: 0; flex: 1; min-width: 0; align-items: center}
+.company-shell .staff-person-meta {display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 4px}
+.company-shell .staff-columns {display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); align-items: start; gap: 14px}
+.company-shell .staff-columns > *, .company-shell .staff-side > * {min-width: 0}
+.company-shell .staff-tabs {display: flex; gap: 12px; align-items: center; padding: 0 12px; overflow-x: auto; scrollbar-width: thin; border-bottom: var(--staff-rule)}
+.company-shell .staff-tabs button {flex: none; padding: 12px 2px 10px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--company-small); font-size: 14px; white-space: nowrap}
+.company-shell .staff-tabs button[aria-selected="true"] {border-bottom-color: var(--company-accent); color: var(--company-ink); font-weight: 700}
+.company-shell .staff-tabs small[data-returned] {border-radius: 10px; padding: 0 5px; background: var(--staff-red); color: var(--company-card)}
+.company-shell .staff-items {width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 14px}
+.company-shell .staff-items :is(th, td) {padding: 10px; text-align: left; overflow-wrap: anywhere}
+.company-shell .staff-items th {background: var(--company-field); color: var(--company-small); font-size: 13px; font-weight: 500}
+.company-shell .staff-items th:first-child {width: 38%}
+.company-shell .staff-items th:nth-child(2) {width: 18%}
+.company-shell .staff-items :is(td, th):last-child {text-align: right; color: var(--company-small)}
+.company-shell .staff-items td {border-top: var(--staff-rule)}
+.company-shell .staff-film {display: flex; gap: 10px; align-items: center; min-width: 0}
+.company-shell .staff-film > div {min-width: 0}
+.company-shell .staff-film img {flex: none; width: 37px; height: 52px; object-fit: cover; border-radius: 5px; background: var(--company-field)}
+.company-shell .staff-film small, .company-shell .staff-reason {display: block}
+.company-shell .staff-assignments li {display: grid; grid-template-columns: 1fr auto; padding: 12px 16px; gap: 4px 12px; overflow-wrap: anywhere}
+.company-shell .staff-assignments li + li {border-top: var(--staff-rule)}
+.company-shell .staff-assignments li span {grid-row: 2; color: var(--company-small)}
+.company-shell .staff-side {display: grid; gap: 10px}
+.company-shell .staff-side .staff-panel {padding: 13px 16px}
+.company-shell .staff-side h2 {margin: 0 0 9px}
+.company-shell .staff-accounts {display: grid; gap: 10px}
+.company-shell .staff-accounts li {display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; overflow-wrap: anywhere}
+.company-shell .staff-stats {display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px}
+.company-shell .staff-stats > div {padding: 8px; border: var(--staff-rule); border-radius: 7px; background: var(--company-field)}
+.company-shell .staff-stats dd {font-size: 18px}
+@media (max-width: 1100px) {
+  .company-shell .staff-columns {grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr)}
+  .company-shell .staff-stats {grid-template-columns: repeat(2, minmax(0, 1fr))}
+}
+@media (max-width: 860px) {
+  .company-shell .staff-page {padding: 14px var(--company-gutter) 100px}
+  .company-shell .staff-grid, .company-shell .staff-columns {grid-template-columns: minmax(0, 1fr)}
+  .company-shell .staff-grid {padding: 10px}
+  .company-shell .staff-metrics {grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px}
+  .company-shell .staff-recent-text {white-space: normal; overflow-wrap: anywhere}
+  .company-shell .staff-toast {bottom: 80px}
+}
+@media (max-width: 600px) {
+  .company-shell .staff-toolbar {padding: 10px}
+  .company-shell .staff-search-tools {flex: 1 1 100%; margin: 0}
+  .company-shell .staff-search-tools input {width: 0; flex: 1 1 90px}
+  .company-shell .staff-card {padding: 12px}
+  .company-shell .staff-card-metrics {grid-template-columns: repeat(2, minmax(0, 1fr))}
+  .company-shell .staff-workspace .staff-readonly {gap: 8px; padding: 12px}
+  .company-shell .staff-readonly time {max-width: 40px}
+  .company-shell .staff-person {gap: 12px; padding: 14px}
+  .company-shell .staff-person .staff-avatar {width: 50px; height: 50px; font-size: 22px}
+  .company-shell .staff-person .company-page-head {align-items: flex-start}
+  .company-shell .staff-items, .company-shell .staff-items tbody, .company-shell .staff-items tr {display: block}
+  .company-shell .staff-items thead {display: none}
+  .company-shell .staff-items tr {padding: 10px 12px}
+  .company-shell .staff-items tr + tr {border-top: var(--staff-rule)}
+  .company-shell .staff-items td {display: flex; justify-content: space-between; gap: 8px; padding: 4px 0; border: 0}
+  .company-shell .staff-items td[data-label]::before {content: attr(data-label); margin-right: auto; flex: none; color: var(--company-small); font-size: 13px}
+  .company-shell .staff-reason {overflow-wrap: anywhere}
+}

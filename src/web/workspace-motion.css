@@ -1,0 +1,37 @@
+.hb .shot .pm-scan-film{position:absolute;inset:0;pointer-events:none}
+.hb .shot[data-pm-scan="make"] .pm-scan-film{animation:pm-scan-erase 900ms cubic-bezier(.65,0,.35,1) forwards}
+.hb .shot .pm-scan-line,.hb .shot .pm-scan-wash{position:absolute;inset:0;pointer-events:none;z-index:2}
+.hb .shot .pm-scan-line{animation:pm-scan-line 900ms cubic-bezier(.65,0,.35,1) forwards,pm-scan-fade 200ms 900ms forwards}
+.hb .shot .pm-scan-line::before{content:"";display:block;height:2px;background:var(--gold);box-shadow:0 0 14px 3px rgba(245,166,35,.65)}
+.hb .shot .pm-scan-wash{background:rgba(245,166,35,.2);animation:pm-scan-wash 900ms cubic-bezier(.65,0,.35,1) forwards,pm-scan-fade 520ms 900ms forwards}
+.hb .shot .pm-scan-old-tag{z-index:3;animation:pm-scan-fade 1ms 120ms forwards}
+.hb .shot .pm-scan-new-tag{z-index:3;animation:pm-scan-show 1ms 120ms backwards}
+.hb .pm-workspace-card[data-pm-scan]:not([data-pm-scan=""]) .ovl{animation:pm-scan-show 1ms 640ms backwards}
+.hb .pm-workspace-card[data-pm-scan-leaving="true"] .ovl{animation:pm-scan-fade 1ms 640ms forwards}
+.hb .pm-workspace-card[data-pm-scan-leaving="true"] :is(.ovl,.acts,.chk){pointer-events:none}
+.hb [data-pm-received="true"]{position:relative}
+.hb [data-pm-received="true"]::after{content:"";position:absolute;inset:0 0 auto;height:1px;background:var(--gold);pointer-events:none;animation:pm-scan-fade 1.1s ease-out both}
+@keyframes pm-scan-line{from{transform:translateY(-2px)}to{transform:translateY(100%)}}
+@keyframes pm-scan-wash{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+@keyframes pm-scan-erase{to{clip-path:inset(100% 0 0)}}
+@keyframes pm-scan-show{from{visibility:hidden;opacity:0}to{visibility:visible;opacity:1}}
+@keyframes pm-scan-fade{to{opacity:0;visibility:hidden}}
+
+.hb .publish-result:has(.pm-publish-segments[data-celebrate="true"]){position:relative;overflow:hidden}
+.hb .publish-result:has(.pm-publish-segments[data-celebrate="true"])::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 30%,var(--gold-soft) 50%,transparent 70%);animation:pm-sweep 1.8s cubic-bezier(.16,1,.3,1) both}
+.hb .pm-publish-segments{display:flex;gap:4px;margin:0 0 14px;height:5px;min-width:0}
+.hb .pm-publish-segments>span{position:relative;flex:1 0 4px;border-radius:3px;background:var(--hair2);overflow:hidden}
+.hb .pm-publish-segments>span>i{position:absolute;inset:0;border-radius:inherit;transform-origin:left}
+.hb .pm-publish-segments [data-segment="done"]>i,.hb .pm-publish-aggregate>i{background:var(--gold)}
+.hb .pm-publish-segments [data-segment="failed"]>i{background:var(--warn);opacity:.55}
+.hb .pm-publish-segments :is([data-segment="attention"],[data-segment="uncertain"])>i{background:#e8873a}
+.hb .pm-publish-segments [data-segment="attention"]>i{animation:pm-publish-breathe 1.6s ease-in-out infinite}
+.hb .pm-publish-segments [data-segment="sending"]>i{background:linear-gradient(90deg,transparent,var(--gold),transparent);animation:pm-publish-flow 1.1s ease-in-out infinite alternate}
+.hb .pm-publish-segments:not([data-pm-visible="true"])>span>i,.hb .pm-publish-segments[data-pm-hidden="true"]>span>i,.hb .pm-publish-segments[data-paused="true"] [data-segment="sending"]>i{animation-play-state:paused}
+.hb .pm-publish-segments .pm-publish-aggregate>i{transition:transform .6s cubic-bezier(.16,1,.3,1)}
+@keyframes pm-publish-breathe{50%{opacity:.4}}
+@keyframes pm-publish-flow{from{transform:translateX(-65%)}to{transform:translateX(65%)}}
+@media(prefers-reduced-motion:reduce){
+  .hb .pm-publish-segments>span>i,.hb .publish-result:has(.pm-publish-segments[data-celebrate="true"])::after{animation:none!important;transition:none!important}
+  .hb .shot :is(.pm-scan-line,.pm-scan-wash,.pm-scan-old-tag){display:none}
+}

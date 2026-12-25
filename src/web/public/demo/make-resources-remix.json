@@ -1,0 +1,432 @@
+{
+  "schemaVersion": 1,
+  "kind": "remix",
+  "version": "20261026.2",
+  "downloadBytes": 248664257,
+  "files": [
+    {
+      "path": "asr/haomai_asr.py",
+      "bytes": 13651,
+      "sha256": "5841b9542245b7e88f9b09ef3c83f4eb6d7d85a5c14040a66118a139b752f08a",
+      "download": "files/asr/haomai_asr.py.gz",
+      "downloadBytes": 4312,
+      "downloadSha256": "8833f20ddf23cf06b08a61775771fb08f91bf67f17e7057f05dd0d097901797b"
+    },
+    {
+      "path": "models/paraformer/model.int8.onnx",
+      "bytes": 243371218,
+      "sha256": "f36a0433bcf096bd6d6f11b80a3ac8bed110bdca632fe0d731df8d1a84475945",
+      "download": "files/models/paraformer/model.int8.onnx.gz",
+      "downloadBytes": 225108679,
+      "downloadSha256": "c725f5789bf2232df85cd10e19ef4b7f322998037c6e925faeb1e79e31ba3992"
+    },
+    {
+      "path": "models/paraformer/tokens.txt",
+      "bytes": 75756,
+      "sha256": "59aba8873a2ed1e122c25fee421e25f283b63290efbde85c1f01a853d83cb6e6",
+      "download": "files/models/paraformer/tokens.txt.gz",
+      "downloadBytes": 40560,
+      "downloadSha256": "dc7a96d7824100362129d16cab2e2e1021ef0940353d6258b89e088718217206"
+    },
+    {
+      "path": "models/vad/silero_vad.onnx",
+      "bytes": 643854,
+      "sha256": "9e2449e1087496d8d4caba907f23e0bd3f78d91fa552479bb9c23ac09cbb1fd6",
+      "download": "files/models/vad/silero_vad.onnx.gz",
+      "downloadBytes": 508104,
+      "downloadSha256": "cfd7c66cb5f0b0f1f7c78a1bad1184709343e2d7dede137eb66eee168fbf6149"
+    },
+    {
+      "path": "python/LICENSE.txt",
+      "bytes": 35407,
+      "sha256": "935cf13e19f8c31b497d20b05d73623431a226b230c3599bc30fa3348979bc68",
+      "download": "files/python/LICENSE.txt.gz",
+      "downloadBytes": 10237,
+      "downloadSha256": "845486bfa43e79c2c40ef6a2171ab1806d9bfab0c569241d551ed12b554e06d5"
+    },
+    {
+      "path": "python/Lib/site-packages/sherpa_onnx-1.13.6.dist-info/licenses/LICENSE",
+      "bytes": 11560,
+      "sha256": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5",
+      "download": "files/python/Lib/site-packages/sherpa_onnx-1.13.6.dist-info/licenses/LICENSE.gz",
+      "downloadBytes": 3941,
+      "downloadSha256": "2c7f456e12a167cdea2d938e071083a17bff2b16f60a45a0996d470cb39ec3e7"
+    },
+    {
+      "path": "python/Lib/site-packages/sherpa_onnx/__init__.py",
+      "bytes": 3023,
+      "sha256": "8f17ea6db6e74f679bd809c1479b080d0f38d166ec3e2285622963ae800fb269",
+      "download": "files/python/Lib/site-packages/sherpa_onnx/__init__.py.gz",
+      "downloadBytes": 753,
+      "downloadSha256": "a0f3498f091c08741f4ad81d8d923be53bdcabeed1721bf83cf69118a7a2d315"
+    },
+    {
+      "path": "python/Lib/site-packages/sherpa_onnx/__main__.py",
+      "bytes": 1241,
+      "sha256": "5457c80fcf576709b69c6430394ecc2635636ecc703004af815e062fb4e045cc",
+      "download": "files/python/Lib/site-packages/sherpa_onnx/__main__.py.gz",
+      "downloadBytes": 374,
+      "downloadSha256": "4d834358e35194e2cf789ecaeb0e26887af818f2cc2a6132005f4d36320d3bee"
+    },
+    {
+      "path": "python/Lib/site-packages/sherpa_onnx/_info.py",
+      "bytes": 639,
+      "sha256": "56386fef3aec9ab3a7abf38c0266035d4dbdaa3e11214a992d707038d6cf1df6",
+      "download": "files/python/Lib/site-packages/sherpa_onnx/_info.py.gz",
+      "downloadBytes": 311,
+      "downloadSha256": "00fb214ec0c3a5128b14ed7f77268fc13ba7ccd6efa41b70c4b6fef7d0afa0b2"
+    },
+    {
+      "path": "python/Lib/site-packages/sherpa_onnx/cli.py",
+      "bytes": 3822,
+      "sha256": "20f6334fb83217f0c6771206600dcfbe38855d36e8d58266db24e355fd6354a0",
+      "download": "files/python/Lib/site-packages/sherpa_onnx/cli.py.gz",
+      "downloadBytes": 1502,
+      "downloadSha256": "018d39d5bdf31ea15e4fdf4655292046e00102ea153bcebdc64d5d739854d88b"
+    },
+    {
+      "path": "python/Lib/site-packages/sherpa_onnx/display.py",
+      "bytes": 2018,
+      "sha256": "be8bd6bf4bc06f16350f5df172215dfb172881ea7ba6b15f7e8d4283b1a71495",
+      "download": "files/python/Lib/site-packages/sherpa_onnx/display.py.gz",
+      "downloadBytes": 760,
+      "downloadSha256": "b5531a454fe7ba4028600b546d8c1b644ab2a320705960e2a0209eb690c26111"
+    },
+    {
+      "path": "python/Lib/site-packages/sherpa_onnx/keyword_spotter.py",
+      "bytes": 9553,
+      "sha256": "517e7142c8dda12394462c114a6e077b5d8f50b0e06b3428e8959665c457b121",
+      "download": "files/python/Lib/site-packages/sherpa_onnx/keyword_spotter.py.gz",
+      "downloadBytes": 2641,
+      "downloadSha256": "f88c2cfc539f8501920cb019a7a7600f2553d3960c873e6f534d31667406e3bd"
+    },
+    {
+      "path": "python/Lib/site-packages/sherpa_onnx/lib/_sherpa_onnx.cp314-win_amd64.pyd",
+      "bytes": 5768192,
+      "sha256": "7da3cb38fd095c178a8f8baec7a1ba71db95d40305d1400dfd5293dfaf9a2ef9",
+      "download": "files/python/Lib/site-packages/sherpa_onnx/lib/_sherpa_onnx.cp314-win_amd64.pyd.gz",
+      "downloadBytes": 2294321,
+      "downloadSha256": "9481e456c2372ec69e958805b97cffee345f5ac27e4b97bfd15f412c33dc485b"
+    },
+    {
+      "path": "python/Lib/site-packages/sherpa_onnx/lib/onnxruntime.dll",
+      "bytes": 17378304,
+      "sha256": "b9f6713c3602a4742680a7e6a77e3f9ac4a676ad9447bce609e53efcda795d7e",
+      "download": "files/python/Lib/site-packages/sherpa_onnx/lib/onnxruntime.dll.gz",
+      "downloadBytes": 6336876,
+      "downloadSha256": "3a694bdb2211d726a84a1deb336a7ec046b93ea28305217e110bb18ef5d11288"
+    },
+    {
+      "path": "python/Lib/site-packages/sherpa_onnx/lib/sherpa-onnx-c-api.dll",
+      "bytes": 4590592,
+      "sha256": "85dc6df37aacd4bb59d345ab4e64963a7eb07313f2512c278dc48624e80d41be",
+      "download": "files/python/Lib/site-packages/sherpa_onnx/lib/sherpa-onnx-c-api.dll.gz",
+      "downloadBytes": 1935589,
+      "downloadSha256": "b047502af375f56afd867a76c564fcee4133c32ff66f5f9b7d40c97b7be3ce3e"
+    },
+    {
+      "path": "python/Lib/site-packages/sherpa_onnx/lib/sherpa-onnx-cxx-api.dll",
+      "bytes": 258560,
+      "sha256": "7ceb9bde5e7beb1066b0058499f1025ccd17b07eba212c63ce49d71b0ec6d790",
+      "download": "files/python/Lib/site-packages/sherpa_onnx/lib/sherpa-onnx-cxx-api.dll.gz",
+      "downloadBytes": 114707,
+      "downloadSha256": "965973810f7a7a69d9fafe9cbb0f625fc476850d3fe53282a62b60620bab7f49"
+    },
+    {
+      "path": "python/Lib/site-packages/sherpa_onnx/offline_recognizer.py",
+      "bytes": 66943,
+      "sha256": "58102abf1eab493df88327ab1c65a2694d65974227533dccac261799929f0201",
+      "download": "files/python/Lib/site-packages/sherpa_onnx/offline_recognizer.py.gz",
+      "downloadBytes": 7027,
+      "downloadSha256": "40d6583387fcc236507261f39e421b7e2ac0b45f76d66eb8de084fbbc0488191"
+    },
+    {
+      "path": "python/Lib/site-packages/sherpa_onnx/online_recognizer.py",
+      "bytes": 45171,
+      "sha256": "21d560bfd5849098aa92172db140a5979104b2352bc3f25d018e9efdf120ecf1",
+      "download": "files/python/Lib/site-packages/sherpa_onnx/online_recognizer.py.gz",
+      "downloadBytes": 6017,
+      "downloadSha256": "c4ab80d54d3d589e0321c236b1b4519defccc1abdc9cd548bb79b2c40cb84f8b"
+    },
+    {
+      "path": "python/Lib/site-packages/sherpa_onnx/utils.py",
+      "bytes": 6783,
+      "sha256": "251309d8b41fe8d2baa1dbf4ac6edf4fc6ac1fa65a9e3ab7638c41bf0951eae0",
+      "download": "files/python/Lib/site-packages/sherpa_onnx/utils.py.gz",
+      "downloadBytes": 2022,
+      "downloadSha256": "03ba89f140911fbdab7932872a2d466361edbd2afd82c50a7c2bad78739b09d6"
+    },
+    {
+      "path": "python/_asyncio.pyd",
+      "bytes": 78048,
+      "sha256": "dc6db118862ab3298e55e0f7c44c2c0dae4af9e810d2578271280202d6aa098a",
+      "download": "files/python/_asyncio.pyd.gz",
+      "downloadBytes": 36598,
+      "downloadSha256": "0c23a123f21134a1cfffa593f680950dff81fb51f17f2f44227aed99e6d68dc9"
+    },
+    {
+      "path": "python/_bz2.pyd",
+      "bytes": 87776,
+      "sha256": "d28c3dd1c22bfb8a6e8a6a9c2359842b797d08e878ecb7805f60e86a45589d11",
+      "download": "files/python/_bz2.pyd.gz",
+      "downloadBytes": 47681,
+      "downloadSha256": "4201cd7ae83b880e40f1c606a258290293aaa0fd44cd519af05abdaecac328d7"
+    },
+    {
+      "path": "python/_ctypes.pyd",
+      "bytes": 142560,
+      "sha256": "25d9b0be550d428fecc697ca20450343a7c3ce77c9f5283e9aecfd188d609250",
+      "download": "files/python/_ctypes.pyd.gz",
+      "downloadBytes": 68728,
+      "downloadSha256": "d1f04d67de967c8cd467283e8248a4a4f7b1323510e228d157d5bafd1f4dfeb0"
+    },
+    {
+      "path": "python/_decimal.pyd",
+      "bytes": 290528,
+      "sha256": "8d41a84db20a9b985e98c802ad6833cf9625c744ad35478dd346f54f81488706",
+      "download": "files/python/_decimal.pyd.gz",
+      "downloadBytes": 139886,
+      "downloadSha256": "a88c3f8bc331891ca2264f2f0e5b91d69c12ceb9188f4ae77b24021af971578b"
+    },
+    {
+      "path": "python/_elementtree.pyd",
+      "bytes": 138464,
+      "sha256": "16f4d30a50fc25950762a8bbef9dd6c5750729345539c224d489be33e6d6f340",
+      "download": "files/python/_elementtree.pyd.gz",
+      "downloadBytes": 64285,
+      "downloadSha256": "c8b088e9bc344c9da331d66f54093eb9005c4f61b212c370e676eca595f98029"
+    },
+    {
+      "path": "python/_hashlib.pyd",
+      "bytes": 69344,
+      "sha256": "36ce760b9fac53fe51755f30a68d86f5fde89bf1b66c65c19e04aa3afa404ac2",
+      "download": "files/python/_hashlib.pyd.gz",
+      "downloadBytes": 31988,
+      "downloadSha256": "ec176b2e9a120529e13a1f56489bc7ca35ab925f4181286fb850622d1de33179"
+    },
+    {
+      "path": "python/_lzma.pyd",
+      "bytes": 160992,
+      "sha256": "5f7003f9f0256e36351ca2810b3485db28579b08e4d1d65f6f211fcd1136f395",
+      "download": "files/python/_lzma.pyd.gz",
+      "downloadBytes": 91222,
+      "downloadSha256": "c64140b3077e3fba9f0db9f471479c14f4011f1e190225f7dcb04e2774723899"
+    },
+    {
+      "path": "python/_multiprocessing.pyd",
+      "bytes": 38624,
+      "sha256": "9e87ce081fbcf0b6596fcba98e121379ad72a33d68e6b2af7a8bcc5b900229ba",
+      "download": "files/python/_multiprocessing.pyd.gz",
+      "downloadBytes": 21282,
+      "downloadSha256": "65b7c33c7d9441bf4633e2dea25b0d2d2a998a896093b25e9f92b17274ca478b"
+    },
+    {
+      "path": "python/_overlapped.pyd",
+      "bytes": 58080,
+      "sha256": "ac877f3da413c1523c07b6a0dd1f7e0d7ceb3e8590a5e9e20a78eb1bcb700793",
+      "download": "files/python/_overlapped.pyd.gz",
+      "downloadBytes": 29261,
+      "downloadSha256": "b52b4c40849408b585a3f4b0a345d9696c60b1980c0d629d9e0fcd6af67a1e6e"
+    },
+    {
+      "path": "python/_queue.pyd",
+      "bytes": 36576,
+      "sha256": "bb53357b4e91ac23ed4061f15ff3e5e91a5b3be1cbb0c6cf294521ae5b4efa1c",
+      "download": "files/python/_queue.pyd.gz",
+      "downloadBytes": 20634,
+      "downloadSha256": "9867a195d228e531adafefaffe825204f7c124265898359a42a16e8649738af1"
+    },
+    {
+      "path": "python/_remote_debugging.pyd",
+      "bytes": 84704,
+      "sha256": "38f30e6188450374a993e8fc07e7d41a90842c19290f5c6b46ca10b93c831587",
+      "download": "files/python/_remote_debugging.pyd.gz",
+      "downloadBytes": 40091,
+      "downloadSha256": "f03a7a883a8c519a301115bffeeff4abf6903c3b0a34835d449a83bd901acdee"
+    },
+    {
+      "path": "python/_socket.pyd",
+      "bytes": 87776,
+      "sha256": "25ac83cac32ed0d67b2cc9672ce64cb53f0a29a75b14c276e901023ff43da5f9",
+      "download": "files/python/_socket.pyd.gz",
+      "downloadBytes": 43023,
+      "downloadSha256": "f8f930beeb69c30e23bf162ede9420c3884f819849cee54109e0290306effeb8"
+    },
+    {
+      "path": "python/_sqlite3.pyd",
+      "bytes": 132832,
+      "sha256": "b0c4edff6d60f300373ec929ab915f95ee601bf167e04d28e4e9e28a8e536fe0",
+      "download": "files/python/_sqlite3.pyd.gz",
+      "downloadBytes": 62813,
+      "downloadSha256": "b93238c92afda1aabcb9fc3e8b8eb71f4baf03d2cadf60a6a7060e1d291b6968"
+    },
+    {
+      "path": "python/_ssl.pyd",
+      "bytes": 190688,
+      "sha256": "5c07572df2913618cfb851b608cb5f74d740fcce5c3f2e63dc0a2ba39ab35dad",
+      "download": "files/python/_ssl.pyd.gz",
+      "downloadBytes": 75991,
+      "downloadSha256": "ff273036b5da81b6c138de3e1378a4437549cf85c45005e5407b754464929dcf"
+    },
+    {
+      "path": "python/_uuid.pyd",
+      "bytes": 28384,
+      "sha256": "a09308efd309732e3745e70b4456235579c450cac32bed616dfb3913b56f6637",
+      "download": "files/python/_uuid.pyd.gz",
+      "downloadBytes": 16511,
+      "downloadSha256": "b5c104f5f412af0c0ee4be28d74a2301aa52f67aee5ab312e6f4de389c3ccef3"
+    },
+    {
+      "path": "python/_wmi.pyd",
+      "bytes": 40160,
+      "sha256": "0ab1fbcf18c95d70343012feb1aad61e1ba95aaed5b4a08e57fc5990e8a9a452",
+      "download": "files/python/_wmi.pyd.gz",
+      "downloadBytes": 22400,
+      "downloadSha256": "81249ba7573ab0bf0070484fee8cb300b71999d5416c7b3891bce47511da7d6c"
+    },
+    {
+      "path": "python/_zoneinfo.pyd",
+      "bytes": 51936,
+      "sha256": "c471587b0741aa0b795dcda76667a69e40aeb881b54ea3601a26e050cb27dc8a",
+      "download": "files/python/_zoneinfo.pyd.gz",
+      "downloadBytes": 28050,
+      "downloadSha256": "ec722811a7d696048836fe9416ba523e293f240c1bad7c9eee514e5b05b1bbd0"
+    },
+    {
+      "path": "python/_zstd.pyd",
+      "bytes": 503520,
+      "sha256": "262aea62a994920daf152a10bdc0ca83a8b1c0874e71db23734862431de182c6",
+      "download": "files/python/_zstd.pyd.gz",
+      "downloadBytes": 213089,
+      "downloadSha256": "f18384f6992a33cd1b04fac94a17af2d58679f5d383c3bea84aff75baabe6da1"
+    },
+    {
+      "path": "python/libcrypto-3.dll",
+      "bytes": 6242552,
+      "sha256": "53c529145339fb042a3dcd3a09c2d7753204f8b4fc79d99e0d31e69a33985958",
+      "download": "files/python/libcrypto-3.dll.gz",
+      "downloadBytes": 2234256,
+      "downloadSha256": "04e1c0228f8a8b98da61828a79b253afa72fbab3baedef25bf0ad34ab24ca2e7"
+    },
+    {
+      "path": "python/libffi-8.dll",
+      "bytes": 39696,
+      "sha256": "eff52743773eb550fcc6ce3efc37c85724502233b6b002a35496d828bd7b280a",
+      "download": "files/python/libffi-8.dll.gz",
+      "downloadBytes": 23631,
+      "downloadSha256": "ecf579c016ab8ca9f1f94a0d5b18b1cc947e1d8087e0bc244fa5e85ae2d41bb3"
+    },
+    {
+      "path": "python/libssl-3.dll",
+      "bytes": 1329912,
+      "sha256": "b17a87979862d19241edc4318f967e24c3ec356ed6c2368f561179fab2311001",
+      "download": "files/python/libssl-3.dll.gz",
+      "downloadBytes": 506913,
+      "downloadSha256": "c47550a3944228d346712689c12773b6dcb4edeca3ebf2a6ad6ade3435919ccf"
+    },
+    {
+      "path": "python/pyexpat.pyd",
+      "bytes": 222944,
+      "sha256": "133942bde91fe43289076a0b50a01b265df4ead078617cca6f6604a4166e1260",
+      "download": "files/python/pyexpat.pyd.gz",
+      "downloadBytes": 108789,
+      "downloadSha256": "fa0ce85f34aacf33590d7ab052a891e71b09b41be33e2bd575268fe474615ec1"
+    },
+    {
+      "path": "python/python.exe",
+      "bytes": 106208,
+      "sha256": "03168c01b7b7491423350e82c26fee71f35b43694d1319d3c668bda6903a0c38",
+      "download": "files/python/python.exe.gz",
+      "downloadBytes": 55853,
+      "downloadSha256": "f6b0725a46a132019321cbc76f7c03dd220612c7bab239c47c3385c1fa1755a2"
+    },
+    {
+      "path": "python/python3.dll",
+      "bytes": 73952,
+      "sha256": "22c6e46d8bd563cdb072650901461ef68be2ea6cb1e80af859559d9395a27e39",
+      "download": "files/python/python3.dll.gz",
+      "downloadBytes": 26093,
+      "downloadSha256": "878f87dc3055e93a2b7f5214b9e2719c152bd8dadf6766abf1e11f137ae08a29"
+    },
+    {
+      "path": "python/python314._pth",
+      "bytes": 50,
+      "sha256": "61e0bf2794544b89ad87bc66eb47e4e3221fd2a6e3eb4f8c82283720040d9516",
+      "download": "files/python/python314._pth.gz",
+      "downloadBytes": 68,
+      "downloadSha256": "6f563402567cf6ae2ab02b664cdf686e958646ddbdbe8f067c5086a5245185af"
+    },
+    {
+      "path": "python/python314.dll",
+      "bytes": 6778592,
+      "sha256": "fde89cdb5c2d08ae65de7ef4abca1876c93ba3796002f5ac0bf7e4d4f5a94da0",
+      "download": "files/python/python314.dll.gz",
+      "downloadBytes": 2812851,
+      "downloadSha256": "6b20cfffb1912adec6864243f09be5fa64d968998ad0ccfca5baba95257bcd19"
+    },
+    {
+      "path": "python/python314.zip",
+      "bytes": 4125572,
+      "sha256": "e13e610c2e56173cc933986f38c56c7439e4e1519ddf98829e92c5d348f1c376",
+      "download": "files/python/python314.zip.gz",
+      "downloadBytes": 4077247,
+      "downloadSha256": "399265a8214912c6d7030fc613f0ce209e93f646e78bcc178f373982961fa2c5"
+    },
+    {
+      "path": "python/select.pyd",
+      "bytes": 33504,
+      "sha256": "fab1b4cee101359d82d72061b83cff1855337b3677b9fe01cd69f7548f4c496e",
+      "download": "files/python/select.pyd.gz",
+      "downloadBytes": 19202,
+      "downloadSha256": "02a7c64f2a15d91e48d9996c4c662cb2cce946f529a4b1c33d7a0fda5029be45"
+    },
+    {
+      "path": "python/sqlite3.dll",
+      "bytes": 1584864,
+      "sha256": "2940bee51c4a00c7e8f2a8a1be857d4c4ad23b2657fbf7fdf18e3a3fd20066c6",
+      "download": "files/python/sqlite3.dll.gz",
+      "downloadBytes": 873248,
+      "downloadSha256": "db99e35ea9f1acad651cb793229c60461bfb6b4366e93856655a2bff6c39446c"
+    },
+    {
+      "path": "python/unicodedata.pyd",
+      "bytes": 759008,
+      "sha256": "0d4f124b2d6622d276d777f7106972219f9b310edb5df8149c253da7c013d6d8",
+      "download": "files/python/unicodedata.pyd.gz",
+      "downloadBytes": 387106,
+      "downloadSha256": "d1c1d7a2763f40dd655dbd524252cd012c6123f93e7d91b482a2a8a200338a69"
+    },
+    {
+      "path": "python/vcruntime140.dll",
+      "bytes": 120400,
+      "sha256": "052ad6a20d375957e82aa6a3c441ea548d89be0981516ca7eb306e063d5027f4",
+      "download": "files/python/vcruntime140.dll.gz",
+      "downloadBytes": 61222,
+      "downloadSha256": "c54e95f9415383d5a411b7519afdfe10debfb36ae885e91eadc4c6f001ada642"
+    },
+    {
+      "path": "python/vcruntime140_1.dll",
+      "bytes": 49776,
+      "sha256": "6a99bc0128e0c7d6cbbf615fcc26909565e17d4ca3451b97f8987f9c6acbc6c8",
+      "download": "files/python/vcruntime140_1.dll.gz",
+      "downloadBytes": 26832,
+      "downloadSha256": "b507b61d80246c6261bed733cc3c968e2bdb78db2a890252d5a3c19195f7b760"
+    },
+    {
+      "path": "python/winsound.pyd",
+      "bytes": 32992,
+      "sha256": "38eccf01b663abfad0bc40444043410fecc5af895be3a1efbc9bd1cfe787f5a6",
+      "download": "files/python/winsound.pyd.gz",
+      "downloadBytes": 18502,
+      "downloadSha256": "083091a7aefbd4927b08851371df3d3f64559ff6590dfed8e133ff2b2b215868"
+    },
+    {
+      "path": "runtime.json",
+      "bytes": 221,
+      "sha256": "ed9ca43b81e289a37821117819ccc97b391234a8e94b99a1e7d8f540e554b18e",
+      "download": "files/runtime.json.gz",
+      "downloadBytes": 178,
+      "downloadSha256": "5e57952edfaa29012db3c595f197b583e3f0b4dfe7bb680961f4959a5ee743ff"
+    }
+  ]
+}

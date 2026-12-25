@@ -1,0 +1,46 @@
+/* 新增的状态 / 导入 / 登录管理沿用原型现有类与 token。 */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.hb .me-button{border:0;background:none;padding:0;font-family:inherit;cursor:pointer}
+.hb .err[role=alert]{white-space:pre-line}
+.hb .busy-button:disabled{opacity:.35;cursor:default}
+.hb .credential-list{display:flex;flex-direction:column;gap:16px}
+.hb .credential-list .pwbox b{font-size:28px;line-height:34px;letter-spacing:3px}
+.hb .file-input{max-width:100%;font:inherit;color:var(--ink);font-size:14px}
+.hb .auth-wait{min-height:100dvh;display:flex;align-items:center;justify-content:center;color:var(--mut);font-family:"Noto Sans SC",sans-serif}
+/* 大数字的字形命中区会越过行高；让时间按钮接收自己的点击，布局不变。 */
+.hb .tagline .mini{position:relative;z-index:1}
+.hb .st-pill.held{background:var(--warn-soft);color:var(--warn-ink);border-color:transparent}
+.hb .publish-message{display:block;margin-top:4px;font-size:13px;line-height:20px;color:var(--warn-ink);white-space:normal;overflow-wrap:anywhere}
+
+/* New pages keep the approved prototype tokens and mobile navigation. */
+.hb .nav{min-width:0;overflow-x:auto;scrollbar-width:thin}.hb .nav button{flex-shrink:0;white-space:nowrap}.hb .draft-check{padding:0 16px 10px;color:var(--warn-ink);font-size:13px;font-weight:400;line-height:1.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hb .sc-f button:disabled{opacity:.45;cursor:not-allowed}.hb .source-product{margin:10px 0;overflow-wrap:anywhere}
+.hb .make-field{max-width:100%;min-height:40px;padding:8px 12px;border:1px solid var(--hair);border-radius:6px;background:var(--field);color:var(--ink);font:inherit;font-size:14px;color-scheme:light}
+.hb.theme-dark .make-field{color-scheme:dark}
+.hb .make-field:focus-visible,.hb .make-control:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.hb .make-retention{display:grid;gap:16px;margin:24px 0}
+.hb .make-retention label{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.hb .make-retention label>span{display:flex;align-items:center;gap:8px;color:var(--mut);white-space:nowrap}
+.hb .make-retention input{width:88px;font-variant-numeric:tabular-nums}
+.hb .make-settings-card .make-admin{padding:24px}
+.hb .make-settings-card .make-admin>h2{margin-top:0;font-size:18px;font-weight:600}
+.hb .make-settings-card .make-retention{max-width:560px}
+.hb .make-control{display:inline-flex;align-items:center;justify-content:center;width:auto;min-height:40px;padding:8px 18px;border:1px solid var(--hair);border-radius:6px;background:transparent;color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.hb .make-control.primary{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.hb .make-control:disabled{opacity:.5;cursor:wait}
+.hb .make-notification-tools{display:flex;gap:12px;margin:20px 0;flex-wrap:wrap}
+.hb .make-notification-table{max-width:100%;overflow-x:auto}
+.hb .make-notification-table table{width:100%;border-collapse:collapse;text-align:left;table-layout:fixed}
+.hb .make-notification-table th{font-weight:500;color:var(--mut);padding:10px 8px}
+.hb .make-notification-table td{padding:14px 8px;vertical-align:top;overflow-wrap:anywhere;border-top:1px solid var(--hair2)}
+.hb .make-notification-table small{display:block;color:var(--mut)}
+.hb .make-notification-table summary{color:var(--gold-ink);cursor:pointer}
+.hb .make-notification-table pre{margin-top:12px;padding:12px;border-radius:6px;background:var(--field);white-space:pre-wrap;overflow-wrap:anywhere;max-height:320px;overflow:auto;font-size:12px;line-height:1.6}
+
+/* 11-29 真点巡检：窗口不到 1600 宽时，右上角时钟秒数被切、日期“周日”折成两行，页签整排放不下出现粗滚动条。
+   右边一组（等组长看/时钟/头像）不许被挤；页签间距收一点，常用的 1456 宽能整排放下；滚动条用淡色。 */
+.hb .top>.right{flex:none}
+.hb .top .clock,.hb .top .lamp{flex:none;white-space:nowrap}
+.hb .nav{scrollbar-color:var(--hair) transparent}
+@media (min-width:901px) and (max-width:1600px){.hb.hb .top{gap:24px}.hb .top .nav{gap:20px}.hb .top>.right{gap:16px}}
+/* 12-01 发布单头部“全部拿出来”：金色只给“发”，拿出来用灰色小链接（同深浅色巡检第 35 条“看文案”的改法）。 */
+.hb .sh-hd .hd-acts .publish-takeout-all{color:var(--mut)}

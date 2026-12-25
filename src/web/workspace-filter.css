@@ -1,0 +1,153 @@
+.hb .wf {
+  position: relative;
+  z-index: 4;
+  margin: 16px 0 14px;
+  padding: 14px 16px 12px;
+  border: 1px solid var(--hair);
+  border-radius: 8px;
+  background: var(--sheet);
+  color: var(--ink);
+}
+.hb.theme-dark .wf, .hb.theme-dark .wf-suggestions {background: var(--field)}
+.hb .wf-first {display: flex; align-items: center; flex-wrap: wrap; gap: 10px 12px}
+.hb .wf-search-wrap {position: relative; min-width: 0; max-width: 100%}
+.hb .wf-search {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 220px;
+  max-width: 100%;
+  height: 36px;
+  border: 1px solid var(--hair);
+  border-radius: 18px;
+  background: var(--field);
+}
+.hb.theme-dark .wf-search {background: var(--paper2)}
+.hb .wf-search:focus-within {border-color: var(--ink)}
+.hb .wf-search svg {position: absolute; left: 12px; width: 15px; height: 15px; color: var(--mut); pointer-events: none}
+.hb .wf-search input {
+  flex: 1;
+  min-width: 0;
+  height: 34px;
+  padding: 0 30px 0 34px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 14px "Noto Sans SC", sans-serif;
+  outline: none;
+}
+.hb .wf-search input::placeholder {color: var(--mut)}
+.hb .wf .wf-search input:focus-visible {outline: none}
+.hb .wf-search-clear, .hb .wf-token button {
+  display: grid; place-items: center; width: 22px; height: 22px;
+  padding: 0; border: 0; border-radius: 50%; background: var(--paper2); color: var(--ink);
+  font-size: 13px; line-height: 1; cursor: pointer;
+}
+.hb .wf-search-clear {position: absolute; right: 6px}
+.hb .wf-search:has(.wf-token) {width: max-content}
+.hb .wf-token {
+  display: inline-flex; align-items: center; gap: 4px; height: 24px; max-width: 62%; overflow: hidden;
+  margin-left: 30px; padding: 0 4px 0 8px; border-radius: 12px; background: var(--ink); color: var(--paper);
+  font-size: 13px; white-space: nowrap;
+}
+.hb .wf-token button {flex: none; width: 18px; height: 18px}
+.hb .wf-token + input {width: 150px; padding-left: 8px}
+.hb .wf-suggestions {
+  position: absolute; z-index: 2; left: 0; top: calc(100% + 6px);
+  width: min(320px, 100vw - 44px); max-height: min(420px, 66vh); overflow: auto;
+  padding: 6px; border: 1px solid var(--hair); border-radius: 8px;
+  background: var(--sheet); box-shadow: var(--sh-lift); animation: wf-pop .2s var(--ease);
+}
+.hb .wf-suggestion-heading {padding: 6px 10px 2px; color: var(--mut); font-size: 13px}
+.hb .wf-suggestions button {
+  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 36px;
+  padding: 0 10px; border: 0; border-radius: 4px; background: none; color: var(--ink);
+  font-size: 14px; text-align: left; cursor: pointer;
+}
+.hb .wf-suggestions button:hover, .hb .wf-suggestions [aria-selected="true"] {background: var(--paper2)}
+.hb .wf-suggestions button em {margin-left: auto}
+.hb .wf-suggestions .wf-portrait {width: 22px; height: 22px}
+.hb .wf-sources, .hb .wf-talents {
+  display: flex; align-items: center; gap: 6px; min-width: 0;
+  overflow-x: auto; scrollbar-width: none;
+}
+.hb .wf-sources {max-width: 100%}
+.hb .wf-chip {
+  flex: none; display: inline-flex; align-items: center; gap: 6px; height: 32px;
+  padding: 0 12px; border: 1px solid var(--hair); border-radius: 16px;
+  background: transparent; color: var(--ink2); font-size: 13px; white-space: nowrap; cursor: pointer;
+}
+.hb .wf-chip em, .hb .wf-suggestions em {color: var(--mut); font: 500 13px var(--num)}
+.hb .wf-chip:hover {border-color: var(--ink)}
+.hb .wf-chip[aria-pressed="true"] {border-color: var(--ink); background: var(--ink); color: var(--paper)}
+.hb .wf-chip[aria-pressed="true"] em {color: inherit; opacity: .75}
+.hb .wf-chip:disabled {opacity: .4; border-color: var(--hair); border-style: dashed; cursor: default}
+.hb .wf-divider {flex: none; width: 1px; height: 20px; background: var(--hair)}
+.hb .wf-traffic {gap: 7px}
+.hb .wf-traffic i {position: relative; width: 26px; height: 16px; border-radius: 8px; background: var(--hair)}
+.hb .wf-traffic i::after {
+  content: ""; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px;
+  border-radius: 50%; background: var(--paper); transition: transform .25s var(--ease);
+}
+.hb .wf-traffic[aria-checked="true"] {border-color: var(--ink)}
+.hb .wf-traffic[aria-checked="true"] i {background: var(--ink)}
+.hb .wf-traffic[aria-checked="true"] i::after {transform: translateX(10px)}
+.hb .wf-clear {
+  flex: none; margin-left: auto; padding: 0; border: 0; background: none; color: var(--mut);
+  font-size: 13px; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; cursor: pointer;
+}
+.hb .wf-talents {gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--hair)}
+.hb .wf-label {flex: none; margin-right: 2px; color: var(--mut); font-size: 13px}
+.hb .wf-talent {gap: 7px; height: 36px; padding-left: 4px; border-radius: 18px}
+.hb .wf-talent:disabled {border-style: solid}
+.hb .wf-talent-unassigned {height: 36px; border-radius: 18px; border-style: dashed}
+.hb .wf-talent-unassigned[aria-pressed="true"] {border-style: solid}
+.hb .wf-portrait {
+  flex: none; width: 28px; height: 28px; border-radius: 50%;
+  object-fit: cover; object-position: 50% 14%;
+}
+.hb .wf-initial {display: grid; place-items: center; background: var(--paper2); color: var(--ink); font-size: 13px}
+.hb .wf-accounts {flex: none; display: flex; align-items: center; gap: 6px; padding-left: 6px; border-left: 1px dashed var(--hair)}
+.hb .wf-accounts .wf-chip {animation: wf-account .3s var(--ease) backwards}
+.hb .wf-tab-dot {display: inline-block; width: 6px; height: 6px; margin-left: 5px; border-radius: 50%; background: var(--gold); vertical-align: 2px}
+.hb .draft-folder[data-filtered="true"] .draft-folder-count {color: var(--gold-ink); font-size: 13px}
+.hb .draft-folder[data-filter-empty="true"] {opacity: .42}
+.hb .card .shot .wf-source-tag {font-size: 13px}
+.hb .card .shot .wf-traffic-tag {
+  position: absolute; right: 8px; bottom: 36px; z-index: 2; padding: 0 8px;
+  border-radius: 3px; background: rgba(18,18,18,.78); color: white; font-size: 13px; line-height: 22px;
+}
+.hb .card .cap mark {background: var(--gold-soft); color: inherit; border-radius: 2px}
+.hb .card[data-wf-fade="true"] .cw {animation: wf-card-in .3s var(--ease) both}
+.hb .wf-empty {
+  grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center;
+  gap: 12px; padding: 48px 12px; color: var(--mut); font-size: 15px; text-align: center; overflow-wrap: anywhere;
+}
+.hb .wf-empty b {font-size: 17px; color: var(--ink)}
+.hb .wf-empty div {display: flex; flex-wrap: wrap; justify-content: center; gap: 8px}
+.hb .wf-empty button {
+  min-height: 32px; padding: 0 12px; border: 1px solid var(--hair); border-radius: 16px;
+  background: transparent; color: var(--ink); font-size: 13px; cursor: pointer;
+}
+.hb .wf-empty button:hover {border-color: var(--ink)}
+.hb .wf-download-path {display: inline-block; max-width: 220px; overflow: hidden; text-overflow: ellipsis; vertical-align: bottom; white-space: nowrap}
+@keyframes wf-pop {from {opacity: 0; transform: translateY(-4px)}}
+@keyframes wf-account {from {opacity: 0; transform: translateX(-10px)}}
+@keyframes wf-card-in {from {opacity: 0}}
+@media (max-width: 600px) {
+  .hb .wf {padding: 12px}
+  .hb .wf-search-wrap {flex: 1 1 100%}
+  .hb .wf-search, .hb .wf-search:has(.wf-token), .hb .wf-suggestions {width: 100%}
+  .hb .wf-sources {flex: 1 1 100%; max-width: none; margin: 0 -12px; padding: 0 12px}
+  .hb .wf-clear {margin-left: 0}
+  .hb .wf-download-path {max-width: 150px}
+}
+@media (prefers-reduced-motion: reduce) {
+  .hb .wf-suggestions, .hb .wf-accounts .wf-chip, .hb .card[data-wf-fade="true"] .cw {animation: none}
+  .hb .wf-traffic i::after {transition: none}
+}
+
+.pm-Main .hb .pm-workspace-card .cap .acct .link.sm {color:var(--mut)}
+.pm-Main .hb .pm-workspace-card .cap .acct .link.sm:is(:hover,:focus-visible) {
+  background-size:0 1px;text-decoration:underline;text-underline-offset:3px;
+}

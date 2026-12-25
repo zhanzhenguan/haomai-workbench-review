@@ -1,0 +1,9 @@
+/* The observer has a warm margin; everything in view keeps its original
+   effects, overflow and dimensions. Visibility also drops paused animation layers. */
+[data-motion-offscreen="true"]{visibility:hidden}
+/* Only opted-in data rows, with a measured content-box height. In-view rows
+   have no containment, so the original shadows and animated glow stay intact. */
+[data-motion-layout="true"][data-motion-offscreen="true"]{visibility:visible;content-visibility:hidden;contain-intrinsic-block-size:var(--motion-block-size)}
+/* Keep keyboard/programmatic focus revealable before the observer's next delivery. */
+[data-motion-offscreen="true"]:focus-within{visibility:visible;content-visibility:visible}
+@media print{[data-motion-offscreen="true"]{visibility:visible!important;content-visibility:visible!important}}

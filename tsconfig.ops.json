@@ -1,0 +1,21 @@
+{
+  "extends": "./tsconfig.server.json",
+  "compilerOptions": {
+    "outDir": "ops",
+    "rootDir": "."
+  },
+  "include": [
+    "scripts/migrate.ts",
+    "scripts/backfill-outfit-avatars.ts",
+    "scripts/create-admin.ts",
+    "scripts/demo.ts",
+    "scripts/demo-data.ts",
+    "scripts/maintenance.ts",
+    "scripts/merge-video-accounts.ts",
+    "src/server/db.ts",
+    "src/server/auth.ts",
+    "src/server/config.ts",
+    "src/shared/schema.ts",
+    "src/shared/lunar.d.ts"
+  ]
+}

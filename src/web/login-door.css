@@ -1,0 +1,89 @@
+.pm-Login .gate[data-login-welcome="true"] { isolation:isolate; }
+.pm-Login .gate[data-login-welcome="true"] > :is(.g-h,.g-t,.g-s,.g-f,.g-n,.login-who-dock) { position:relative; z-index:1; }
+.pm-Login .gate[data-login-welcome="true"]::after {
+  animation:login-orb-welcome 1200ms 760ms var(--pm-ease) forwards;
+}
+@keyframes login-orb-welcome { to { transform:scale(2.1); } }
+
+.pm-Login .login-copy { position:relative; display:inline-block; max-width:100%; }
+.pm-Login .login-copy-old { position:absolute; inset:0 auto auto 0; width:100%; animation:login-copy-out 180ms var(--login-copy-delay) var(--pm-ease) both; }
+.pm-Login .login-copy-new { display:inline-block; animation:login-copy-in 380ms calc(var(--login-copy-delay) + 180ms) var(--pm-ease) both; }
+.pm-Login .g-h .login-copy > span { font:inherit; color:inherit; }
+@keyframes login-copy-out { to { transform:translateY(-10px); opacity:0; visibility:hidden; } }
+@keyframes login-copy-in { from { transform:translateY(var(--login-copy-distance,10px)); opacity:0; } }
+
+.pm-Login .enter[data-login-checking="true"] { animation:login-press 260ms var(--pm-ease); }
+@keyframes login-press { 40% { transform:scale(.96); } }
+.pm-Login .gate[data-login-welcome="true"] .enter { position:relative; overflow:hidden; opacity:1; cursor:default; transform:none; }
+.pm-Login .gate .login-checked { width:22px; height:22px; display:inline-grid; place-items:center; flex:none; border-radius:50%; background:#141414; color:var(--on-black); animation:login-checked 420ms cubic-bezier(.34,1.56,.64,1) both; }
+.pm-Login .login-checked svg { width:13px; height:13px; fill:none; stroke:currentColor; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round; }
+.pm-Login .login-checked path { stroke-dasharray:24; animation:login-check-line 380ms 120ms var(--pm-ease) both; }
+.pm-Login .login-enter-sweep { position:absolute; inset:0 auto 0 0; width:45%; background:linear-gradient(105deg,transparent,rgba(245,166,35,.55),transparent); pointer-events:none; animation:login-enter-sweep 700ms 80ms var(--pm-ease) both; }
+@keyframes login-checked { 0%{transform:scale(.3);opacity:0} 60%{transform:scale(1.15);opacity:1} 100%{transform:scale(1);opacity:1} }
+@keyframes login-check-line { from { stroke-dashoffset:24; } to { stroke-dashoffset:0; } }
+@keyframes login-enter-sweep { from { transform:translateX(-140%) skewX(-18deg); } to { transform:translateX(320%) skewX(-18deg); } }
+
+.pm-Login .gate[data-login-welcome="true"] > .g-f { animation:login-form-out 260ms 520ms var(--pm-ease) both; }
+.pm-Login .gate[data-login-welcome="true"] > .g-n { animation:login-form-out 260ms 560ms var(--pm-ease) both; }
+@keyframes login-form-out { to { transform:translateY(-12px); opacity:0; visibility:hidden; } }
+
+.pm-Login .gate[data-login-welcome="true"] > .login-who-dock {
+  position:absolute; inset:auto 26px 22px; z-index:2;
+}
+.pm-Login .login-who-dock .who { margin-top:0; animation:login-who-in 520ms 760ms var(--pm-ease) both; }
+.pm-Login .login-who-dock .person-avatar { flex:none; animation:login-avatar-in 540ms 840ms cubic-bezier(.34,1.56,.64,1) both; }
+.pm-Login .login-who-dock .g-n2 { margin-top:14px; font-size:13px; line-height:20px; color:var(--on-mut2); animation:login-change-in 440ms 960ms var(--pm-ease) both; }
+.pm-Login .login-who-dock .olink:disabled { pointer-events:none; }
+.pm-Login [data-login-opening="true"] :is(.g-t,.login-who-dock) { opacity:0; }
+@keyframes login-who-in { from { transform:translateY(16px); opacity:0; visibility:hidden; } to { visibility:visible; } }
+@keyframes login-avatar-in { 0%{transform:scale(.85)} 55%{transform:scale(1.2)} 100%{transform:scale(1)} }
+@keyframes login-change-in { from { transform:translateY(8px); opacity:0; visibility:hidden; } to { visibility:visible; } }
+
+.login-door { position:fixed; inset:0; z-index:1000; overflow:hidden; cursor:wait; }
+.login-door-panel { position:absolute; inset:0; overflow:hidden; background:var(--door-black); }
+.login-door-orb { position:absolute; width:180px; height:180px; border-radius:50%; background:radial-gradient(closest-side,rgba(245,166,35,.34),rgba(245,166,35,0)); }
+.login-door-sweep { position:absolute; inset:0 auto 0 0; width:40%; background:linear-gradient(100deg,transparent,rgba(245,166,35,.28),transparent); transform:translateX(-120%) skewX(-16deg); }
+.login-door-edge { position:absolute; inset:auto 0 0; height:2px; opacity:0; background:var(--door-gold); box-shadow:0 0 18px 3px rgba(245,166,35,.6); }
+.login-door-welcome { position:absolute; display:flex; align-items:center; gap:22px; max-width:calc(100vw - 32px); color:var(--door-text); font-family:"Noto Sans SC","PingFang SC",sans-serif; transform-origin:0 0; }
+.login-door-welcome .person-avatar { flex:none; }
+.login-door-welcome b { display:block; font-size:26px; line-height:32px; font-weight:700; overflow-wrap:anywhere; }
+.login-door-welcome small { display:flex; align-items:center; gap:8px; color:var(--door-muted); font-size:14px; line-height:22px; white-space:nowrap; }
+.login-bars { display:inline-flex; align-items:center; gap:3px; height:14px; flex:none; }
+.login-bars i { width:3px; height:100%; background:currentColor; animation:login-wave 1100ms var(--pm-ease,cubic-bezier(.16,1,.3,1)) infinite; }
+.login-bars i:nth-child(2) { background:var(--door-gold,var(--gold)); animation-delay:150ms; }
+.login-bars i:nth-child(3) { animation-delay:300ms; }
+@keyframes login-wave { 0%,100% { transform:scaleY(.62); } 50% { transform:scaleY(1.04); } }
+
+@media(max-width:900px) {
+  .pm-Login .hb .hero { grid-template-columns:minmax(0,1fr); }
+  .pm-Login .gate[data-login-welcome="true"] > .login-who-dock { inset:auto 18px 20px; }
+}
+@media(max-width:440px) {
+  .pm-Login .login-who-dock .who { gap:10px; }
+  .login-door-welcome { gap:14px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .login-door, .login-bars i { animation:none!important; }
+}
+.login-door-startup {
+  --door-black:#141414;
+  --door-gold:#f5a623;
+  --door-text:#f1f0eb;
+  --door-muted:#c5bda9;
+}
+.login-door-startup .login-door-orb { top:-54px; right:-48px; }
+.login-door-startup .login-door-welcome { left:0; top:0; }
+.login-opening-mark {
+  position:absolute; left:50%; top:50%; display:grid; justify-items:center; gap:14px;
+  color:var(--door-text); font:400 16px/1.5 "Noto Sans SC",sans-serif;
+  transform:translate(-50%,-50%); animation:login-opening-appear 500ms both;
+}
+.login-opening-mark rect { fill:var(--door-text); transform-origin:center; animation:login-wave 1100ms cubic-bezier(.16,1,.3,1) infinite; }
+.login-opening-mark rect:nth-child(2) { animation-delay:150ms; }
+.login-opening-mark rect:nth-child(3) { fill:var(--door-gold); animation-delay:300ms; }
+.login-opening-mark[data-exiting="true"] { animation:login-opening-mark-exit 520ms cubic-bezier(.6,0,.4,1) both; }
+.login-door-startup[data-login-opening="leaving"] { animation:login-opening-leave 820ms cubic-bezier(.7,0,.2,1) both; }
+.login-door-startup[data-login-opening="leaving"] .login-door-edge { opacity:1; }
+@keyframes login-opening-appear { from { opacity:0; transform:translate(-50%,-50%) scale(.85); } }
+@keyframes login-opening-mark-exit { to { opacity:0; transform:translate(-50%,-150%) scale(.7); } }
+@keyframes login-opening-leave { to { transform:translateY(-101%); } }

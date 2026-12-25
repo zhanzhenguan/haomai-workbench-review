@@ -1,0 +1,106 @@
+/* Data film actions are known from their model. Preserve the old specificity
+   with :is(div); cover inserts no longer invalidate a descendant :has(button). */
+/* Approved 2026-10-28 sample: feedback only; no palette, type or layout reset. */
+.hb.hb {--motion-ease:cubic-bezier(.16,1,.3,1)}
+.hb.hb button:not(:disabled):not(.off) {transition:transform .35s var(--motion-ease),background-color .25s,box-shadow .35s var(--motion-ease),border-color .25s,color .25s}
+.hb.hb :is(.bp,.bs,.go,.ghost,.enter,.pgo):not(:disabled):not(.off) {position:relative}
+.hb.hb :is(.bp,.bs,.go,.ghost,.enter,.pgo):not(:disabled):not(.off):active {transform:translateY(0) scale(.96);transition-duration:.08s}
+.hb.hb :is(.go,.bp.gold):not(:disabled):not(.off) {overflow:hidden}
+.hb.hb :is(.go,.bp.gold):not(:disabled):not(.off):hover {background:var(--gold-hover,var(--gold2));transform:translateY(-2px);box-shadow:0 10px 22px -10px rgba(245,166,35,.9)}
+.hb.hb :is(.go,.bp.gold):not(:disabled):not(.off):active {background:var(--gold-press,#e2931a);transform:scale(.96);box-shadow:0 3px 8px -4px rgba(245,166,35,.8)}
+/* 11-29: only a button that can be pressed gets the sheen. A disabled/.off one has no position/overflow above, so its
+   sheen escaped to the page and painted a big skewed band over the workbench hero (white in light, grey in dark). */
+.hb.hb :is(.go,.bp.gold):not(:disabled):not(.off)::after {content:"";position:absolute;inset:0 auto 0 0;width:60%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-140%) skewX(-18deg);pointer-events:none}
+.hb.hb :is(.go,.bp.gold):not(:disabled):not(.off):hover::after {animation:motion-sheen .9s var(--motion-ease)}
+@keyframes motion-sheen {to{transform:translateX(240%) skewX(-18deg)}}
+.hb.hb :is(.bp:not(.gold),.enter,.pgo):not(:disabled):not(.off):hover {transform:translateY(-2px);box-shadow:0 10px 20px -12px rgba(20,20,20,.7)}
+.hb.hb :is(.bp:not(.gold),.enter,.pgo):not(:disabled):not(.off):active {filter:brightness(.85);transform:scale(.96)}
+.hb.hb :is(.bs,.ghost):not(:disabled):not(.off):hover {border-color:var(--ink);background:var(--hair-2,var(--hair2))}
+.hb.hb :is(.bs,.ghost):not(:disabled):not(.off):active {background:var(--hair)}
+.hb.hb :is(.link,.olink):not(:disabled) {text-decoration:none;background-image:linear-gradient(currentColor,currentColor);background-size:0 1px;background-position:0 100%;background-repeat:no-repeat;transition:background-size .35s var(--motion-ease)}
+.hb.hb :is(.link,.olink):not(:disabled):hover {text-decoration:none;background-size:100% 1px}
+.hb.hb :is(button,a[href],input,select,textarea,[tabindex]):focus-visible {outline:2px solid var(--gold-ink);outline-offset:2px}
+
+.hb.hb button[data-busy] {position:relative;cursor:wait;transform:none!important}
+.hb.hb button[data-busy="visible"] {color:transparent!important}
+.hb.hb button[data-busy="visible"] > :not(.motion-wait) {opacity:0!important}
+.hb.hb .motion-wait {position:fixed;z-index:1000;display:flex;align-items:center;justify-content:center;gap:8px;pointer-events:none;white-space:nowrap;overflow:hidden;animation:motion-wait-in .35s var(--motion-ease)}
+.hb.hb .motion-bars {display:inline-flex;gap:2px;align-items:flex-end;height:14px;flex:none}
+.hb.hb .motion-bars i {display:block;width:3px;height:14px;border-radius:1px;background:currentColor;transform-origin:bottom;animation:motion-bar 1s var(--motion-ease) infinite}
+.hb.hb .motion-bars i:nth-child(2) {animation-delay:.15s}
+.hb.hb .motion-bars i:nth-child(3) {animation-delay:.3s}
+@keyframes motion-bar {0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+@keyframes motion-wait-in {from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.hb.hb [data-motion-nav] {position:relative}
+.hb.hb [data-motion-nav]::after {content:"";position:absolute;bottom:0;left:0;width:1px;height:2px;background:var(--ink);transform-origin:left;transform:var(--motion-indicator);transition:transform .45s var(--motion-ease);pointer-events:none}
+.hb.hb [data-motion-nav] > :is(button,a) {position:relative}
+.hb.hb [data-motion-nav] > :is(button,a).on::after {display:none}
+.hb.hb [data-motion-nav] > :is(button,a)::before {content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--hair);transform:scaleX(0);transition:transform .35s var(--motion-ease)}
+.hb.hb [data-motion-nav] > :is(button,a):not(.on):hover::before {transform:scaleX(1)}
+.hb.hb [data-motion-nav] > :is(button,a):active {transform:translateY(1px)}
+
+.hb.hb .meta button:not(:disabled) {position:relative;transition:background .3s,transform .35s var(--motion-ease)}
+.hb.hb .meta button:not(:disabled)::before {content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--motion-ease)}
+.hb.hb .meta button:not(:disabled)::after {content:"→";position:absolute;right:14px;top:50%;color:var(--gold-ink);opacity:0;transform:translate(-8px,-50%);transition:opacity .3s,transform .35s var(--motion-ease);pointer-events:none}
+.hb.hb .meta button:not(:disabled) b {transition:color .3s,transform .35s var(--motion-ease)}
+.hb.hb .meta button:not(:disabled):hover {background:var(--field)}
+.hb.hb .meta button:not(:disabled):hover b {color:var(--gold-ink);transform:translateY(-2px)}
+.hb.hb .meta button:not(:disabled):hover::before {transform:scaleX(1)}
+.hb.hb .meta button:not(:disabled):hover::after {opacity:1;transform:translate(0,-50%)}
+.hb.hb .meta button:not(:disabled):active {transform:scale(.98)}
+
+.hb.hb :is(.card,.ecard) .shot {transition:transform .5s var(--motion-ease),box-shadow .5s var(--motion-ease)}
+.hb.hb :is(.card,.ecard) .shot :is(img,video) {transition:transform .8s var(--motion-ease)}
+.hb.hb :is(.card,.ecard):has(.shot:is(button,[role="button"])):hover .shot {transform:translateY(-4px);box-shadow:var(--sh-lift)}
+.hb.hb :is(.card,.ecard):has(.shot:is(button,[role="button"])):hover .shot :is(img,video) {transform:scale(1.05)}
+.hb.hb :is(.card,.ecard):has(.shot:is(button,[role="button"])):active .shot {transform:translateY(-1px) scale(.98)}
+.hb.hb :is(.tr:not(.th),.pub-row,.mine-row,.rd-row,.job-row,.row:not(:where(.vd-film-row)):has(button),.vd-action-row:is(div),.pl-row,.prow,.pcols:not(.th),.td:has(button),.ir,.mrow,.frow) {position:relative;transition:background .25s}
+.hb.hb :is(.tr:not(.th),.pub-row,.mine-row,.rd-row,.job-row,.row:not(:where(.vd-film-row)):has(button),.vd-action-row:is(div),.pl-row,.prow,.pcols:not(.th),.td:has(button),.ir,.mrow,.frow)::before {content:"";position:absolute;left:0;top:8px;bottom:8px;width:2px;background:var(--gold);transform:scaleY(0);transition:transform .35s var(--motion-ease);pointer-events:none}
+.hb.hb :is(.tr:not(.th),.pub-row,.mine-row,.rd-row,.job-row,.row:not(:where(.vd-film-row)):has(button),.vd-action-row:is(div),.pl-row,.prow,.pcols:not(.th),.td:has(button),.ir,.mrow,.frow):hover {background:var(--field)}
+.hb.hb :is(.tr:not(.th),.pub-row,.mine-row,.rd-row,.job-row,.row:not(:where(.vd-film-row)):has(button),.vd-action-row:is(div),.pl-row,.prow,.pcols:not(.th),.td:has(button),.ir,.mrow,.frow):hover::before {transform:scaleY(1)}
+.hb.hb :is(.tr:not(.th),.pub-row,.mine-row,.rd-row,.job-row,.row:not(:where(.vd-film-row)):has(button),.vd-action-row:is(div),.pl-row,.prow,.pcols:not(.th),.td:has(button),.ir,.mrow,.frow):active {background:var(--hair-2,var(--hair2))}
+.hb.hb .dot3 {opacity:0;transform:translateX(-6px);transition:opacity .25s,transform .35s var(--motion-ease)}
+.hb.hb :is(.card,.ecard,.tr,.row,.pub-row,.mine-row,.prow):is(:hover,:focus-within) .dot3,.hb.hb .dot3:focus-visible,.hb.hb .prow:has(.more) .dot3 {opacity:1;transform:none}
+@media (hover:none) {.hb.hb .dot3{opacity:1;transform:none}}
+
+.hb.hb :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),select,textarea,.fi) {transition:border-color .25s,box-shadow .35s var(--motion-ease)}
+.hb.hb :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),select,textarea,.fi):hover {border-color:var(--ink-soft,var(--mut-soft))}
+.hb.hb :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),select,textarea):focus,.hb.hb .fi:focus-within {border-color:var(--ink);box-shadow:0 0 0 3px var(--gold-soft)}
+.hb.hb :is(.chk,.chk2,.ck,input[type="checkbox"]) {transition:background .25s,border-color .25s,transform .2s var(--motion-ease)}
+.hb.hb :is(.chk,.chk2,.ck,input[type="checkbox"]):hover {border-color:var(--gold);transform:scale(1.08)}
+.hb.hb :is(.chk.on,.chk2.on,.av.on .ck,input[type="checkbox"]:checked) {animation:motion-pop .45s var(--motion-ease)}
+.hb.hb :is(.chk.on,.chk2.on,.av.on .ck) svg path {stroke-dasharray:24;stroke-dashoffset:24;animation:motion-draw .35s .08s var(--motion-ease) forwards}
+@keyframes motion-pop {0%{transform:scale(.7)}55%{transform:scale(1.18)}100%{transform:scale(1)}}
+@keyframes motion-draw {to{stroke-dashoffset:0}}
+.hb.hb .tg {transition:background .3s}
+.hb.hb .tg::after {left:3px;transform:translateX(18px);transform-origin:right center;transition:transform .4s var(--motion-ease),scale .2s var(--motion-ease)}
+.hb.hb .tg.off::after {left:3px;transform:translateX(0);transform-origin:left center}
+.hb.hb .tg:active::after {scale:1.375 1}
+.hb.hb .mask {backdrop-filter:blur(6px);animation:motion-overlay .4s var(--motion-ease)}
+.hb.hb .mask > :is(.sheet,.drawer) {animation:motion-sheet .55s var(--motion-ease)}
+@keyframes motion-overlay {from{backdrop-filter:blur(0)}to{backdrop-filter:blur(6px)}}
+@keyframes motion-sheet {from{opacity:0;transform:translateY(28px) scale(.98)}to{opacity:1;transform:none}}
+.hb.hb .toast {overflow:hidden;animation:motion-toast .5s var(--motion-ease),motion-toast-out .25s 2.35s both}
+.hb.hb .toast::after {content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--gold);transform-origin:left;animation:motion-countdown 2.6s linear forwards}
+.hb.hb .toast[data-motion-tone="success"] > svg {background:var(--gold);color:var(--ink);border-radius:50%;animation:motion-pop .45s .1s var(--motion-ease) both}
+.hb.hb .toast[data-motion-tone="error"]::after {display:none}
+.hb.hb .toast[data-motion-tone="error"] > svg {display:none}
+@keyframes motion-toast {from{opacity:0;transform:translate(-50%,-10px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes motion-toast-out {to{opacity:0}}
+@keyframes motion-countdown {to{transform:scaleX(0)}}
+@media (prefers-reduced-motion:reduce) {
+  .hb.hb *,.hb.hb *::before,.hb.hb *::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .hb.hb .up,.hb.hb .card,.hb.hb .tr,.hb.hb .stats {opacity:1;transform:none}
+  .hb.hb .motion-bars i {transform:scaleY(.7)}
+  .hb.hb .mask,.hb.hb .mask > :is(.sheet,.drawer),.hb.hb .toast,.hb.hb .motion-wait {opacity:1}
+  .hb.hb :is(.chk.on,.chk2.on,.av.on .ck) svg path {stroke-dashoffset:0}
+}
+
+.hb.hb :is(.tbtn,.solid,.ghost,.x,.dot3):not(:disabled):not(.off):active {transform:scale(.96);transition-duration:.08s}
+
+/* Dark reminder rows retain their existing text contrast. */
+.hb.hb .todo :is(.td:has(button),.rd-row):is(:hover,:focus-within){background:rgba(255,255,255,.08);color:var(--on-black)}
+
+.hb.hb .rundown .rd-row:hover {background:rgba(255,255,255,.06)}
+.hb.hb .rundown .rd-row:active {background:rgba(255,255,255,.10)}

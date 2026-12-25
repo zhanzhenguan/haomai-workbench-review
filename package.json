@@ -1,0 +1,65 @@
+{
+  "name": "haomai-workbench-dev",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22 <23"
+  },
+  "scripts": {
+    "dev": "tsx watch src/server/index.ts",
+    "dev:web": "vite --host 127.0.0.1",
+    "build": "tsc -p tsconfig.server.json && node scripts/copy-server-assets.mjs && tsc -p tsconfig.ops.json && vite build",
+    "start": "node dist/server/index.js",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.server.json --noEmit",
+    "migrate": "node scripts/run-command.mjs migrate",
+    "create-admin": "node scripts/run-command.mjs create-admin",
+    "seed:demo": "node scripts/run-command.mjs demo seed",
+    "wipe:demo": "node scripts/run-command.mjs demo wipe",
+    "test": "tsx --test --test-concurrency=4 tests/group-library.test.ts tests/permission-audit-fixes.test.ts tests/intro-library.test.ts tests/launcher.test.ts tests/manage.test.ts tests/api.test.ts tests/yesterday-carry.test.ts tests/dashboard.test.ts tests/queue-returned.test.ts tests/problem-reason.test.ts tests/workspace.test.ts tests/workspace-filter.test.ts tests/publish-review.test.ts tests/publisher-audit-regression.test.ts tests/publish-safety.test.ts tests/workspace-delivery.test.ts tests/publish-dates.test.ts tests/workspace-benchmark-etag.test.ts tests/workspace-poll.test.ts tests/maintenance.test.ts tests/seed-workspace.test.ts tests/hot-ranking.test.ts tests/benchmarks.test.ts tests/digital-gate.test.ts tests/native-ai.test.ts tests/dedup-dates.test.ts tests/video-data.test.ts tests/video-data-unread.test.ts tests/video-preview.test.ts tests/media-backfill-review.test.ts tests/account-identity.test.ts tests/perf.test.ts tests/perf-phase2.test.ts tests/producer-jobs.test.ts tests/producer-delivery-migration.test.ts tests/clone-facts.test.ts tests/library.test.ts tests/quote-line.test.ts tests/editing-agent.test.ts tests/copy-library.test.ts tests/library-import.test.mjs tests/library-catalog.test.ts tests/logo-pet.test.ts tests/talent-board.test.ts tests/video-data-cover-scale.test.ts tests/benchmark-hot-scale.test.ts tests/company-reads.test.ts tests/company-data-transport.test.ts tests/talent-board-refresh.test.ts tests/company-reads-review.test.ts tests/hotspots.test.ts tests/talent-compute.test.ts tests/tail-latency.test.ts tests/security.test.ts tests/write-timeout.test.ts tests/qihao.test.ts tests/account-talent.test.ts tests/avatars.test.ts tests/comment-selection-state.test.ts tests/conditional-reads.test.ts tests/cover-queue.test.ts tests/css-has-style.test.ts tests/dashboard-workers.test.ts tests/digital-controller-refresh.test.ts tests/digital-import-review.test.ts tests/digital-device.test.ts tests/digital-editing.test.ts tests/digital-making.test.ts tests/draft-keep.test.ts tests/editing-dist-share.test.ts tests/editing-withdrawal.test.ts tests/host-ready-perf.test.ts tests/host-stall-perf.test.ts tests/hot-preview-ui.test.ts tests/image-cache.test.ts tests/intl-formatters.test.ts tests/make-port.test.ts tests/make-sources.test.ts tests/page-motion-import.test.ts tests/page-motion-state.test.ts tests/product-guess.test.ts tests/product-matcher.test.ts tests/product-word.test.ts tests/publication-account-identity.test.ts tests/publish-capture-ui.test.ts tests/publish-clock.test.ts tests/publish-paste-relax-controller.test.ts tests/publish-sheet-choices.test.ts tests/publish-sheet-paste.test.ts tests/publish-traffic-paste.test.ts tests/publish-unstarted.test.ts tests/team.test.ts tests/workspace-label-cache.test.ts tests/authz-audit-1129.test.ts tests/search.test.ts tests/staff.test.ts tests/publish-calendar.test.ts tests/lite-sso.test.ts"
+  },
+  "dependencies": {
+    "@fastify/cookie": "^11.0.2",
+    "@fastify/helmet": "^13.0.2",
+    "@fastify/multipart": "^9.2.1",
+    "@fastify/rate-limit": "^10.3.0",
+    "@fastify/static": "10.1.7",
+    "@fontsource/inter": "^5.2.8",
+    "@fontsource/noto-sans-sc": "^5.2.9",
+    "@radix-ui/react-dialog": "^1.1.15",
+    "archiver": "^5.3.2",
+    "argon2": "^0.44.0",
+    "better-sqlite3": "^12.4.1",
+    "csv-parse": "7.0.3",
+    "dotenv": "^17.2.3",
+    "exceljs": "^4.4.0",
+    "fastify": "^5.6.1",
+    "framer-motion": "^12.23.24",
+    "get-nonce": "^1.0.1",
+    "lunar-javascript": "1.7.7",
+    "opencc-js": "1.4.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "sharp": "^0.35.5",
+    "yauzl": "3.4.0",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.1",
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^22.18.12",
+    "@types/react": "^18.3.26",
+    "@types/react-dom": "^18.3.7",
+    "@types/yauzl": "2.10.3",
+    "@vitejs/plugin-react": "^4.7.0",
+    "htmlparser2": "^10.0.0",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.0"
+  },
+  "overrides": {
+    "exceljs": {
+      "uuid": "11.1.1"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+node_modules/
+dist/
+ops/
+data/
+.env
+.env.*
+!.env.example
+.tools/
+test-results/
+playwright-report/
+artifacts/
+*.log
+*.sqlite*
+*.zip
+.local/
+
+# 脱敏安全护栏（禁止提交本地环境、密钥、私钥与临时测试产物）
+.tmp/
+.local-fixtures/
+*.pem
+*.key
+*.p12
+*.pfx
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.private.json

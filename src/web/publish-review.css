@@ -1,0 +1,183 @@
+.hb .review-headline-tab {white-space: nowrap}
+.hb .publish-paste-note[data-field="publishLock"] {color: var(--mut)}
+.hb .rundown.review-hero {min-height: 304px; gap: 10px; padding: 22px}
+.hb .rundown.review-hero::after {display: none}
+.hb .review-hero-line {display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 15px; font-weight: 700}
+.hb .review-hero-line b {display: inline-block; font-family: var(--serif); font-size: 48px; font-weight: 400; line-height: 1; vertical-align: -8px; animation: review-count .35s var(--ease)}
+.hb .review-hero p {margin: 0; font-size: 14px; line-height: 1.55; color: var(--on-mut)}
+.hb .review-hero .review-failures {color: var(--on-black); font-weight: 650}
+.hb .review-hero .rd-acts {margin-top: auto}
+.hb .review-hero .go:disabled {opacity: .45; cursor: default}
+.review-covers {flex: none; display: flex; align-items: center; min-width: 12px}
+.review-covers img,.review-covers > span {display: block; width: 25px; height: 46px; border: 1px solid #151514; border-radius: 2px; background: #333; object-fit: cover}
+.review-covers img + img,.review-covers img + span,.review-covers span + img,.review-covers span + span {margin-left: -9px}
+.review-covers small {margin-left: 7px; font-size: 13px; color: #cac7bf}
+.review-docks {position: fixed; top: 18px; right: max(28px,calc((100vw - 1440px)/2 + 28px)); z-index: 12;
+  display: flex; justify-content: flex-end; align-items: center; gap: 8px; max-width: calc(100vw - 32px); pointer-events: none}
+.review-dock {pointer-events: auto; display: flex; align-items: center; gap: 10px; padding: 7px 8px 7px 10px; border-radius: 6px;
+  background: #151514; color: #f5f3eb; box-shadow: 0 12px 35px #0005; font-size: 13px; font-weight: 700; animation: review-dock-in .2s ease-out}
+.review-dock .review-covers img,.review-dock .review-covers > span {width: 19px; height: 34px}
+.review-dock b {display: inline-block; font-family: Georgia,serif; font-size: 24px; font-weight: 400; margin: 0 4px; animation: review-count .35s ease-out}
+.review-dock .go {height: 36px; padding: 0 13px; border: 0; border-radius: 3px; background: #f5a623; color: #171512; font-size: 13px; font-weight: 750; cursor: pointer}
+body:has(.hb .mask) .review-dock,body:has(.hb .mask) .review-tab-dock {visibility: hidden}
+.hb .review-stamp {position: absolute; z-index: 6; right: 8px; top: 42px; display: grid; place-items: center;
+  width: 54px; height: 54px; box-sizing: border-box; border: 2px solid #191917; border-radius: 50%;
+  background: #f5f3eb; color: #171716; box-shadow: 0 1px 3px #0004; font-size: 16px; font-weight: 800;
+  line-height: 1.05; text-align: center; transform: rotate(-12deg); animation: review-seal .42s cubic-bezier(.2,.9,.3,1.25)}
+.hb .review-stamp::after {content: ''; position: absolute; inset: 3px; border: 1px dashed currentColor; border-radius: 50%; pointer-events: none}
+.hb .review-stamp[data-tone=sent] {background: var(--gold)}
+.hb .review-stamp[data-tone=failed] {background: #151514; color: #f7f5ee; border-color: #f7f5ee; font-size: 13px}
+.hb .review-state {border-radius: inherit; pointer-events: none}
+.hb .review-frame {position: absolute; z-index: 5; inset: 0; box-sizing: border-box; border: 4px solid var(--gold);
+  border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(0,0,0,.16); pointer-events: none;
+  animation: review-frame-in .4s var(--ease)}
+.hb .review-tag {position: absolute; z-index: 5; left: 8px; top: 36px; display: inline-flex; align-items: center;
+  gap: 5px; padding: 2px 8px; border-radius: 14px; background: var(--ink); color: var(--paper);
+  font-size: 13px; font-weight: 700; line-height: 18px; white-space: nowrap; animation: review-dock-in .25s var(--ease)}
+.hb .review-membership {background: var(--gold); color: var(--on-gold,#141414)}
+.hb .review-membership::before {content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor}
+/* Keep the cover and its controls in one stacking context during the hover lift. */
+.pm-Main .card[data-review-ready=true] > .cw {transition: transform .5s var(--ease)}
+.pm-Main .card[data-review-ready=true]:hover > .cw {transform: translateY(-4px)}
+.pm-Main .card[data-review-ready=true]:active > .cw {transform: translateY(-1px) scale(.98)}
+.pm-Main .hb.hb .card[data-review-ready=true] > .cw > .shot {transition-property: box-shadow}
+.pm-Main .hb.hb .card[data-review-ready=true]:is(:hover,:active) > .cw > .shot {transform: none}
+.pm-Main .card.sel[data-review-ready=true] .shot {box-shadow: none}
+.pm-Main .card.sel[data-review-ready=true]:hover .shot {box-shadow: var(--sh-lift)}
+.hb .card .ovl.review-hover {left: 5px; right: 5px; bottom: auto; top: 40%; justify-content: center;
+  transform: translateY(calc(-50% + 5px)); z-index: 3; flex-direction: column; align-items: center}
+.hb .card:hover .ovl.review-hover,.hb .card .ovl.review-hover:focus-within {opacity: 1; transform: translateY(-50%); pointer-events: auto}
+.hb .review-hover-actions {display: grid; gap: 10px}
+.hb .ovl .review-hover-actions > button {box-sizing: border-box; height: 38px; min-width: 132px;
+  padding: 0 12px; font-size: 14px; font-weight: 700}
+.hb .ovl.review-hover > button {position: absolute; top: calc(100% + 6px); min-height: 38px; height: auto;
+  padding: 0 17px; font-weight: 750}
+.hb .review-hover button.review-remove {background: #f5f3eb; color: #171716}
+.hb .review-hover button.review-hover-mark {background: #f5f3eb; color: #171716}
+.hb .review-hover button.review-hover-mark[data-marked=true] {background: #141414cc; color: #f5f3eb; border-radius: 20px; min-width: 0; justify-self: center; height: 32px; font-size: 13px}
+.hb .review-hover button:disabled {opacity: .55; cursor: default}
+.hb .card:has(.review-hover):hover > .cw > .shot::after,
+.hb .card:has(.review-hover:focus-within) > .cw > .shot::after {content: ''; position: absolute; z-index: 1; inset: 0;
+  background: rgba(0,0,0,.5); pointer-events: none}
+.pm-Main .hb {--review-muted:#67655f}
+.pm-Main .hb.theme-dark {--review-muted:#9c9a92}
+.hb .review-date-bar {gap: 8px 12px; border-bottom: 1px solid var(--hair); padding-bottom: 14px}
+.hb .review-date-controls {display: flex; flex: 1 1 320px; align-items: center; flex-wrap: wrap; gap: 8px 12px}
+.hb .review-date-summary,.hb .review-delivery {font-size: 13px; color: var(--review-muted)}
+.hb .review-delivery {white-space: nowrap}
+.hb .review-date-controls .pub-date-actions {margin-inline-start: auto}
+.hb .review-date-controls .pub-date-actions .bp {margin-inline-start: 0}
+.hb .tabs:has([data-review-tab]) .tab {-webkit-tap-highlight-color: transparent}
+.hb .draft-folder-pill[data-tone=review-status] {color: var(--review-muted); border-color: var(--hair); background: var(--sheet); font-size: 13px}
+.hb .review-watch-first {border: 0; padding: 0; background: none; color: var(--ink); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; text-align: start}
+.hb .review-watch-first:hover {text-decoration: underline}
+.hb .review-ready-empty {grid-column: 1/-1; padding: 44px 12px; text-align: center; font-size: 15px; color: var(--review-muted)}
+.hb .review-ready-empty .link {font-weight: 700; color: var(--ink)}
+.review-tab-dock {pointer-events: auto; border: 1px solid #dedbd1; border-radius: 6px; background: #f8f6ee; color: #171716;
+  padding: 9px 12px; font: inherit; font-size: 13px; font-weight: 700; line-height: 20px;
+  box-shadow: 0 8px 24px #0003; white-space: nowrap; cursor: pointer}
+.review-docks[data-theme=dark] .review-tab-dock {border-color: #4a4841; background: #262521; color: #f1f0eb}
+.review-tab-dock b,[data-review-tab] em {display: inline-block}
+.review-undo {position: fixed; z-index: 210; bottom: 18px; left: 50%; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 14px; padding: 8px 14px; max-width: calc(100vw - 32px); width: max-content;
+  border-radius: 6px; background: #151514; color: #f7f5eb; box-shadow: 0 10px 30px #0004; font-size: 14px; pointer-events: auto}
+.review-undo[data-theme=dark] {background: #f4f1e8; color: #151514}
+.review-undo button {border: 0; padding: 6px 0 6px 6px; background: transparent; color: inherit; font-size: 14px; font-weight: 700; text-decoration: underline; white-space: nowrap; cursor: pointer}
+.review-comet-layer {position: fixed; inset: 0; z-index: 250; pointer-events: none}
+.review-comet-layer i {position: absolute; inset: 0 auto auto 0; border-radius: 50%; pointer-events: none; will-change: transform,opacity}
+.review-comet-head {background: #fff8e6; box-shadow: 0 0 6px 2px rgba(245,166,35,.95),0 0 16px 6px rgba(245,166,35,.45)}
+.review-comet-glow {background: radial-gradient(closest-side,rgba(245,166,35,.42),rgba(245,166,35,0))}
+.review-comet-tail {background: rgba(232,140,6,.9); box-shadow: 0 0 6px 2px rgba(245,166,35,.6); filter: blur(1px)}
+.review-comet-ring {border: 2px solid rgba(245,166,35,.9); box-sizing: border-box}
+.review-comet-layer[data-theme=dark] .review-comet-head {background: #fff1c8; box-shadow: 0 0 6px 2px rgba(255,200,110,.95),0 0 18px 7px rgba(255,200,110,.4)}
+.review-comet-layer[data-theme=dark] .review-comet-tail {background: rgba(255,200,110,.9); box-shadow: 0 0 6px 2px rgba(255,200,110,.55)}
+.review-comet-layer[data-theme=dark] .review-comet-glow {background: radial-gradient(closest-side,rgba(255,200,110,.38),rgba(255,200,110,0))}
+.review-comet-layer[data-theme=dark] .review-comet-ring {border-color: rgba(255,214,140,.9)}
+.hb .pv-acts .bp.review-preview-mark {background: #151514; color: #f5f3eb; font-size: 13px}
+.hb.theme-dark .pv-acts .bp.review-preview-mark {background: #f5f3eb; color: #151514}
+.hb .batch .bp.review-batch-mark {background: #f5f3eb; color: #151514; font-size: 13px}
+.hb .batch .bp.review-batch-mark:disabled {opacity: .55}
+.hb .pub-date-actions .bp.review-batch-add:not(:disabled),.hb .pv-acts .bp.review-preview-add {background: var(--gold); color: #141414}
+.hb .review-date-bar .bp.review-batch-add:disabled {background: var(--sheet); color: var(--review-muted); border: 1px solid var(--hair); opacity: 1}
+.hb .review-preview-add,.hb .review-batch-add {font-size: 13px; -webkit-tap-highlight-color: transparent}
+.hb .review-preview-header {display: flex; align-items: start; justify-content: space-between; gap: 14px; font-size: 13px; line-height: 1.6}
+.hb .review-preview-header b {flex: none; padding: 4px 11px; border-radius: 15px; background: var(--black); color: var(--on-black); font-weight: 650}
+.hb .workspace-preview-heading {display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: start; gap: 10px}
+.hb .review-preview-media {display: grid; justify-items: center; min-width: 0; --intro-timeline-gap: 8px; --intro-timeline-height: 30px}
+.hb .review-preview-frame {display: grid; justify-items: center; align-items: start; width: 100%}
+.hb .review-preview-player {display: grid; grid-template-columns: minmax(0,1fr); width: 100%; min-width: 0}
+.hb .review-preview-player > .pv-media,.hb .review-preview-overlay {grid-area: 1 / 1}
+.hb .review-preview-overlay {position: relative; border-radius: 3px; pointer-events: none}
+.hb .review-preview-speed {margin-top: 12px}
+.hb .review-preview-media:has(.intro-timeline) .review-preview-speed {margin-top: var(--intro-timeline-gap)}
+.hb .review-preview-speed button {appearance: none; -webkit-tap-highlight-color: transparent}
+.hb .review-preview-speed button:focus:not(:focus-visible) {outline: none}
+.hb .review-preview-speed button:focus-visible {outline: 2px solid var(--gold-ink); outline-offset: 2px}
+.hb .pv .review-preview-player .pv-media > :is(video,img) {width: 100%}
+.hb .review-preview-player .review-frame {border-width: 5px}
+.hb .review-preview-player .review-tag {top: 14px; left: 14px}
+.hb .review-preview-player .review-stamp {inset: 14px 14px auto auto; width: 66px; height: 66px; pointer-events: none}
+.hb .review-marked-date {white-space: nowrap}
+.hb .review-prev,.hb .review-next {position: absolute; z-index: 2; top: 50%; width: 38px; height: 38px; border: 1px solid var(--hair);
+  border-radius: 50%; background: var(--sheet); color: var(--ink); font-size: 20px; cursor: pointer; transform: translateY(-50%); pointer-events: auto}
+.hb .review-prev {left: -40px}
+.hb .review-next {right: -40px}
+.hb .review-prev:disabled,.hb .review-next:disabled {opacity: .38; cursor: default}
+.hb .review-preview-hint {margin: -4px 0 0; color: var(--review-muted); font-size: 13px}
+.review-cover-flight {position: fixed; z-index: 200; pointer-events: none; border-radius: 4px; object-fit: cover}
+@keyframes review-frame-in {from {opacity: 0; transform: scale(1.04)}}
+@keyframes review-count {from {opacity: .65; transform: scale(.8)} 55% {transform: scale(1.12)}}
+@keyframes review-dock-in {from {opacity: 0; transform: translateY(-5px)}}
+@keyframes review-seal {from {opacity: 0; transform: rotate(-12deg) scale(1.7)} 55% {transform: rotate(-12deg) scale(.92)}}
+@media (min-width: 761px) {
+  .hb .review-watch-first {margin-inline-start: 9px; vertical-align: middle}
+  .hb .pv:has(.review-preview-player) {padding-inline-start: 48px; column-gap: 48px}
+  /* Keep the original video height as the minimum for the desktop row. */
+  .hb .review-preview-media {
+    --preview-video-height: calc(320px * 16 / 9);
+    --preview-timeline-space: 0px;
+    contain: size; min-height: var(--preview-video-height);
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .hb .review-preview-media:has(.intro-timeline) {--preview-timeline-space: calc(var(--intro-timeline-height) + var(--intro-timeline-gap))}
+  .hb .review-preview-frame {
+    container-type: size; min-height: 0;
+    flex: 0 1 calc(var(--preview-video-height) + var(--preview-timeline-space));
+  }
+  .hb .review-preview-speed {flex: none}
+  .hb .review-preview-player {width: min(100%,calc((100cqh - var(--preview-timeline-space)) * 9 / 16))}
+}
+@media (max-width: 760px) {
+  .review-docks {right: 16px; top: 12px}
+  .review-docks:has(.review-tab-dock) .review-covers {display: none}
+  .hb .tabs:has([data-review-tab]) .tab {flex: 0 0 auto; white-space: nowrap}
+  .hb .review-date-controls {flex-basis: 100%}
+  .hb .review-date-summary {flex: 1 1 160px}
+  .hb .review-date-controls .pub-date-actions {flex-basis: 100%}
+  .hb .review-watch-first {display: block; margin-top: 5px}
+  .hb .rundown.review-hero {min-height: 157px; padding: 14px 16px}
+  .hb .sheet:has(.review-preview-player) {max-height: calc(100dvh - 24px); overflow-y: auto}
+  .hb .pv:has(.review-preview-player) {gap: 18px}
+  .hb .pv:has(.review-preview-player) .pv-r {gap: 12px}
+  .hb .review-preview-header {order: -1}
+  .hb .pv:has(.review-preview-player) .pv-r h2 {font-size: 20px; line-height: 1.4}
+  .hb .review-preview-media {width: min(calc(100% - 96px), 190px, 25dvh); justify-self: center}
+  .hb .pv .review-preview-player .pv-media > :is(video,img) {height: auto; object-fit: contain}
+  .hb .review-preview-player .pv-media > p[role=status] {position: static}
+  .hb .review-prev {left: -46px}
+  .hb .review-next {right: -46px}
+}
+@media (any-hover: hover) {
+  .hb .card .ovl.review-hover {display: flex}
+}
+@media (any-hover: none) {
+  .hb .card .review-hover {display: none}
+  .hb .card:has(.review-hover):hover > .cw > .shot::after {display: none}
+}
+@media (prefers-reduced-motion: reduce) {
+  .hb .review-frame,.hb .review-tag,.hb .review-stamp,.hb .review-hero-line b,.review-dock,.review-dock b {animation: none}
+  .hb .card .review-hover {transition: none}
+  .review-comet-layer {display: none}
+}
+
+.hb:not(.theme-dark) .alive-publish :is(.need-bar,.need-chip) {color:#7f4a00}

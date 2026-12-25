@@ -1,0 +1,19 @@
+/* 11-29 方案丙：顶栏共用导航（TopNav）。素材库下拉 + 放不下收进“更多”。 */
+nav.top-nav{position:relative;display:flex;flex:1 1 0;min-width:0;flex-wrap:nowrap;align-items:center;overflow:visible!important}
+nav.top-nav>button{flex-shrink:0;white-space:nowrap}
+.top-nav-ruler{position:absolute;left:0;top:0;display:flex;gap:inherit;height:0;overflow:hidden;visibility:hidden;pointer-events:none;white-space:nowrap}
+.top-nav-ruler>button{flex-shrink:0;white-space:nowrap}
+nav.top-nav .top-nav-drop,.top-nav-ruler .top-nav-drop{display:inline-flex;align-items:center;gap:5px}
+.top-nav-drop svg{width:10px;height:10px;flex:none;opacity:.75;transition:transform .2s}
+nav.top-nav .top-nav-drop[aria-expanded="true"]{color:var(--ink)}
+.top-nav-drop[aria-expanded="true"] svg{transform:rotate(180deg)}
+.top-nav-pop{position:fixed;z-index:300;min-width:176px;max-height:calc(100vh - 88px);overflow:auto;padding:6px;border:1px solid var(--tn-hair,rgba(20,20,20,.14));border-radius:6px;background:var(--tn-bg,#f7f6f2);color:var(--tn-ink,#141414);box-shadow:0 14px 36px rgba(20,20,20,.16);font-family:var(--tn-font,"Noto Sans SC","PingFang SC",sans-serif);font-size:15px;line-height:22px}
+.top-nav-pop[data-dark]{border-color:var(--tn-hair,rgba(241,240,235,.16));background:var(--tn-bg,#1c1c1a);color:var(--tn-ink,#f1f0eb);box-shadow:0 14px 36px rgba(0,0,0,.55)}
+.top-nav-pop [role="menuitem"]{display:flex;align-items:center;gap:8px;width:100%;padding:8px 12px;border:0;border-radius:4px;background:none;color:inherit;font:inherit;text-align:left;white-space:nowrap;cursor:pointer}
+.top-nav-pop [role="menuitem"]:is(:hover,:focus-visible){background:rgba(20,20,20,.05);outline:none}
+/* 深色悬停只用 8% 白，不发白盖字 */
+.top-nav-pop[data-dark] [role="menuitem"]:is(:hover,:focus-visible){background:rgba(255,255,255,.08)}
+.top-nav-pop [role="menuitem"].on{font-weight:700}
+.top-nav-pop [role="separator"]{height:1px;margin:6px 8px;background:var(--tn-hair,rgba(20,20,20,.14))}
+.top-nav-pop .nav-count{margin-left:4px}
+nav.top-nav .nav-count{margin-left:5px;font-size:11px}
