@@ -1,8 +1,8 @@
-import type {LedgerDatabase} from './db.js';
-import {longestProductMatch} from './product-names.js';
-import {guessProduct} from '../shared/product-guess.js';
-import {normalizedProductName,type ProductAlias} from '../shared/product-names.js';
-import {aliasLooksWrong} from '../shared/product-word.js';
+import type {LedgerDatabase} from '../../db.js';
+import {longestProductMatch} from '../../product-names.js';
+import {guessProduct} from '../../../shared/product-guess.js';
+import {normalizedProductName,type ProductAlias} from '../../../shared/product-names.js';
+import {aliasLooksWrong} from '../../../shared/product-word.js';
 
 const spelling=(label:string)=>label.normalize('NFC').toLowerCase();
 

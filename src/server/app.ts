@@ -48,7 +48,7 @@ import {registerManage} from './manage.js';
 import {registerLauncher} from './launcher.js';
 import {registerLibrary} from './library-routes.js';
 import {renameEditingGroupConfig} from './editing-dist-config.js';
-import {registerIntros} from './intros.js';
+import {registerIntros} from './modules/intro/intros.js';
 import {videoPreviewEnabled, type Config} from "./config.js";
 import {signStableImage,signVideoPlay} from "./video-preview-storage.js";
 import {

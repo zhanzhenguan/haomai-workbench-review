@@ -2,7 +2,7 @@ import {appendWorkspaceEvent} from './workspace.js';
 import type {DeviceDiagnosticQueue} from './device-diagnostic-queue.js';
 import type {HealthSample} from './device-diagnostic-store.js';
 import {permissionFlags} from './permission-flags.js';
-import {recordIntroUse} from './intros.js';
+import {recordIntroUse} from './modules/intro/intros.js';
 import {coverCache,missingCover} from './cover-cache.js';
 import {registerAccountIngest} from './account-ingest.js';
 import {isAccountUser,resolveAccountId,recordAccountFinder,accountUserSql} from './account-identity.js';

@@ -1,8 +1,8 @@
 import {createHash} from 'node:crypto';
-import type {LedgerDatabase} from './db.js';
-import type {VideoStorage} from './config.js';
-import {ApiError} from './auth.js';
-import {signCos} from './video-preview-storage.js';
+import type {LedgerDatabase} from '../../db.js';
+import type {VideoStorage} from '../../config.js';
+import {ApiError} from '../../auth.js';
+import {signCos} from '../../video-preview-storage.js';
 
 export type IntroObject={id:string;object_key:string;sha256:string;bytes:number;object_etag:string|null;object_version:string|null};
 const etagOf=(response:Response)=>response.headers.get('etag');

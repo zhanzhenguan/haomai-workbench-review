@@ -202,18 +202,18 @@
 | POST | `/api/library/account-talents` | `library-routes.ts:237` |
 | POST | `/api/library/images/:id/ready` | `library-routes.ts:196` |
 | GET | `/api/library/import-source` | `library-routes.ts:257` |
-| GET | `/api/library/intros` | `intros.ts:164` |
-| DELETE | `/api/library/intros/:id` | `intros.ts:237` |
-| PATCH | `/api/library/intros/:id` | `intros.ts:214` |
-| GET | `/api/library/intros/:id/preview` | `intros.ts:137` |
-| POST | `/api/library/intros/:id/ready` | `intros.ts:192` |
-| POST | `/api/library/intros/:id/restore` | `intros.ts:241` |
-| POST | `/api/library/intros/uploads` | `intros.ts:180` |
-| GET | `/api/library/intros/uploads/:id` | `intro-uploads.ts:61` |
-| POST | `/api/library/intros/uploads/:id/abort` | `intro-uploads.ts:96` |
-| POST | `/api/library/intros/uploads/:id/complete` | `intro-uploads.ts:75` |
-| POST | `/api/library/intros/uploads/:id/cover` | `intro-uploads.ts:91` |
-| POST | `/api/library/intros/uploads/:id/parts/:n` | `intro-uploads.ts:64` |
+| GET | `/api/library/intros` | `modules/intro/intros.ts:164` |
+| DELETE | `/api/library/intros/:id` | `modules/intro/intros.ts:237` |
+| PATCH | `/api/library/intros/:id` | `modules/intro/intros.ts:214` |
+| GET | `/api/library/intros/:id/preview` | `modules/intro/intros.ts:137` |
+| POST | `/api/library/intros/:id/ready` | `modules/intro/intros.ts:192` |
+| POST | `/api/library/intros/:id/restore` | `modules/intro/intros.ts:241` |
+| POST | `/api/library/intros/uploads` | `modules/intro/intros.ts:180` |
+| GET | `/api/library/intros/uploads/:id` | `modules/intro/intro-uploads.ts:61` |
+| POST | `/api/library/intros/uploads/:id/abort` | `modules/intro/intro-uploads.ts:96` |
+| POST | `/api/library/intros/uploads/:id/complete` | `modules/intro/intro-uploads.ts:75` |
+| POST | `/api/library/intros/uploads/:id/cover` | `modules/intro/intro-uploads.ts:91` |
+| POST | `/api/library/intros/uploads/:id/parts/:n` | `modules/intro/intro-uploads.ts:64` |
 | DELETE | `/api/library/outfits/:id` | `library-routes.ts:215` |
 | PATCH | `/api/library/outfits/:id` | `library-routes.ts:214` |
 | POST | `/api/library/outfits/:id/image` | `library-routes.ts:216` |
@@ -409,13 +409,13 @@
 | `editing-agent-routes.ts` | 9 |
 | `video-preview.ts` | 8 |
 | `device-log-pulls.ts` | 7 |
-| `intros.ts` | 7 |
 | `make.ts` | 7 |
+| `modules/intro/intros.ts` | 7 |
 | `workflow-review-routes.ts` | 7 |
 | `dashboard.ts` | 6 |
 | `ingest.ts` | 6 |
 | `backlog.ts` | 5 |
-| `intro-uploads.ts` | 5 |
+| `modules/intro/intro-uploads.ts` | 5 |
 | `perf.ts` | 5 |
 | `qihao-sources.ts` | 5 |
 | `video-data.ts` | 5 |

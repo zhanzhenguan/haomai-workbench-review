@@ -1,9 +1,9 @@
 import type {FastifyInstance,FastifyRequest} from 'fastify';
 import type {} from '@fastify/multipart';
-import type {LedgerDatabase} from './db.js';
-import type {VideoStorage} from './config.js';
-import {ApiError} from './auth.js';
-import {signCos} from './video-preview-storage.js';
+import type {LedgerDatabase} from '../../db.js';
+import type {VideoStorage} from '../../config.js';
+import {ApiError} from '../../auth.js';
+import {signCos} from '../../video-preview-storage.js';
 
 export const INTRO_PART_BYTES=16*1024*1024;
 const SIX_HOURS=6*3600000;

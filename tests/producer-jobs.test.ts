@@ -15,7 +15,7 @@ import {noPriceCallToAction} from '../src/server/clone-facts.js';
 import {readClonePriceReview} from '../src/server/clone-price-review.js';
 import {fakeVideoCos,fixtureMp4} from './video-preview-fake-cos.js';
 import sharp from 'sharp';
-import {fixedIntroForVideo} from '../src/server/intro-talent.js';
+import {fixedIntroForVideo} from '../src/server/modules/intro/intro-talent.js';
 
 let db:ReturnType<typeof openDatabase>,app:Awaited<ReturnType<typeof buildApp>>,cos:Awaited<ReturnType<typeof fakeVideoCos>>,clock:number;
 let people:Record<string,string>,accounts:Record<string,string>,headers:Record<string,Record<string,string>>,sourceId:string;

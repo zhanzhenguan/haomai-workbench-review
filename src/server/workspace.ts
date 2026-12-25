@@ -67,9 +67,9 @@ import {editableRepeat,ownedRepeat,repeatCreation,repeatPublishLock,updateRepeat
 import {benchmarkRow} from './benchmark-domain.js';
 import {workspacePoll} from './workspace-poll.js';
 import {workspaceCatalogKeys,workspaceIntroKeys,workspaceQihaoSlotRef,workspaceRevisionReader} from './workspace-revisions.js';
-import {introEnabled,introPayload,introList,introTalentPortrait,rankIntroChoices,suggestIntro,findIntro,requireSelectableIntro,recordIntroUse,introClientVersion} from './intros.js';
-import {introProductCatalog} from './intro-products.js';
-import {fixedIntroForVideo,introAllowed,introTalentError,introTalentResolver} from './intro-talent.js';
+import {introEnabled,introPayload,introList,introTalentPortrait,rankIntroChoices,suggestIntro,findIntro,requireSelectableIntro,recordIntroUse,introClientVersion} from './modules/intro/intros.js';
+import {introProductCatalog} from './modules/intro/intro-products.js';
+import {fixedIntroForVideo,introAllowed,introTalentError,introTalentResolver} from './modules/intro/intro-talent.js';
 import {INTRO_ERRORS,WORKSPACE_INTRO_BATCH_SIZE,introError,supportsIntro,type IntroContextResult} from '../shared/intro.js';
 
 type Guard = (req: FastifyRequest) => Promise<void>;

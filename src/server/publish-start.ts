@@ -1,10 +1,10 @@
 import type {LedgerDatabase} from './db.js';
 import {ApiError, audit, type UserRow} from './auth.js';
 import {publishNeedsReimport} from '../shared/publish-failure.js';
-import {findIntro} from './intros.js';
-import {introTalentError,introTalentResolver} from './intro-talent.js';
+import {findIntro} from './modules/intro/intros.js';
+import {introTalentError,introTalentResolver} from './modules/intro/intro-talent.js';
 import {publishScheduleProblem} from '../shared/publish-schedule.js';
-import {verifyIntroObject,type IntroObject} from './intro-object.js';
+import {verifyIntroObject,type IntroObject} from './modules/intro/intro-object.js';
 import type {VideoStorage} from './config.js';
 import {qihaoAutoAllowed} from './qihao.js';
 import {qihaoBeijingDay} from '../shared/qihao.js';

@@ -1,8 +1,8 @@
-import type {LedgerDatabase} from './db.js';
-import {resolveAccountId} from './account-identity.js';
-import {folderFileStem} from '../shared/folder-label.js';
-import {filenameTalent} from '../shared/video-name.js';
-import {fixedIntroEvidence,type IntroKind} from '../shared/intro.js';
+import type {LedgerDatabase} from '../../db.js';
+import {resolveAccountId} from '../../account-identity.js';
+import {folderFileStem} from '../../../shared/folder-label.js';
+import {filenameTalent} from '../../../shared/video-name.js';
+import {fixedIntroEvidence,type IntroKind} from '../../../shared/intro.js';
 
 type Talent = {id:string;name:string;alias:string|null;deleted_at:number|null};
 type IntroOwner = {kind:IntroKind;talentId:string|null;talentName:string|null};

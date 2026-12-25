@@ -1,5 +1,5 @@
 import type {LedgerDatabase} from '../db.js';
-import {introProductCatalog} from '../intro-products.js';
+import {introProductCatalog} from '../modules/intro/intro-products.js';
 import {mark} from './workspace-scopes-migration.js';
 
 export function planIntroProductRepairs(db:LedgerDatabase){

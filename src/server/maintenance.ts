@@ -1,5 +1,5 @@
 import {adTables} from './modules/ads/ad-tables.js';
-import {cleanupIntros} from './intros.js';
+import {cleanupIntros} from './modules/intro/intros.js';
 import {pruneReviewMarks} from './review-marks.js';
 import {pruneEditingEvents} from './editing-dist-retention.js';
 import {pruneEditingUploads} from './editing-dist-storage.js';
