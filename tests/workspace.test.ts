@@ -13,7 +13,7 @@ import { hashPassword, getUser } from "../src/server/auth.js";
 import { appendWorkspaceEvent } from "../src/server/workspace.js";
 import { checkDraft } from "../src/server/editorial.js";
 import {setPerfEnabled} from '../src/server/perf.js';
-import {workspacePreviewMigration} from '../src/server/workspace-preview-migration.js';
+import {workspacePreviewMigration} from '../src/server/migrations/workspace-preview-migration.js';
 const stamp = Date.parse("2026-10-24T14:30:12+08:00"),
   password = "WorkspaceTest2026";
 let db: ReturnType<typeof openDatabase>,

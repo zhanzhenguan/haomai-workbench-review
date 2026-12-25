@@ -13,7 +13,7 @@ import {getVideoData,talentRanking} from '../src/server/video-data.js';
 import {getManage} from '../src/server/manage.js';
 import {latestAccountStats} from '../src/server/account-stats-cache.js';
 import {adMatches,adDate} from '../src/server/ad-data.js';
-import {yesterdayCarryMigration} from '../src/server/yesterday-carry-migration.js';
+import {yesterdayCarryMigration} from '../src/server/migrations/yesterday-carry-migration.js';
 import {earlierStatsSql,laterYesterdaySql,fillLaterYesterdaySql} from '../src/server/account-stats-carry.js';
 
 const HOUR=3600000,day=beijingDay(Date.now())-DAY,now=day+23*HOUR;

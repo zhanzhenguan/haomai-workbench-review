@@ -2,7 +2,7 @@ import {z} from 'zod';
 import {REVIEW_MARK_BATCH_SIZE,REVIEW_MARK_ID_LIMIT,type ReviewMarksSnapshot} from '../shared/review-marks.js';
 import {ApiError,type UserRow} from './auth.js';
 import type {LedgerDatabase} from './db.js';
-import {reviewMarkEligible} from './review-marks-migration.js';
+import {reviewMarkEligible} from './migrations/review-marks-migration.js';
 
 const input = z.object({
   userId: z.string(),

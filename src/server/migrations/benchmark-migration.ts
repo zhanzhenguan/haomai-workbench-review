@@ -1,4 +1,4 @@
-import {benchmarkFestivals} from './benchmark-seed.js';
+import {benchmarkFestivals} from '../benchmark-seed.js';
 const sqlString=(v:string)=>"'"+v.replaceAll("'","''")+"'";
 export const benchmarkMigration={version:15,name:'benchmark_library_and_festivals',sql:`
 CREATE TABLE benchmark_covers(id TEXT PRIMARY KEY,user_id TEXT NOT NULL REFERENCES users(id),filename TEXT NOT NULL UNIQUE,bytes INTEGER NOT NULL,created_at INTEGER NOT NULL);

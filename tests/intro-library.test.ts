@@ -8,7 +8,7 @@ import {fakeIntroCos} from './intro-fake-cos.js';
 import {INTRO_PART_BYTES} from '../src/server/intro-uploads.js';
 import {failUnstarted} from '../src/server/publish-start.js';
 import {migrations,openDatabase} from '../src/server/db.js';
-import {introProductMigration} from '../src/server/intro-product-migration.js';
+import {introProductMigration} from '../src/server/migrations/intro-product-migration.js';
 import {readConfig} from '../src/server/config.js';
 import {buildApp} from '../src/server/app.js';
 import {createSession,getUser} from '../src/server/auth.js';

@@ -3,7 +3,7 @@ import {mkdirSync} from 'node:fs';
 import {dirname} from 'node:path';
 import {gunzipSync} from 'node:zlib';
 import {diagnosticBatch,diagnosticDay,diagnosticLimits, type DeviceHealth,type Diagnostic} from '../shared/device-diagnostics.js';
-import {deviceDiagnosticsMigration} from './device-diagnostics-migration.js';
+import {deviceDiagnosticsMigration} from './migrations/device-diagnostics-migration.js';
 
 export const deviceLimits={...diagnosticLimits,days:14,rows:50_000,bytes:32*1024*1024,pageCap:128*1024*1024};
 const DAY=86400000;
