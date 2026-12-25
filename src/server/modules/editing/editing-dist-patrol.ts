@@ -1,5 +1,5 @@
 import {z} from 'zod';
-import type {LedgerDatabase} from './db.js';
+import type {LedgerDatabase} from '../../db.js';
 
 const text=(limit:number)=>z.string().refine(value=>Array.from(value).length<=limit);
 const windowInput=z.object({

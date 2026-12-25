@@ -1,6 +1,6 @@
 import {z} from 'zod';
-import {DAY} from './auth.js';
-import type {LedgerDatabase} from './db.js';
+import {DAY} from '../../auth.js';
+import type {LedgerDatabase} from '../../db.js';
 import type {EditingGroup} from './editing-dist-config.js';
 import {completionInput,makingQueueItems,QUEUE_MAX_AGE,saveEditingQueueItems,type EditingSnapshot,type MakingQueueItem} from './editing-queue-snapshot.js';
 

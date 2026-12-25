@@ -9,7 +9,7 @@ import {migrations,openDatabase} from '../src/server/db.js';
 import {buildApp} from '../src/server/app.js';
 import {readConfig,type Config,type WorkflowStorage} from '../src/server/config.js';
 import {COOKIE,createSession,digest} from '../src/server/auth.js';
-import {createEditingAgentKey} from '../src/server/editing-agent.js';
+import {createEditingAgentKey} from '../src/server/modules/editing/editing-agent.js';
 import {signCos} from '../src/server/video-preview-storage.js';
 import {headWorkflowObject,newWorkflowKey,signWorkflowCos,signWorkflowPlay,signWorkflowUpload,workflowKeyKind,workflowReviewEnabled} from '../src/server/workflow-cos.js';
 import {clipTime} from '../src/shared/workflow-review.js';

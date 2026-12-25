@@ -1,8 +1,8 @@
 import {adTables} from './modules/ads/ad-tables.js';
 import {cleanupIntros} from './modules/intro/intros.js';
 import {pruneReviewMarks} from './review-marks.js';
-import {pruneEditingEvents} from './editing-dist-retention.js';
-import {pruneEditingUploads} from './editing-dist-storage.js';
+import {pruneEditingEvents} from './modules/editing/editing-dist-retention.js';
+import {pruneEditingUploads} from './modules/editing/editing-dist-storage.js';
 import type {VideoStorage} from './config.js';
 import { randomUUID } from "node:crypto";
 import { createRequire } from "node:module";

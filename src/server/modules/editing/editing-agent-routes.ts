@@ -1,8 +1,8 @@
 import type {FastifyInstance,FastifyRequest} from 'fastify';
 import {z} from 'zod';
-import {ApiError} from './auth.js';
-import type {Config} from './config.js';
-import type {LedgerDatabase} from './db.js';
+import {ApiError} from '../../auth.js';
+import type {Config} from '../../config.js';
+import type {LedgerDatabase} from '../../db.js';
 import type {EditingGroup} from './editing-dist-config.js';
 import {editingDiskFreeBytes} from './editing-dist-alerts.js';
 import {
@@ -19,7 +19,7 @@ import {
   revokeEditingAgentKey,
   submitEditingAgentCommandResult,
 } from './editing-agent.js';
-import {EDITING_AGENT_HEARTBEAT_DISK_MIN_BYTES} from '../shared/editing-agent.js';
+import {EDITING_AGENT_HEARTBEAT_DISK_MIN_BYTES} from '../../../shared/editing-agent.js';
 
 type Guard=(req:FastifyRequest)=>Promise<void>;
 type ManagedGroup=(req:FastifyRequest)=>EditingGroup;

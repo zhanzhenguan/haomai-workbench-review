@@ -1,5 +1,5 @@
 import {useCallback,useEffect,useId,useRef,useState} from 'react';
-import type {EditingGroupAlert} from '../server/editing-dist-alerts';
+import type {EditingGroupAlert} from '../server/modules/editing/editing-dist-alerts';
 import {
   EDITING_AGENT_PACK_DISK_LOW_BYTES,
   type EditingAgentCommandItem,

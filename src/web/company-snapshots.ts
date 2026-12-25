@@ -1,8 +1,8 @@
 import type {Dashboard} from '../shared/dashboard';
 import type {HealthList} from '../shared/device-health-view';
 import type {ManageData} from '../shared/manage';
-import type {editingOverview} from '../server/editing-dist-events';
-import type {editingServerStatus} from '../server/editing-dist-alerts';
+import type {editingOverview} from '../server/modules/editing/editing-dist-events';
+import type {editingServerStatus} from '../server/modules/editing/editing-dist-alerts';
 import {api} from './api';
 
 export type EditingOverview={at:string;groups:ReturnType<typeof editingOverview>[];server:Awaited<ReturnType<typeof editingServerStatus>>};

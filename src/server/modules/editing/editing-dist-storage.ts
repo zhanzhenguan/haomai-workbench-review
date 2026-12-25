@@ -1,14 +1,14 @@
 import {createHash,randomUUID} from 'node:crypto';
 import {z} from 'zod';
-import {ApiError,DAY} from './auth.js';
-import type {VideoStorage} from './config.js';
-import type {LedgerDatabase} from './db.js';
+import {ApiError,DAY} from '../../auth.js';
+import type {VideoStorage} from '../../config.js';
+import type {LedgerDatabase} from '../../db.js';
 import {packName,versionName,type EditingGroup} from './editing-dist-config.js';
-import type {EditingPackName,EditingRelease} from '../shared/editing-dist-ui.js';
-import {signCos} from './video-preview-storage.js';
+import type {EditingPackName,EditingRelease} from '../../../shared/editing-dist-ui.js';
+import {signCos} from '../../video-preview-storage.js';
 import {chargeEditingBudget} from './editing-dist-budget.js';
 import {disjointEditingPaths,maxPackBytes,verifyEditingPack,windowsPath} from './editing-dist-archive.js';
-import {inspectContent,privatePath} from '../shared/editing-dist-credentials.mjs';
+import {inspectContent,privatePath} from '../../../shared/editing-dist-credentials.mjs';
 import {Readable} from 'node:stream';
 
 export const downloadLifetime=6*3600_000;

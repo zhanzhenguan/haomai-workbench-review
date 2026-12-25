@@ -1,11 +1,11 @@
 import {createHash,randomUUID} from 'node:crypto';
 import {z} from 'zod';
-import {ApiError,DAY} from './auth.js';
+import {ApiError,DAY} from '../../auth.js';
 import {chargeEditingBudget} from './editing-dist-budget.js';
 import {editingGroupAlerts,editingHelpIsBlock,humanEditingQuestion,type editingServerStatus,type OfflineTaskWindow} from './editing-dist-alerts.js';
 import {editingHeartbeatTimeout,readControl,readGroupConfig,targetVersions,type EditingGroup,type TargetVersions} from './editing-dist-config.js';
-import type {LedgerDatabase} from './db.js';
-import {editingResourcePacks,editingSteps,stepForStage,type EditingHelpRequest} from '../shared/editing-dist-ui.js';
+import type {LedgerDatabase} from '../../db.js';
+import {editingResourcePacks,editingSteps,stepForStage,type EditingHelpRequest} from '../../../shared/editing-dist-ui.js';
 import {editingMachines,editingPackStatus,recordEditingAppVersion} from './editing-dist-machines.js';
 import {queueRootKey,queueSnapshotInput,readQueueSummary,saveQueueSnapshot,type QueueSnapshot} from './editing-dist-snapshots.js';
 import {editingOutcomeDays,editingTaskCompletion,reconcileEditingTaskIssues} from './editing-dist-outcomes.js';

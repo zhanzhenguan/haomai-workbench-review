@@ -1,5 +1,5 @@
-import {DAY} from './auth.js';
-import type {LedgerDatabase} from './db.js';
+import {DAY} from '../../auth.js';
+import type {LedgerDatabase} from '../../db.js';
 import {pruneEditingBudgets} from './editing-dist-budget.js';
 import {humanEditingQuestion} from './editing-dist-alerts.js';
 

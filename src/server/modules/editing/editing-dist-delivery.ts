@@ -1,8 +1,8 @@
 import {createHash,createHmac,timingSafeEqual} from 'node:crypto';
 import {z} from 'zod';
-import {editingDeliveryModes,type EditingDeliveryMode,type EditingDeliveryRule,type EditingDeliverySettings} from '../shared/editing-dist-ui.js';
-import {ApiError} from './auth.js';
-import type {LedgerDatabase} from './db.js';
+import {editingDeliveryModes,type EditingDeliveryMode,type EditingDeliveryRule,type EditingDeliverySettings} from '../../../shared/editing-dist-ui.js';
+import {ApiError} from '../../auth.js';
+import type {LedgerDatabase} from '../../db.js';
 import type {EditingGroup} from './editing-dist-config.js';
 import {downloadLifetime} from './editing-dist-storage.js';
 

@@ -1,22 +1,22 @@
 import {createHash} from 'node:crypto';
 import type {FastifyInstance,FastifyRequest} from 'fastify';
 import {z} from 'zod';
-import {ApiError,type UserRow} from './auth.js';
-import type {Config} from './config.js';
-import type {LedgerDatabase} from './db.js';
+import {ApiError,type UserRow} from '../../auth.js';
+import type {Config} from '../../config.js';
+import type {LedgerDatabase} from '../../db.js';
 import {checkLeaderTargets,controlInput,editingHeartbeatTimeout,groupConfigInput,packName,readControl,readEditingSetup,readGroupConfig,saveEditingSetup,saveGroupConfig,setTargets,targetHistory,targetInput,
   targetVersions,type EditingGroup} from './editing-dist-config.js';
 import {closeEditingHelp,editingAlertGroups,editingBatchLimit,editingEventLimit,editingHelp,editingIssues,editingOverview,ingestEditingEvents,isoAt,scanEditingStalls} from './editing-dist-events.js';
 import {reconcileEditingTaskIssues} from './editing-dist-outcomes.js';
 import {downloadLifetime,finishEditingUpload,prepareEditingUpload,prepareLogInput,preparePackInput,prepareRulesInput,
   editingReleases,readLog,signedEditingDownload,statePacks,stateRules,type UploadActor} from './editing-dist-storage.js';
-import {editingStyles} from './talent-style-routes.js';
+import {editingStyles} from '../../talent-style-routes.js';
 import {changeEditingRollback,saveEditingMachine} from './editing-dist-machines.js';
-import {editingHealthSchema,editingHelpReasonLimit} from '../shared/editing-dist-ui.js';
+import {editingHealthSchema,editingHelpReasonLimit} from '../../../shared/editing-dist-ui.js';
 import {versionName} from './editing-dist-config.js';
 import {readQueueSnapshots} from './editing-dist-snapshots.js';
 import {changeDelivery,deliveryChange,deliveryFile,deliverySettings,downloadDelivery} from './editing-dist-delivery.js';
-import {editingSetupInput} from '../shared/editing-setup.js';
+import {editingSetupInput} from '../../../shared/editing-setup.js';
 import {closeStaleEditingHelp,editingDiskFreeBytes,editingServerStatus} from './editing-dist-alerts.js';
 import {recordEditingRejection} from './editing-dist-budget.js';
 import {expireEditingAgentCommands} from './editing-agent.js';

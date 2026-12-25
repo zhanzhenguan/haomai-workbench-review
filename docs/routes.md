@@ -17,7 +17,7 @@
 | POST | `(动态) '/api/library/styles/talents/:id/'+action` | `talent-style-routes.ts:350` |
 | POST | `(动态) '/api/make/jobs/:id/'+action` | `producer-jobs.ts:400` |
 | POST | `(动态) (demoRoute ? "/api/workspace/mock-" : "/api/ingest/") + kind` | `ingest.ts:821` |
-| POST | `(动态) `${base}/${path}/:uploadId/finish`` | `editing-dist-routes.ts:292` |
+| POST | `(动态) `${base}/${path}/:uploadId/finish`` | `modules/editing/editing-dist-routes.ts:292` |
 | GET | `(动态) management?'/api/manage/stats-covers/:accountId':'/api/stats-covers/:accountId'` | `video-data-covers.ts:38` |
 | GET | `/` | `app.ts:1037` |
 | GET | `/api/account-avatars/:accountId` | `account-ingest.ts:68` |
@@ -121,45 +121,45 @@
 | POST | `/api/device/ai-usage` | `ai-routes.ts:32` |
 | GET | `/api/editing-queue/making` | `backlog.ts:106` |
 | POST | `/api/editing-queue/snapshot` | `backlog.ts:114` |
-| POST | `/api/editing/agent/commands/:commandId/result` | `editing-agent-routes.ts:101` |
-| POST | `/api/editing/agent/heartbeat` | `editing-agent-routes.ts:90` |
+| POST | `/api/editing/agent/commands/:commandId/result` | `modules/editing/editing-agent-routes.ts:101` |
+| POST | `/api/editing/agent/heartbeat` | `modules/editing/editing-agent-routes.ts:90` |
 | GET | `/api/editing/cloud-delivery/feedback` | `workflow-review-routes.ts:188` |
 | POST | `/api/editing/cloud-delivery/register` | `workflow-review-routes.ts:135` |
 | POST | `/api/editing/cloud-delivery/upload-prepare` | `workflow-review-routes.ts:109` |
-| GET | `/api/editing/dist/activity` | `editing-dist-routes.ts:144` |
-| GET | `/api/editing/dist/delivery` | `editing-dist-routes.ts:133` |
-| POST | `/api/editing/dist/events` | `editing-dist-routes.ts:157` |
-| GET | `/api/editing/dist/groups/:groupId/agent-commands` | `editing-agent-routes.ts:78` |
-| POST | `/api/editing/dist/groups/:groupId/agent-commands` | `editing-agent-routes.ts:73` |
-| GET | `/api/editing/dist/groups/:groupId/agent-commands/:commandId` | `editing-agent-routes.ts:84` |
-| POST | `/api/editing/dist/groups/:groupId/agent-installer` | `editing-agent-routes.ts:53` |
-| GET | `/api/editing/dist/groups/:groupId/agent-keys` | `editing-agent-routes.ts:42` |
-| POST | `/api/editing/dist/groups/:groupId/agent-keys` | `editing-agent-routes.ts:47` |
-| POST | `/api/editing/dist/groups/:groupId/agent-keys/:keyId/revoke` | `editing-agent-routes.ts:67` |
-| GET | `/api/editing/dist/groups/:groupId/config` | `editing-dist-routes.ts:245` |
-| PUT | `/api/editing/dist/groups/:groupId/config` | `editing-dist-routes.ts:248` |
-| GET | `/api/editing/dist/groups/:groupId/control` | `editing-dist-routes.ts:255` |
-| PATCH | `/api/editing/dist/groups/:groupId/control` | `editing-dist-routes.ts:256` |
-| GET | `/api/editing/dist/groups/:groupId/delivery` | `editing-dist-routes.ts:246` |
-| PATCH | `/api/editing/dist/groups/:groupId/delivery` | `editing-dist-routes.ts:247` |
-| POST | `/api/editing/dist/groups/:groupId/help/close-stale` | `editing-dist-routes.ts:235` |
-| GET | `/api/editing/dist/groups/:groupId/packs` | `editing-dist-routes.ts:263` |
-| PUT | `/api/editing/dist/groups/:groupId/packs` | `editing-dist-routes.ts:270` |
-| GET | `/api/editing/dist/groups/:groupId/queue-snapshots` | `editing-dist-routes.ts:241` |
-| GET | `/api/editing/dist/groups/:groupId/setup` | `editing-dist-routes.ts:250` |
-| PUT | `/api/editing/dist/groups/:groupId/setup` | `editing-dist-routes.ts:251` |
-| GET | `/api/editing/dist/help` | `editing-dist-routes.ts:219` |
-| POST | `/api/editing/dist/help/:eventId/close` | `editing-dist-routes.ts:225` |
-| GET | `/api/editing/dist/issues` | `editing-dist-routes.ts:187` |
-| POST | `/api/editing/dist/issues/:issueId/close` | `editing-dist-routes.ts:207` |
-| POST | `/api/editing/dist/logs/:uploadId/finish` | `editing-dist-routes.ts:174` |
-| POST | `/api/editing/dist/logs/prepare` | `editing-dist-routes.ts:169` |
-| POST | `/api/editing/dist/machine` | `editing-dist-routes.ts:164` |
-| GET | `/api/editing/dist/overview` | `editing-dist-routes.ts:179` |
-| POST | `/api/editing/dist/packs/prepare` | `editing-dist-routes.ts:287` |
-| POST | `/api/editing/dist/rules/prepare` | `editing-dist-routes.ts:289` |
-| GET | `/api/editing/dist/state` | `editing-dist-routes.ts:107` |
-| GET | `/api/editing/dist/styles` | `editing-dist-routes.ts:135` |
+| GET | `/api/editing/dist/activity` | `modules/editing/editing-dist-routes.ts:144` |
+| GET | `/api/editing/dist/delivery` | `modules/editing/editing-dist-routes.ts:133` |
+| POST | `/api/editing/dist/events` | `modules/editing/editing-dist-routes.ts:157` |
+| GET | `/api/editing/dist/groups/:groupId/agent-commands` | `modules/editing/editing-agent-routes.ts:78` |
+| POST | `/api/editing/dist/groups/:groupId/agent-commands` | `modules/editing/editing-agent-routes.ts:73` |
+| GET | `/api/editing/dist/groups/:groupId/agent-commands/:commandId` | `modules/editing/editing-agent-routes.ts:84` |
+| POST | `/api/editing/dist/groups/:groupId/agent-installer` | `modules/editing/editing-agent-routes.ts:53` |
+| GET | `/api/editing/dist/groups/:groupId/agent-keys` | `modules/editing/editing-agent-routes.ts:42` |
+| POST | `/api/editing/dist/groups/:groupId/agent-keys` | `modules/editing/editing-agent-routes.ts:47` |
+| POST | `/api/editing/dist/groups/:groupId/agent-keys/:keyId/revoke` | `modules/editing/editing-agent-routes.ts:67` |
+| GET | `/api/editing/dist/groups/:groupId/config` | `modules/editing/editing-dist-routes.ts:245` |
+| PUT | `/api/editing/dist/groups/:groupId/config` | `modules/editing/editing-dist-routes.ts:248` |
+| GET | `/api/editing/dist/groups/:groupId/control` | `modules/editing/editing-dist-routes.ts:255` |
+| PATCH | `/api/editing/dist/groups/:groupId/control` | `modules/editing/editing-dist-routes.ts:256` |
+| GET | `/api/editing/dist/groups/:groupId/delivery` | `modules/editing/editing-dist-routes.ts:246` |
+| PATCH | `/api/editing/dist/groups/:groupId/delivery` | `modules/editing/editing-dist-routes.ts:247` |
+| POST | `/api/editing/dist/groups/:groupId/help/close-stale` | `modules/editing/editing-dist-routes.ts:235` |
+| GET | `/api/editing/dist/groups/:groupId/packs` | `modules/editing/editing-dist-routes.ts:263` |
+| PUT | `/api/editing/dist/groups/:groupId/packs` | `modules/editing/editing-dist-routes.ts:270` |
+| GET | `/api/editing/dist/groups/:groupId/queue-snapshots` | `modules/editing/editing-dist-routes.ts:241` |
+| GET | `/api/editing/dist/groups/:groupId/setup` | `modules/editing/editing-dist-routes.ts:250` |
+| PUT | `/api/editing/dist/groups/:groupId/setup` | `modules/editing/editing-dist-routes.ts:251` |
+| GET | `/api/editing/dist/help` | `modules/editing/editing-dist-routes.ts:219` |
+| POST | `/api/editing/dist/help/:eventId/close` | `modules/editing/editing-dist-routes.ts:225` |
+| GET | `/api/editing/dist/issues` | `modules/editing/editing-dist-routes.ts:187` |
+| POST | `/api/editing/dist/issues/:issueId/close` | `modules/editing/editing-dist-routes.ts:207` |
+| POST | `/api/editing/dist/logs/:uploadId/finish` | `modules/editing/editing-dist-routes.ts:174` |
+| POST | `/api/editing/dist/logs/prepare` | `modules/editing/editing-dist-routes.ts:169` |
+| POST | `/api/editing/dist/machine` | `modules/editing/editing-dist-routes.ts:164` |
+| GET | `/api/editing/dist/overview` | `modules/editing/editing-dist-routes.ts:179` |
+| POST | `/api/editing/dist/packs/prepare` | `modules/editing/editing-dist-routes.ts:287` |
+| POST | `/api/editing/dist/rules/prepare` | `modules/editing/editing-dist-routes.ts:289` |
+| GET | `/api/editing/dist/state` | `modules/editing/editing-dist-routes.ts:107` |
+| GET | `/api/editing/dist/styles` | `modules/editing/editing-dist-routes.ts:135` |
 | POST | `/api/editing/style-samples/:id/fail` | `talent-style-routes.ts:215` |
 | POST | `/api/editing/style-samples/:id/finish` | `talent-style-routes.ts:210` |
 | POST | `/api/editing/style-samples/:id/progress` | `talent-style-routes.ts:176` |
@@ -396,7 +396,7 @@
 |---|---:|
 | `workspace.ts` | 44 |
 | `producer-jobs.ts` | 32 |
-| `editing-dist-routes.ts` | 28 |
+| `modules/editing/editing-dist-routes.ts` | 28 |
 | `library-routes.ts` | 26 |
 | `app.ts` | 24 |
 | `benchmark-routes.ts` | 20 |
@@ -406,7 +406,7 @@
 | `launcher.ts` | 11 |
 | `qihao-routes.ts` | 11 |
 | `modules/ads/ad-routes.ts` | 10 |
-| `editing-agent-routes.ts` | 9 |
+| `modules/editing/editing-agent-routes.ts` | 9 |
 | `video-preview.ts` | 8 |
 | `device-log-pulls.ts` | 7 |
 | `make.ts` | 7 |

@@ -1,5 +1,5 @@
-import {ApiError,DAY} from './auth.js';
-import type {LedgerDatabase} from './db.js';
+import {ApiError,DAY} from '../../auth.js';
+import type {LedgerDatabase} from '../../db.js';
 
 type Rejection='disk'|'capacity';
 // Quotas use a day number as their bucket. Rejection scopes include the UTC day,

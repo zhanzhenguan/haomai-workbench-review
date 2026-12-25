@@ -11,8 +11,8 @@ import {buildApp} from '../src/server/app.js';
 import {COOKIE,createSession} from '../src/server/auth.js';
 import {readConfig} from '../src/server/config.js';
 import {migrations,openDatabase} from '../src/server/db.js';
-import {editingOverview} from '../src/server/editing-dist-events.js';
-import type {EditingGroupAlert} from '../src/server/editing-dist-alerts.js';
+import {editingOverview} from '../src/server/modules/editing/editing-dist-events.js';
+import type {EditingGroupAlert} from '../src/server/modules/editing/editing-dist-alerts.js';
 
 const MINUTE=60_000;
 const HOUR=60*MINUTE;

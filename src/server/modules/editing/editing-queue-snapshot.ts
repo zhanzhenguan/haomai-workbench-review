@@ -1,8 +1,8 @@
 import {z} from 'zod';
-import {ApiError,getUser} from './auth.js';
-import type {LedgerDatabase} from './db.js';
-import {queueReason} from '../shared/queue-reason.js';
-import {appendWorkspaceEvent} from './workspace.js';
+import {ApiError,getUser} from '../../auth.js';
+import type {LedgerDatabase} from '../../db.js';
+import {queueReason} from '../../../shared/queue-reason.js';
+import {appendWorkspaceEvent} from '../../workspace.js';
 import {reconcileEditingTaskIssues} from './editing-dist-outcomes.js';
 
 export const QUEUE_MAX_AGE=2*3600_000;

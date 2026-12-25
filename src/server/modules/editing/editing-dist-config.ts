@@ -1,10 +1,10 @@
 import {win32} from 'node:path';
 import {randomUUID} from 'node:crypto';
 import {z} from 'zod';
-import {ApiError,audit,type UserRow} from './auth.js';
-import type {LedgerDatabase} from './db.js';
-import {editingPacks} from '../shared/editing-dist-ui.js';
-import {SETUP_WINDOWS_DEFAULT,SETUP_WINDOWS_MAX,type EditingSetup} from '../shared/editing-setup.js';
+import {ApiError,audit,type UserRow} from '../../auth.js';
+import type {LedgerDatabase} from '../../db.js';
+import {editingPacks} from '../../../shared/editing-dist-ui.js';
+import {SETUP_WINDOWS_DEFAULT,SETUP_WINDOWS_MAX,type EditingSetup} from '../../../shared/editing-setup.js';
 
 export type EditingGroup = {id:string; name:string; demo:number};
 export const editingHeartbeatTimeout=15*60_000;

@@ -4,7 +4,7 @@ import type {FastifyInstance,FastifyRequest} from 'fastify';
 import {ApiError,audit,type UserRow} from './auth.js';
 import type {Config,WorkflowStorage} from './config.js';
 import type {LedgerDatabase} from './db.js';
-import {authenticateEditingAgent,touchEditingAgentKey} from './editing-agent.js';
+import {authenticateEditingAgent,touchEditingAgentKey} from './modules/editing/editing-agent.js';
 import {isTeamLead} from './team-access.js';
 import {WORKFLOW_MIME,WORKFLOW_OBJECT_LIMIT,headWorkflowObject,newWorkflowKey,signWorkflowPlay,signWorkflowUpload,workflowGroupEnabled,workflowKeyKind,workflowReviewEnabled} from './workflow-cos.js';
 import {WORKFLOW_NOTE_LIMIT,workflowRejectReasonLabel,workflowRejectReasons,workflowReviewStatuses,workflowReviewStatusLabel,

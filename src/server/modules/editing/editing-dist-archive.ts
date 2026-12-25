@@ -5,9 +5,9 @@ import {join} from 'node:path';
 import {addAbortSignal,Readable,Transform} from 'node:stream';
 import {pipeline} from 'node:stream/promises';
 import {open,type Entry,type ZipFile} from 'yauzl';
-import {ApiError} from './auth.js';
+import {ApiError} from '../../auth.js';
 import {editingDiskFreeBytes} from './editing-dist-alerts.js';
-import {credentialIn,privatePath} from '../shared/editing-dist-credentials.mjs';
+import {credentialIn,privatePath} from '../../../shared/editing-dist-credentials.mjs';
 
 const mib=1024**2;
 export const maxPackBytes=4*1024**3;
