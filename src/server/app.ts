@@ -1040,16 +1040,21 @@ export async function buildApp(options: AppOptions) {
     enableVideoDownload: config.enableVideoDownload,
     enableVideoReport: config.enableVideoReport,
   }));
+  // ── 账户 / 头像 ──
   registerAvatars(app, db, config, auth);
+  // ── 设备诊断 / 数据接入 ──
   const diagnostics=new DeviceDiagnosticQueue(db.memory?':memory:':resolve(config.dataDir,'device-diagnostics.sqlite'));
   registerIngest(app, db, config, now, auth,diagnostics);
+  // ── 看板 / 待办 / 团队 / 热点 / 视频数据 ──
   registerDashboard(app, db, config, now, auth,dashboardWorkers);
   registerBacklog(app,db,now,auth,admin,config);
   registerTeam(app, db, config, now, auth,dashboardWorkers);
   registerHotSettings(app, db, now, admin);
   registerVideoData(app,db,now,auth,actor=>videoPreviewEnabled(config,actor.phone),key=>key&&config.videoStorage?signStableImage(config.videoStorage,key,now()):null);
+  // ── 设备诊断与日志回传 ──
   registerDeviceDiagnostics(app,db,diagnostics,now,authenticate(false,false,false),config.minClientVersion);
   registerDeviceLogPulls(app,db,resolve(config.dataDir,'device-log-pulls'),now,authenticate(false,false,false),config);
+  // ── 管理 / 启动器 / 曝光设置 / AI 与封面 ──
   registerManage(app,db,now,auth,key=>key&&config.videoStorage?signStableImage(config.videoStorage,key,now()):null);
   registerLauncher(app,db,config,now,auth);
   registerRiseSettings(app,db,now,admin);
@@ -1057,16 +1062,19 @@ export async function buildApp(options: AppOptions) {
   const relayClient = new RelayClient(aiSettings, options.relayFetch, options.relayTimeoutMs);
   registerAiRoutes(app, aiSettings, relayClient, auth, admin);
   registerCoverRoutes(app,db,config,now,auth);
+  // ── 发布 / 工作台 / 制作 / 投放 / 素材库 ──
   registerMobilePublish(app, db, config, now, auth);
   registerWorkspace(app, db, config, now, auth, relayClient);
   registerMake(app,db,now,auth,relayClient);
   registerProducerJobs(app,db,config,now,auth,admin);
   registerAd(app,db,config,now,auth,admin);
   registerLibrary(app,db,config,now,auth);
+  // ── 检索 / 人员 / 发布日历 / 单点登录 ──
   await app.register(import("./search.js"), { db, auth });
   await app.register(import("./staff.js"), { db, config, now, auth: authenticate(false, false, false) });
   await app.register(import("./publish-calendar.js"), { db, now, auth: authenticate(false, false, false) });
   await app.register(import("./lite-sso.js"), { db, config, now, auth: admin });
+  // ── 片头 / 对标 / 复刻 ──
   registerIntros(app,db,config,now,auth);
   registerBenchmarks(app,db,config,now,auth,admin,relayClient);
   const copyLibrary=registerCopyLibrary(app,db,config,now,auth,relayClient);
