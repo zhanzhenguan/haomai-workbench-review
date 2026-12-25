@@ -6,8 +6,8 @@ import {isTeamLead,isTeamMember} from './team-access.js';
 import {latestStatsFrom} from './latest-stats.js';
 import {companyRead} from './company-read-cache.js';
 import {beijingDay} from './video-data-time.js';
-import {adDate,adPeriodDays,adMatches,adMetrics,adFreshness,adSourceStatus,adHourly,assertAdViewer} from './ad-data.js';
-import {adWorkCoverage,adWorkDays} from './ad-coverage.js';
+import {adDate,adPeriodDays,adMatches,adMetrics,adFreshness,adSourceStatus,adHourly,assertAdViewer} from './modules/ads/ad-data.js';
+import {adWorkCoverage,adWorkDays} from './modules/ads/ad-coverage.js';
 import {canonicalExternalWork,combineAdCoverage,type AdCoverage} from '../shared/ad.js';
 import {accountOverlaps,isActiveAccount} from './account-identity.js';
 import {calculateVideoData} from './video-data.js';
@@ -18,7 +18,7 @@ import {compareManageSales,manageTotals,type ManageData,type ManageAccount,type 
 import {manageIssues,matchIssueFilms} from './manage-issues.js';
 import {manageLogin,unknownManageLogin} from './manage-login.js';
 import {publishedSeatsByAccount,publishSeats} from './publish-day.js';
-import {adTables} from './ad-tables.js';
+import {adTables} from './modules/ads/ad-tables.js';
 import {isolatedParams,isolatedSql,permissionFlags} from './permission-flags.js';
 
 /** The page's selected period. Account sub-requests (cover, preview, issues) carry it so the same rows are authorized. */

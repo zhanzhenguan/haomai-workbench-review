@@ -12,7 +12,7 @@ import {beijingDay} from '../src/server/video-data-time.js';
 import {getVideoData,talentRanking} from '../src/server/video-data.js';
 import {getManage} from '../src/server/manage.js';
 import {latestAccountStats} from '../src/server/account-stats-cache.js';
-import {adMatches,adDate} from '../src/server/ad-data.js';
+import {adMatches,adDate} from '../src/server/modules/ads/ad-data.js';
 import {yesterdayCarryMigration} from '../src/server/migrations/yesterday-carry-migration.js';
 import {earlierStatsSql,laterYesterdaySql,fillLaterYesterdaySql} from '../src/server/account-stats-carry.js';
 

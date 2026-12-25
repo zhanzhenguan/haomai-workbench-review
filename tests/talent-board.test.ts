@@ -1,4 +1,4 @@
-import {adTables} from '../src/server/ad-tables.js';
+import {adTables} from '../src/server/modules/ads/ad-tables.js';
 import {permissionFlags} from '../src/server/permission-flags.js';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
@@ -15,7 +15,7 @@ import {isTalentBoardFilm,isTalentBoardVideo} from '../src/server/talent-board-a
 import {videoFixture,videoFixtureNow as now} from './video-data-fixture.js';
 import {fakeVideoCos} from './video-preview-fake-cos.js';
 import {newVideoPreviewKey} from '../src/server/video-preview-storage.js';
-import {adDate} from '../src/server/ad-data.js';
+import {adDate} from '../src/server/modules/ads/ad-data.js';
 import sharp from 'sharp';
 import {makeOutfitAvatar} from '../src/server/outfit-avatar.js';
 import {backfillOutfitAvatars} from '../src/server/outfit-avatar-backfill.js';

@@ -10,7 +10,7 @@ import type {Config} from './config.js';
 import {ApiError,DAY,audit} from './auth.js';
 import {requireSalesSource,requireStatsAccount} from './publish-accounts.js';
 import {resolveAccountId,recordAccountFinder} from './account-identity.js';
-import {adDate} from './ad-data.js';
+import {adDate} from './modules/ads/ad-data.js';
 import {beijingDay} from './video-data-time.js';
 import {assertManageAccount} from './manage.js';
 type Guard=(req:FastifyRequest)=>Promise<void>;

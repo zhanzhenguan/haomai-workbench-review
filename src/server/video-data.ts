@@ -20,7 +20,7 @@ import {companyAccountDetails,companyRead,companyTalentPartition} from './compan
 import {videoDataTransport} from './video-data-transport.js';
 import {personalStatsAccounts} from './publish-accounts.js';
 import {rankVideoRows,compareVideoPlays} from '../shared/video-data-ranking.js';
-import {adFilmLookup,filmAd} from './ad-data.js';
+import {adFilmLookup,filmAd} from './modules/ads/ad-data.js';
 import {canonicalExternalWork,type AdMetrics,type AdToday} from '../shared/ad.js';
 export {beijingDay} from './video-data-time.js';
 

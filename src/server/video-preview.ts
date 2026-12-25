@@ -1,4 +1,4 @@
-import {adTables} from './ad-tables.js';
+import {adTables} from './modules/ads/ad-tables.js';
 import {permissionFlags,isolatedSql,isolatedParams} from './permission-flags.js';
 import {resolveAccountId} from './account-identity.js';
 import {isTalentBoardFilm} from './talent-board-access.js';

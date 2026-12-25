@@ -1,6 +1,6 @@
 import type {LedgerDatabase} from './db.js';
 import {beijingDay} from './video-data-time.js';
-import {adTables} from './ad-tables.js';
+import {adTables} from './modules/ads/ad-tables.js';
 const DAY=86400000;
 type Entry={value:unknown;accounts?:Set<string>;inputs?:Set<string>};
 type State={revision:number;version:number;at:number;next:number;through:number;detailNext:number;

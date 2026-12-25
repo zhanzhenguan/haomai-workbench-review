@@ -12,7 +12,7 @@ import {videoFixture,videoFixtureNow as now} from './video-data-fixture.js';
 import {maintainVideoData} from '../src/server/maintenance.js';
 import {planAccountMerge,applyAccountMerge,planJson,decisionSha256,sha256} from '../src/server/account-merge.js';
 import {newVideoPreviewKey} from '../src/server/video-preview-storage.js';
-import {adDate} from '../src/server/ad-data.js';
+import {adDate} from '../src/server/modules/ads/ad-data.js';
 
 function fixture(file=':memory:'){
  const db=openDatabase(file),f=videoFixture(db,'',now),tid=randomUUID();

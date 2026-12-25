@@ -1,4 +1,4 @@
-import {permissionFlags} from './permission-flags.js';
+import {permissionFlags} from '../../permission-flags.js';
 
 export const adTables = {
   days: permissionFlags.isolateDemo ? 'scoped_ad_video_days' : 'ad_video_days',

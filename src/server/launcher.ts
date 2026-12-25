@@ -6,7 +6,7 @@ import {ApiError,type UserRow} from './auth.js';
 import type {LedgerDatabase} from './db.js';
 import type {Config} from './config.js';
 import {isTeamLead} from './team-access.js';
-import {adDate} from './ad-data.js';
+import {adDate} from './modules/ads/ad-data.js';
 import type {LauncherControl,LauncherLeaseBusy,LauncherPrecheck,LauncherStatus,LauncherTalent} from '../shared/launcher.js';
 
 const MINUTE=60000,LEASE=120000;

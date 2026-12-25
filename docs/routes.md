@@ -1,4 +1,4 @@
-# 路由索引（M3 生成）
+# 路由索引（M3 生成，按模块步骤同步更新）
 
 > 本文件按 `src/server` 的路由注册语句静态生成，仅用于**快速定位**，不改变任何运行时行为。
 
@@ -13,37 +13,37 @@
 
 | 方法 | 路径 | 定位（文件:行） |
 |---|---|---|
-| POST | `(动态) '/api/ad/suggestions/:id/'+action` | `ad-plan-routes.ts:108` |
+| POST | `(动态) '/api/ad/suggestions/:id/'+action` | `modules/ads/ad-plan-routes.ts:108` |
 | POST | `(动态) '/api/library/styles/talents/:id/'+action` | `talent-style-routes.ts:350` |
 | POST | `(动态) '/api/make/jobs/:id/'+action` | `producer-jobs.ts:400` |
 | POST | `(动态) (demoRoute ? "/api/workspace/mock-" : "/api/ingest/") + kind` | `ingest.ts:821` |
 | POST | `(动态) `${base}/${path}/:uploadId/finish`` | `editing-dist-routes.ts:292` |
 | GET | `(动态) management?'/api/manage/stats-covers/:accountId':'/api/stats-covers/:accountId'` | `video-data-covers.ts:38` |
-| GET | `/` | `app.ts:1086` |
+| GET | `/` | `app.ts:1094` |
 | GET | `/api/account-avatars/:accountId` | `account-ingest.ts:68` |
 | GET | `/api/accounts` | `app.ts:1016` |
-| POST | `/api/ad/analyze` | `ad-plan-routes.ts:90` |
-| GET | `/api/ad/change-log` | `ad-plan-routes.ts:113` |
-| GET | `/api/ad/film` | `ad-routes.ts:75` |
-| GET | `/api/ad/overview` | `ad-routes.ts:74` |
-| GET | `/api/ad/params` | `ad-plan-routes.ts:70` |
-| PUT | `/api/ad/params/:id` | `ad-plan-routes.ts:74` |
-| GET | `/api/ad/plan-settings` | `ad-plan-routes.ts:78` |
-| PUT | `/api/ad/plan-settings` | `ad-plan-routes.ts:79` |
-| GET | `/api/ad/read-requests` | `ad-plan-routes.ts:59` |
-| POST | `/api/ad/read-requests` | `ad-plan-routes.ts:55` |
-| POST | `/api/ad/reader/accounts` | `ad-routes.ts:60` |
-| POST | `/api/ad/reader/heartbeat` | `ad-routes.ts:36` |
-| POST | `/api/ad/reader/plan-packages` | `ad-plan-routes.ts:53` |
-| POST | `/api/ad/reader/read-requests/:id/finish` | `ad-plan-routes.ts:67` |
-| POST | `/api/ad/reader/read-requests/lease` | `ad-plan-routes.ts:63` |
-| POST | `/api/ad/reader/status` | `ad-routes.ts:68` |
-| POST | `/api/ad/reader/video-days` | `ad-routes.ts:41` |
-| GET | `/api/ad/suggestions` | `ad-plan-routes.ts:96` |
-| POST | `/api/admin/ad/readers` | `ad-routes.ts:24` |
-| DELETE | `/api/admin/ad/readers/:id` | `ad-routes.ts:29` |
-| PUT | `/api/admin/ad/settings` | `ad-routes.ts:76` |
-| GET | `/api/admin/ad/status` | `ad-routes.ts:32` |
+| POST | `/api/ad/analyze` | `modules/ads/ad-plan-routes.ts:90` |
+| GET | `/api/ad/change-log` | `modules/ads/ad-plan-routes.ts:113` |
+| GET | `/api/ad/film` | `modules/ads/ad-routes.ts:75` |
+| GET | `/api/ad/overview` | `modules/ads/ad-routes.ts:74` |
+| GET | `/api/ad/params` | `modules/ads/ad-plan-routes.ts:70` |
+| PUT | `/api/ad/params/:id` | `modules/ads/ad-plan-routes.ts:74` |
+| GET | `/api/ad/plan-settings` | `modules/ads/ad-plan-routes.ts:78` |
+| PUT | `/api/ad/plan-settings` | `modules/ads/ad-plan-routes.ts:79` |
+| GET | `/api/ad/read-requests` | `modules/ads/ad-plan-routes.ts:59` |
+| POST | `/api/ad/read-requests` | `modules/ads/ad-plan-routes.ts:55` |
+| POST | `/api/ad/reader/accounts` | `modules/ads/ad-routes.ts:60` |
+| POST | `/api/ad/reader/heartbeat` | `modules/ads/ad-routes.ts:36` |
+| POST | `/api/ad/reader/plan-packages` | `modules/ads/ad-plan-routes.ts:53` |
+| POST | `/api/ad/reader/read-requests/:id/finish` | `modules/ads/ad-plan-routes.ts:67` |
+| POST | `/api/ad/reader/read-requests/lease` | `modules/ads/ad-plan-routes.ts:63` |
+| POST | `/api/ad/reader/status` | `modules/ads/ad-routes.ts:68` |
+| POST | `/api/ad/reader/video-days` | `modules/ads/ad-routes.ts:41` |
+| GET | `/api/ad/suggestions` | `modules/ads/ad-plan-routes.ts:96` |
+| POST | `/api/admin/ad/readers` | `modules/ads/ad-routes.ts:24` |
+| DELETE | `/api/admin/ad/readers/:id` | `modules/ads/ad-routes.ts:29` |
+| PUT | `/api/admin/ad/settings` | `modules/ads/ad-routes.ts:76` |
+| GET | `/api/admin/ad/status` | `modules/ads/ad-routes.ts:32` |
 | GET | `/api/admin/ai-settings` | `ai-routes.ts:43` |
 | PUT | `/api/admin/ai-settings` | `ai-routes.ts:44` |
 | GET | `/api/admin/ai-settings/models` | `ai-routes.ts:45` |
@@ -388,7 +388,7 @@
 | POST | `/api/workspace/submission-hashes` | `workspace.ts:1060` |
 | POST | `/api/workspace/video-names` | `workspace.ts:1011` |
 | PATCH | `/api/workspace/videos/:id` | `workspace.ts:1291` |
-| GET | `/index.html` | `app.ts:1087` |
+| GET | `/index.html` | `app.ts:1095` |
 
 ## 按文件归属
 
@@ -401,11 +401,11 @@
 | `app.ts` | 24 |
 | `benchmark-routes.ts` | 20 |
 | `talent-style-routes.ts` | 19 |
-| `ad-plan-routes.ts` | 13 |
+| `modules/ads/ad-plan-routes.ts` | 13 |
 | `ai-routes.ts` | 12 |
 | `launcher.ts` | 11 |
 | `qihao-routes.ts` | 11 |
-| `ad-routes.ts` | 10 |
+| `modules/ads/ad-routes.ts` | 10 |
 | `editing-agent-routes.ts` | 9 |
 | `video-preview.ts` | 8 |
 | `device-log-pulls.ts` | 7 |

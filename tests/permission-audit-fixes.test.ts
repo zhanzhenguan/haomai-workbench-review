@@ -9,7 +9,7 @@ import argon2 from 'argon2';
 import Database from 'better-sqlite3';
 import {buildApp} from '../src/server/app.js';
 import {audit,COOKIE,createSession,DAY,getUser,hashPassword} from '../src/server/auth.js';
-import {adDate} from '../src/server/ad-data.js';
+import {adDate} from '../src/server/modules/ads/ad-data.js';
 import {readConfig} from '../src/server/config.js';
 import {openDatabase,migrations} from '../src/server/db.js';
 import {appendWorkspaceEvent} from '../src/server/workspace.js';

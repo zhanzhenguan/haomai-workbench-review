@@ -39,7 +39,7 @@ import {registerMake} from "./make.js";
 import {registerBenchmarks} from './benchmark-routes.js';
 import {registerCopyLibrary} from './copy-library-routes.js';
 import {registerProducerJobs} from './producer-jobs.js';
-import {registerAd} from './ad-routes.js';
+import {registerAd} from './modules/ads/ad-routes.js';
 import {registerQihao} from './qihao-routes.js';
 import {registerDeviceDiagnostics} from './device-diagnostics.js';
 import {registerDeviceLogPulls} from './device-log-pulls.js';

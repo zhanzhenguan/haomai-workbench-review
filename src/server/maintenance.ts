@@ -1,4 +1,4 @@
-import {adTables} from './ad-tables.js';
+import {adTables} from './modules/ads/ad-tables.js';
 import {cleanupIntros} from './intros.js';
 import {pruneReviewMarks} from './review-marks.js';
 import {pruneEditingEvents} from './editing-dist-retention.js';

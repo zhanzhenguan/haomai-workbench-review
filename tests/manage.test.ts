@@ -12,7 +12,7 @@ import {createSession,COOKIE,getUser,DAY} from '../src/server/auth.js';
 import {getManage,inferredTalent} from '../src/server/manage.js';
 import {calculateVideoData} from '../src/server/video-data.js';
 import {beijingDay} from '../src/server/video-data-time.js';
-import {adDate,adOverview} from '../src/server/ad-data.js';
+import {adDate,adOverview} from '../src/server/modules/ads/ad-data.js';
 import {referencedMedia} from '../src/server/maintenance.js';
 import {overviewFixtureNow,seedOverview} from './overview-fixture.js';
 import {manageFixture} from './manage-fixture.js';
