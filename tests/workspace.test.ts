@@ -10,7 +10,7 @@ import { openDatabase, migrations } from "../src/server/db.js";
 import { buildApp } from "../src/server/app.js";
 import { readConfig } from "../src/server/config.js";
 import { hashPassword, getUser } from "../src/server/auth.js";
-import { appendWorkspaceEvent } from "../src/server/workspace.js";
+import { appendWorkspaceEvent } from "../src/server/modules/workspace/workspace.js";
 import { checkDraft } from "../src/server/editorial.js";
 import {setPerfEnabled} from '../src/server/perf.js';
 import {workspacePreviewMigration} from '../src/server/migrations/workspace-preview-migration.js';

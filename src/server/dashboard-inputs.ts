@@ -1,7 +1,7 @@
 import type {LedgerDatabase} from './db.js';
 import {DAY} from './auth.js';
 import {backlogFromInputs,readBacklogInputs,QUEUE_MAX_AGE} from './backlog.js';
-import {workspaceScopeVersions} from './workspace-revisions.js';
+import {workspaceScopeVersions} from './modules/workspace/workspace-revisions.js';
 
 function readOwner(db:LedgerDatabase,id:string) {
   const videos=db.prepare(`SELECT rowid AS sequence,id,user_id,line,status,stuck_reason,submitted_at,ready_at,

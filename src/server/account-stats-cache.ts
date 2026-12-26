@@ -1,6 +1,6 @@
 import type {LedgerDatabase} from './db.js';
 import {selectAccountStatReadHeads} from './account-stat-read-heads.js';
-import {workspaceScopeVersions} from './workspace-revisions.js';
+import {workspaceScopeVersions} from './modules/workspace/workspace-revisions.js';
 
 type NumericStat={id:string;account_id:string;external_id:string;video_id:string|null;published_at:number;captured_at:number;plays:number;yesterday_plays:number|null;shares:number;likes:number};
 type State={version:number;at:number;next?:number;refreshNext:boolean;latest:Map<string,NumericStat[]>;counts:Map<string,Map<number,number>>};

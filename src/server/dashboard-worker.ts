@@ -3,7 +3,7 @@ import {parentPort,workerData} from 'node:worker_threads';
 import {getUser} from './auth.js';
 import {getDashboard} from './dashboard.js';
 import {getTeam} from './team.js';
-import {workspaceScopeVersions} from './workspace-revisions.js';
+import {workspaceScopeVersions} from './modules/workspace/workspace-revisions.js';
 import type {DashboardReadJob,DashboardReadResult,DashboardWorkerOptions} from './dashboard-workers.js';
 
 const {file,config}=workerData as DashboardWorkerOptions;

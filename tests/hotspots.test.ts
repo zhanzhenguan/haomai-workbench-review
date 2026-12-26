@@ -5,7 +5,7 @@ import {openDatabase} from '../src/server/db.js';
 import {DAY} from '../src/server/auth.js';
 import {hotRanking} from '../src/server/hot-ranking.js';
 import {latestStatsFrom} from '../src/server/latest-stats.js';
-import {nextWorkspaceBoundary} from '../src/server/workspace-poll.js';
+import {nextWorkspaceBoundary} from '../src/server/modules/workspace/workspace-poll.js';
 import {copyDice,reconcileBenchmarkVideos} from '../src/server/benchmark-domain.js';
 import {captureCandidates} from '../src/server/publication-capture.js';
 import {referenceCaptureCandidates} from './helpers/capture-before.js';

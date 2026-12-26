@@ -8,7 +8,7 @@ import {namedVideos} from './video-names.js';
 import {videoPreviewLookup} from './video-preview-storage.js';
 import {videoPreviewEnabled,type Config} from './config.js';
 import {beijingDay} from './video-data-time.js';
-import {workspaceRevisionReader} from './workspace-revisions.js';
+import {workspaceRevisionReader} from './modules/workspace/workspace-revisions.js';
 
 const KEY = 'hot-ranking-v1';
 const input = z.object({sharesThreshold: z.number().int().min(0).max(100000)}).strict();

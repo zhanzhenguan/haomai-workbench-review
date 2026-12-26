@@ -4,7 +4,7 @@ import type {LedgerDatabase} from './db.js';
 import {DAY,type UserRow,ApiError} from './auth.js';
 import {hotThreshold} from './hot-ranking.js';
 import {namedVideos} from './video-names.js';
-import {workspaceRevisionReader} from './workspace-revisions.js';
+import {workspaceRevisionReader} from './modules/workspace/workspace-revisions.js';
 import {beijingDay} from './video-data-time.js';
 
 export const normalizedCopy=(text:string)=>text.normalize('NFKC').toLowerCase().replace(/[\p{P}\p{Z}\p{S}\s]/gu,'');

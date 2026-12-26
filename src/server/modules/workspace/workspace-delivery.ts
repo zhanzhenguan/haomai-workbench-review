@@ -1,4 +1,4 @@
-import type {LedgerDatabase} from './db.js';
+import type {LedgerDatabase} from '../../db.js';
 
 export const workspaceDeliveryEventsSql=`SELECT json_extract(payload_json,'$.video_id') videoId,type,
   occurred_at occurredAt,client_event_id eventId,

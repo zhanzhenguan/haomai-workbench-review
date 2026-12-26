@@ -10,7 +10,7 @@ import {buildApp} from '../src/server/app.js';
 import {readConfig} from '../src/server/config.js';
 import {createSession,COOKIE,DAY,digest,getUser} from '../src/server/auth.js';
 import {getDashboard} from '../src/server/dashboard.js';
-import {workspaceEditingQueue} from '../src/server/workspace-editing-queue.js';
+import {workspaceEditingQueue} from '../src/server/modules/workspace/workspace-editing-queue.js';
 import {saveQueueSnapshot,type QueueSnapshot} from '../src/server/modules/editing/editing-dist-snapshots.js';
 import {editingQueueBadge} from '../src/shared/editing-queue.js';
 import {returnedReason,returnedFallback} from '../src/shared/queue-reason.js';

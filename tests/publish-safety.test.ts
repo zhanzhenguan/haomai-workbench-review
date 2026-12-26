@@ -7,7 +7,7 @@ import {openDatabase} from '../src/server/db.js';
 import {buildApp} from '../src/server/app.js';
 import {readConfig} from '../src/server/config.js';
 import {hashPassword,getUser} from '../src/server/auth.js';
-import {appendWorkspaceEvent} from '../src/server/workspace.js';
+import {appendWorkspaceEvent} from '../src/server/modules/workspace/workspace.js';
 const product='药知堂氨基丁酸酸枣仁片',wrong='修正水飞蓟籽油葛根片',url='weixinstorehs/29867521137576';
 const stamp=Date.parse('2026-10-27T14:30:00+08:00');
 let currentTime=stamp;

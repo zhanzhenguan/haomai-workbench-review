@@ -1,4 +1,4 @@
-import {appendWorkspaceEvent} from './workspace.js';
+import {appendWorkspaceEvent} from './modules/workspace/workspace.js';
 import type {DeviceDiagnosticQueue} from './device-diagnostic-queue.js';
 import type {HealthSample} from './device-diagnostic-store.js';
 import {permissionFlags} from './permission-flags.js';

@@ -8,7 +8,7 @@ import {getUser} from '../src/server/auth.js';
 import {readConfig} from '../src/server/config.js';
 import {openDatabase} from '../src/server/db.js';
 import {readStaffWorkspace} from '../src/server/staff-workspace.js';
-import {appendWorkspaceEvent, getWorkspace} from '../src/server/workspace.js';
+import {appendWorkspaceEvent, getWorkspace} from '../src/server/modules/workspace/workspace.js';
 import {groupPublishDates} from '../src/web/publish-dates';
 import {reviewedDates,publishReviewDates} from '../src/web/review-dates';
 import {

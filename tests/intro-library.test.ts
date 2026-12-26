@@ -15,7 +15,7 @@ import {createSession,getUser} from '../src/server/auth.js';
 import {introList,suggestIntro,cleanupIntros,introProduct} from '../src/server/modules/intro/intros.js';
 import {INTRO_ERRORS,WORKSPACE_INTRO_BATCH_SIZE,supportsIntro} from '../src/shared/intro.js';
 import {IntroSha256} from '../src/web/intro-hash.worker.js';
-import {appendWorkspaceEvent} from '../src/server/workspace.js';
+import {appendWorkspaceEvent} from '../src/server/modules/workspace/workspace.js';
 import {projectVideo} from '../src/server/ingest.js';
 import {accountReferences} from '../src/server/account-merge.js';
 
