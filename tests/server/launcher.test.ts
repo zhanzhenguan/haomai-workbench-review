@@ -7,7 +7,7 @@ import {tmpdir} from 'node:os';
 import {Worker} from 'node:worker_threads';
 import {openDatabase} from '../../src/server/db';
 import {buildApp} from '../../src/server/app';
-import {readConfig} from '../../src/server/config';
+import {readConfig} from '../../src/server/infra/config';
 import {createSession,COOKIE} from '../../src/server/auth/auth';
 
 async function fixture(onDisk=false){

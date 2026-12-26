@@ -3,10 +3,10 @@ import type { FastifyPluginAsync, FastifyRequest } from 'fastify';
 import { z } from 'zod';
 import { assertScope } from './auth/access.js';
 import { ApiError, audit, getUser, type UserRow } from './auth/auth.js';
-import type { Config } from './config.js';
+import type { Config } from './infra/config.js';
 import type { LedgerDatabase } from './db.js';
 import { staffActivity } from './staff-activity.js';
-import { filterStaffSnapshot } from './staff-snapshot-filter.js';
+import { filterStaffSnapshot } from './util/staff-snapshot-filter.js';
 import { readStaffWorkspace } from './staff-workspace.js';
 
 interface StaffOptions {

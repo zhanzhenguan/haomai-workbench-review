@@ -1,8 +1,8 @@
 import {permissionFlags} from './auth/permission-flags.js';
 import {accountMembershipSql,accountUserSql,withAccountUsers,accountUsedBy,accountOverlaps,isActiveAccount,isAccountUser,resolveAccountId} from './auth/account-identity.js';
 import {isTalentBoardVideo,talentBoardFilmLookup} from './auth/talent-board-access.js';
-import {latestStatsFrom} from './latest-stats.js';
-import {selectCurrentAccountStatReadHeads} from './account-stat-read-heads.js';
+import {latestStatsFrom} from './util/latest-stats.js';
+import {selectCurrentAccountStatReadHeads} from './util/account-stat-read-heads.js';
 import {latestAccountStats} from './account-stats-cache.js';
 import {videoPreviewLookup} from './video-preview-storage.js';
 import type {FastifyInstance, FastifyRequest} from 'fastify';
@@ -15,14 +15,14 @@ import {productDescriptionResolver} from './product-names.js';
 import {primeVideoHistory,videoWorkKey,videoDayObservation,preferVideoObservation,videoReads,completeVideoBatch,videoBatchSize,type VideoDaily,type VideoObservation,type VideoRead} from './video-data-history.js';
 import {namedVideos,videoNamingInput} from './video-names.js';
 import {videoName} from '../shared/video-name.js';
-import {beijingDay} from './video-data-time.js';
+import {beijingDay} from './util/video-data-time.js';
 import {companyAccountDetails,companyRead,companyTalentPartition} from './company-read-cache.js';
 import {videoDataTransport} from './video-data-transport.js';
 import {personalStatsAccounts} from './publish-accounts.js';
 import {rankVideoRows,compareVideoPlays} from '../shared/video-data-ranking.js';
 import {adFilmLookup,filmAd} from './modules/ads/ad-data.js';
 import {canonicalExternalWork,type AdMetrics,type AdToday} from '../shared/ad.js';
-export {beijingDay} from './video-data-time.js';
+export {beijingDay} from './util/video-data-time.js';
 
 const monthStart=(t:number)=>{const d=new Date(t+8*3600000);return Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),1)-8*3600000;};
 const riseSchema=z.object({plays:z.number().int().min(50).max(100000),times:z.number().min(1.5).max(20)}).strict();

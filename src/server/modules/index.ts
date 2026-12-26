@@ -2,7 +2,7 @@
 import { resolve } from "node:path";
 import type { ServerModule } from "../context.js";
 import type { RelayFetch } from "./ai/ai-client.js";
-import { videoPreviewEnabled } from "../config.js";
+import { videoPreviewEnabled } from "../infra/config.js";
 import { DeviceDiagnosticQueue } from "./ops/device-diagnostic-queue.js";
 import { AiSettingsStore } from "./ai/ai-settings.js";
 import { RelayClient } from "./ai/ai-client.js";

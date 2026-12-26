@@ -2,7 +2,7 @@ import {createHash} from 'node:crypto';
 import type {FastifyInstance,FastifyRequest} from 'fastify';
 import {z} from 'zod';
 import {ApiError,type UserRow} from '../../auth/auth.js';
-import type {Config} from '../../config.js';
+import type {Config} from '../../infra/config.js';
 import type {LedgerDatabase} from '../../db.js';
 import {checkLeaderTargets,controlInput,editingHeartbeatTimeout,groupConfigInput,packName,readControl,readEditingSetup,readGroupConfig,saveEditingSetup,saveGroupConfig,setTargets,targetHistory,targetInput,
   targetVersions,type EditingGroup} from './editing-dist-config.js';

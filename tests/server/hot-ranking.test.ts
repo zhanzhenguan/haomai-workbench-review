@@ -5,7 +5,7 @@ import {mkdtempSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {openDatabase} from '../../src/server/db';
 import {buildApp} from '../../src/server/app';
-import {readConfig,type Config} from '../../src/server/config';
+import {readConfig,type Config} from '../../src/server/infra/config';
 import {createSession,DAY,getUser} from '../../src/server/auth/auth';
 import {groupHotRanking,hotRanking,hotThreshold,visibleHot} from '../../src/server/hot-ranking';
 import {applyAccountMerge,decisionSha256,planAccountMerge,planJson,sha256} from '../../src/server/account-merge';

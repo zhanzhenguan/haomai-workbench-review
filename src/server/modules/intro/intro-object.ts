@@ -1,6 +1,6 @@
 import {createHash} from 'node:crypto';
 import type {LedgerDatabase} from '../../db.js';
-import type {VideoStorage} from '../../config.js';
+import type {VideoStorage} from '../../infra/config.js';
 import {ApiError} from '../../auth/auth.js';
 import {signCos} from '../../video-preview-storage.js';
 

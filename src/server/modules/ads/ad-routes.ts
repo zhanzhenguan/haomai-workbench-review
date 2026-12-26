@@ -4,7 +4,7 @@ import {adTables} from './ad-tables.js';
 import {createHash,randomBytes,randomUUID} from 'node:crypto';
 import type {FastifyInstance,FastifyRequest} from 'fastify';
 import type {LedgerDatabase} from '../../db.js';
-import type {Config} from '../../config.js';
+import type {Config} from '../../infra/config.js';
 import {ApiError,audit,digest} from '../../auth/auth.js';
 import {adAccounts,adHeartbeat,adOverviewQuery,adReaderId,adReaderName,adStatus,adVideoDays,exportKey,adFilmQuery,adSettings} from '../../../shared/ad.js';
 import {adDate,adMatches,adOverview,adSourceStatus,adFilmDetail,adSettingsKey} from './ad-data.js';

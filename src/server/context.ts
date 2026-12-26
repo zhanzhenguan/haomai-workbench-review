@@ -1,6 +1,6 @@
 import type { FastifyInstance, FastifyRequest } from "fastify";
 import type { LedgerDatabase } from "./db.js";
-import type { Config } from "./config.js";
+import type { Config } from "./infra/config.js";
 import type { RelayClient } from "./modules/ai/ai-client.js";
 import type { DeviceDiagnosticQueue } from "./modules/ops/device-diagnostic-queue.js";
 import type { DashboardWorkers } from "./dashboard-workers.js";

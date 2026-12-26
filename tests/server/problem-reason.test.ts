@@ -6,7 +6,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {openDatabase} from '../../src/server/db';
 import {buildApp} from '../../src/server/app';
-import {readConfig} from '../../src/server/config';
+import {readConfig} from '../../src/server/infra/config';
 import {createSession,COOKIE,DAY,getUser} from '../../src/server/auth/auth';
 import {backlogContext,QUEUE_MAX_AGE} from '../../src/server/modules/review/backlog';
 import {getDashboard} from '../../src/server/dashboard';

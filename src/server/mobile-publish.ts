@@ -3,7 +3,7 @@ import type { FastifyInstance, FastifyRequest } from "fastify";
 import { z } from "zod";
 import { ApiError, audit, type UserRow } from "./auth/auth.js";
 import type { LedgerDatabase } from "./db.js";
-import type { Config } from "./config.js";
+import type { Config } from "./infra/config.js";
 import { workflowGroupEnabled, workflowReviewEnabled } from "./modules/review/workflow-cos.js";
 import { resolveAccountId, mergedAccountIds } from "./auth/account-identity.js";
 import { aiLabels, isProductLink } from "../shared/workspace/product-link.js";

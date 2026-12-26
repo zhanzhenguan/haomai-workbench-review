@@ -2,7 +2,7 @@ import {permissionFlags,isolatedSql,isolatedParams} from '../../auth/permission-
 import {adTables} from './ad-tables.js';
 import type {LedgerDatabase} from '../../db.js';
 import {ApiError,DAY,type UserRow} from '../../auth/auth.js';
-import {beijingDay} from '../../video-data-time.js';
+import {beijingDay} from '../../util/video-data-time.js';
 import {adSettings,exportKey,combineAdCoverage,type AdMetrics,type AdPeriod,type AdFilm,type AdHour} from '../../../shared/ad.js';
 import {adWorkCoverage,adWorkDays} from './ad-coverage.js';
 import {videoName} from '../../../shared/video-name.js';

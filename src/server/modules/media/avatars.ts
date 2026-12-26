@@ -7,7 +7,7 @@ import sharp from "sharp";
 import { ApiError, getUser } from "../../auth/auth.js";
 import type { LedgerDatabase } from "../../db.js";
 import { avatarAt, avatarPath, safeAvatarId } from "./avatar-store.js";
-import type { Config } from "../../config.js";
+import type { Config } from "../../infra/config.js";
 
 const maxBytes = 256 * 1024;
 

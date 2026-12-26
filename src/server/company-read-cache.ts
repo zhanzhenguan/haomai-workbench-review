@@ -1,5 +1,5 @@
 import type {LedgerDatabase} from './db.js';
-import {beijingDay} from './video-data-time.js';
+import {beijingDay} from './util/video-data-time.js';
 import {adTables} from './modules/ads/ad-tables.js';
 const DAY=86400000;
 type Entry={value:unknown;accounts?:Set<string>;inputs?:Set<string>};

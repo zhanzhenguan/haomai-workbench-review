@@ -6,8 +6,8 @@ import type {LedgerDatabase} from './db.js';
 import type {Hot} from '../shared/core/dashboard.js';
 import {namedVideos} from './video-names.js';
 import {videoPreviewLookup} from './video-preview-storage.js';
-import {videoPreviewEnabled,type Config} from './config.js';
-import {beijingDay} from './video-data-time.js';
+import {videoPreviewEnabled,type Config} from './infra/config.js';
+import {beijingDay} from './util/video-data-time.js';
 import {workspaceRevisionReader} from './modules/workspace/workspace-revisions.js';
 
 const KEY = 'hot-ranking-v1';

@@ -7,7 +7,7 @@ import type {FastifyInstance,FastifyRequest,FastifyReply} from 'fastify';
 import {assertManageAccount,assertManageViewer,managePeriod,managePeriodFields} from './manage.js';
 import {z} from 'zod';
 import {ApiError,DAY,getUser,type UserRow} from './auth/auth.js';
-import {videoPreviewEnabled,type Config} from './config.js';
+import {videoPreviewEnabled,type Config} from './infra/config.js';
 import type {LedgerDatabase} from './db.js';
 import {requireStatsAccount} from './publish-accounts.js';
 import {assertVideoAccountRead,beijingDay} from './video-data.js';

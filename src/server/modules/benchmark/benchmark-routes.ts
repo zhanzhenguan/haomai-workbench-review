@@ -8,7 +8,7 @@ import sharp from 'sharp';
 import {z} from 'zod';
 import type {FastifyInstance,FastifyRequest} from 'fastify';
 import type {LedgerDatabase} from '../../db.js';
-import type {Config} from '../../config.js';
+import type {Config} from '../../infra/config.js';
 import {ApiError,DAY,audit} from '../../auth/auth.js';
 import {beijingDay} from '../ai/ai-settings.js';
 import type {RelayClient} from '../ai/ai-client.js';

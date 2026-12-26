@@ -3,7 +3,7 @@ import type { FastifyInstance, FastifyRequest } from 'fastify';
 import { createHash, randomUUID } from 'node:crypto';
 import { z } from 'zod';
 import { ApiError, DAY, getUser, type UserRow } from './auth/auth.js';
-import type { Config } from './config.js';
+import type { Config } from './infra/config.js';
 import type { LedgerDatabase } from './db.js';
 import type { Issue, Member, Period, TeamDashboard } from '../shared/core/dashboard.js';
 import { dayStart, periodStart, shiftPeriod } from './dashboard.js';

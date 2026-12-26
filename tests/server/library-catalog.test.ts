@@ -7,7 +7,7 @@ import {tmpdir} from 'node:os';
 import Database from 'better-sqlite3';
 import {openDatabase,migrations,type LedgerDatabase} from '../../src/server/db';
 import {buildApp} from '../../src/server/app';
-import {readConfig} from '../../src/server/config';
+import {readConfig} from '../../src/server/infra/config';
 import {createSession,DAY} from '../../src/server/auth/auth';
 import {productCatalog,fingerprint} from '../../src/server/modules/benchmark/benchmark-domain';
 import {backgroundTask} from '../../src/server/modules/benchmark/benchmark-routes';

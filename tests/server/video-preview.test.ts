@@ -3,7 +3,7 @@ import {after,before,test} from 'node:test';
 import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
 import {buildApp} from '../../src/server/app';
-import {readConfig,videoPreviewEnabled} from '../../src/server/config';
+import {readConfig,videoPreviewEnabled} from '../../src/server/infra/config';
 import {openDatabase} from '../../src/server/db';
 import {DAY,hashPassword} from '../../src/server/auth/auth';
 import {beijingDay} from '../../src/server/video-data';

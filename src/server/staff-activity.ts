@@ -1,7 +1,7 @@
 import { DAY, scope, type UserRow } from './auth/auth.js';
 import { backlogFromInputs, readBacklogInputs } from './modules/review/backlog.js';
 import type { LedgerDatabase } from './db.js';
-import { privateText } from './staff-snapshot-filter.js';
+import { privateText } from './util/staff-snapshot-filter.js';
 import { returnedReason } from '../shared/queue-reason.js';
 
 type ActivityType = 'submitted' | 'imported' | 'published' | 'returned' | 'read' | 'stuck';

@@ -8,7 +8,7 @@ import sharp from 'sharp';
 import {openDatabase} from '../../src/server/db.ts';
 import {buildApp} from '../../src/server/app.ts';
 import {createSession} from '../../src/server/auth/auth.ts';
-import {readConfig} from '../../src/server/config.ts';
+import {readConfig} from '../../src/server/infra/config.ts';
 import {fakeVideoCos} from '../helpers/video-preview-fake-cos.ts';
 import {importLibrary,createLibraryClient} from '../../scripts/library-import.mjs';
 

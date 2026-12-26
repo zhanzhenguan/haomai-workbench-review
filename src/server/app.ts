@@ -1,7 +1,7 @@
 import { permissionFlags, isolatedSql, isolatedParams } from './auth/permission-flags.js';
 import { loginBackoff } from './auth/login-backoff.js';
 import { installPerfHooks, registerPerf, perfEnabled } from './perf.js';
-import { installCooperativeReads } from './cooperative-reads.js';
+import { installCooperativeReads } from './util/cooperative-reads.js';
 import { DashboardWorkers } from './dashboard-workers.js';
 import { accountDisplay, accountUserSql, addAccountUser, syncUserAccounts, userAccounts } from './auth/account-identity.js';
 import { saveTeam, teamState, teamAssignments, teamAssignmentChanges } from "./auth/team-users.js";
@@ -24,7 +24,7 @@ import { openDatabase, type LedgerDatabase } from "./db.js";
 import { primeVideoHistory } from './video-data-history.js';
 import { type RelayFetch } from "./modules/ai/ai-client.js";
 import { renameEditingGroupConfig } from './modules/editing/editing-dist-config.js';
-import { type Config } from "./config.js";
+import { type Config } from "./infra/config.js";
 import { signStableImage } from "./video-preview-storage.js";
 import {
   ApiError,
@@ -52,7 +52,7 @@ import {
   type UserInput,
 } from "../shared/schema.js";
 import { checkLibraryRoot } from "../shared/workspace/library-root.js";
-import { groupLibraryRootsOverlap } from "./group-library-roots.js";
+import { groupLibraryRootsOverlap } from "./util/group-library-roots.js";
 import { createServerContext } from "./context.js";
 import { createServerModules } from "./modules/index.js";
 

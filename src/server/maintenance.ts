@@ -3,7 +3,7 @@ import {cleanupIntros} from './modules/intro/intros.js';
 import {pruneReviewMarks} from './modules/review/review-marks.js';
 import {pruneEditingEvents} from './modules/editing/editing-dist-retention.js';
 import {pruneEditingUploads} from './modules/editing/editing-dist-storage.js';
-import type {VideoStorage} from './config.js';
+import type {VideoStorage} from './infra/config.js';
 import { randomUUID } from "node:crypto";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";

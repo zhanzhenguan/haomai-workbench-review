@@ -1,4 +1,4 @@
-import { ApiError } from "./auth/auth.js";
+import { ApiError } from "../auth/auth.js";
 // The host sends MP3; PCM WAV is also accepted. Inspect bytes, never a client duration hint.
 export function audioSeconds(b:Buffer) {
   const invalid=()=>{throw new ApiError(400,"BAD_AUDIO","声音文件读不了，请重新提取一次");};

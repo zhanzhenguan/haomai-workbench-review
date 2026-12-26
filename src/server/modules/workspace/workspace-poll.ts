@@ -1,7 +1,7 @@
 import {createHash} from 'node:crypto';
 import type {FastifyInstance,FastifyReply,FastifyRequest} from 'fastify';
 import type {LedgerDatabase} from '../../db.js';
-import type {Config} from '../../config.js';
+import type {Config} from '../../infra/config.js';
 import {QUEUE_MAX_AGE} from '../review/backlog.js';
 import {DAY} from '../../auth/auth.js';
 import {dayStart} from '../../dashboard.js';

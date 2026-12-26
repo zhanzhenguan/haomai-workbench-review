@@ -3,7 +3,7 @@ import {mkdirSync,writeFileSync,readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import sharp from 'sharp';
 import {openDatabase} from '../../src/server/db';
-import {readConfig} from '../../src/server/config';
+import {readConfig} from '../../src/server/infra/config';
 import {buildApp} from '../../src/server/app';
 import {createSession,COOKIE,hashPassword} from '../../src/server/auth/auth';
 import {videoFixture,videoFixtureNow as now} from './video-data-fixture.js';

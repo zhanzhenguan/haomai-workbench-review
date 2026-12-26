@@ -1,4 +1,4 @@
-import type { LedgerDatabase } from './db.js';
+import type { LedgerDatabase } from '../db.js';
 
 const omitted = new Set([
   'chats', 'links', 'descriptions', 'pendingrecords', 'knownfiles', 'config',

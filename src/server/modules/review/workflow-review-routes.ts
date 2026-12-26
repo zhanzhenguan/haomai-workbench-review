@@ -2,7 +2,7 @@ import {randomUUID} from 'node:crypto';
 import {z} from 'zod';
 import type {FastifyInstance,FastifyRequest} from 'fastify';
 import {ApiError,audit,type UserRow} from '../../auth/auth.js';
-import type {Config,WorkflowStorage} from '../../config.js';
+import type {Config,WorkflowStorage} from '../../infra/config.js';
 import type {LedgerDatabase} from '../../db.js';
 import {authenticateEditingAgent,touchEditingAgentKey} from '../editing/editing-agent.js';
 import {isTeamLead} from '../../auth/team-access.js';

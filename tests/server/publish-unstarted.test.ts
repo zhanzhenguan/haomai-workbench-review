@@ -5,7 +5,7 @@ import {mkdirSync,mkdtempSync,rmSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {openDatabase} from '../../src/server/db';
 import {buildApp} from '../../src/server/app';
-import {readConfig} from '../../src/server/config';
+import {readConfig} from '../../src/server/infra/config';
 import {audit,createSession} from '../../src/server/auth/auth';
 import {testOutput} from '../helpers/test-output';
 

@@ -5,7 +5,7 @@ import {ApiError,DAY,getUser,type UserRow} from './auth/auth.js';
 import type {LedgerDatabase} from './db.js';
 import {requireStatsAccount} from './publish-accounts.js';
 import {mediaBackfillCandidates} from './video-media-backfill.js';
-import {videoPreviewEnabled,type Config} from './config.js';
+import {videoPreviewEnabled,type Config} from './infra/config.js';
 
 const shareUrl=z.string().regex(/^https:\/\/weixin\.qq\.com\/sph\/[A-Za-z0-9_-]{1,64}$/).refine(url=>url===url.trim());
 const receipt=(db:LedgerDatabase,actor:UserRow,accountId:string,capturedAt:number)=>db.prepare(

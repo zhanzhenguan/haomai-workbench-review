@@ -1,12 +1,12 @@
 import {permissionFlags} from '../auth/permission-flags.js';
 import Database from "better-sqlite3";
 import {qihaoLibraryMigration,qihaoAdditionsMigration,qihaoMigration,manageIssuesMigration,launcherMigration,manageMigration,workspacePollMigration,workspaceScopesMigration,reviewMarksMigration,publishDraftMigration,publishRepeatMigration,accountStatHeadsMigration,dashboardInputsMigration,permissionMediaMigration,permissionEnvironmentMigration,benchmarkMigration,makeJobsMigration,libraryMigration,adPlanMigration,adPlanIdleCostMigration,adMigration,backlogMigration,queueReturnedMigration,yesterdayCarryMigration,workspacePreviewMigration,talentStyleMigration,introMigration,introTalentMigration,introTalentGuessMigration,introWorkspaceMigration,introIntegrityMigration,introUploadMigration,introProductMigration,editingDistMigration,editingDistUiMigration,editingDistSnapshotMigration,deviceLogPullMigration,editingDistDeliveryMigration,mobilePublishMigration,workflowReplacementMigration,workflowReviewMigration} from '../migrations/index.js';
-import {accountStatReadHeadsMigration} from '../account-stat-read-heads.js';
-import {accountStatDaysMigration} from '../account-stat-days.js';
+import {accountStatReadHeadsMigration} from '../util/account-stat-read-heads.js';
+import {accountStatDaysMigration} from '../util/account-stat-days.js';
 import { createHash } from "node:crypto";
 import { mkdirSync } from "node:fs";
 import { dirname } from "node:path";
-import {legacyFailureMessageSql,noSendEvidenceSql} from '../publish-failure-evidence.js';
+import {legacyFailureMessageSql,noSendEvidenceSql} from '../util/publish-failure-evidence.js';
 import {videoReadUploadMigration} from '../video-read-upload.js';
 type Migration={version:number;name:string;sql:string;foreignKeysOff?:boolean;logChanges?:boolean;applyData?:(db:Database.Database)=>void};
 

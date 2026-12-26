@@ -5,7 +5,7 @@ import {resolve} from 'node:path';
 import sharp from 'sharp';
 import {z} from 'zod';
 import type {LedgerDatabase} from '../../db.js';
-import type {Config} from '../../config.js';
+import type {Config} from '../../infra/config.js';
 import {ApiError} from '../../auth/auth.js';
 import {coverCache,missingCover} from './cover-cache.js';
 export function registerCoverRoutes(app:FastifyInstance,db:LedgerDatabase,config:Config,now:()=>number,auth:(req:FastifyRequest)=>Promise<void>){

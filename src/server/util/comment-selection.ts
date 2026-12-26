@@ -1,4 +1,4 @@
-import type { LedgerDatabase } from './db.js';
+import type { LedgerDatabase } from '../db.js';
 
 export function refreshCommentSelectionHabit(db: LedgerDatabase, accountId: string) {
   // Plan order stays stable when an older scheduled post is later reconciled.

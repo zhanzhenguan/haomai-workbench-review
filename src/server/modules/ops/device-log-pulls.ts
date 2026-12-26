@@ -10,7 +10,7 @@ import {uuidPattern} from '../../../shared/core/device-diagnostics.js';
 import {logPullMaxBytes,logPullVersion,type DeviceLogPull,type LogArchive} from '../../../shared/core/device-log-pull.js';
 import {z} from '../../../shared/core/zod.js';
 import {ApiError,DAY,audit,equalDigest,getUser,type UserRow} from '../../auth/auth.js';
-import type {Config} from '../../config.js';
+import type {Config} from '../../infra/config.js';
 import type {LedgerDatabase} from '../../db.js';
 import {requireDeviceScope,requireReportingDevice,scope} from './device-diagnostics.js';
 

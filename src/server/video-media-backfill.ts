@@ -1,7 +1,7 @@
 import type {LedgerDatabase} from './db.js';
 import {getUser,type UserRow} from './auth/auth.js';
 import {calculateVideoData} from './video-data.js';
-import {beijingDay} from './video-data-time.js';
+import {beijingDay} from './util/video-data-time.js';
 
 /** Use the same yesterday value and tie-break as the talent board. Selecting
  * each account's top three also includes every talent's company-wide best. */

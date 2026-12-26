@@ -3,7 +3,7 @@ import {useContext,useEffect,useLayoutEffect,useMemo,useRef,useState,type CSSPro
 import type {CurrentUser} from '../shared/schema';
 import {compareManageSales,manageTotals,manageMoney as money,managePlays as num,type ManageData,type ManageTotals,type ManageAccount,type ManageTalent,type ManageFilmMetrics,type ManageFilmRanking} from '../shared/core/manage';
 import type {VideoData} from '../server/video-data';
-import {beijingDay} from '../server/video-data-time';
+import {beijingDay} from '../server/util/video-data-time';
 import type {ManageAccountIssues} from '../shared/core/manage-issues';
 import {api,logoutRequest} from './api';
 import {goPage} from './video-read';

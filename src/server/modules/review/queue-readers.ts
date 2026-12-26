@@ -3,7 +3,7 @@ import {randomBytes,randomUUID} from 'node:crypto';
 import {z} from 'zod';
 import type {FastifyInstance,FastifyRequest} from 'fastify';
 import type {LedgerDatabase} from '../../db.js';
-import type {Config} from '../../config.js';
+import type {Config} from '../../infra/config.js';
 import {ApiError,audit,digest} from '../../auth/auth.js';
 
 type Guard=(req:FastifyRequest)=>Promise<void>;

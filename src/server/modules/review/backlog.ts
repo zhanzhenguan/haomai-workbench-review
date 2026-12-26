@@ -3,7 +3,7 @@ import type {FastifyInstance, FastifyRequest} from 'fastify';
 import {ApiError, audit, DAY, getUser} from '../../auth/auth.js';
 import {assertScope} from '../../auth/access.js';
 import type {LedgerDatabase} from '../../db.js';
-import type {Config} from '../../config.js';
+import type {Config} from '../../infra/config.js';
 import {queueReason,problemReason,missingVideoDeliveryReason} from '../../../shared/queue-reason.js';
 import {registerQueueReaders} from './queue-readers.js';
 import {editingSnapshotInput,makingQueueItems,saveEditingQueueItems,ungroupedReaderGroup,QUEUE_MAX_AGE} from '../editing/editing-queue-snapshot.js';

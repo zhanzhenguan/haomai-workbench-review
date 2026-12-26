@@ -4,7 +4,7 @@ import type {LedgerDatabase} from '../../db.js';
 import {ApiError} from '../../auth/auth.js';
 import {requireNativeAiRequest} from '../ai/native-ai.js';
 import {registerQihaoSources} from './qihao-sources.js';
-import type {VideoStorage} from '../../config.js';
+import type {VideoStorage} from '../../infra/config.js';
 import {signCos} from '../../video-preview-storage.js';
 import {uuid} from '../../../shared/workspace/workspace.js';
 import {qihaoBeijingDay} from '../../../shared/core/qihao.js';

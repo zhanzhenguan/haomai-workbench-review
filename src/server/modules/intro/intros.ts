@@ -4,7 +4,7 @@ import {introObjectVersion,readIntroObject,signIntroObject,verifyIntroObject,typ
 import {z} from 'zod';
 import type {FastifyInstance,FastifyRequest} from 'fastify';
 import type {LedgerDatabase} from '../../db.js';
-import type {Config,VideoStorage} from '../../config.js';
+import type {Config,VideoStorage} from '../../infra/config.js';
 import {ApiError,audit,type UserRow} from '../../auth/auth.js';
 import {signCos,signStableImage,signPreviewTicket,signVideoPlay,validPreviewTicket} from '../../video-preview-storage.js';
 import {introProductCatalog} from './intro-products.js';

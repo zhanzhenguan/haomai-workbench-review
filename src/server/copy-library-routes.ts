@@ -1,7 +1,7 @@
 import {z} from 'zod';
 import type {FastifyInstance,FastifyRequest} from 'fastify';
 import type {LedgerDatabase} from './db.js';
-import type {Config} from './config.js';
+import type {Config} from './infra/config.js';
 import type {RelayClient} from './modules/ai/ai-client.js';
 import {ApiError} from './auth/auth.js';
 import {CopyLibrary} from './copy-library.js';

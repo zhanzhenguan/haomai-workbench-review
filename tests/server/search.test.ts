@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { after, before, test } from "node:test";
 import { buildApp } from "../../src/server/app";
 import { COOKIE, createSession } from "../../src/server/auth/auth";
-import { readConfig } from "../../src/server/config";
+import { readConfig } from "../../src/server/infra/config";
 import { openDatabase } from "../../src/server/db";
 
 const now = Date.UTC(2026, 11, 5);

@@ -5,7 +5,7 @@ import {DAY,type UserRow,ApiError} from '../../auth/auth.js';
 import {hotThreshold} from '../../hot-ranking.js';
 import {namedVideos} from '../../video-names.js';
 import {workspaceRevisionReader} from '../workspace/workspace-revisions.js';
-import {beijingDay} from '../../video-data-time.js';
+import {beijingDay} from '../../util/video-data-time.js';
 
 export const normalizedCopy=(text:string)=>text.normalize('NFKC').toLowerCase().replace(/[\p{P}\p{Z}\p{S}\s]/gu,'');
 export function copyDice(a:string,b:string){

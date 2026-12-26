@@ -2,7 +2,7 @@ import {permissionFlags} from '../src/server/auth/permission-flags.js';
 import {randomUUID} from 'node:crypto';
 import type {LedgerDatabase} from '../src/server/db.js';
 import {DAY} from '../src/server/auth/auth.js';
-import {beijingDay} from '../src/server/video-data-time.js';
+import {beijingDay} from '../src/server/util/video-data-time.js';
 /** Add read history without changing submission/publication records. Demo accounts only. */
 export function seedVideoDataDemo(db:LedgerDatabase,now:number){
   // Historical migration tests seed old schemas before upgrading them.

@@ -8,7 +8,7 @@ import ExcelJS from "exceljs";
 import { buildApp } from "../../src/server/app";
 import { openDatabase, migrations } from "../../src/server/db";
 import { hashPassword, DAY } from "../../src/server/auth/auth";
-import { readConfig } from "../../src/server/config";
+import { readConfig } from "../../src/server/infra/config";
 import { seedDemo, wipeDemo } from "../../scripts/demo-data";
 const dir = mkdtempSync(join(tmpdir(), "haomai-round1-"));
 const db = openDatabase(join(dir, "test.sqlite"));

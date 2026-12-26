@@ -8,7 +8,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {buildApp} from '../../src/server/app';
 import {openDatabase} from '../../src/server/db';
-import {readConfig} from '../../src/server/config';
+import {readConfig} from '../../src/server/infra/config';
 import {createSession,COOKIE,DAY,getUser} from '../../src/server/auth/auth';
 import {assertVideoAccountRead,canReadVideoAccount,videoDataRewriteSource,calculateVideoData,getVideoData,talentRanking} from '../../src/server/video-data';
 import {isTalentBoardFilm,isTalentBoardVideo} from '../../src/server/auth/talent-board-access';

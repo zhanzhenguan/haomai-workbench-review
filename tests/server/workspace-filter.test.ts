@@ -5,7 +5,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {test} from 'node:test';
 import {getUser} from '../../src/server/auth/auth';
-import {readConfig} from '../../src/server/config';
+import {readConfig} from '../../src/server/infra/config';
 import {openDatabase} from '../../src/server/db';
 import {readStaffWorkspace} from '../../src/server/staff-workspace';
 import {appendWorkspaceEvent, getWorkspace} from '../../src/server/modules/workspace/workspace';

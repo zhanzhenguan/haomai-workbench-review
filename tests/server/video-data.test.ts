@@ -8,7 +8,7 @@ import Database from 'better-sqlite3';
 import sharp from 'sharp';
 import {openDatabase,migrations} from '../../src/server/db';
 import {buildApp} from '../../src/server/app';
-import {readConfig} from '../../src/server/config';
+import {readConfig} from '../../src/server/infra/config';
 import {DAY,getUser,hashPassword} from '../../src/server/auth/auth';
 import {videoName} from '../../src/shared/video-name';
 import {getVideoData,videoDataRewriteSource,videoLabel,beijingDay,calculateVideoData} from '../../src/server/video-data';

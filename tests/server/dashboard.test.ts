@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { openDatabase } from "../../src/server/db";
 import { buildApp } from "../../src/server/app";
-import { readConfig } from "../../src/server/config";
+import { readConfig } from "../../src/server/infra/config";
 import { DAY, hashPassword } from "../../src/server/auth/auth";
 import {
   dayStart,

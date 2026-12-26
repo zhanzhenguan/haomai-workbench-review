@@ -10,7 +10,7 @@ import sharp from 'sharp';
 import {Solar} from 'lunar-javascript';
 import {openDatabase,migrations} from '../../src/server/db';
 import {buildApp} from '../../src/server/app';
-import {readConfig} from '../../src/server/config';
+import {readConfig} from '../../src/server/infra/config';
 import {createSession,DAY} from '../../src/server/auth/auth';
 import {AiSettingsStore} from '../../src/server/modules/ai/ai-settings';
 import {copyDice,festivalDate,festivalList,reconcileBenchmarkVideos,readSetting,writeSetting} from '../../src/server/modules/benchmark/benchmark-domain';

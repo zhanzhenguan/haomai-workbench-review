@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { openDatabase } from "../../src/server/db";
 import { buildApp } from "../../src/server/app";
-import { readConfig } from "../../src/server/config";
+import { readConfig } from "../../src/server/infra/config";
 import { seedDemo } from "../../scripts/demo-data";
 test("默认41人演示库的原有片子可改元数据、反馈、重做和真实发布，沿用原有提交编号不重复建片", async () => {
   const now = Date.parse("2026-10-24T14:30:12+08:00"),

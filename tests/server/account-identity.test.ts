@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
 import {openDatabase} from '../../src/server/db';
 import {buildApp} from '../../src/server/app';
-import {readConfig} from '../../src/server/config';
+import {readConfig} from '../../src/server/infra/config';
 import {createSession,getUser,DAY} from '../../src/server/auth/auth';
 import {addAccountUser,removeAccountUser,syncUserAccounts,recordAccountFinder,accountDisplay,userAccounts,isAccountUser,resolveAccountId,mergedAccountIds} from '../../src/server/auth/account-identity';
 import {publishingAccounts,publishingAccount,personalStatsAccounts,currentStatsAccountIds} from '../../src/server/publish-accounts';

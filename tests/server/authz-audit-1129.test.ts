@@ -10,7 +10,7 @@ import Database from 'better-sqlite3';
 import {buildApp} from '../../src/server/app';
 import {audit,COOKIE,createSession,DAY,getUser,hashPassword} from '../../src/server/auth/auth';
 import {adDate} from '../../src/server/modules/ads/ad-data';
-import {readConfig} from '../../src/server/config';
+import {readConfig} from '../../src/server/infra/config';
 import {openDatabase,migrations} from '../../src/server/db';
 import {appendWorkspaceEvent} from '../../src/server/modules/workspace/workspace';
 

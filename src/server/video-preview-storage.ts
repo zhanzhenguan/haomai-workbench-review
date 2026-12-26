@@ -1,5 +1,5 @@
 import {createHash,createHmac,randomUUID,timingSafeEqual} from 'node:crypto';
-import type {VideoStorage} from './config.js';
+import type {VideoStorage} from './infra/config.js';
 import type {LedgerDatabase} from './db.js';
 
 export const VIDEO_PREVIEW_LIMIT=20*1024*1024;

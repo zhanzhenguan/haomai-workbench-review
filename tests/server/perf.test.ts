@@ -16,7 +16,7 @@ import { PERF_BRIDGE_LABELS, bridgeLabel } from '../../src/shared/core/perf-labe
 import { PERF_BRIDGES, PERF_QUERY_BRIDGES } from '../../src/shared/core/perf';
 import {ingestHostPerf} from '../../src/web/host-perf';
 import { buildApp } from '../../src/server/app';
-import { readConfig } from '../../src/server/config';
+import { readConfig } from '../../src/server/infra/config';
 import { createSession } from '../../src/server/auth/auth';
 const at = Date.parse('2026-11-06T12:00:00+08:00'), DAY = 86400000;
 const identity = { deviceId: 'fixture-computer', clientVersion: '1.2.23', webVersion: 'index-abcdefgh.js', connection: { rtt: 35, downlink: 10, effectiveType: '4g' } };

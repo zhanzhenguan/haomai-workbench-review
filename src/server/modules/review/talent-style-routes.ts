@@ -5,7 +5,7 @@ import sharp from 'sharp';
 import type {FastifyInstance,FastifyRequest} from 'fastify';
 import {ApiError,digest} from '../../auth/auth.js';
 import type {LedgerDatabase} from '../../db.js';
-import type {Config} from '../../config.js';
+import type {Config} from '../../infra/config.js';
 import {RELAY_BODY_LIMIT} from '../../library-routes.js';
 import {signCos,signStableImage,signVideoPlay} from '../../video-preview-storage.js';
 import {freezeUpload,stagingKey} from '../media/verified-upload.js';

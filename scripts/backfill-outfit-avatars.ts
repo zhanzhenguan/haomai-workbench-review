@@ -2,7 +2,7 @@ import 'dotenv/config';
 import {resolve} from 'node:path';
 import {existsSync} from 'node:fs';
 import Database from 'better-sqlite3';
-import {readConfig} from '../src/server/config.js';
+import {readConfig} from '../src/server/infra/config.js';
 import {backfillOutfitAvatars,missingOutfitAvatars} from '../src/server/modules/media/outfit-avatar-backfill.js';
 
 const args=process.argv.slice(2),write=args.includes('--write'),limitArg=args.find(v=>v.startsWith('--limit='));

@@ -9,7 +9,7 @@ import {isAccountUser,resolveAccountId,recordAccountFinder,accountUserSql} from 
 import {publicationMatcher} from './publication-match.js';
 import {validMp4} from './modules/media/verified-upload.js';
 import {captureCandidates,failedNeedsReview,platformIdentityAvailable,preparedOnDevice,type CaptureItem} from './publication-capture.js';
-import { refreshCommentSelectionHabit } from './comment-selection.js';
+import { refreshCommentSelectionHabit } from './util/comment-selection.js';
 import {hasPublishRepeats} from './publish-repeats.js';
 import {isTeamMember} from "./auth/team-access.js";
 import type { FastifyInstance, FastifyRequest } from "fastify";
@@ -33,7 +33,7 @@ import {canReadPersonalVideoCover} from './video-data.js';
 import {isTalentBoardVideo} from './auth/talent-board-access.js';
 import { ApiError, audit, getUser, type AuthContext, type UserRow } from "./auth/auth.js";
 import type { LedgerDatabase } from "./db.js";
-import {videoPreviewEnabled, type Config} from "./config.js";
+import {videoPreviewEnabled, type Config} from "./infra/config.js";
 import { assertScope } from "./auth/access.js";
 import { visibleHot } from "./hot-ranking.js";
 import {sameProduct} from '../shared/product-names.js';

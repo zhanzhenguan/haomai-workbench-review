@@ -7,7 +7,7 @@ import {planQihao,qihaoPage,qihaoPreparations,updateQihaoTalent,updateQihaoGate,
 import {QIHAO_COVER_MAX_BYTES,qihaoBeijingDay,qihaoScheduleMode} from '../../src/shared/core/qihao';
 import {appendWorkspaceEvent,registerWorkspace} from '../../src/server/modules/workspace/workspace';
 import {registerQihao} from '../../src/server/modules/qihao/qihao-routes';
-import {readConfig} from '../../src/server/config';
+import {readConfig} from '../../src/server/infra/config';
 import {NATIVE_AI_HEADER,NATIVE_AI_HEADER_VALUE} from '../../src/shared/native-ai';
 import Fastify from 'fastify';
 import sharp from 'sharp';

@@ -9,7 +9,7 @@ import Database from 'better-sqlite3';
 import {openDatabase,migrations} from '../../src/server/db';
 import {createSession} from '../../src/server/auth/auth';
 import {buildApp} from '../../src/server/app';
-import {readConfig} from '../../src/server/config';
+import {readConfig} from '../../src/server/infra/config';
 import {PRODUCER_LEASE,sweepProducerLeases} from '../../src/server/producer-jobs';
 import {noPriceCallToAction} from '../../src/server/modules/clone/clone-facts';
 import {readClonePriceReview} from '../../src/server/modules/clone/clone-price-review';

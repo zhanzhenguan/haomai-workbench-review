@@ -4,7 +4,7 @@ import Fastify from 'fastify';
 import {randomUUID} from 'node:crypto';
 import {openDatabase} from '../../src/server/db';
 import {registerLibrary} from '../../src/server/library-routes';
-import {readConfig} from '../../src/server/config';
+import {readConfig} from '../../src/server/infra/config';
 import {talentRanking} from '../../src/server/video-data';
 import {videoFixture,videoFixtureNow} from '../helpers/video-data-fixture.js';
 

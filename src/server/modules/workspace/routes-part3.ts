@@ -13,7 +13,7 @@ import {accountUserSql,isAccountUser,resolveAccountId} from '../../auth/account-
 import { aliasLooksWrong } from "../../../shared/workspace/product-word.js";
 import {dedupFileProduct} from '../../../shared/workspace/product-guess.js';
 import {sameProduct} from '../../../shared/product-names.js';
-import { refreshCommentSelectionHabit } from '../../comment-selection.js';
+import { refreshCommentSelectionHabit } from '../../util/comment-selection.js';
 import type { FastifyInstance, FastifyRequest } from "fastify";
 import {videoDataRewriteSource} from '../../video-data.js';
 import { randomUUID, createHash } from "node:crypto";
@@ -30,7 +30,7 @@ import sharp from "sharp";
 import { z } from "zod";
 import { ApiError, audit, DAY, getUser, type UserRow } from "../../auth/auth.js";
 import type { LedgerDatabase } from "../../db.js";
-import {digitalHumanEnabled,videoPreviewEnabled,type Config} from "../../config.js";
+import {digitalHumanEnabled,videoPreviewEnabled,type Config} from "../../infra/config.js";
 import {signStableImage,signVideoPlay,videoPreviewLookup} from '../../video-preview-storage.js';
 import { dayStart } from "../../dashboard.js";
 import {groupHotRanking, hotRanking, hotThreshold, hotPreviewLookup, requestHotPreviews, visibleHot} from '../../hot-ranking.js';

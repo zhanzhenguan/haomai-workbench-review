@@ -6,7 +6,7 @@ import {createReadStream,existsSync,lstatSync,mkdirSync,unlinkSync,writeFileSync
 import {resolve} from 'node:path';
 import sharp from 'sharp';
 import type {LedgerDatabase} from './db.js';
-import type {Config} from './config.js';
+import type {Config} from './infra/config.js';
 import {ApiError,type UserRow} from './auth/auth.js';
 import {assertVideoAccountRead} from './video-data.js';
 import {isTalentBoardFilm} from './auth/talent-board-access.js';

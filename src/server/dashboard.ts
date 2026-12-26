@@ -11,7 +11,7 @@ import { ApiError, audit, DAY, getUser, type UserRow } from "./auth/auth.js";
 import { assertScope } from "./auth/access.js";
 import {groupHotRanking, hotRanking, hotThreshold, requestHotPreviews} from './hot-ranking.js';
 import type { LedgerDatabase } from "./db.js";
-import type { Config } from "./config.js";
+import type { Config } from "./infra/config.js";
 import type {
   Dashboard,
   Metrics,

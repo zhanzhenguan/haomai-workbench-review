@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto';
 import type {FastifyInstance,FastifyRequest} from 'fastify';
 import type {LedgerDatabase} from '../../db.js';
 import {ApiError,audit} from '../../auth/auth.js';
-import {videoPreviewEnabled,type Config} from '../../config.js';
+import {videoPreviewEnabled,type Config} from '../../infra/config.js';
 import {benchmarkRow} from './benchmark-domain.js';
 import {newVideoPreviewKey,signCos,signVideoPlay,signPreviewTicket,validPreviewTicket,videoPreviewKey,VIDEO_PREVIEW_LIMIT} from '../../video-preview-storage.js';
 import {putVerified,stagingKey,uploadedBytes,validMp4} from '../media/verified-upload.js';

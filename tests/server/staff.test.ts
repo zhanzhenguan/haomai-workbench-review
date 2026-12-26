@@ -7,7 +7,7 @@ import { after, before, test } from 'node:test';
 import { isDeepStrictEqual } from 'node:util';
 import { buildApp } from '../../src/server/app';
 import { COOKIE, DAY, createSession, getUser } from '../../src/server/auth/auth';
-import { readConfig } from '../../src/server/config';
+import { readConfig } from '../../src/server/infra/config';
 import { getDashboard, dayStart } from '../../src/server/dashboard';
 import { migrations, openDatabase } from '../../src/server/db';
 import { openStaffReader } from '../../src/server/staff';

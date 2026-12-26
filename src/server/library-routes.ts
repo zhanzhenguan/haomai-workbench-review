@@ -6,7 +6,7 @@ import {z} from 'zod';
 import type {FastifyInstance,FastifyRequest} from 'fastify';
 import {ApiError,audit,type UserRow} from './auth/auth.js';
 import type {LedgerDatabase} from './db.js';
-import type {Config} from './config.js';
+import type {Config} from './infra/config.js';
 import {signCos,signStableImage,signVideoPlay} from './video-preview-storage.js';
 import {coverCache} from './modules/media/cover-cache.js';
 import {styleLayer,ensureStyleNames,bumpStyleVersion,cancelStyleSamples} from './modules/review/talent-style-domain.js';

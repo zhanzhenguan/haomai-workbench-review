@@ -4,7 +4,7 @@ import {openDatabase} from '../../src/server/db';
 import {videoName,videoPart,shortVideoId,videoListNames} from '../../src/shared/video-name';
 import {namedVideos,videoNamingInput} from '../../src/server/video-names';
 import {latestAccountStats,accountWorkCounts} from '../../src/server/account-stats-cache';
-import {latestStatsFrom} from '../../src/server/latest-stats';
+import {latestStatsFrom} from '../../src/server/util/latest-stats';
 import {videoFixture,videoFixtureNow} from '../helpers/video-data-fixture.js';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
@@ -13,7 +13,7 @@ import {randomUUID} from 'node:crypto';
 import {dashboardMetrics,dashboardNamedVideos} from '../../src/server/dashboard-metrics';
 import {companyRead} from '../../src/server/company-read-cache';
 import Fastify from 'fastify';
-import {installCooperativeReads} from '../../src/server/cooperative-reads';
+import {installCooperativeReads} from '../../src/server/util/cooperative-reads';
 import {Readable} from 'node:stream';
 
 // 11-29 起空名不算重名、不加短号（以前会变成“-88edb8cf”这种标题），参照算法同步这一条。

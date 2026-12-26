@@ -5,7 +5,7 @@ import {Worker} from 'node:worker_threads';
 import type {FastifyReply,FastifyRequest} from 'fastify';
 import type {Dashboard,Period,TeamDashboard} from '../shared/core/dashboard.js';
 import {getUser} from './auth/auth.js';
-import type {Config} from './config.js';
+import type {Config} from './infra/config.js';
 import type {LedgerDatabase} from './db.js';
 import {workspaceScopeVersions} from './modules/workspace/workspace-revisions.js';
 

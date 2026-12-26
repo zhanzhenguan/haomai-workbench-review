@@ -7,7 +7,7 @@ import {join} from 'node:path';
 import Database from 'better-sqlite3';
 import {openDatabase,migrations} from '../../src/server/db';
 import {buildApp} from '../../src/server/app';
-import {readConfig} from '../../src/server/config';
+import {readConfig} from '../../src/server/infra/config';
 import {createSession,DAY,getUser} from '../../src/server/auth/auth';
 import {getTeam} from '../../src/server/team';
 const now=Date.parse('2026-11-01T14:30:00+08:00');

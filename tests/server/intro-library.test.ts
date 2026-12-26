@@ -9,7 +9,7 @@ import {INTRO_PART_BYTES} from '../../src/server/modules/intro/intro-uploads';
 import {failUnstarted} from '../../src/server/publish-start';
 import {migrations,openDatabase} from '../../src/server/db';
 import {introProductMigration} from '../../src/server/migrations/intro-product-migration';
-import {readConfig} from '../../src/server/config';
+import {readConfig} from '../../src/server/infra/config';
 import {buildApp} from '../../src/server/app';
 import {createSession,getUser} from '../../src/server/auth/auth';
 import {introList,suggestIntro,cleanupIntros,introProduct} from '../../src/server/modules/intro/intros';

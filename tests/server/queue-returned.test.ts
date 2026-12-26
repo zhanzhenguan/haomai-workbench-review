@@ -7,7 +7,7 @@ import {tmpdir} from 'node:os';
 import Database from 'better-sqlite3';
 import {openDatabase,migrations} from '../../src/server/db';
 import {buildApp} from '../../src/server/app';
-import {readConfig} from '../../src/server/config';
+import {readConfig} from '../../src/server/infra/config';
 import {createSession,COOKIE,DAY,digest,getUser} from '../../src/server/auth/auth';
 import {getDashboard} from '../../src/server/dashboard';
 import {workspaceEditingQueue} from '../../src/server/modules/workspace/workspace-editing-queue';

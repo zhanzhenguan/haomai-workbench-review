@@ -7,7 +7,7 @@ import {join} from 'node:path';
 import Database from 'better-sqlite3';
 import {openDatabase,migrations} from '../../src/server/db';
 import {buildApp} from '../../src/server/app';
-import {readConfig} from '../../src/server/config';
+import {readConfig} from '../../src/server/infra/config';
 import {createSession,DAY} from '../../src/server/auth/auth';
 import {checkLibraryRoot,LIBRARY_ROOT_MAX} from '../../src/shared/workspace/library-root';
 

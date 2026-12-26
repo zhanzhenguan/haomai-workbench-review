@@ -8,7 +8,7 @@ import {join} from 'node:path';
 import Database from 'better-sqlite3';
 import {openDatabase,migrations} from '../../src/server/db';
 import {buildApp,readWebBuild} from '../../src/server/app';
-import {readConfig} from '../../src/server/config';
+import {readConfig} from '../../src/server/infra/config';
 import {createSession,DAY} from '../../src/server/auth/auth';
 import {DRAFT_KEEP_DAYS,draftKeep} from '../../src/shared/publish/draft-storage';
 import {entryName,webBuildFromHtml} from '../../src/shared/web-build';

@@ -7,7 +7,7 @@ import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {openDatabase} from '../../src/server/db';
 import {getUser,DAY} from '../../src/server/auth/auth';
-import {readConfig} from '../../src/server/config';
+import {readConfig} from '../../src/server/infra/config';
 import {registerWorkspace} from '../../src/server/modules/workspace/workspace';
 import {registerBenchmarks} from '../../src/server/modules/benchmark/benchmark-routes';
 import {workspaceInputTables} from '../../src/server/migrations/workspace-poll-migration';
