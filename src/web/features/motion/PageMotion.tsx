@@ -5,7 +5,7 @@ import {pmEase} from '../../utils/page-motion-state';
 import '../../styles/page-motion.css';
 import {useSegmentSliders} from '../overview/SegmentSlider';
 import {useDataMotion} from '../data/DataMotion';
-import {LoginArrivalContext} from '../../auth/LoginDoor';
+import {LoginArrivalContext} from '../auth/LoginDoor';
 import {AliveLayer,AliveTicker,useAliveMotion,aliveNumber,type AliveRecord} from '../data/AliveMotion';
 import {useOffscreenPaint} from '../../utils/offscreen-paint';
 import {useMotionPreference} from './motion-preference';

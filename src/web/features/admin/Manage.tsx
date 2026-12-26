@@ -16,7 +16,7 @@ import {TopNav} from '../staff/TopNav';
 import {useCompanyHeader,useCompanySnapshots} from '../motion/company-header-context';
 import '../../styles/manage.css';
 import {hasManageIssues,ManageIssueDrawer,ManageIssueMarks,ManageIssueSummary,managePeriodSearch,type ManageIssueSelection} from './ManageIssues';
-import {LoginArrivalContext,PrefetchedReadContext} from '../../auth/LoginDoor';
+import {LoginArrivalContext,PrefetchedReadContext} from '../auth/LoginDoor';
 import {LauncherProvider,LauncherBar,LauncherCap} from './LauncherBrake';
 import {CoverImage} from '../publish/CoverImage';
 import {CompanyAccountsMatrix,hasMatrixIssue} from '../accounts/CompanyAccountsMatrix';

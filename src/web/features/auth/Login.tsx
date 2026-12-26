@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
-import { LoginView } from "../generated/LoginView";
+import { LoginView } from "../../generated/LoginView";
 import {
   api,
   clockParts,
@@ -9,13 +9,13 @@ import {
   loginRequest,
   acceptNativeSession,
   logoutRequest,
-} from "../utils/api";
-import { useClock } from "../features/motion/ui";
-import { buttonFeedback } from "../features/motion/motion-feedback";
+} from "../../utils/api";
+import { useClock } from "../motion/ui";
+import { buttonFeedback } from "../motion/motion-feedback";
 import { LoginBars } from "./LoginDoor";
 import { useLoginDownload } from "./LoginDownload";
-import { roleLabels } from "../../shared/core/role-labels";
-import type { CurrentUser } from "../../shared/schema";
+import { roleLabels } from "../../../shared/core/role-labels";
+import type { CurrentUser } from "../../../shared/schema";
 
 export function loginDestinationText(user: CurrentUser) {
   return user.role !== 'member' ? '正在进总览' : user.teamLead ? '正在进管理' : '正在进工作台';

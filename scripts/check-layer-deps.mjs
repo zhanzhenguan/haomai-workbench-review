@@ -19,7 +19,8 @@ const ALLOWED_MIGRATION_EXCEPTIONS = new Set([
 // M21+ 职责分层：auth/、util/ 属于 server 下层，不得反向依赖业务 modules/。
 // 已存在且经确认的合法例外，禁止再新增。
 const ROLE_LAYERS = ['auth', 'util'];
-const WEB_ROLE_DIRS = ['utils', 'auth'];
+// M29：web/auth 已并入 src/web/features/auth/，由 WEB_FEATURES 覆盖，不再单列。
+const WEB_ROLE_DIRS = ['utils'];
 const ALLOWED_ROLE_MODULE_EXCEPTIONS = new Set([
   'src/server/auth/auth.ts -> src/server/modules/media/avatar-store.ts',
 ]);
