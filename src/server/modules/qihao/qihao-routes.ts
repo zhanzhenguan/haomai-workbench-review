@@ -5,10 +5,10 @@ import {ApiError} from '../../auth/auth.js';
 import {requireNativeAiRequest} from '../ai/native-ai.js';
 import {registerQihaoSources} from './qihao-sources.js';
 import type {VideoStorage} from '../../infra/config.js';
-import {signCos} from '../../video-preview-storage.js';
+import {signCos} from '../video/video-preview-storage.js';
 import {uuid} from '../../../shared/workspace/workspace.js';
 import {qihaoBeijingDay} from '../../../shared/core/qihao.js';
-import type {CopyLibrary} from '../../copy-library.js';
+import type {CopyLibrary} from '../library/copy-library.js';
 import {qihaoPage,updateQihaoTalent,updateQihaoGate,excludeQihaoSource,removeQihaoAccount,qihaoPreparations,qihaoMadeNeeds,qihaoMainCandidates,recordQihaoMadeReport} from './qihao.js';
 
 export function registerQihao(app:FastifyInstance,db:LedgerDatabase,now:()=>number,auth:(req:FastifyRequest)=>Promise<void>,photo:(key:string|null)=>string|null,storage:VideoStorage|undefined,library?:CopyLibrary,douyinEnabled=false){

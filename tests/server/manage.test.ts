@@ -9,14 +9,14 @@ import {openDatabase,migrations} from '../../src/server/db';
 import {buildApp} from '../../src/server/app';
 import {readConfig} from '../../src/server/infra/config';
 import {createSession,COOKIE,getUser,DAY} from '../../src/server/auth/auth';
-import {getManage,inferredTalent} from '../../src/server/manage';
-import {calculateVideoData} from '../../src/server/video-data';
+import {getManage,inferredTalent} from '../../src/server/modules/library/manage';
+import {calculateVideoData} from '../../src/server/modules/video/video-data';
 import {beijingDay} from '../../src/server/util/video-data-time';
 import {adDate,adOverview} from '../../src/server/modules/ads/ad-data';
 import {referencedMedia} from '../../src/server/maintenance';
 import {overviewFixtureNow,seedOverview} from '../helpers/overview-fixture.js';
 import {manageFixture} from '../helpers/manage-fixture.js';
-import {planAccountMerge,applyAccountMerge,planJson,sha256,decisionSha256} from '../../src/server/account-merge';
+import {planAccountMerge,applyAccountMerge,planJson,sha256,decisionSha256} from '../../src/server/modules/account/account-merge';
 import {manageMoney} from '../../src/shared/core/manage';
 const allAccounts=(d:ReturnType<typeof getManage>)=>d.groups.flatMap(g=>g.talents.flatMap(t=>t.accounts));
 test('管理金额：百元以下两位分、百元起取整千分位、万元起一位万，边界和大额一致',()=>{

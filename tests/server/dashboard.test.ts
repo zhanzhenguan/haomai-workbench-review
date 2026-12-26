@@ -11,9 +11,9 @@ import {
   shiftPeriod,
   getDashboard,
   elapsedWork,
-} from "../../src/server/dashboard";
+} from "../../src/server/modules/dashboard/dashboard";
 import { getUser } from "../../src/server/auth/auth";
-import { hotRanking } from "../../src/server/hot-ranking";
+import { hotRanking } from "../../src/server/modules/hot/hot-ranking";
 import type { Dashboard } from "../../src/shared/core/dashboard";
 const fixed = Date.parse("2026-10-24T14:30:12+08:00"),
   password = "DashboardTest2026";

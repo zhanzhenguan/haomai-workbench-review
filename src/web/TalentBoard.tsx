@@ -1,6 +1,6 @@
 import {compareVideoPlays} from '../shared/video-data-ranking';
 import {useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react';
-import type {VideoData,talentRanking} from '../server/video-data';
+import type {VideoData,talentRanking} from '../server/modules/video/video-data';
 import {api,copyText,privateMedia} from './api';
 import {DataWatch,requestVideoPreview} from './DataWatch';
 import {goPage} from './video-read';

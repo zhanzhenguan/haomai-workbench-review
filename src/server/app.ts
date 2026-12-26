@@ -1,8 +1,8 @@
 import { permissionFlags, isolatedSql, isolatedParams } from './auth/permission-flags.js';
 import { loginBackoff } from './auth/login-backoff.js';
-import { installPerfHooks, registerPerf, perfEnabled } from './perf.js';
+import { installPerfHooks, registerPerf, perfEnabled } from './modules/perf/perf.js';
 import { installCooperativeReads } from './util/cooperative-reads.js';
-import { DashboardWorkers } from './dashboard-workers.js';
+import { DashboardWorkers } from './modules/dashboard/dashboard-workers.js';
 import { accountDisplay, accountUserSql, addAccountUser, syncUserAccounts, userAccounts } from './auth/account-identity.js';
 import { saveTeam, teamState, teamAssignments, teamAssignmentChanges } from "./auth/team-users.js";
 import Fastify, { type FastifyRequest, type FastifyReply } from "fastify";
@@ -21,11 +21,11 @@ import { z, ZodError } from "zod";
 import ExcelJS from "exceljs";
 import { parse } from "csv-parse/sync";
 import { openDatabase, type LedgerDatabase } from "./db.js";
-import { primeVideoHistory } from './video-data-history.js';
+import { primeVideoHistory } from './modules/video/video-data-history.js';
 import { type RelayFetch } from "./modules/ai/ai-client.js";
 import { renameEditingGroupConfig } from './modules/editing/editing-dist-config.js';
 import { type Config } from "./infra/config.js";
-import { signStableImage } from "./video-preview-storage.js";
+import { signStableImage } from "./modules/video/video-preview-storage.js";
 import {
   ApiError,
   audit,

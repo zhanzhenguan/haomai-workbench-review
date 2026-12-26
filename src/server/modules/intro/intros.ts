@@ -6,12 +6,12 @@ import type {FastifyInstance,FastifyRequest} from 'fastify';
 import type {LedgerDatabase} from '../../db.js';
 import type {Config,VideoStorage} from '../../infra/config.js';
 import {ApiError,audit,type UserRow} from '../../auth/auth.js';
-import {signCos,signStableImage,signPreviewTicket,signVideoPlay,validPreviewTicket} from '../../video-preview-storage.js';
+import {signCos,signStableImage,signPreviewTicket,signVideoPlay,validPreviewTicket} from '../video/video-preview-storage.js';
 import {introProductCatalog} from './intro-products.js';
 import {INTRO_PART_BYTES,initiateIntroUpload,registerIntroUploads,abortIntroUpload} from './intro-uploads.js';
 import {INTRO_MAX_BYTES,INTRO_ACCOUNT_HEAVY,INTRO_TODAY_HEAVY,supportsIntro,type Intro,type IntroKind,type IntroTalent} from '../../../shared/intro.js';
 import {introAllowed,introTalentError,introTalentResolver} from './intro-talent.js';
-import {publishingAccount} from '../../publish-accounts.js';
+import {publishingAccount} from '../publish/publish-accounts.js';
 import {resolveAccountId} from '../../auth/account-identity.js';
 
 const DAY=86400000,SIX_HOURS=6*3600000;

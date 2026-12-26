@@ -1,6 +1,6 @@
 import * as Dialog from '@radix-ui/react-dialog';
 import type {ReactNode} from 'react';
-import type {VideoData} from '../../../server/video-data';
+import type {VideoData} from '../../../server/modules/video/video-data';
 import {AdWatchNumbers} from '../../AdLedger';
 import {CompanyPageHead} from '../company/CompanyPageHead';
 import {CoverImage} from '../../CoverImage';

@@ -7,15 +7,11 @@ const ROOT = process.cwd();
 const SERVER = 'src/server';
 const WEB_FEATURES = 'src/web/features';
 
-// 已存在且经确认的合法跨模块依赖（M4–M9、M16/M18 搬迁后的既有调用，禁止再新增）
-const ALLOWED_MODULE_EDGES = new Map([
-  ['workspace', new Set(['intro', 'ai', 'clone', 'qihao', 'benchmark', 'review'])],
-  ['editing', new Set(['workspace', 'review'])],
-  ['clone', new Set(['ai'])],
-  ['qihao', new Set(['ai', 'media'])],
-  ['review', new Set(['editing', 'media'])],
-  ['benchmark', new Set(['ai', 'media', 'workspace'])],
-]);
+// M25：目录归属归档后，原先根目录互引的既有调用全部落在 modules/<域>/ 下，
+// 统一固化为基线快照。护栏只报「新增边 / 新增例外」，禁止扩张此表。
+const BASELINE = JSON.parse(readFileSync(new URL('./layer-deps-baseline.json', import.meta.url), 'utf8'));
+const ALLOWED_MODULE_EDGES = new Map(Object.entries(BASELINE.moduleEdges).map(([k, v]) => [k, new Set(v)]));
+const ALLOWED_INFRA_MODULE_EXCEPTIONS = new Set(BASELINE.infraModuleExceptions);
 const ALLOWED_MIGRATION_EXCEPTIONS = new Set([
   'src/server/migrations/intro-product-migration.ts -> src/server/modules/intro/intro-products.ts',
   'src/server/migrations/benchmark-migration.ts -> src/server/modules/benchmark/benchmark-seed.ts',
@@ -75,7 +71,7 @@ for (const file of files) {
     const target = resolveImport(file, m[2]);
     if (!target) continue;
     if (target.startsWith(SERVER + '/modules/')) {
-      if (file.startsWith(SERVER + '/infra/')) {
+      if (file.startsWith(SERVER + '/infra/') && !ALLOWED_INFRA_MODULE_EXCEPTIONS.has(`${file} -> ${target}`)) {
         violations.push(`${file} -> ${target} (infra 禁止依赖 modules)`);
       }
       for (const layer of ROLE_LAYERS) {

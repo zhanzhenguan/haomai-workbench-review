@@ -1,5 +1,5 @@
 import {useEffect, useState} from 'react';
-import type {talentRanking, VideoData} from '../../../server/video-data';
+import type {talentRanking, VideoData} from '../../../server/modules/video/video-data';
 import type {CurrentUser} from '../../../shared/schema';
 import {compareVideoPlays} from '../../../shared/video-data-ranking';
 import {UnassignedTalents, useAccountTalents} from '../../AccountTalent';

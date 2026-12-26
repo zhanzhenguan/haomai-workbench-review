@@ -2,7 +2,7 @@ import {useCallback, useEffect, useRef, useState, type ReactNode} from 'react';
 import type {Dashboard, Member} from '../shared/core/dashboard';
 import {editingQueueBadge,type EditingQueueState} from '../shared/editing/editing-queue';
 import {managePlays} from '../shared/core/manage';
-import type {CaptureAccountRead} from '../server/publication-review';
+import type {CaptureAccountRead} from '../server/modules/publish/publication-review';
 import {api, copyText, HttpError} from './api';
 import {CoverImage} from './CoverImage';
 

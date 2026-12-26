@@ -2,7 +2,7 @@ import {CompanyPageHead} from './features/company/CompanyPageHead';
 import {useContext,useEffect,useLayoutEffect,useMemo,useRef,useState,type CSSProperties,type MouseEvent,type ReactNode} from 'react';
 import type {CurrentUser} from '../shared/schema';
 import {compareManageSales,manageTotals,manageMoney as money,managePlays as num,type ManageData,type ManageTotals,type ManageAccount,type ManageTalent,type ManageFilmMetrics,type ManageFilmRanking} from '../shared/core/manage';
-import type {VideoData} from '../server/video-data';
+import type {VideoData} from '../server/modules/video/video-data';
 import {beijingDay} from '../server/util/video-data-time';
 import type {ManageAccountIssues} from '../shared/core/manage-issues';
 import {api,logoutRequest} from './api';

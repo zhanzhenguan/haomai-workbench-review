@@ -3,7 +3,7 @@ import {ApiError,DAY,type UserRow} from '../../auth/auth.js';
 import type {LedgerDatabase} from '../../db.js';
 import {isTeamLead,isTeamMember} from '../../auth/team-access.js';
 import {isAccountUser,mergedAccountIds} from '../../auth/account-identity.js';
-import {manageIssues} from '../../manage-issues.js';
+import {manageIssues} from '../library/manage-issues.js';
 import {qihaoBeijingDay,qihaoScheduleMode,type QihaoPageData,type QihaoPreparation,type QihaoPublication} from '../../../shared/core/qihao.js';
 
 type Settings = {

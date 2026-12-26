@@ -7,7 +7,7 @@ import { createHash } from "node:crypto";
 import { mkdirSync } from "node:fs";
 import { dirname } from "node:path";
 import {legacyFailureMessageSql,noSendEvidenceSql} from '../util/publish-failure-evidence.js';
-import {videoReadUploadMigration} from '../video-read-upload.js';
+import {videoReadUploadMigration} from '../modules/video/video-read-upload.js';
 type Migration={version:number;name:string;sql:string;foreignKeysOff?:boolean;logChanges?:boolean;applyData?:(db:Database.Database)=>void};
 
 // 已执行的迁移不可修改；后续通过新增编号迁移升级。

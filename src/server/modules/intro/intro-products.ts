@@ -1,5 +1,5 @@
 import type {LedgerDatabase} from '../../db.js';
-import {longestProductMatch} from '../../product-names.js';
+import {longestProductMatch} from '../product/product-names.js';
 import {guessProduct} from '../../../shared/workspace/product-guess.js';
 import {normalizedProductName,type ProductAlias} from '../../../shared/product-names.js';
 import {aliasLooksWrong} from '../../../shared/workspace/product-word.js';

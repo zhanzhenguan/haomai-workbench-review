@@ -1,7 +1,7 @@
 import {ManagedVideo} from './ManagedVideo';
 import {useEffect,useRef,useState} from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
-import type {VideoData} from '../server/video-data';
+import type {VideoData} from '../server/modules/video/video-data';
 import {api,copyText} from './api';
 import {useCover} from './CoverImage';
 import {videoNumber as num} from './video-read';

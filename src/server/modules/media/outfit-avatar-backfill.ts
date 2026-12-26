@@ -1,7 +1,7 @@
 import {randomUUID} from 'node:crypto';
 import type {LedgerDatabase} from '../../db.js';
 import type {VideoStorage} from '../../infra/config.js';
-import {signCos} from '../../video-preview-storage.js';
+import {signCos} from '../video/video-preview-storage.js';
 import {makeOutfitAvatar} from './outfit-avatar.js';
 
 export function missingOutfitAvatars(db:LedgerDatabase,limit=10000){

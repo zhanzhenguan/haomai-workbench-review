@@ -7,7 +7,7 @@ import {Readable,Transform} from 'node:stream';
 import {pipeline} from 'node:stream/promises';
 import type {VideoStorage} from '../../infra/config.js';
 import {ApiError} from '../../auth/auth.js';
-import {signCos} from '../../video-preview-storage.js';
+import {signCos} from '../video/video-preview-storage.js';
 
 export const stagingKey=(key:string)=>'temporary/'+key;
 

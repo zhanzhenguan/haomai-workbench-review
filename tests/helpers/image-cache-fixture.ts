@@ -7,7 +7,7 @@ import {readConfig} from '../../src/server/infra/config';
 import {buildApp} from '../../src/server/app';
 import {createSession,COOKIE,hashPassword} from '../../src/server/auth/auth';
 import {videoFixture,videoFixtureNow as now} from './video-data-fixture.js';
-import {newVideoPreviewKey} from '../../src/server/video-preview-storage';
+import {newVideoPreviewKey} from '../../src/server/modules/video/video-preview-storage';
 
 // Entirely synthetic and loopback only. Reused for route tests and real-page network evidence.
 export async function imageCacheFixture(root:string,origin='http://127.0.0.1:18246'){

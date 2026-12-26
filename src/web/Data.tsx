@@ -4,7 +4,7 @@ import {ScanRows} from './ScanRows';
 import {PollTimeoutNotice} from './poll-timeout';
 import {useCallback,useContext,useEffect,useLayoutEffect,useRef,useState} from 'react';
 import type {CurrentUser} from '../shared/schema';
-import type {VideoData} from '../server/video-data';
+import type {VideoData} from '../server/modules/video/video-data';
 import {TalentBoard} from './TalentBoard';
 import {CompanyTalentsPage} from './features/library/CompanyDataPages';
 import {CompanyHaitun} from './features/accounts/CompanyHaitun';

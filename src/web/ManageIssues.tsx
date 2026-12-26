@@ -1,7 +1,7 @@
 import * as Dialog from '@radix-ui/react-dialog';
 import {RightDrawer} from './RightDrawer';
 import {useCallback,useEffect,useId,useLayoutEffect,useRef,useState,type CSSProperties,type MouseEvent,type ReactNode,type RefObject} from 'react';
-import type {VideoData} from '../server/video-data';
+import type {VideoData} from '../server/modules/video/video-data';
 import type {ManageAccount} from '../shared/core/manage';
 import {isThrottled,type ManageAccountIssues,type ManageIssue,type ManageThrottle} from '../shared/core/manage-issues';
 import {api} from './api';

@@ -6,9 +6,9 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {openDatabase} from '../../src/server/db';
 import {getUser,DAY} from '../../src/server/auth/auth';
-import {talentRanking,getVideoData} from '../../src/server/video-data';
+import {talentRanking,getVideoData} from '../../src/server/modules/video/video-data';
 import {videoFixture,videoFixtureNow as now} from '../helpers/video-data-fixture.js';
-import {latestAccountStats} from '../../src/server/account-stats-cache';
+import {latestAccountStats} from '../../src/server/modules/account/account-stats-cache';
 import {latestStatsFrom} from '../../src/server/util/latest-stats';
 
 function fixture(file=':memory:'){

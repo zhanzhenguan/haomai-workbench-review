@@ -6,7 +6,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {fakeIntroCos} from '../helpers/intro-fake-cos.js';
 import {INTRO_PART_BYTES} from '../../src/server/modules/intro/intro-uploads';
-import {failUnstarted} from '../../src/server/publish-start';
+import {failUnstarted} from '../../src/server/modules/publish/publish-start';
 import {migrations,openDatabase} from '../../src/server/db';
 import {introProductMigration} from '../../src/server/migrations/intro-product-migration';
 import {readConfig} from '../../src/server/infra/config';
@@ -16,8 +16,8 @@ import {introList,suggestIntro,cleanupIntros,introProduct} from '../../src/serve
 import {INTRO_ERRORS,WORKSPACE_INTRO_BATCH_SIZE,supportsIntro} from '../../src/shared/intro';
 import {IntroSha256} from '../../src/web/intro-hash.worker';
 import {appendWorkspaceEvent} from '../../src/server/modules/workspace/workspace';
-import {projectVideo} from '../../src/server/ingest';
-import {accountReferences} from '../../src/server/account-merge';
+import {projectVideo} from '../../src/server/modules/ingest/ingest';
+import {accountReferences} from '../../src/server/modules/account/account-merge';
 
 let db:ReturnType<typeof openDatabase>,app:Awaited<ReturnType<typeof buildApp>>,config:ReturnType<typeof readConfig>,clock:number;
 let users:string[],accounts:string[],headers:Record<string,string>[],bucket:Awaited<ReturnType<typeof fakeIntroCos>>;

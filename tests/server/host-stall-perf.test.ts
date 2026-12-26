@@ -4,7 +4,7 @@ import {randomUUID} from 'node:crypto';
 import {PerfBuffer} from '../../src/web/perf';
 import {ingestHostPerf,hostPerfLabel} from '../../src/web/host-perf';
 import {restoreBatch} from '../../src/web/perf-pending';
-import {perfBatchSchema,PerfStore} from '../../src/server/perf';
+import {perfBatchSchema,PerfStore} from '../../src/server/modules/perf/perf';
 import {openDatabase} from '../../src/server/db';
 const at=Date.parse('2026-11-13T12:00:00+08:00');
 const identity={deviceId:'synthetic',clientVersion:'1.2.27',webVersion:'synthetic',connection:{rtt:null,downlink:null,effectiveType:''}};

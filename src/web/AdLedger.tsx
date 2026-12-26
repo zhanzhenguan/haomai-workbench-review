@@ -3,7 +3,7 @@ import type {CurrentUser} from '../shared/schema';
 import type {AdFilm,AdHour,AdMetrics,AdPeriod} from '../shared/ad';
 import {exportKey} from '../shared/ad';
 import type {adOverview,adFilmDetail} from '../server/modules/ads/ad-data';
-import type {VideoData} from '../server/video-data';
+import type {VideoData} from '../server/modules/video/video-data';
 import {api} from './api';
 import {DataCover} from './DataMotion';
 import {adTime,adDayFormat as dayFormat,adFreshnessTime,adTentative,isAdStale} from './ad-freshness';

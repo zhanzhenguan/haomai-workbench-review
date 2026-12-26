@@ -4,7 +4,7 @@ import type {FastifyInstance,FastifyRequest} from 'fastify';
 import {ApiError} from '../../auth/auth.js';
 import type {VideoStorage} from '../../infra/config.js';
 import type {LedgerDatabase} from '../../db.js';
-import {signCos} from '../../video-preview-storage.js';
+import {signCos} from '../video/video-preview-storage.js';
 import {uuid} from '../../../shared/workspace/workspace.js';
 import {shareLinks} from '../../../shared/extract.js';
 import {QIHAO_COVER_MAX_BYTES,qihaoPreviewQuality} from '../../../shared/core/qihao.js';

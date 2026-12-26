@@ -6,8 +6,8 @@ import {buildApp} from '../../src/server/app';
 import {readConfig,videoPreviewEnabled} from '../../src/server/infra/config';
 import {openDatabase} from '../../src/server/db';
 import {DAY,hashPassword} from '../../src/server/auth/auth';
-import {beijingDay} from '../../src/server/video-data';
-import {signStableImage,signVideoCdn,signVideoPlay,VIDEO_PREVIEW_LIMIT} from '../../src/server/video-preview-storage';
+import {beijingDay} from '../../src/server/modules/video/video-data';
+import {signStableImage,signVideoCdn,signVideoPlay,VIDEO_PREVIEW_LIMIT} from '../../src/server/modules/video/video-preview-storage';
 import {fakeVideoCos,fixtureMp4} from '../helpers/video-preview-fake-cos.js';
 import {addDelegatedMember,videoFixture,videoFixtureNow as now} from '../helpers/video-data-fixture.js';
 

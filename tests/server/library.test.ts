@@ -11,7 +11,7 @@ import {buildApp} from '../../src/server/app';
 import {readConfig} from '../../src/server/infra/config';
 import {createSession} from '../../src/server/auth/auth';
 import {fakeVideoCos,fixtureMp4} from '../helpers/video-preview-fake-cos.js';
-import {libraryProduct,librarySnapshot,taskLibrary} from '../../src/server/library-domain';
+import {libraryProduct,librarySnapshot,taskLibrary} from '../../src/server/modules/library/library-domain';
 import {applyClonePrice,noPriceCallToAction,validateCloneFacts,validateClonePrice} from '../../src/server/modules/clone/clone-facts';
 
 let db:ReturnType<typeof openDatabase>,app:Awaited<ReturnType<typeof buildApp>>,cos:Awaited<ReturnType<typeof fakeVideoCos>>,clock:number;

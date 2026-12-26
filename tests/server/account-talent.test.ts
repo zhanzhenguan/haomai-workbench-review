@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import Fastify from 'fastify';
 import {randomUUID} from 'node:crypto';
 import {openDatabase} from '../../src/server/db';
-import {registerLibrary} from '../../src/server/library-routes';
+import {registerLibrary} from '../../src/server/modules/library/library-routes';
 import {readConfig} from '../../src/server/infra/config';
-import {talentRanking} from '../../src/server/video-data';
+import {talentRanking} from '../../src/server/modules/video/video-data';
 import {videoFixture,videoFixtureNow} from '../helpers/video-data-fixture.js';
 
 test('配号清单按组隔离；新达人配号、换衣服、改成不配及时更新榜单',async()=>{

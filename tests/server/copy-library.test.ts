@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
 import {mkdirSync} from 'node:fs';
 import {openDatabase} from '../../src/server/db';
-import {CopyLibrary,copyGroupKey,rewriteProductName,compareCopies,COPY_VIDEO_READ_SQL} from '../../src/server/copy-library';
+import {CopyLibrary,copyGroupKey,rewriteProductName,compareCopies,COPY_VIDEO_READ_SQL} from '../../src/server/modules/library/copy-library';
 import {copyFixture,copyNow,qiuliProducts} from '../helpers/copy-library-fixture.js';
 import {writeSetting} from '../../src/server/modules/benchmark/benchmark-domain';
 import {buildApp} from '../../src/server/app';

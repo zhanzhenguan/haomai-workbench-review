@@ -1,0 +1,154 @@
+{
+  "_comment": "M25 目录归属归档时既有调用关系基线快照。moduleEdges 为 modules/<A> -> modules/<B> 既有域对；护栏只报新增边/新增例外，禁止扩张本表。",
+  "moduleEdges": {
+    "account": [
+      "ads",
+      "library",
+      "publish",
+      "workspace"
+    ],
+    "ads": [
+      "video"
+    ],
+    "benchmark": [
+      "ai",
+      "hot",
+      "media",
+      "video",
+      "workspace"
+    ],
+    "clone": [
+      "ai"
+    ],
+    "dashboard": [
+      "account",
+      "hot",
+      "producer",
+      "publish",
+      "review",
+      "staff",
+      "video",
+      "workspace"
+    ],
+    "editing": [
+      "review",
+      "video",
+      "workspace"
+    ],
+    "hot": [
+      "ads",
+      "video",
+      "workspace"
+    ],
+    "ingest": [
+      "account",
+      "dashboard",
+      "hot",
+      "intro",
+      "media",
+      "ops",
+      "product",
+      "publish",
+      "video",
+      "workspace"
+    ],
+    "intro": [
+      "product",
+      "publish",
+      "video"
+    ],
+    "launcher": [
+      "ads"
+    ],
+    "library": [
+      "ads",
+      "ai",
+      "benchmark",
+      "clone",
+      "hot",
+      "media",
+      "product",
+      "publish",
+      "qihao",
+      "review",
+      "video"
+    ],
+    "media": [
+      "video"
+    ],
+    "ops": [
+      "perf"
+    ],
+    "producer": [
+      "ai",
+      "benchmark",
+      "clone",
+      "hot",
+      "library",
+      "media",
+      "video"
+    ],
+    "product": [
+      "benchmark"
+    ],
+    "publish": [
+      "account",
+      "benchmark",
+      "dashboard",
+      "intro",
+      "qihao",
+      "review",
+      "staff"
+    ],
+    "qihao": [
+      "ai",
+      "library",
+      "media",
+      "video"
+    ],
+    "review": [
+      "editing",
+      "library",
+      "media",
+      "video"
+    ],
+    "staff": [
+      "account",
+      "dashboard",
+      "hot",
+      "publish",
+      "review",
+      "video",
+      "workspace"
+    ],
+    "video": [
+      "account",
+      "ads",
+      "hot",
+      "library",
+      "media",
+      "product",
+      "publish",
+      "workspace"
+    ],
+    "workspace": [
+      "account",
+      "ai",
+      "benchmark",
+      "clone",
+      "dashboard",
+      "hot",
+      "ingest",
+      "intro",
+      "library",
+      "perf",
+      "publish",
+      "qihao",
+      "review",
+      "video"
+    ]
+  },
+  "infraModuleExceptions": [
+    "src/server/infra/migrate.ts -> src/server/modules/video/video-read-upload.ts"
+  ]
+}

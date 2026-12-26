@@ -4,8 +4,8 @@ import type {LedgerDatabase} from '../../db.js';
 import type {Config} from '../../infra/config.js';
 import {QUEUE_MAX_AGE} from '../review/backlog.js';
 import {DAY} from '../../auth/auth.js';
-import {dayStart} from '../../dashboard.js';
-import {recoverNeverPrepared} from '../../publish-start.js';
+import {dayStart} from '../dashboard/dashboard.js';
+import {recoverNeverPrepared} from '../publish/publish-start.js';
 import {workspaceDependencies,workspaceIntroKeys,workspaceQihaoSlotRef,workspaceRevisionReader} from './workspace-revisions.js';
 
 // Predicate boundaries, not a refresh interval. At an inclusive endpoint we

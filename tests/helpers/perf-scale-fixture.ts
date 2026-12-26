@@ -1,7 +1,7 @@
 // The review probe's exact 122 aggregates per device/hour. Visual mode changes
 // only timing/version values and names synthetic colleagues for screenshots.
 import { randomUUID } from 'node:crypto';
-import { PerfStore, type PerfIdentity } from '../../src/server/perf-store';
+import { PerfStore, type PerfIdentity } from '../../src/server/modules/perf/perf-store';
 import { PERF_PAGES, PERF_ACTIONS, PERF_BRIDGES, addHistogram, type PerfRow } from '../../src/shared/core/perf';
 import { PERF_ROUTES } from '../../src/shared/core/perf-routes';
 const DAY = 86400000, HOUR = 3600000;

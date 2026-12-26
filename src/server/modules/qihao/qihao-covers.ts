@@ -3,7 +3,7 @@ import {QIHAO_COVER_MAX_BYTES,QIHAO_COVER_SHORT_EDGE} from '../../../shared/core
 import {ApiError} from '../../auth/auth.js';
 import type {VideoStorage} from '../../infra/config.js';
 import type {LedgerDatabase} from '../../db.js';
-import {signCos} from '../../video-preview-storage.js';
+import {signCos} from '../video/video-preview-storage.js';
 
 const jpeg='image/jpeg',legacyLimit=300*1024;
 export const qihaoCoverKey=(id:string)=>`qihao-sources/${id}-${QIHAO_COVER_SHORT_EDGE}.jpg`;

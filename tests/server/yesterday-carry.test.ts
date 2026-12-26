@@ -9,12 +9,12 @@ import {buildApp} from '../../src/server/app';
 import {readConfig} from '../../src/server/infra/config';
 import {createSession,COOKIE,DAY,getUser} from '../../src/server/auth/auth';
 import {beijingDay} from '../../src/server/util/video-data-time';
-import {getVideoData,talentRanking} from '../../src/server/video-data';
-import {getManage} from '../../src/server/manage';
-import {latestAccountStats} from '../../src/server/account-stats-cache';
+import {getVideoData,talentRanking} from '../../src/server/modules/video/video-data';
+import {getManage} from '../../src/server/modules/library/manage';
+import {latestAccountStats} from '../../src/server/modules/account/account-stats-cache';
 import {adMatches,adDate} from '../../src/server/modules/ads/ad-data';
 import {yesterdayCarryMigration} from '../../src/server/migrations/yesterday-carry-migration';
-import {earlierStatsSql,laterYesterdaySql,fillLaterYesterdaySql} from '../../src/server/account-stats-carry';
+import {earlierStatsSql,laterYesterdaySql,fillLaterYesterdaySql} from '../../src/server/modules/account/account-stats-carry';
 
 const HOUR=3600000,day=beijingDay(Date.now())-DAY,now=day+23*HOUR;
 const external='export/abcdefghijklmnopqrstuvwxyz';

@@ -5,7 +5,7 @@ import type {VideoStorage} from '../../infra/config.js';
 import type {LedgerDatabase} from '../../db.js';
 import {packName,versionName,type EditingGroup} from './editing-dist-config.js';
 import type {EditingPackName,EditingRelease} from '../../../shared/editing/editing-dist-ui.js';
-import {signCos} from '../../video-preview-storage.js';
+import {signCos} from '../video/video-preview-storage.js';
 import {chargeEditingBudget} from './editing-dist-budget.js';
 import {disjointEditingPaths,maxPackBytes,verifyEditingPack,windowsPath} from './editing-dist-archive.js';
 import {inspectContent,privatePath} from '../../../shared/editing/editing-dist-credentials.mjs';

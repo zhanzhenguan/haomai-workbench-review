@@ -6,9 +6,9 @@ import {beijingDay} from '../../util/video-data-time.js';
 import {adSettings,exportKey,combineAdCoverage,type AdMetrics,type AdPeriod,type AdFilm,type AdHour} from '../../../shared/ad.js';
 import {adWorkCoverage,adWorkDays} from './ad-coverage.js';
 import {videoName} from '../../../shared/video-name.js';
-import {videoNamingInput} from '../../video-names.js';
+import {videoNamingInput} from '../video/video-names.js';
 import {accountOverlaps} from '../../auth/account-identity.js';
-import {primeVideoHistory,videoReads,videoWorkKey,videoDayObservation,preferVideoObservation,type VideoObservation} from '../../video-data-history.js';
+import {primeVideoHistory,videoReads,videoWorkKey,videoDayObservation,preferVideoObservation,type VideoObservation} from '../video/video-data-history.js';
 
 type Numbers={cost_fen:number;amount_fen:number;orders:number;read_at:number};
 type Match={export_key:string;account_id:string;external_id:string;video_id:string|null;captured_at:number;description:string;published_at:number;account:string;owner_id:string;person:string;group_id:string|null;group_name:string|null;product:string|null;copy:string|null;cover_path:string|null;cover_filename:string|null;filename:string|null;source_json:string|null;product_confirmed:number|null;cover_owner_group:string|null;registered_at:number|null;retired_at:number|null;yesterday_plays:number|null;plays:number;likes:number;shares:number;duration:number|null};

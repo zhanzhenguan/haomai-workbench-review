@@ -12,7 +12,7 @@ import { readConfig } from "../../src/server/infra/config";
 import { hashPassword, getUser } from "../../src/server/auth/auth";
 import { appendWorkspaceEvent } from "../../src/server/modules/workspace/workspace";
 import { checkDraft } from "../../src/server/modules/ai/editorial";
-import {setPerfEnabled} from '../../src/server/perf';
+import {setPerfEnabled} from '../../src/server/modules/perf/perf';
 import {workspacePreviewMigration} from '../../src/server/migrations/workspace-preview-migration';
 const stamp = Date.parse("2026-10-24T14:30:12+08:00"),
   password = "WorkspaceTest2026";

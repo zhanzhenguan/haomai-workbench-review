@@ -7,7 +7,7 @@ import {test} from 'node:test';
 import {getUser} from '../../src/server/auth/auth';
 import {readConfig} from '../../src/server/infra/config';
 import {openDatabase} from '../../src/server/db';
-import {readStaffWorkspace} from '../../src/server/staff-workspace';
+import {readStaffWorkspace} from '../../src/server/modules/staff/staff-workspace';
 import {appendWorkspaceEvent, getWorkspace} from '../../src/server/modules/workspace/workspace';
 import {groupPublishDates} from '../../src/web/publish-dates';
 import {reviewedDates,publishReviewDates} from '../../src/web/review-dates';

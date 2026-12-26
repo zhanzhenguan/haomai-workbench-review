@@ -2,7 +2,7 @@
 import {randomUUID} from 'node:crypto';
 import type {LedgerDatabase} from '../../src/server/db';
 import {DAY} from '../../src/server/auth/auth';
-import {beijingDay} from '../../src/server/video-data';
+import {beijingDay} from '../../src/server/modules/video/video-data';
 export const videoFixtureNow=Date.parse('2026-11-02T09:30:00+08:00');
 export function videoFixture(db:LedgerDatabase,hash:string,now=videoFixtureNow){
   const people=[['admin','管理员','13800000000','admin',null],['leader','组长','13800000001','leader','g1'],['otherLeader','二组长','13800000002','leader','g2'],['lead','同事3','13800138003','member','g1'],['member','同事4','13800138004','member','g1'],['missing','同事5','13800138005','member','g1'],['peer','同事8','13800138008','member','g1'],['outside','没分小组','13800138010','member','g1'],['other','二组员','13800138012','member','g2'],['third','三组员','13800138013','member','g3'],['fourth','四组员','13800138014','member','g4']].map((a,i)=>({key:a[0]!,id:randomUUID(),name:a[1]!,phone:a[2]!,role:a[3]!,groupId:a[4],created:now-50*DAY+i}));
