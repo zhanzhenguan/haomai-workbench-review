@@ -290,7 +290,7 @@
 | POST | `/api/producer/jobs/:id/uploads/finish` | `producer-jobs.ts:529` |
 | POST | `/api/producer/jobs/:id/uploads/prepare` | `producer-jobs.ts:528` |
 | POST | `/api/producer/jobs/:id/wait-lines` | `producer-jobs.ts:597` |
-| GET | `/api/product-shots/:id` | `modules/workspace/workspace.ts:1631` |
+| GET | `/api/product-shots/:id` | `modules/workspace/routes-part3.ts:288` |
 | GET | `/api/qihao` | `qihao-routes.ts:19` |
 | POST | `/api/qihao/auto-login-notice` | `qihao-routes.ts:47` |
 | GET | `/api/qihao/auto-ready` | `qihao-routes.ts:44` |
@@ -323,27 +323,27 @@
 | GET | `/api/workflow/reviews/:id` | `workflow-review-routes.ts:259` |
 | POST | `/api/workflow/reviews/:id/approve` | `workflow-review-routes.ts:283` |
 | POST | `/api/workflow/reviews/:id/reject` | `workflow-review-routes.ts:287` |
-| GET | `/api/workspace` | `modules/workspace/workspace.ts:834` |
-| POST | `/api/workspace/aliases` | `modules/workspace/workspace.ts:1486` |
+| GET | `/api/workspace` | `modules/workspace/routes-part2.ts:87` |
+| POST | `/api/workspace/aliases` | `modules/workspace/routes-part3.ts:143` |
 | POST | `/api/workspace/benchmark-background` | `benchmark-routes.ts:168` |
 | POST | `/api/workspace/benchmark-capabilities` | `benchmark-routes.ts:211` |
 | POST | `/api/workspace/benchmark-cover` | `benchmark-routes.ts:134` |
 | POST | `/api/workspace/benchmark-identify` | `benchmark-routes.ts:159` |
 | POST | `/api/workspace/benchmark-refresh/claim` | `benchmark-routes.ts:212` |
 | POST | `/api/workspace/benchmark-refresh/result` | `benchmark-routes.ts:216` |
-| DELETE | `/api/workspace/chats/:id` | `modules/workspace/workspace.ts:1755` |
-| POST | `/api/workspace/chats/:id/action` | `modules/workspace/workspace.ts:1765` |
-| POST | `/api/workspace/chats/open` | `modules/workspace/workspace.ts:1665` |
+| DELETE | `/api/workspace/chats/:id` | `modules/workspace/routes-part3.ts:412` |
+| POST | `/api/workspace/chats/:id/action` | `modules/workspace/routes-part4.ts:85` |
+| POST | `/api/workspace/chats/open` | `modules/workspace/routes-part3.ts:322` |
 | GET | `/api/workspace/copy-library` | `copy-library-routes.ts:19` |
 | GET | `/api/workspace/copy-library/detail` | `copy-library-routes.ts:28` |
 | GET | `/api/workspace/copy-library/page` | `copy-library-routes.ts:24` |
 | POST | `/api/workspace/copy-library/rewrite` | `copy-library-routes.ts:48` |
-| GET | `/api/workspace/discarded` | `modules/workspace/workspace.ts:962` |
-| POST | `/api/workspace/discarded` | `modules/workspace/workspace.ts:965` |
-| POST | `/api/workspace/discarded/restore` | `modules/workspace/workspace.ts:993` |
-| POST | `/api/workspace/files` | `modules/workspace/workspace.ts:1069` |
-| GET | `/api/workspace/hot` | `modules/workspace/workspace.ts:727` |
-| POST | `/api/workspace/hot-preview` | `modules/workspace/workspace.ts:1469` |
+| GET | `/api/workspace/discarded` | `modules/workspace/routes-part2.ts:215` |
+| POST | `/api/workspace/discarded` | `modules/workspace/routes-part2.ts:218` |
+| POST | `/api/workspace/discarded/restore` | `modules/workspace/routes-part2.ts:246` |
+| POST | `/api/workspace/files` | `modules/workspace/routes-part2.ts:322` |
+| GET | `/api/workspace/hot` | `modules/workspace/routes-part1.ts:86` |
+| POST | `/api/workspace/hot-preview` | `modules/workspace/routes-part3.ts:126` |
 | GET | `/api/workspace/hot-removed` | `hot-removals.ts:13` |
 | POST | `/api/workspace/hot-source/cover` | `cover-routes.ts:12` |
 | POST | `/api/workspace/hot-source/model-result` | `ai-routes.ts:83` |
@@ -351,61 +351,62 @@
 | POST | `/api/workspace/hot-source/transcribe` | `ai-routes.ts:56` |
 | DELETE | `/api/workspace/hot/:id` | `hot-removals.ts:17` |
 | POST | `/api/workspace/hot/:id/restore` | `hot-removals.ts:28` |
-| POST | `/api/workspace/imported` | `modules/workspace/workspace.ts:1344` |
-| POST | `/api/workspace/intros/context` | `modules/workspace/workspace.ts:738` |
-| PATCH | `/api/workspace/intros/selection` | `modules/workspace/workspace.ts:806` |
+| POST | `/api/workspace/imported` | `modules/workspace/routes-part2.ts:597` |
+| POST | `/api/workspace/intros/context` | `modules/workspace/routes-part1.ts:97` |
+| PATCH | `/api/workspace/intros/selection` | `modules/workspace/routes-part1.ts:165` |
 | GET | `/api/workspace/make-policy` | `make.ts:22` |
 | GET | `/api/workspace/make-prefs` | `make.ts:93` |
 | PUT | `/api/workspace/make-prefs` | `make.ts:94` |
-| POST | `/api/workspace/mock-events` | `modules/workspace/workspace.ts:1034` |
-| POST | `/api/workspace/preview` | `modules/workspace/workspace.ts:1457` |
-| POST | `/api/workspace/product-links` | `modules/workspace/workspace.ts:1506` |
-| POST | `/api/workspace/product-shots` | `modules/workspace/workspace.ts:1545` |
-| DELETE | `/api/workspace/product-shots/:id` | `modules/workspace/workspace.ts:1650` |
-| POST | `/api/workspace/product-shots/model-result` | `modules/workspace/workspace.ts:1540` |
-| GET | `/api/workspace/publish-day` | `modules/workspace/workspace.ts:845` |
-| PATCH | `/api/workspace/publish-drafts` | `modules/workspace/workspace.ts:917` |
-| POST | `/api/workspace/publish-jobs` | `modules/workspace/workspace.ts:2077` |
-| GET | `/api/workspace/publish-jobs/:id` | `modules/workspace/workspace.ts:2264` |
-| POST | `/api/workspace/publish-jobs/:id/attempt` | `modules/workspace/workspace.ts:2060` |
-| POST | `/api/workspace/publish-jobs/:id/intro-check` | `modules/workspace/workspace.ts:2052` |
-| POST | `/api/workspace/publish-jobs/:id/prepare` | `modules/workspace/workspace.ts:2045` |
-| POST | `/api/workspace/publish-jobs/:id/results` | `modules/workspace/workspace.ts:2394` |
-| POST | `/api/workspace/publish-jobs/recover-unstarted` | `modules/workspace/workspace.ts:2040` |
-| POST | `/api/workspace/publish-records/:publicationId/confirm-absent` | `modules/workspace/workspace.ts:2305` |
-| PATCH | `/api/workspace/publish-records/:publicationId/intro` | `modules/workspace/workspace.ts:815` |
-| POST | `/api/workspace/publish-records/capture-checks` | `modules/workspace/workspace.ts:2291` |
-| POST | `/api/workspace/publish-records/reconcile` | `modules/workspace/workspace.ts:2314` |
-| POST | `/api/workspace/publish-repeats` | `modules/workspace/workspace.ts:867` |
-| DELETE | `/api/workspace/publish-repeats/:id` | `modules/workspace/workspace.ts:901` |
-| PATCH | `/api/workspace/publish-repeats/:id` | `modules/workspace/workspace.ts:899` |
-| GET | `/api/workspace/publish-repeats/sources` | `modules/workspace/workspace.ts:852` |
+| POST | `/api/workspace/mock-events` | `modules/workspace/routes-part2.ts:287` |
+| POST | `/api/workspace/preview` | `modules/workspace/routes-part3.ts:114` |
+| POST | `/api/workspace/product-links` | `modules/workspace/routes-part3.ts:163` |
+| POST | `/api/workspace/product-shots` | `modules/workspace/routes-part3.ts:202` |
+| DELETE | `/api/workspace/product-shots/:id` | `modules/workspace/routes-part3.ts:307` |
+| POST | `/api/workspace/product-shots/model-result` | `modules/workspace/routes-part3.ts:197` |
+| GET | `/api/workspace/publish-day` | `modules/workspace/routes-part2.ts:98` |
+| PATCH | `/api/workspace/publish-drafts` | `modules/workspace/routes-part2.ts:170` |
+| POST | `/api/workspace/publish-jobs` | `modules/workspace/routes-part4.ts:397` |
+| GET | `/api/workspace/publish-jobs/:id` | `modules/workspace/routes-part5.ts:89` |
+| POST | `/api/workspace/publish-jobs/:id/attempt` | `modules/workspace/routes-part4.ts:380` |
+| POST | `/api/workspace/publish-jobs/:id/intro-check` | `modules/workspace/routes-part4.ts:372` |
+| POST | `/api/workspace/publish-jobs/:id/prepare` | `modules/workspace/routes-part4.ts:365` |
+| POST | `/api/workspace/publish-jobs/:id/results` | `modules/workspace/routes-part5.ts:219` |
+| POST | `/api/workspace/publish-jobs/recover-unstarted` | `modules/workspace/routes-part4.ts:360` |
+| POST | `/api/workspace/publish-records/:publicationId/confirm-absent` | `modules/workspace/routes-part5.ts:130` |
+| PATCH | `/api/workspace/publish-records/:publicationId/intro` | `modules/workspace/routes-part1.ts:174` |
+| POST | `/api/workspace/publish-records/capture-checks` | `modules/workspace/routes-part5.ts:116` |
+| POST | `/api/workspace/publish-records/reconcile` | `modules/workspace/routes-part5.ts:139` |
+| POST | `/api/workspace/publish-repeats` | `modules/workspace/routes-part2.ts:120` |
+| DELETE | `/api/workspace/publish-repeats/:id` | `modules/workspace/routes-part2.ts:154` |
+| PATCH | `/api/workspace/publish-repeats/:id` | `modules/workspace/routes-part2.ts:152` |
+| GET | `/api/workspace/publish-repeats/sources` | `modules/workspace/routes-part2.ts:105` |
 | POST | `/api/workspace/remix/plan` | `make.ts:52` |
-| POST | `/api/workspace/report` | `modules/workspace/workspace.ts:1382` |
-| POST | `/api/workspace/review-marks` | `modules/workspace/workspace.ts:850` |
+| POST | `/api/workspace/report` | `modules/workspace/routes-part2.ts:635` |
+| POST | `/api/workspace/review-marks` | `modules/workspace/routes-part2.ts:103` |
 | POST | `/api/workspace/sph-resolve` | `ai-routes.ts:88` |
-| POST | `/api/workspace/submission-duplicates` | `modules/workspace/workspace.ts:1064` |
-| POST | `/api/workspace/submission-hashes` | `modules/workspace/workspace.ts:1060` |
-| POST | `/api/workspace/video-names` | `modules/workspace/workspace.ts:1011` |
-| PATCH | `/api/workspace/videos/:id` | `modules/workspace/workspace.ts:1291` |
+| POST | `/api/workspace/submission-duplicates` | `modules/workspace/routes-part2.ts:317` |
+| POST | `/api/workspace/submission-hashes` | `modules/workspace/routes-part2.ts:313` |
+| POST | `/api/workspace/video-names` | `modules/workspace/routes-part2.ts:264` |
+| PATCH | `/api/workspace/videos/:id` | `modules/workspace/routes-part2.ts:544` |
 | GET | `/index.html` | `app.ts:1038` |
 
 ## 按文件归属
 
 | 源文件 | 路由数 |
 |---|---:|
-| `modules/workspace/workspace.ts` | 44 |
 | `producer-jobs.ts` | 32 |
 | `modules/editing/editing-dist-routes.ts` | 28 |
 | `library-routes.ts` | 26 |
 | `app.ts` | 24 |
 | `benchmark-routes.ts` | 20 |
+| `modules/workspace/routes-part2.ts` | 19 |
 | `talent-style-routes.ts` | 19 |
 | `modules/ads/ad-plan-routes.ts` | 13 |
 | `ai-routes.ts` | 12 |
 | `launcher.ts` | 11 |
 | `qihao-routes.ts` | 11 |
 | `modules/ads/ad-routes.ts` | 10 |
+| `modules/workspace/routes-part3.ts` | 10 |
 | `modules/editing/editing-agent-routes.ts` | 9 |
 | `video-preview.ts` | 8 |
 | `device-log-pulls.ts` | 7 |
@@ -414,8 +415,10 @@
 | `workflow-review-routes.ts` | 7 |
 | `dashboard.ts` | 6 |
 | `ingest.ts` | 6 |
+| `modules/workspace/routes-part4.ts` | 6 |
 | `backlog.ts` | 5 |
 | `modules/intro/intro-uploads.ts` | 5 |
+| `modules/workspace/routes-part5.ts` | 5 |
 | `perf.ts` | 5 |
 | `qihao-sources.ts` | 5 |
 | `video-data.ts` | 5 |
@@ -423,6 +426,7 @@
 | `copy-library-routes.ts` | 4 |
 | `manage.ts` | 4 |
 | `mobile-publish.ts` | 4 |
+| `modules/workspace/routes-part1.ts` | 4 |
 | `account-ingest.ts` | 3 |
 | `device-diagnostics.ts` | 3 |
 | `hot-removals.ts` | 3 |
@@ -438,4 +442,4 @@
 | `staff.ts` | 1 |
 | `video-share.ts` | 1 |
 
-合计：**376** 条路由注册，分布在 **43** 个文件中（其中 6 条为循环/条件动态拼接，需查看表达式）。
+合计：**376** 条路由注册，分布在 **47** 个文件中（其中 6 条为循环/条件动态拼接，需查看表达式）。
