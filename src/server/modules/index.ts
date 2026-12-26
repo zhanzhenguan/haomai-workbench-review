@@ -9,7 +9,7 @@ import { RelayClient } from "./ai/ai-client.js";
 import { registerAvatars } from "./media/avatars.js";
 import { registerIngest } from "../ingest.js";
 import { registerDashboard } from "../dashboard.js";
-import { registerBacklog } from "../backlog.js";
+import { registerBacklog } from "./review/backlog.js";
 import { registerTeam } from "../team.js";
 import { registerHotSettings } from "../hot-ranking.js";
 import { registerVideoData, registerRiseSettings } from "../video-data.js";
@@ -26,7 +26,7 @@ import { registerProducerJobs } from "../producer-jobs.js";
 import { registerAd } from "./ads/ad-routes.js";
 import { registerLibrary } from "../library-routes.js";
 import { registerIntros } from "./intro/intros.js";
-import { registerBenchmarks } from "../benchmark-routes.js";
+import { registerBenchmarks } from "./benchmark/benchmark-routes.js";
 import { registerCopyLibrary } from "../copy-library-routes.js";
 import { registerQihao } from "./qihao/qihao-routes.js";
 

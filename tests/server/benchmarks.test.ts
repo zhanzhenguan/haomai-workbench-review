@@ -13,7 +13,7 @@ import {buildApp} from '../../src/server/app';
 import {readConfig} from '../../src/server/config';
 import {createSession,DAY} from '../../src/server/auth';
 import {AiSettingsStore} from '../../src/server/modules/ai/ai-settings';
-import {copyDice,festivalDate,festivalList,reconcileBenchmarkVideos,readSetting,writeSetting} from '../../src/server/benchmark-domain';
+import {copyDice,festivalDate,festivalList,reconcileBenchmarkVideos,readSetting,writeSetting} from '../../src/server/modules/benchmark/benchmark-domain';
 import {referencedMedia} from '../../src/server/maintenance';
 import {videoName} from '../../src/shared/video-name';
 import {fakeVideoCos,fixtureMp4} from '../helpers/video-preview-fake-cos.js';

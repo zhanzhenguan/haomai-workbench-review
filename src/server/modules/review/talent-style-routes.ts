@@ -1,15 +1,15 @@
-import {permissionFlags} from './permission-flags.js';
+import {permissionFlags} from '../../permission-flags.js';
 import {createHash,randomBytes,randomUUID} from 'node:crypto';
 import {z} from 'zod';
 import sharp from 'sharp';
 import type {FastifyInstance,FastifyRequest} from 'fastify';
-import {ApiError,digest} from './auth.js';
-import type {LedgerDatabase} from './db.js';
-import type {Config} from './config.js';
-import {RELAY_BODY_LIMIT} from './library-routes.js';
-import {signCos,signStableImage,signVideoPlay} from './video-preview-storage.js';
-import {freezeUpload,stagingKey} from './modules/media/verified-upload.js';
-import {mergeStyle,object,styleRows,type StyleCard} from '../shared/workspace/talent-style.js';
+import {ApiError,digest} from '../../auth.js';
+import type {LedgerDatabase} from '../../db.js';
+import type {Config} from '../../config.js';
+import {RELAY_BODY_LIMIT} from '../../library-routes.js';
+import {signCos,signStableImage,signVideoPlay} from '../../video-preview-storage.js';
+import {freezeUpload,stagingKey} from '../media/verified-upload.js';
+import {mergeStyle,object,styleRows,type StyleCard} from '../../../shared/workspace/talent-style.js';
 import {iso,parseCard,styleManager,styleGroup,styleTalent,styleLayer,layerCard,talentNames,ensureStyleNames,bumpStyleVersion,cancelStyleSamples,sweepStyleLeases,editStyle,changedRows,importMatches,splitStyleCard,readyStyleIntro,publishedTalentStyle,styleDraftId,styleGroups,talentStyleDraft,type Row} from './talent-style-domain.js';
 
 type Guard=(req:FastifyRequest)=>Promise<void>;

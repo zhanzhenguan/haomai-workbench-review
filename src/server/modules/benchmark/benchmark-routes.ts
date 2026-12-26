@@ -1,5 +1,5 @@
-import {permissionFlags,isolatedSql,isolatedParams} from './permission-flags.js';
-import {coverCache,missingCover} from './modules/media/cover-cache.js';
+import {permissionFlags,isolatedSql,isolatedParams} from '../../permission-flags.js';
+import {coverCache,missingCover} from '../media/cover-cache.js';
 import {registerBenchmarkPreviews} from './benchmark-previews.js';
 import {randomUUID} from 'node:crypto';
 import {createReadStream,existsSync,lstatSync,mkdirSync,unlinkSync,writeFileSync} from 'node:fs';
@@ -7,13 +7,13 @@ import {resolve} from 'node:path';
 import sharp from 'sharp';
 import {z} from 'zod';
 import type {FastifyInstance,FastifyRequest} from 'fastify';
-import type {LedgerDatabase} from './db.js';
-import type {Config} from './config.js';
-import {ApiError,DAY,audit} from './auth.js';
-import {beijingDay} from './modules/ai/ai-settings.js';
-import type {RelayClient} from './modules/ai/ai-client.js';
-import {requireAiBridge,requireNativeAiRequest,runNativeAiAction} from './modules/ai/native-ai.js';
-import {modelResultAction} from '../shared/workspace/workspace.js';
+import type {LedgerDatabase} from '../../db.js';
+import type {Config} from '../../config.js';
+import {ApiError,DAY,audit} from '../../auth.js';
+import {beijingDay} from '../ai/ai-settings.js';
+import type {RelayClient} from '../ai/ai-client.js';
+import {requireAiBridge,requireNativeAiRequest,runNativeAiAction} from '../ai/native-ai.js';
+import {modelResultAction} from '../../../shared/workspace/workspace.js';
 import {benchmarkDto,benchmarkRow,benchmarkWorkspace,categories,festivalDate,festivalList,findDuplicate,fingerprint,mayEdit,productCatalog,readSetting,reconcileBenchmarkVideos,writeSetting} from './benchmark-domain.js';
 
 type Guard=(req:FastifyRequest)=>Promise<void>;

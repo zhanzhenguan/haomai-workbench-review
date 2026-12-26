@@ -1,10 +1,10 @@
-import {permissionFlags} from './permission-flags.js';
+import {permissionFlags} from '../../permission-flags.js';
 import {randomBytes,randomUUID} from 'node:crypto';
 import {z} from 'zod';
 import type {FastifyInstance,FastifyRequest} from 'fastify';
-import type {LedgerDatabase} from './db.js';
-import type {Config} from './config.js';
-import {ApiError,audit,digest} from './auth.js';
+import type {LedgerDatabase} from '../../db.js';
+import type {Config} from '../../config.js';
+import {ApiError,audit,digest} from '../../auth.js';
 
 type Guard=(req:FastifyRequest)=>Promise<void>;
 export function registerQueueReaders(app:FastifyInstance,db:LedgerDatabase,config:Config,now:()=>number,admin:Guard) {

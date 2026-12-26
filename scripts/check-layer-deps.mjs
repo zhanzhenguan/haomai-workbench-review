@@ -9,13 +9,16 @@ const WEB_FEATURES = 'src/web/features';
 
 // 已存在且经确认的合法跨模块依赖（M4–M9、M16/M18 搬迁后的既有调用，禁止再新增）
 const ALLOWED_MODULE_EDGES = new Map([
-  ['workspace', new Set(['intro', 'ai', 'clone', 'qihao'])],
-  ['editing', new Set(['workspace'])],
+  ['workspace', new Set(['intro', 'ai', 'clone', 'qihao', 'benchmark', 'review'])],
+  ['editing', new Set(['workspace', 'review'])],
   ['clone', new Set(['ai'])],
   ['qihao', new Set(['ai', 'media'])],
+  ['review', new Set(['editing', 'media'])],
+  ['benchmark', new Set(['ai', 'media', 'workspace'])],
 ]);
 const ALLOWED_MIGRATION_EXCEPTIONS = new Set([
   'src/server/migrations/intro-product-migration.ts -> src/server/modules/intro/intro-products.ts',
+  'src/server/migrations/benchmark-migration.ts -> src/server/modules/benchmark/benchmark-seed.ts',
 ]);
 // M19 归档暴露的既有 web -> server 运行时引用，禁止再新增
 const ALLOWED_WEB_EXCEPTIONS = new Set([

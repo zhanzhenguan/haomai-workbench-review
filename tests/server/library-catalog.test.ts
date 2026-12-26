@@ -9,8 +9,8 @@ import {openDatabase,migrations,type LedgerDatabase} from '../../src/server/db';
 import {buildApp} from '../../src/server/app';
 import {readConfig} from '../../src/server/config';
 import {createSession,DAY} from '../../src/server/auth';
-import {productCatalog,fingerprint} from '../../src/server/benchmark-domain';
-import {backgroundTask} from '../../src/server/benchmark-routes';
+import {productCatalog,fingerprint} from '../../src/server/modules/benchmark/benchmark-domain';
+import {backgroundTask} from '../../src/server/modules/benchmark/benchmark-routes';
 
 const at=Date.parse('2026-11-08T12:00:00+08:00');
 function person(db:Database.Database,group='g1'){

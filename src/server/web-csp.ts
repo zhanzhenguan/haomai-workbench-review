@@ -1,6 +1,6 @@
 import type { FastifyInstance, FastifyRequest } from "fastify";
 import type { Config } from "./config.js";
-import { workflowMediaOrigins } from "./workflow-cos.js";
+import { workflowMediaOrigins } from "./modules/review/workflow-cos.js";
 
 export const CSP_REPORT_PATH = "/api/security/csp-report";
 export const CSP_REPORT_HEADER = "Content-Security-Policy-Report-Only";

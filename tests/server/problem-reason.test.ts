@@ -8,7 +8,7 @@ import {openDatabase} from '../../src/server/db';
 import {buildApp} from '../../src/server/app';
 import {readConfig} from '../../src/server/config';
 import {createSession,COOKIE,DAY,getUser} from '../../src/server/auth';
-import {backlogContext,QUEUE_MAX_AGE} from '../../src/server/backlog';
+import {backlogContext,QUEUE_MAX_AGE} from '../../src/server/modules/review/backlog';
 import {getDashboard} from '../../src/server/dashboard';
 import {problemReason,returnedFallback} from '../../src/shared/queue-reason';
 import {editingItemTab} from '../../src/shared/editing/editing-queue';

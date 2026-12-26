@@ -1,15 +1,15 @@
 import {z} from 'zod';
 import type {FastifyInstance, FastifyRequest} from 'fastify';
-import {ApiError, audit, DAY, getUser} from './auth.js';
-import {assertScope} from './access.js';
-import type {LedgerDatabase} from './db.js';
-import type {Config} from './config.js';
-import {queueReason,problemReason,missingVideoDeliveryReason} from '../shared/queue-reason.js';
+import {ApiError, audit, DAY, getUser} from '../../auth.js';
+import {assertScope} from '../../access.js';
+import type {LedgerDatabase} from '../../db.js';
+import type {Config} from '../../config.js';
+import {queueReason,problemReason,missingVideoDeliveryReason} from '../../../shared/queue-reason.js';
 import {registerQueueReaders} from './queue-readers.js';
-import {editingSnapshotInput,makingQueueItems,saveEditingQueueItems,ungroupedReaderGroup,QUEUE_MAX_AGE} from './modules/editing/editing-queue-snapshot.js';
-export {makingQueueItems,QUEUE_MAX_AGE} from './modules/editing/editing-queue-snapshot.js';
+import {editingSnapshotInput,makingQueueItems,saveEditingQueueItems,ungroupedReaderGroup,QUEUE_MAX_AGE} from '../editing/editing-queue-snapshot.js';
+export {makingQueueItems,QUEUE_MAX_AGE} from '../editing/editing-queue-snapshot.js';
 import {registerTalentStyles} from './talent-style-routes.js';
-import {registerEditingDist} from './modules/editing/editing-dist-routes.js';
+import {registerEditingDist} from '../editing/editing-dist-routes.js';
 import {registerWorkflowReviews} from './workflow-review-routes.js';
 
 export type BacklogState = 'queued'|'awaiting_import'|'awaiting_receipt'|'awaiting_reconcile'|'stuck'|'running'|'returned'|'cancelled'|'failed';

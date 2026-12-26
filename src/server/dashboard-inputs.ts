@@ -1,6 +1,6 @@
 import type {LedgerDatabase} from './db.js';
 import {DAY} from './auth.js';
-import {backlogFromInputs,readBacklogInputs,QUEUE_MAX_AGE} from './backlog.js';
+import {backlogFromInputs,readBacklogInputs,QUEUE_MAX_AGE} from './modules/review/backlog.js';
 import {workspaceScopeVersions} from './modules/workspace/workspace-revisions.js';
 
 function readOwner(db:LedgerDatabase,id:string) {

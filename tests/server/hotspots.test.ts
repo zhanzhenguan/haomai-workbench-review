@@ -6,7 +6,7 @@ import {DAY} from '../../src/server/auth';
 import {hotRanking} from '../../src/server/hot-ranking';
 import {latestStatsFrom} from '../../src/server/latest-stats';
 import {nextWorkspaceBoundary} from '../../src/server/modules/workspace/workspace-poll';
-import {copyDice,reconcileBenchmarkVideos} from '../../src/server/benchmark-domain';
+import {copyDice,reconcileBenchmarkVideos} from '../../src/server/modules/benchmark/benchmark-domain';
 import {captureCandidates} from '../../src/server/publication-capture';
 import {referenceCaptureCandidates} from '../helpers/capture-before';
 

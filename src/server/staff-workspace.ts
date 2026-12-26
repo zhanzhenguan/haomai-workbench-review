@@ -7,7 +7,7 @@ import { captureAccountRead } from './publication-review.js';
 import { currentStatsAccountIds, publishingAccounts } from './publish-accounts.js';
 import { workspacePublishDay } from './publish-day.js';
 import { repeatPublishLock, workspaceRepeats } from './publish-repeats.js';
-import { readReviewMarks } from './review-marks.js';
+import { readReviewMarks } from './modules/review/review-marks.js';
 import { groupHotRanking } from './hot-ranking.js';
 import { videoDataRewriteSource } from './video-data.js';
 import { titledVideos } from './video-names.js';

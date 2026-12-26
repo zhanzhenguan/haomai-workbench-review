@@ -1,6 +1,6 @@
 import {adTables} from './modules/ads/ad-tables.js';
 import {cleanupIntros} from './modules/intro/intros.js';
-import {pruneReviewMarks} from './review-marks.js';
+import {pruneReviewMarks} from './modules/review/review-marks.js';
 import {pruneEditingEvents} from './modules/editing/editing-dist-retention.js';
 import {pruneEditingUploads} from './modules/editing/editing-dist-storage.js';
 import type {VideoStorage} from './config.js';

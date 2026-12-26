@@ -1,13 +1,13 @@
-import {permissionFlags} from './permission-flags.js';
+import {permissionFlags} from '../../permission-flags.js';
 import {z} from 'zod';
 import {createHash} from 'node:crypto';
 import type {FastifyInstance,FastifyRequest} from 'fastify';
-import type {LedgerDatabase} from './db.js';
-import {ApiError,audit} from './auth.js';
-import {videoPreviewEnabled,type Config} from './config.js';
+import type {LedgerDatabase} from '../../db.js';
+import {ApiError,audit} from '../../auth.js';
+import {videoPreviewEnabled,type Config} from '../../config.js';
 import {benchmarkRow} from './benchmark-domain.js';
-import {newVideoPreviewKey,signCos,signVideoPlay,signPreviewTicket,validPreviewTicket,videoPreviewKey,VIDEO_PREVIEW_LIMIT} from './video-preview-storage.js';
-import {putVerified,stagingKey,uploadedBytes,validMp4} from './modules/media/verified-upload.js';
+import {newVideoPreviewKey,signCos,signVideoPlay,signPreviewTicket,validPreviewTicket,videoPreviewKey,VIDEO_PREVIEW_LIMIT} from '../../video-preview-storage.js';
+import {putVerified,stagingKey,uploadedBytes,validMp4} from '../media/verified-upload.js';
 
 type Guard=(r:FastifyRequest)=>Promise<void>;
 const uuid=z.string().uuid(),bytes=z.number().int().positive().max(VIDEO_PREVIEW_LIMIT);

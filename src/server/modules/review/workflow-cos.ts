@@ -1,5 +1,5 @@
 import {createHash,createHmac,randomUUID} from 'node:crypto';
-import type {Config,WorkflowStorage} from './config.js';
+import type {Config,WorkflowStorage} from '../../config.js';
 
 // 内部工作流桶（WORKFLOW_COS_*）自己的签名和限额。算法与 video-preview-storage.ts 的 signCos 相同，
 // 但各管各的桶：这里改任何东西都不会影响广州旧桶的小样、图片和封面。

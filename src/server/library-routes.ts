@@ -9,7 +9,7 @@ import type {LedgerDatabase} from './db.js';
 import type {Config} from './config.js';
 import {signCos,signStableImage,signVideoPlay} from './video-preview-storage.js';
 import {coverCache} from './modules/media/cover-cache.js';
-import {styleLayer,ensureStyleNames,bumpStyleVersion,cancelStyleSamples} from './talent-style-domain.js';
+import {styleLayer,ensureStyleNames,bumpStyleVersion,cancelStyleSamples} from './modules/review/talent-style-domain.js';
 import {imageKinds,libraryManager,libraryAdmin,libraryTalent,libraryOutfit,requireLibraryProduct,type LibraryRow as Row} from './library-domain.js';
 import {startClonePriceReview} from './modules/clone/clone-price-review.js';
 import {planQihao} from './modules/qihao/qihao.js';

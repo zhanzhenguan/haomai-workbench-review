@@ -16,7 +16,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { basename, join, resolve } from "node:path";
 import { WEB_BUILD_HEADER, WEB_CSP_NONCE_PLACEHOLDER, webBuildFromHtml } from "../shared/web-build.js";
 import { CSP_REPORT_HEADER, CSP_REPORT_PATH, registerCspReports, webCspReportPolicy } from "./web-csp.js";
-import { workflowMediaOrigins, workflowReviewEnabled } from "./workflow-cos.js";
+import { workflowMediaOrigins, workflowReviewEnabled } from "./modules/review/workflow-cos.js";
 import { z, ZodError } from "zod";
 import ExcelJS from "exceljs";
 import { parse } from "csv-parse/sync";
