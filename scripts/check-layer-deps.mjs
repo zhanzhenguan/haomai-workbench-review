@@ -26,6 +26,8 @@ const ALLOWED_ROLE_MODULE_EXCEPTIONS = new Set([
 // M19 归档暴露的既有 web -> server 运行时引用，禁止再新增
 const ALLOWED_WEB_EXCEPTIONS = new Set([
   'src/web/features/overview/Overview.tsx -> src/server/util/video-data-time.ts',
+  // M27 目录归属归档后暴露的既有 web -> server 运行时引用（原 Manage.tsx 位于 web 根目录，不受分层检查）
+  'src/web/features/admin/Manage.tsx -> src/server/util/video-data-time.ts',
 ]);
 
 function walk(dir) {

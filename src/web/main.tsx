@@ -4,12 +4,12 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { MotionConfig } from "framer-motion";
 import { webStyleNonce } from "./utils/web-style-nonce";
-import { MotionFeedback } from "./motion-feedback";
+import { MotionFeedback } from "./features/motion/motion-feedback";
 import { api, HttpError, type LoginResult } from "./utils/api";
 import { LoginPage, loginDestinationText } from "./auth/Login";
 import { canPlayLoginDoor, claimOpeningDoor, LoginArrivalContext, LoginDoor, OpeningDoor, PrefetchedReadContext, useLoginDoor, type PrefetchedRead } from "./auth/LoginDoor";
 import { restoreNativeSession } from "./utils/api";
-import { useTheme } from "./ui";
+import { useTheme } from "./features/motion/ui";
 import type { CurrentUser } from "../shared/schema";
 import {loginVideoDataPath} from './utils/data-path';
 import {lazyPage,preloadQuietly} from './lazy-page';
@@ -18,44 +18,44 @@ import {companyLocation,companyPaths as cp,companyRoutePath,isCutPath,memberComp
 import {CompanyShell} from './features/company/CompanyShell';
 import {editingBridge} from './utils/editing-dist-bridge';
 import {goPage} from './utils/video-read';
-import {BuildRefreshBar} from './BuildRefresh';
-import {OldHostBar} from './OldHostBar';
+import {BuildRefreshBar} from './features/admin/BuildRefresh';
+import {OldHostBar} from './features/admin/OldHostBar';
 import {BuildNavigationPreload,installBuildRefresh} from './utils/build-refresh';
 import {SwarmOpening,swarmOpeningEnabled} from './swarm-opening/SwarmOpening';
-import {initializeMotion,useMotionPreference} from './motion-preference';
+import {initializeMotion,useMotionPreference} from './features/motion/motion-preference';
 import './motion-low.css';
 installPerf();
 installBuildRefresh();
 // 11-09: each role's page is its own file, fetched when needed (lazy-page.tsx).
-const MemberPage=lazyPage(()=>import('./Member'),m=>m.MemberPage);
-const AdminPage=lazyPage(()=>import('./Admin'),m=>m.AdminPage);
-const ScreenPage=lazyPage(()=>import('./OverviewSlot'),m=>m.OverviewSlot);
-const OverviewGroupsPage=lazyPage(()=>import('./OverviewGroups'),m=>m.OverviewGroupsPage);
-const PublishCalendarPage=lazyPage(()=>import('./PublishCalendar'),m=>m.PublishCalendarPage);
-const LeaderPage=lazyPage(()=>import('./Leader'),m=>m.LeaderPage);
-const DataPage=lazyPage(()=>import('./Data'),m=>m.DataPage);
-const CopyLibraryPage=lazyPage(()=>import('./CopyLibrary'),m=>m.CopyLibraryPage);
-const QihaoPage=lazyPage(()=>import('./Qihao'),m=>m.QihaoPage);
-const WorkflowReviewPage=lazyPage(()=>import('./WorkflowReview'),m=>m.WorkflowReviewPage);
+const MemberPage=lazyPage(()=>import('./features/staff/Member'),m=>m.MemberPage);
+const AdminPage=lazyPage(()=>import('./features/admin/Admin'),m=>m.AdminPage);
+const ScreenPage=lazyPage(()=>import('./features/overview/OverviewSlot'),m=>m.OverviewSlot);
+const OverviewGroupsPage=lazyPage(()=>import('./features/overview/OverviewGroups'),m=>m.OverviewGroupsPage);
+const PublishCalendarPage=lazyPage(()=>import('./features/publish/PublishCalendar'),m=>m.PublishCalendarPage);
+const LeaderPage=lazyPage(()=>import('./features/staff/Leader'),m=>m.LeaderPage);
+const DataPage=lazyPage(()=>import('./features/data/Data'),m=>m.DataPage);
+const CopyLibraryPage=lazyPage(()=>import('./features/clone/CopyLibrary'),m=>m.CopyLibraryPage);
+const QihaoPage=lazyPage(()=>import('./features/qihao/Qihao'),m=>m.QihaoPage);
+const WorkflowReviewPage=lazyPage(()=>import('./features/publish/WorkflowReview'),m=>m.WorkflowReviewPage);
 const mobilePublishPath='/workspace/mobile-publish';
-const MobilePublishSheet=lazyPage(()=>import('./MobilePublishSheet'),m=>m.MobilePublishSheet);
-const DeviceHealthPage=lazyPage(()=>import('./DeviceHealth'),m=>m.DeviceHealthPage);
-const StaffWallPage=lazyPage(()=>import('./StaffWall'),m=>m.StaffWallPage);
-const ManagePage=lazyPage(()=>import('./Manage'),m=>m.ManagePage);
+const MobilePublishSheet=lazyPage(()=>import('./features/publish/MobilePublishSheet'),m=>m.MobilePublishSheet);
+const DeviceHealthPage=lazyPage(()=>import('./features/admin/DeviceHealth'),m=>m.DeviceHealthPage);
+const StaffWallPage=lazyPage(()=>import('./features/staff/StaffWall'),m=>m.StaffWallPage);
+const ManagePage=lazyPage(()=>import('./features/admin/Manage'),m=>m.ManagePage);
 const EditingManagePage=lazyPage(()=>import('./features/editing/EditingManage'),m=>m.EditingManagePage);
 const EditingPage=lazyPage(()=>import('./features/editing/EditingPage'),m=>m.EditingPage);
-const AdminSettingsPage=lazyPage(()=>import('./AdminSettings'),m=>m.AdminSettingsPage);
-const AdminAuditPage=lazyPage(()=>import('./AdminAudit'),m=>m.AdminAuditPage);
+const AdminSettingsPage=lazyPage(()=>import('./features/admin/AdminSettings'),m=>m.AdminSettingsPage);
+const AdminAuditPage=lazyPage(()=>import('./features/admin/AdminAudit'),m=>m.AdminAuditPage);
 const CompanyStylesPage=lazyPage(()=>import('./features/library/CompanyStyles'),m=>m.CompanyStylesPage);
 const CompanyLibraryPage=lazyPage(()=>import('./features/library/CompanyLibrary'),m=>m.CompanyLibraryPage);
-const IntroLibraryPage=lazyPage(()=>import('./IntroLibrary'),m=>m.IntroLibraryPage);
-const CloneRoot=lazyPage(()=>import('./CloneEntry'),m=>m.CloneRoot,null);
+const IntroLibraryPage=lazyPage(()=>import('./features/qihao/IntroLibrary'),m=>m.IntroLibraryPage);
+const CloneRoot=lazyPage(()=>import('./features/clone/CloneEntry'),m=>m.CloneRoot,null);
 // The member pages Member.tsx opens. Fetching them from here too lets an address like /workspace/hot start
 // both files at once, and keeps each page's file independent of Member's (a release touching one leaves the others).
 const memberPageFiles:Partial<Record<MemberRoute,()=>Promise<unknown>>>={
-  copy:()=>import('./CopyLibrary'),
-  hot:()=>import('./Hot'),extract:()=>import('./Extract'),data:()=>import('./Data'),digital:()=>import('./DigitalPage'),
-  remix:()=>import('./MakePage'),dedup:()=>import('./MakePage'),team:()=>import('./Team'),clone:()=>import('./Team'),
+  copy:()=>import('./features/clone/CopyLibrary'),
+  hot:()=>import('./features/hot/Hot'),extract:()=>import('./features/digital/Extract'),data:()=>import('./features/data/Data'),digital:()=>import('./features/digital/DigitalPage'),
+  remix:()=>import('./features/make/MakePage'),dedup:()=>import('./features/make/MakePage'),team:()=>import('./features/staff/Team'),clone:()=>import('./features/staff/Team'),
 };
 const ROLE_KEY='haomai-page-role',PREFETCH_MS=3000;
 const initialReadMaxAge=15_000;

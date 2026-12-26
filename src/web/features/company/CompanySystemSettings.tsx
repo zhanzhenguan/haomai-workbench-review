@@ -1,7 +1,7 @@
 import {useEffect,type ReactNode} from 'react';
 import {CompanyPageHead} from './CompanyPageHead';
-import {MakeAdminCard} from '../../MakeAdmin';
-import {PageSettingResult} from '../../PageMotion';
+import {MakeAdminCard} from '../admin/MakeAdmin';
+import {PageSettingResult} from '../motion/PageMotion';
 import {perfReady} from '../../utils/perf';
 import '../../company-gemini-4.css';
 

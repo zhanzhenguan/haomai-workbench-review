@@ -2,12 +2,12 @@
 import {useContext,useEffect,useRef,useState,type RefCallback} from 'react';
 import type {Dashboard, Metrics} from '../../../shared/core/dashboard';
 import type {CurrentUser} from '../../../shared/schema';
-import {AliveTicker,TodayBattle} from '../../AliveMotion';
+import {AliveTicker,TodayBattle} from '../data/AliveMotion';
 import {CompanyPageHead} from '../company/CompanyPageHead';
-import {CompanyHeaderContext} from '../../company-header-context';
+import {CompanyHeaderContext} from '../motion/company-header-context';
 import {CompanyHomeAlerts} from '../accounts/CompanyStatus';
-import type {useDashboard} from '../../dashboard';
-import {MakeSourceCounts} from '../../MakeSourceCounts';
+import type {useDashboard} from '../admin/dashboard';
+import {MakeSourceCounts} from '../make/MakeSourceCounts';
 import {accountAlerts,amount,OverviewGroupBars,OverviewGroupPicker,OverviewGroupTable,overviewPeriodFor,OverviewReadTags,OverviewTrend,selectedManage,useOverviewManage} from './OverviewGroupsPanel';
 import '../../company-board.css';
 

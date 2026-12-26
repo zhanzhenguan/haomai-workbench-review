@@ -2,11 +2,11 @@ import {useEffect, useState} from 'react';
 import type {talentRanking, VideoData} from '../../../server/modules/video/video-data';
 import type {CurrentUser} from '../../../shared/schema';
 import {compareVideoPlays} from '../../../shared/video-data-ranking';
-import {UnassignedTalents, useAccountTalents} from '../../AccountTalent';
+import {UnassignedTalents, useAccountTalents} from '../talent/AccountTalent';
 import {api, copyText} from '../../utils/api';
-import {Avatar} from '../../Avatar';
-import {DataWatch, requestVideoPreview} from '../../DataWatch';
-import {CoverImage} from '../../CoverImage';
+import {Avatar} from '../publish/Avatar';
+import {DataWatch, requestVideoPreview} from '../data/DataWatch';
+import {CoverImage} from '../publish/CoverImage';
 import {videoNumber as num} from '../../utils/video-read';
 import '../../company-gemini-3.css';
 

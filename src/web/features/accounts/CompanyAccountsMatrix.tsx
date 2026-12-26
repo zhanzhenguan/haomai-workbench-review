@@ -1,10 +1,10 @@
 import * as Dialog from '@radix-ui/react-dialog';
 import type {MouseEvent, ReactNode} from 'react';
 import {manageMoney, type ManageAccount, type ManageGroup, type ManageTalent, type ManageTotals} from '../../../shared/core/manage';
-import {CoverImage} from '../../CoverImage';
+import {CoverImage} from '../publish/CoverImage';
 import {companyPaths} from '../../utils/company-navigation';
 import {goPage} from '../../utils/video-read';
-import {hasManageIssues, ManageIssueMarks} from '../../ManageIssues';
+import {hasManageIssues, ManageIssueMarks} from '../admin/ManageIssues';
 import '../../company-gemini-3.css';
 import '../../company-gemini-4.css';
 

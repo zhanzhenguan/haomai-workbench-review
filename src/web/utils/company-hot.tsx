@@ -1,7 +1,7 @@
 import {useLayoutEffect,type MouseEvent} from 'react';
 import type {CurrentUser} from '../../shared/schema';
-import {useBenchmarks} from '../BenchmarkUI';
-import {CloneAdmin,CloneJobs,CloneTodoNotice,useClone} from '../CloneEntry';
+import {useBenchmarks} from '../features/data/BenchmarkUI';
+import {CloneAdmin,CloneJobs,CloneTodoNotice,useClone} from '../features/clone/CloneEntry';
 import {companyPaths as p} from './company-navigation';
 import {goPage} from './video-read';
 import {useBuildNavigation} from './build-refresh';

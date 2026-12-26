@@ -24,7 +24,7 @@ async function fixture(){
  return {db,user,request,close:async()=>{await app.close();db.close();}};
 }
 // Execute the actual browser recognizer, without instantiating the controller or opening a browser.
-const clientBody=/  recognizeProduct\(name: string\) \{([\s\S]*?)\n  \}/.exec(readFileSync(new URL('../../src/web/WorkspaceController.ts',import.meta.url),'utf8'))?.[1];
+const clientBody=/  recognizeProduct\(name: string\) \{([\s\S]*?)\n  \}/.exec(readFileSync(new URL('../../src/web/features/workspace/WorkspaceController.ts',import.meta.url),'utf8'))?.[1];
 assert.ok(clientBody);const recognize=new Function('name',clientBody);
 
 test('空库拖片仍按组内片子、旧别名和 product_shots 识别，合并库以后旧来源不丢',async()=>{

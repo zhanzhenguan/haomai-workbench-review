@@ -18,7 +18,7 @@ import * as intro from '../../src/shared/intro';
 import {liuHongmeiPublishFixture} from '../helpers/publish-sheet-paste-fixture.js';
 
 // Run the actual controller methods with an in-memory bridge/API, without a browser or desktop.
-const compiled = ts.transpileModule(readFileSync(new URL('../../src/web/WorkspaceController.ts', import.meta.url), 'utf8'), {
+const compiled = ts.transpileModule(readFileSync(new URL('../../src/web/features/workspace/WorkspaceController.ts', import.meta.url), 'utf8'), {
   compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022},
 }).outputText;
 
@@ -34,31 +34,31 @@ function fixture(request?:(route:string,options:any)=>Promise<unknown>) {
   runInNewContext(compiled, {
     exports, Intl, Date, console,
     require: (name: string) => {
-      if (name === './generated/MainUiController') return {MainUiController: Ui};
-      if (name === './utils/poll-timeout') return {PollTimeoutNotice: class {}};
-      if (name === './utils/page-motion-state') return {PollSignal: class {}};
-      if (name === './utils/bridge') return {
+      if (name === '../../generated/MainUiController') return {MainUiController: Ui};
+      if (name === '../../utils/poll-timeout') return {PollTimeoutNotice: class {}};
+      if (name === '../../utils/page-motion-state') return {PollSignal: class {}};
+      if (name === '../../utils/bridge') return {
         bridge: () => host,
         qihaoPreparationBridge: (bridgeHost = host) => {
           const qihao = bridgeHost?.qihao;
           return typeof qihao?.list === 'function' && typeof qihao?.prepare === 'function' ? qihao : undefined;
         },
       };
-      if (name === './utils/api') return {api: request??(async () => controller.activeJob)};
-      if (name === '../shared/publish-sheet-paste') return paste;
-      if (name === './utils/publish-capture') return capture;
-      if (name === '../shared/publish-failure') return failure;
-      if (name === '../shared/product-names') return products;
-      if (name === './utils/workspace-filter') return workspaceFilter;
-      if (name === './utils/workspace-label-cache') return workspaceLabels;
-      if (name === './utils/publish-dates') return publishDates;
-      if (name === './utils/publish-review') return publishReview;
-      if (name === './utils/review-marks') return reviewMarks;
-      if (name === '../shared/publish-schedule') return schedule;
-      if (name === '../shared/queue-reason') return queueReason;
-      if (name === '../shared/intro') return intro;
+      if (name === '../../utils/api') return {api: request??(async () => controller.activeJob)};
+      if (name === '../../../shared/publish-sheet-paste') return paste;
+      if (name === '../../utils/publish-capture') return capture;
+      if (name === '../../../shared/publish-failure') return failure;
+      if (name === '../../../shared/product-names') return products;
+      if (name === '../../utils/workspace-filter') return workspaceFilter;
+      if (name === '../../utils/workspace-label-cache') return workspaceLabels;
+      if (name === '../../utils/publish-dates') return publishDates;
+      if (name === '../../utils/publish-review') return publishReview;
+      if (name === '../../utils/review-marks') return reviewMarks;
+      if (name === '../../../shared/publish-schedule') return schedule;
+      if (name === '../../../shared/queue-reason') return queueReason;
+      if (name === '../../../shared/intro') return intro;
       if (name === './workspace-intros') return {loadWorkspaceIntros: async () => {}};
-      if (name === './utils/workspace-media') return {rememberLocalCover: () => {}, localCover: () => ''};
+      if (name === '../../utils/workspace-media') return {rememberLocalCover: () => {}, localCover: () => ''};
       return {};
     },
   });

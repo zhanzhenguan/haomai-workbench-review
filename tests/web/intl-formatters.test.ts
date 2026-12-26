@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 
 // 11-09 app speed check: these pages re-render every second (header clock) or format a date per row.
 // Building an Intl.DateTimeFormat costs ~50x formatting with one, so each formatter is built once at module level.
-const files = ['src/web/HotController.ts', 'src/web/ExtractController.ts', 'src/web/utils/video-read.ts', 'src/web/DigitalController.ts', 'src/web/BenchmarkUI.tsx', 'src/web/Data.tsx'];
+const files = ['src/web/features/hot/HotController.ts', 'src/web/features/digital/ExtractController.ts', 'src/web/utils/video-read.ts', 'src/web/features/digital/DigitalController.ts', 'src/web/features/data/BenchmarkUI.tsx', 'src/web/features/data/Data.tsx'];
 
 test('per-render date formatting reuses module-level formatters', () => {
   for (const file of files) {

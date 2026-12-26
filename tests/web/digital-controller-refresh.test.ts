@@ -7,7 +7,7 @@ import * as firstRun from '../../src/web/utils/digital-first-run';
 import {sameDigitalSnapshot,captureDigitalSnapshot} from '../../src/web/utils/digital-snapshot';
 
 // Exercise the actual controller with a clock and bridge; no browser, account or network.
-const source=readFileSync(new URL('../../src/web/DigitalController.ts',import.meta.url),'utf8');
+const source=readFileSync(new URL('../../src/web/features/digital/DigitalController.ts',import.meta.url),'utf8');
 const compiled=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
 const flush=async()=>{for(let i=0;i<12;i++)await Promise.resolve();};
 class Clock {
@@ -45,10 +45,10 @@ function fixture({delay=10,hidden=false}={}){
     setTimeout:clock.setTimeout,setInterval:clock.setInterval,clearTimeout:clock.clear,clearInterval:clock.clear,cancelAnimationFrame:()=>{},
     require:(name:string)=>{
       if(name.includes('DigitalHumanUiController'))return {DigitalHumanUiController:Ui};
-      if(name==='./utils/bridge')return {bridge:()=>bridge};
-      if(name==='./motion-feedback')return {beginButtonFeedback:()=>()=>{}};
-      if(name==='./utils/digital-first-run')return firstRun;
-      if(name==='./utils/digital-snapshot')return {sameDigitalSnapshot,captureDigitalSnapshot};
+      if(name==='../../utils/bridge')return {bridge:()=>bridge};
+      if(name==='../motion/motion-feedback')return {beginButtonFeedback:()=>()=>{}};
+      if(name==='../../utils/digital-first-run')return firstRun;
+      if(name==='../../utils/digital-snapshot')return {sameDigitalSnapshot,captureDigitalSnapshot};
       return {};
     }});
   const controller=new exports.DigitalController('light');let changes=0;controller.onChange=()=>{changes++;};

@@ -5,7 +5,7 @@ import {useBuildNavigation} from '../../utils/build-refresh';
 import {goPage} from '../../utils/video-read';
 import {adDayFormat,adTime} from '../../utils/ad-freshness';
 import {cutTotals,snapshotDay,sources,type CompanySnapshots,type ShellReadings,type Source} from '../../utils/company-snapshots';
-import {CloseStaleEditingHelp} from '../../CloseStaleEditingHelp';
+import {CloseStaleEditingHelp} from '../workspace/CloseStaleEditingHelp';
 
 type Alert={id:string;count:number;tone:'red'|'amber'|'gray';label:string;title:string;detail:string;path?:string;staleGroup?:{id:string;name:string}};
 const groupLabels={idle_with_work:'有活没人剪',window_offline_with_task:'拿着活掉线',help_block:'求助挡开工',help_ask:'求助待回复',

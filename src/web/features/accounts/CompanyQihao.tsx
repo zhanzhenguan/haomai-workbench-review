@@ -1,7 +1,7 @@
 import {useRef,useState,type FormEvent} from 'react';
 import type {QihaoAccount,QihaoBridge,QihaoGroup,QihaoPageData,QihaoSlot} from '../../../shared/core/qihao';
-import type {Mutate,SettingsSelection} from '../../Qihao';
-import {QihaoBattery,QihaoLibrary,qihaoTimeLabel,type qihaoProgressStore} from '../../QihaoLibrary';
+import type {Mutate,SettingsSelection} from '../qihao/Qihao';
+import {QihaoBattery,QihaoLibrary,qihaoTimeLabel,type qihaoProgressStore} from '../qihao/QihaoLibrary';
 import '../../company-gemini-4.css';
 
 const fmt=(n:number|null)=>n===null?'—':n.toLocaleString('en-US');

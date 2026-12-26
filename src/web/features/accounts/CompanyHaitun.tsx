@@ -2,12 +2,12 @@ import {useContext,useEffect,useState} from 'react';
 import type {AdFilm,AdPeriod} from '../../../shared/ad';
 import type {ManageData} from '../../../shared/core/manage';
 import type {CurrentUser} from '../../../shared/schema';
-import {AdFilms,AdReceipt,useAdLedger} from '../../AdLedger';
+import {AdFilms,AdReceipt,useAdLedger} from '../talent/AdLedger';
 import {adFreshnessTime} from '../../utils/ad-freshness';
 import {api} from '../../utils/api';
 import {DataLayout} from '../library/CompanyDataPages';
 import {CompanyPageHead} from '../company/CompanyPageHead';
-import {LauncherBar,LauncherCap,LauncherContext,LauncherProvider} from '../../LauncherBrake';
+import {LauncherBar,LauncherCap,LauncherContext,LauncherProvider} from '../admin/LauncherBrake';
 import '../../company-gemini-4.css';
 
 const periods=[['day','昨天'],['week','近 7 天'],['month','本月']] as const;

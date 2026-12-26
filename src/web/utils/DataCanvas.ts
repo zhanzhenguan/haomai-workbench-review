@@ -1,5 +1,5 @@
 import {useCallback,useEffect,useRef,type RefObject} from 'react';
-import {currentMotion,useMotionPreference} from '../motion-preference';
+import {currentMotion,useMotionPreference} from '../features/motion/motion-preference';
 
 export type CanvasFrame={ctx:CanvasRenderingContext2D;width:number;height:number;time:number;dt:number;reduced:boolean;systemReduced:boolean};
 export const clamp=(n:number,min=0,max=1)=>Math.max(min,Math.min(max,n));

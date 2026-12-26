@@ -1,5 +1,5 @@
 import {CompanyPageHead} from '../company/CompanyPageHead';
-import {TalentStylePage} from '../../TalentStyle';
+import {TalentStylePage} from '../talent/TalentStyle';
 import '../../company-library.css';
 
 export function CompanyStylesPage({theme}:{theme:string}){

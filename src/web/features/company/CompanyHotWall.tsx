@@ -1,10 +1,10 @@
 import * as Dialog from '@radix-ui/react-dialog';
 import {useEffect,useState,type MouseEvent,type ReactNode} from 'react';
-import type {useDashboard} from '../../dashboard';
-import type {BenchmarkUI} from '../../BenchmarkUI';
-import {CoverImage} from '../../CoverImage';
-import {HotRemoveButton, HotRemoved} from '../../HotRemoval';
-import {ManagedVideo} from '../../ManagedVideo';
+import type {useDashboard} from '../admin/dashboard';
+import type {BenchmarkUI} from '../data/BenchmarkUI';
+import {CoverImage} from '../publish/CoverImage';
+import {HotRemoveButton, HotRemoved} from '../hot/HotRemoval';
+import {ManagedVideo} from '../make/ManagedVideo';
 import {companyPaths} from '../../utils/company-navigation';
 import {useBuildNavigation} from '../../utils/build-refresh';
 import {goPage} from '../../utils/video-read';

@@ -1,5 +1,5 @@
 import {clamp,div,ease,mix,point,type Point} from './scene';
-import {currentMotion,subscribeMotion} from '../motion-preference';
+import {currentMotion,subscribeMotion} from '../features/motion/motion-preference';
 
 const followTime=3180, exitTime=880, cleanupTime=4400;
 type Bird=Point&{node:SVGSVGElement;vx:number;vy:number;heading:number;exit?:Point};

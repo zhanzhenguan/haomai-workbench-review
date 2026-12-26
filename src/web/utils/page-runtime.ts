@@ -1,5 +1,5 @@
 import { clockParts,dateText,invalidateSession } from "./api";
-import { beginButtonFeedback } from "../motion-feedback";
+import { beginButtonFeedback } from "../features/motion/motion-feedback";
 export function startClock(c:any) {
   const sync=()=>{
     clearInterval(c._clock);

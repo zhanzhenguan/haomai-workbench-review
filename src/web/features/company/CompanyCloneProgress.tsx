@@ -1,6 +1,6 @@
 import {useEffect,useState} from 'react';
 import {api} from '../../utils/api';
-import {cloneStatus,canRetry,useClone} from '../../CloneEntry';
+import {cloneStatus,canRetry,useClone} from '../clone/CloneEntry';
 import {blockedNote,cloneBlocked} from '../../utils/clone-blocked';
 import '../../company-gemini-3.css';
 

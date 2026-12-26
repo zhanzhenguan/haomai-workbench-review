@@ -1,9 +1,9 @@
 import * as Dialog from '@radix-ui/react-dialog';
 import type {ReactNode} from 'react';
 import type {VideoData} from '../../../server/modules/video/video-data';
-import {AdWatchNumbers} from '../../AdLedger';
+import {AdWatchNumbers} from '../talent/AdLedger';
 import {CompanyPageHead} from '../company/CompanyPageHead';
-import {CoverImage} from '../../CoverImage';
+import {CoverImage} from '../publish/CoverImage';
 import {videoNumber as number, videoTime} from '../../utils/video-read';
 import '../../company-gemini-3.css';
 
