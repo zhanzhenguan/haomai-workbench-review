@@ -1,5 +1,5 @@
 import {useLayoutEffect,useRef,type RefObject} from 'react';
-import '../styles/offscreen-paint.css';
+import '../styles/motion/offscreen-paint.css';
 
 // Pausing CSS loops alone retains the layers for their paused transforms. Keep
 // exact layout/overflow, but release paint/compositor work outside a warm margin.

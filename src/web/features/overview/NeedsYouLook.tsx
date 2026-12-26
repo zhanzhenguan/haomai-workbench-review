@@ -2,7 +2,7 @@ import {Fragment,useState} from 'react';
 import type {Issue,Member} from '../../../shared/core/dashboard';
 import {actionableIssue} from '../../../shared/core/dashboard';
 import {ReturnedReason} from './ReturnedLook';
-import '../../styles/needs-you-look.css';
+import '../../styles/motion/needs-you-look.css';
 
 export function visibleNeedsIssues(issues:Issue[],members:Member[],role:string,groupId?:string|null){
  return issues.filter(i=>!i.resolved&&(role!=='leader'||i.groupId===groupId||!i.groupId&&members.some(m=>m.id===i.targetId&&m.groupId===groupId)));

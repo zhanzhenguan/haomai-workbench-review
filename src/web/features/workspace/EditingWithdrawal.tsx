@@ -1,6 +1,6 @@
 import {Sheet} from '../motion/ui';
 import type {WorkspaceController} from './WorkspaceController';
-import '../../styles/editing-withdrawal.css';
+import '../../styles/workspace/editing-withdrawal.css';
 export function WithdrawAction({card}:{card:any}){return card.canWithdraw?<button className="bs sm editing-withdraw" type="button" onClick={card.withdraw} aria-label="撤回这条剪辑">撤回</button>:null;}
 export function EditingDialogs({controller:c}:{controller:WorkspaceController}){
   if(!c)return null;const w=c.state.withdrawal,d=c.state.duplicatePrompt,r=c.state.recutDialog;

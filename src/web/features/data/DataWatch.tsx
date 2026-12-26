@@ -5,7 +5,7 @@ import type {VideoData} from '../../../server/modules/video/video-data';
 import {api,copyText} from '../../utils/api';
 import {useCover} from '../publish/CoverImage';
 import {videoNumber as num} from '../../utils/video-read';
-import '../../styles/data-watch.css';
+import '../../styles/data/data-watch.css';
 import {AdWatchNumbers,useAdConnected} from '../talent/AdLedger';
 
 export type PreviewResult=({state:'ready';url:string}|{state:'missing'|'disabled'})&{shareUrl?:string;message?:string;shareMessage?:string};

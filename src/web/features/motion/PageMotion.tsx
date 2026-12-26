@@ -2,7 +2,7 @@ import {perfFramePage,perfPageBegin,perfReady} from '../../utils/perf';
 import {createPortal} from 'react-dom';
 import {useContext,useEffect,useLayoutEffect,useRef,useState,type ReactNode} from 'react';
 import {pmEase} from '../../utils/page-motion-state';
-import '../../styles/page-motion.css';
+import '../../styles/motion/page-motion.css';
 import {useSegmentSliders} from '../overview/SegmentSlider';
 import {useDataMotion} from '../data/DataMotion';
 import {LoginArrivalContext} from '../auth/LoginDoor';

@@ -4,7 +4,7 @@ import {useLibraryEntries} from '../library/CompanyLibrary';
 import {PageNumericText} from '../motion/PageMotion';
 import type {NavItem} from '../../utils/navigation';
 import {useBuildNavigation} from '../../utils/build-refresh';
-import '../../styles/top-nav.css';
+import '../../styles/shell/top-nav.css';
 
 // 11-29 用户定的方案丙：
 // - 产品库 / 角色库 / 开头库 收成一个“素材库”下拉；

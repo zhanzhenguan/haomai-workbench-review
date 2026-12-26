@@ -1,5 +1,5 @@
 import {useSyncExternalStore} from 'react';
-import '../../styles/build-refresh.css';
+import '../../styles/admin/build-refresh.css';
 import {buildRefreshView,subscribeBuildRefresh} from '../../utils/build-refresh';
 import {hostVersionFromAgent,oldHostMessage} from '../../../shared/core/old-host';
 

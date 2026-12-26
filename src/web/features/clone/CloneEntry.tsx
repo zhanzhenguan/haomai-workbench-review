@@ -14,8 +14,8 @@ import {stableMediaSource} from '../../../shared/media-expiry';
 import type {CurrentUser} from '../../../shared/schema';
 import type {ProducerResolution} from '../../../shared/editing/producer';
 import type {CloneBridge,ClonePrepared,CloneSource} from '../../utils/clone-types';
-import '../../styles/clone.css';
-import '../../styles/clone-layout.css';
+import '../../styles/clone/clone.css';
+import '../../styles/clone/clone-layout.css';
 
 const active=(j:any)=>['queued','running','awaiting_confirmation'].includes(j.status);
 const canManage=(j:any,u:CurrentUser)=>j.userId===u.id||u.role==='admin'||u.role==='leader'&&j.groupId===u.groupId;

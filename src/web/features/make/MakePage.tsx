@@ -24,8 +24,8 @@ import {groupDedupDates} from '../../utils/dedup-dates';
 import {downloadParent, legacyDownloadSuccesses, legacyDownloadSummary} from '../../utils/make-download-results';
 import {canMove} from '../motion/PageMotion';
 import type {WorkspaceDownloadResult} from '../../utils/workspace-downloads';
-import '../../styles/dedup-dates.css';
-import '../../styles/make-card.css';
+import '../../styles/clone/dedup-dates.css';
+import '../../styles/clone/make-card.css';
 import type {CurrentUser} from '../../../shared/schema';
 import type {memberNav} from '../../utils/navigation';
 

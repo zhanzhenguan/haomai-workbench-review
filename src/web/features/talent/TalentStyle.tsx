@@ -5,8 +5,8 @@ import {PrototypeModal} from '../clone/LibraryModal';
 import {stylesRead,styleWrite,uploadStyleIntro,type StyleOverview,type TalentStyle,type StyleSample} from '../../utils/talent-style-api';
 import {withWebUpload} from '../../utils/build-refresh';
 import {styleRows,styleValue,styleLabel,styleTag,styleSteps,ownCover,coverForChoice,sameStyle,type StyleRowKey} from '../../../shared/workspace/talent-style';
-import '../../styles/talent-style.css';
-import '../../styles/company-gemini-4.css';
+import '../../styles/talent/talent-style.css';
+import '../../styles/company/company-gemini-4.css';
 
 const date=(value:string)=>new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Shanghai',month:'2-digit',day:'2-digit'}).format(new Date(value)).replace('/','.');
 const versionClock=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});

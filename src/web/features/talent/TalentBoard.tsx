@@ -9,7 +9,7 @@ import {mountTalentEffects} from '../../utils/talent-board-effects';
 import type {CurrentUser} from '../../../shared/schema';
 import {useAccountTalents,UnassignedTalents} from './AccountTalent';
 import {useMotionPreference} from '../motion/motion-preference';
-import '../../styles/talent-board.css';
+import '../../styles/talent/talent-board.css';
 
 type Ranking=ReturnType<typeof talentRanking>;
 type Talent=Ranking['talents'][number];

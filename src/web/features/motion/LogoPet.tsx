@@ -1,7 +1,7 @@
 import {memo,useEffect,useMemo,useRef,useState,type ReactNode} from 'react';
 import {logoSprite} from '../../utils/logo-pet-art';
 import {advanceLogoGoal,logoCaption,logoGoals,logoHour,logoPeriod,logoStateFor,type GoalRecord,type LogoData,type LogoPage,type LogoState} from '../../utils/logo-pet-state';
-import '../../styles/logo-pet.css';
+import '../../styles/motion/logo-pet.css';
 import {completedDateLabel} from '../../utils/publish-dates';
 
 const memory=new Map<string,GoalRecord>();

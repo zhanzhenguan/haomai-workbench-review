@@ -2,7 +2,7 @@ import {compareVideoPlays} from '../../../shared/video-data-ranking';
 import {useEffect,useId,useMemo,useRef,useState,type CSSProperties,type MouseEvent,type PointerEvent} from 'react';
 import {clamp,easeOut,mix,useDataCanvas,type CanvasFrame} from '../../utils/DataCanvas';
 import type {DataPhase} from './DataMotion';
-import '../../styles/data-light-columns.css';
+import '../../styles/data/data-light-columns.css';
 
 export type LightColumn={id:string;name:string;value:number|null;riseCount?:number;accountCount?:number;freshness?:string;open?:()=>void};
 type Bubble={x:number;y:number;size:number;speed:number;phase:number;burst:boolean};

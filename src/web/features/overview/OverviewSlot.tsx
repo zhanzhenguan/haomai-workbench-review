@@ -1,6 +1,6 @@
 import {lazy,Suspense} from 'react';
 import type {CurrentUser} from '../../../shared/schema';
-import '../../styles/overview-slot.css';
+import '../../styles/data/overview-slot.css';
 
 const Overview=lazy(()=>import('./Overview'));
 

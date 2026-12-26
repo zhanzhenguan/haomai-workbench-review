@@ -5,7 +5,7 @@ import {AdWatchNumbers} from '../talent/AdLedger';
 import {CompanyPageHead} from '../company/CompanyPageHead';
 import {CoverImage} from '../publish/CoverImage';
 import {videoNumber as number, videoTime} from '../../utils/video-read';
-import '../../styles/company-gemini-3.css';
+import '../../styles/company/company-gemini-3.css';
 
 type Film = VideoData['films'][number];
 type Choice = {label:string; sel:boolean; pick:()=>void};

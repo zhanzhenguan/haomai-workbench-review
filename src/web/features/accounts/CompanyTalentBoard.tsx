@@ -8,7 +8,7 @@ import {Avatar} from '../publish/Avatar';
 import {DataWatch, requestVideoPreview} from '../data/DataWatch';
 import {CoverImage} from '../publish/CoverImage';
 import {videoNumber as num} from '../../utils/video-read';
-import '../../styles/company-gemini-3.css';
+import '../../styles/company/company-gemini-3.css';
 
 type Ranking=ReturnType<typeof talentRanking>;
 type Talent=Ranking['talents'][number];

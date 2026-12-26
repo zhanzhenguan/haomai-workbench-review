@@ -4,7 +4,7 @@ import {api} from '../../utils/api';
 import {beginButtonFeedback} from '../motion/motion-feedback';
 import type {LibraryState} from '../../utils/bridge';
 import {checkLibraryRoot,LIBRARY_ROOT_HINT,LIBRARY_ROOT_MAX} from '../../../shared/workspace/library-root';
-import '../../styles/library.css';
+import '../../styles/workspace/library.css';
 
 // 11-04: the shared-drive folder that holds 「剪辑协作」. Members see what this 好麦 uses;
 // the 组长 (and the admin on the settings page) set the group's folder on the server.

@@ -1,7 +1,7 @@
 import {useCallback,useEffect,useLayoutEffect,useRef,useState,type CSSProperties,type ReactNode,type RefObject} from 'react';
 import {createPortal} from 'react-dom';
 import {canMove,PageNumber} from '../motion/PageMotion';
-import '../../styles/alive-motion.css';
+import '../../styles/motion/alive-motion.css';
 import {useOffscreenPaint} from '../../utils/offscreen-paint';
 import {currentMotion,useMotionPreference} from '../motion/motion-preference';
 

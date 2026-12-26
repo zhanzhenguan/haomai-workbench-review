@@ -10,7 +10,7 @@ import {goPage} from '../../utils/video-read';
 import type {CurrentUser} from '../../../shared/schema';
 import {shareLinks,type ExtractJob} from '../../../shared/extract';
 import {COPY_LIBRARY_FREQUENT_USES,type CopyCard,type CopyDetail,type CopyLibraryView,type CopyPage,type CopyRewrite,type CopySort,type CopyTalent,type CopyTier} from '../../../shared/workspace/copy-library';
-import '../../styles/copy-library.css';
+import '../../styles/clone/copy-library.css';
 
 const num=(n:number)=>n.toLocaleString('en-US');
 const date=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',month:'2-digit',day:'2-digit'});

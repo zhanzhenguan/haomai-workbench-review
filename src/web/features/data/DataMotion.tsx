@@ -1,7 +1,7 @@
 import {useContext,useEffect,useLayoutEffect,useRef,useState,type KeyboardEventHandler} from 'react';
 import {useCover} from '../publish/CoverImage';
 import {canMove,PageNumber,play,swapPageText} from '../motion/PageMotion';
-import '../../styles/data-motion.css';
+import '../../styles/motion/data-motion.css';
 import {LoginArrivalContext} from '../auth/LoginDoor';
 
 type Mode='enter'|'change'|'static'|'landing';

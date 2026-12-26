@@ -5,7 +5,7 @@ import {api} from '../../utils/api';
 import {editingFieldFocused,useBuildNavigation} from '../../utils/build-refresh';
 import {companyPaths,type CompanyIcon,type CompanySection} from '../../utils/company-navigation';
 import {goPage} from '../../utils/navigation';
-import '../../styles/company-search.css';
+import '../../styles/company/company-search.css';
 
 type NamedItem={id:string;name:string};
 type SearchData={

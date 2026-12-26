@@ -2,7 +2,7 @@ import {createContext, useEffect, useLayoutEffect, useRef, useState, type CSSPro
 import type {CurrentUser} from '../../../shared/schema';
 import {api} from '../../utils/api';
 import {Avatar} from '../publish/Avatar';
-import '../../styles/login-door.css';
+import '../../styles/admin/login-door.css';
 
 export type LoginArrival = {
   deferred: boolean;

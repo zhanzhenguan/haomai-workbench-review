@@ -7,7 +7,7 @@ import type {VideoData} from '../../../server/modules/video/video-data';
 import {api} from '../../utils/api';
 import {DataCover} from '../data/DataMotion';
 import {adTime,adDayFormat as dayFormat,adFreshnessTime,adTentative,isAdStale} from '../../utils/ad-freshness';
-import '../../styles/ad-ledger.css';
+import '../../styles/data/ad-ledger.css';
 
 type Overview=ReturnType<typeof adOverview>;
 type Detail=ReturnType<typeof adFilmDetail>;

@@ -3,7 +3,7 @@ import {useCallback,useEffect,useLayoutEffect,useRef,useState,type ReactNode} fr
 import {commentSelectionMessage,type CommentSelectionRow} from '../../../shared/publish/comment-selection';
 import {bridge} from '../../utils/bridge';
 import {localSelection,selectionProblems,type SelectionFilm} from '../../utils/comment-selection-state';
-import '../../styles/comment-selection.css';
+import '../../styles/publish/comment-selection.css';
 
 const ease='cubic-bezier(.16,1,.3,1)';
 const moving=()=>!matchMedia('(prefers-reduced-motion: reduce)').matches&&!document.hidden;

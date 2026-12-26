@@ -1,5 +1,5 @@
 import type {Dashboard, Member} from '../../../shared/core/dashboard';
-import '../../styles/company-gemini-2.css';
+import '../../styles/company/company-gemini-2.css';
 import {useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {createPortal} from 'react-dom';
 import {useCompanyHeader} from '../motion/company-header-context';
@@ -8,7 +8,7 @@ import type {CurrentUser} from '../../../shared/schema';
 import {api} from '../../utils/api';
 import {CoverImage} from '../publish/CoverImage';
 import {getTalents,libraryWrite,type LibraryTalent} from '../../utils/company-library-api';
-import '../../styles/account-talent.css';
+import '../../styles/talent/account-talent.css';
 
 export const ACCOUNT_TALENTS_CHANGED='haomai-account-talents-changed';
 export interface TalentAccount {

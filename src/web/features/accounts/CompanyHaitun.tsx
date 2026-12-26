@@ -8,7 +8,7 @@ import {api} from '../../utils/api';
 import {DataLayout} from '../library/CompanyDataPages';
 import {CompanyPageHead} from '../company/CompanyPageHead';
 import {LauncherBar,LauncherCap,LauncherContext,LauncherProvider} from '../admin/LauncherBrake';
-import '../../styles/company-gemini-4.css';
+import '../../styles/company/company-gemini-4.css';
 
 const periods=[['day','昨天'],['week','近 7 天'],['month','本月']] as const;
 const groupName='爆发组';

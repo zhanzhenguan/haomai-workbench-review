@@ -7,7 +7,7 @@ import {CoverImage} from '../publish/CoverImage';
 import {PrototypeModal} from '../clone/LibraryModal';
 import type {CurrentUser} from '../../../shared/schema';
 import {approvedImage,getProducts,getTalents,imageLabels,imageMetadata,isLibraryManager,libraryWrite,requiredImages,uploadLibraryFile,uploadProductImage,visibleImage,voiceMetadata,type ImageKind,type LibraryAccount,type LibraryProduct,type LibraryTalent,type LibraryOutfit,type UploadState} from '../../utils/company-library-api';
-import '../../styles/company-library.css';
+import '../../styles/company/company-library.css';
 import {ACCOUNT_TALENTS_CHANGED,TalentAccountCount} from '../talent/AccountTalent';
 import {nativeAuthBridge} from '../../utils/bridge';
 import {supportsIntro} from '../../../shared/intro';

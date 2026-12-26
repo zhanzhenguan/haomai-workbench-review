@@ -4,7 +4,7 @@ import {
   emptyWorkspaceFilter, isWorkspaceFilterActive, unassignedTalentId, workspaceSources,
   type WorkspaceFilter, type WorkspaceSuggestion,
 } from '../../utils/workspace-filter';
-import '../../styles/workspace-filter.css';
+import '../../styles/publish/workspace-filter.css';
 
 type Option = {id: string; name: string; count: number; avatar?: string};
 export type WorkspaceFilterModel = {
