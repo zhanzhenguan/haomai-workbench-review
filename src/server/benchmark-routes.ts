@@ -1,5 +1,5 @@
 import {permissionFlags,isolatedSql,isolatedParams} from './permission-flags.js';
-import {coverCache,missingCover} from './cover-cache.js';
+import {coverCache,missingCover} from './modules/media/cover-cache.js';
 import {registerBenchmarkPreviews} from './benchmark-previews.js';
 import {randomUUID} from 'node:crypto';
 import {createReadStream,existsSync,lstatSync,mkdirSync,unlinkSync,writeFileSync} from 'node:fs';

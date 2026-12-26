@@ -7,10 +7,12 @@ const ROOT = process.cwd();
 const SERVER = 'src/server';
 const WEB_FEATURES = 'src/web/features';
 
-// 已存在且经确认的合法跨模块依赖（M4–M9 搬迁后的既有调用，禁止再新增）
+// 已存在且经确认的合法跨模块依赖（M4–M9、M16/M18 搬迁后的既有调用，禁止再新增）
 const ALLOWED_MODULE_EDGES = new Map([
-  ['workspace', new Set(['intro'])],
+  ['workspace', new Set(['intro', 'ai', 'clone', 'qihao'])],
   ['editing', new Set(['workspace'])],
+  ['clone', new Set(['ai'])],
+  ['qihao', new Set(['ai', 'media'])],
 ]);
 const ALLOWED_MIGRATION_EXCEPTIONS = new Set([
   'src/server/migrations/intro-product-migration.ts -> src/server/modules/intro/intro-products.ts',
@@ -30,10 +32,14 @@ function walk(dir) {
 function resolveImport(fromFile, spec) {
   if (!spec.startsWith('.')) return null;
   const base = resolve(dirname(fromFile), spec);
-  for (const ext of ['', '.ts', '.tsx', '.mjs', '.js', '/index.ts', '/index.tsx']) {
-    if (existsSync(base + ext) && statSync(base + ext).isFile()) {
-      return relative(ROOT, base + ext).replace(/\\/g, '/');
-    }
+  const stem = base.endsWith('.js') ? base.slice(0, -3) : base;
+  const cands = spec.endsWith('/')
+    ? [join(base, 'index.ts'), join(base, 'index.tsx')]
+    : base.endsWith('.js')
+      ? [stem + '.ts', stem + '.tsx', stem + '.mjs', base]
+      : [base, base + '.ts', base + '.tsx', base + '.mjs', join(base, 'index.ts'), join(base, 'index.tsx')];
+  for (const c of cands) {
+    if (existsSync(c) && statSync(c).isFile()) return relative(ROOT, c).replace(/\\/g, '/');
   }
   return null;
 }
@@ -45,9 +51,9 @@ const files = [...walk(SERVER), ...walk(WEB_FEATURES)];
 for (const file of files) {
   const text = readFileSync(join(ROOT, file), 'utf8');
   for (const m of text.matchAll(IMPORT_RE)) {
-    const before = text.slice(Math.max(0, m.index - 300), m.index);
-    const lastImport = before.lastIndexOf('import');
-    const typeOnly = lastImport >= 0 && /^import\s+type\b/.test(before.slice(lastImport));
+    const before = text.slice(Math.max(0, m.index - 2000), m.index);
+    const stmt = before.slice(before.lastIndexOf(';') + 1);
+    const typeOnly = /^\s*(?:export\s+)?import\s+type\b/.test(stmt);
     const target = resolveImport(file, m[2]);
     if (!target) continue;
     if (target.startsWith(SERVER + '/modules/')) {

@@ -6,7 +6,7 @@ import { videoPreviewEnabled } from "../config.js";
 import { DeviceDiagnosticQueue } from "./ops/device-diagnostic-queue.js";
 import { AiSettingsStore } from "./ai/ai-settings.js";
 import { RelayClient } from "./ai/ai-client.js";
-import { registerAvatars } from "../avatars.js";
+import { registerAvatars } from "./media/avatars.js";
 import { registerIngest } from "../ingest.js";
 import { registerDashboard } from "../dashboard.js";
 import { registerBacklog } from "../backlog.js";
@@ -18,7 +18,7 @@ import { registerDeviceLogPulls } from "./ops/device-log-pulls.js";
 import { registerManage } from "../manage.js";
 import { registerLauncher } from "../launcher.js";
 import { registerAiRoutes } from "./ai/ai-routes.js";
-import { registerCoverRoutes } from "../cover-routes.js";
+import { registerCoverRoutes } from "./media/cover-routes.js";
 import { registerMobilePublish } from "../mobile-publish.js";
 import { registerWorkspace } from "../modules/workspace/workspace.js";
 import { registerMake } from "../make.js";
@@ -28,7 +28,7 @@ import { registerLibrary } from "../library-routes.js";
 import { registerIntros } from "./intro/intros.js";
 import { registerBenchmarks } from "../benchmark-routes.js";
 import { registerCopyLibrary } from "../copy-library-routes.js";
-import { registerQihao } from "../qihao-routes.js";
+import { registerQihao } from "./qihao/qihao-routes.js";
 
 export function createServerModules(options: {
   relayFetch?: RelayFetch;

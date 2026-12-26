@@ -12,7 +12,7 @@ import type {LedgerDatabase} from './db.js';
 import {requireStatsAccount} from './publish-accounts.js';
 import {assertVideoAccountRead,beijingDay} from './video-data.js';
 import {newVideoPreviewKey,signCos,signPreviewTicket,signVideoPlay,validPreviewTicket,videoPreviewKey,videoPreviewLookup,VIDEO_PREVIEW_LIMIT} from './video-preview-storage.js';
-import {putVerified,stagingKey,uploadedBytes,validMp4} from './verified-upload.js';
+import {putVerified,stagingKey,uploadedBytes,validMp4} from './modules/media/verified-upload.js';
 import {mediaBackfillCandidates,mediaBackfillCapabilities,missingMediaMessage} from './video-media-backfill.js';
 
 type Guard=(req:FastifyRequest)=>Promise<void>;

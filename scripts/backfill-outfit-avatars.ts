@@ -3,7 +3,7 @@ import {resolve} from 'node:path';
 import {existsSync} from 'node:fs';
 import Database from 'better-sqlite3';
 import {readConfig} from '../src/server/config.js';
-import {backfillOutfitAvatars,missingOutfitAvatars} from '../src/server/outfit-avatar-backfill.js';
+import {backfillOutfitAvatars,missingOutfitAvatars} from '../src/server/modules/media/outfit-avatar-backfill.js';
 
 const args=process.argv.slice(2),write=args.includes('--write'),limitArg=args.find(v=>v.startsWith('--limit='));
 if(args.some(v=>v!=='--write'&&v!=='--dry-run'&&!/^--limit=\d+$/.test(v))||write&&args.includes('--dry-run'))throw new Error('参数：--dry-run 或 --write，可选 --limit=10000');

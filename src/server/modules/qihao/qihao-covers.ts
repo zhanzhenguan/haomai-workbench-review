@@ -1,9 +1,9 @@
 import sharp from 'sharp';
-import {QIHAO_COVER_MAX_BYTES,QIHAO_COVER_SHORT_EDGE} from '../shared/core/qihao.js';
-import {ApiError} from './auth.js';
-import type {VideoStorage} from './config.js';
-import type {LedgerDatabase} from './db.js';
-import {signCos} from './video-preview-storage.js';
+import {QIHAO_COVER_MAX_BYTES,QIHAO_COVER_SHORT_EDGE} from '../../../shared/core/qihao.js';
+import {ApiError} from '../../auth.js';
+import type {VideoStorage} from '../../config.js';
+import type {LedgerDatabase} from '../../db.js';
+import {signCos} from '../../video-preview-storage.js';
 
 const jpeg='image/jpeg',legacyLimit=300*1024;
 export const qihaoCoverKey=(id:string)=>`qihao-sources/${id}-${QIHAO_COVER_SHORT_EDGE}.jpg`;

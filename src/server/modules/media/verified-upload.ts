@@ -5,9 +5,9 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {Readable,Transform} from 'node:stream';
 import {pipeline} from 'node:stream/promises';
-import type {VideoStorage} from './config.js';
-import {ApiError} from './auth.js';
-import {signCos} from './video-preview-storage.js';
+import type {VideoStorage} from '../../config.js';
+import {ApiError} from '../../auth.js';
+import {signCos} from '../../video-preview-storage.js';
 
 export const stagingKey=(key:string)=>'temporary/'+key;
 

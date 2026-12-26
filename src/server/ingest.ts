@@ -3,11 +3,11 @@ import type {DeviceDiagnosticQueue} from './modules/ops/device-diagnostic-queue.
 import type {HealthSample} from './modules/ops/device-diagnostic-store.js';
 import {permissionFlags} from './permission-flags.js';
 import {recordIntroUse} from './modules/intro/intros.js';
-import {coverCache,missingCover} from './cover-cache.js';
+import {coverCache,missingCover} from './modules/media/cover-cache.js';
 import {registerAccountIngest} from './account-ingest.js';
 import {isAccountUser,resolveAccountId,recordAccountFinder,accountUserSql} from './account-identity.js';
 import {publicationMatcher} from './publication-match.js';
-import {validMp4} from './verified-upload.js';
+import {validMp4} from './modules/media/verified-upload.js';
 import {captureCandidates,failedNeedsReview,platformIdentityAvailable,preparedOnDevice,type CaptureItem} from './publication-capture.js';
 import { refreshCommentSelectionHabit } from './comment-selection.js';
 import {hasPublishRepeats} from './publish-repeats.js';

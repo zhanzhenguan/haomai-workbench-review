@@ -6,7 +6,7 @@ import {introTalentError,introTalentResolver} from './modules/intro/intro-talent
 import {publishScheduleProblem} from '../shared/publish-schedule.js';
 import {verifyIntroObject,type IntroObject} from './modules/intro/intro-object.js';
 import type {VideoStorage} from './config.js';
-import {qihaoAutoAllowed} from './qihao.js';
+import {qihaoAutoAllowed} from './modules/qihao/qihao.js';
 import {qihaoBeijingDay} from '../shared/core/qihao.js';
 import {INTRO_ERRORS,supportsIntro} from '../shared/intro.js';
 

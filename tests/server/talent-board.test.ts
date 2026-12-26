@@ -17,8 +17,8 @@ import {fakeVideoCos} from '../helpers/video-preview-fake-cos.js';
 import {newVideoPreviewKey} from '../../src/server/video-preview-storage';
 import {adDate} from '../../src/server/modules/ads/ad-data';
 import sharp from 'sharp';
-import {makeOutfitAvatar} from '../../src/server/outfit-avatar';
-import {backfillOutfitAvatars} from '../../src/server/outfit-avatar-backfill';
+import {makeOutfitAvatar} from '../../src/server/modules/media/outfit-avatar';
+import {backfillOutfitAvatars} from '../../src/server/modules/media/outfit-avatar-backfill';
 
 async function panels(width:number,height:number,ends:number[]){
  const data=Buffer.alloc(width*height*3,255);let start=0;

@@ -1,15 +1,15 @@
 import {randomUUID} from 'node:crypto';
 import {z} from 'zod';
 import type {FastifyInstance,FastifyRequest} from 'fastify';
-import {ApiError} from './auth.js';
-import type {VideoStorage} from './config.js';
-import type {LedgerDatabase} from './db.js';
-import {signCos} from './video-preview-storage.js';
-import {uuid} from '../shared/workspace/workspace.js';
-import {shareLinks} from '../shared/extract.js';
-import {QIHAO_COVER_MAX_BYTES,qihaoPreviewQuality} from '../shared/core/qihao.js';
+import {ApiError} from '../../auth.js';
+import type {VideoStorage} from '../../config.js';
+import type {LedgerDatabase} from '../../db.js';
+import {signCos} from '../../video-preview-storage.js';
+import {uuid} from '../../../shared/workspace/workspace.js';
+import {shareLinks} from '../../../shared/extract.js';
+import {QIHAO_COVER_MAX_BYTES,qihaoPreviewQuality} from '../../../shared/core/qihao.js';
 import {scopedTalent,planQihao,invalidateQihaoStock} from './qihao.js';
-import {coverCache} from './cover-cache.js';
+import {coverCache} from '../media/cover-cache.js';
 import {qihaoCoverKey,qihaoCoverReader} from './qihao-covers.js';
 
 const context=z.object({groupId:z.string().min(1).max(100),talentId:uuid});

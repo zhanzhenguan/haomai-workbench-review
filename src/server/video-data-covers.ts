@@ -10,7 +10,7 @@ import type {Config} from './config.js';
 import {ApiError,type UserRow} from './auth.js';
 import {assertVideoAccountRead} from './video-data.js';
 import {isTalentBoardFilm} from './talent-board-access.js';
-import {coverCache,missingCover} from './cover-cache.js';
+import {coverCache,missingCover} from './modules/media/cover-cache.js';
 import {assertManageAccount,managePeriod,managePeriodFields} from './manage.js';
 type Guard=(req:FastifyRequest)=>Promise<void>;
 const query=z.object({accountId:z.string().uuid(),externalId:z.string().min(1).max(200)}).strict();

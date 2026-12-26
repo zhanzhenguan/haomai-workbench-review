@@ -12,7 +12,7 @@ import {readConfig} from '../../src/server/config';
 import {createSession} from '../../src/server/auth';
 import {fakeVideoCos,fixtureMp4} from '../helpers/video-preview-fake-cos.js';
 import {libraryProduct,librarySnapshot,taskLibrary} from '../../src/server/library-domain';
-import {applyClonePrice,noPriceCallToAction,validateCloneFacts,validateClonePrice} from '../../src/server/clone-facts';
+import {applyClonePrice,noPriceCallToAction,validateCloneFacts,validateClonePrice} from '../../src/server/modules/clone/clone-facts';
 
 let db:ReturnType<typeof openDatabase>,app:Awaited<ReturnType<typeof buildApp>>,cos:Awaited<ReturnType<typeof fakeVideoCos>>,clock:number;
 let people:Record<string,string>,accounts:Record<string,string>,headers:Record<string,Record<string,string>>,sourceId:string;

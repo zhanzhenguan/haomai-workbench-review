@@ -1,18 +1,18 @@
 import {isolatedSql,isolatedParams} from './permission-flags.js';
 import {randomUUID} from 'node:crypto';
 import sharp from 'sharp';
-import {makeOutfitAvatar} from './outfit-avatar.js';
+import {makeOutfitAvatar} from './modules/media/outfit-avatar.js';
 import {z} from 'zod';
 import type {FastifyInstance,FastifyRequest} from 'fastify';
 import {ApiError,audit,type UserRow} from './auth.js';
 import type {LedgerDatabase} from './db.js';
 import type {Config} from './config.js';
 import {signCos,signStableImage,signVideoPlay} from './video-preview-storage.js';
-import {coverCache} from './cover-cache.js';
+import {coverCache} from './modules/media/cover-cache.js';
 import {styleLayer,ensureStyleNames,bumpStyleVersion,cancelStyleSamples} from './talent-style-domain.js';
 import {imageKinds,libraryManager,libraryAdmin,libraryTalent,libraryOutfit,requireLibraryProduct,type LibraryRow as Row} from './library-domain.js';
-import {startClonePriceReview} from './clone-price-review.js';
-import {planQihao} from './qihao.js';
+import {startClonePriceReview} from './modules/clone/clone-price-review.js';
+import {planQihao} from './modules/qihao/qihao.js';
 import {copyProductCatalog} from './product-names.js';
 
 type Guard=(req:FastifyRequest)=>Promise<void>;

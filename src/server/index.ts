@@ -2,7 +2,7 @@ import "dotenv/config";
 import { buildApp } from "./app.js";
 import { readConfig } from "./config.js";
 import { appLock, scheduleBackups } from "./maintenance.js";
-import {scheduleQihao} from './qihao.js';
+import {scheduleQihao} from './modules/qihao/qihao.js';
 import { openDatabase } from "./db.js";
 import { resolve } from "node:path";
 const config = readConfig();

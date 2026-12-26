@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {rewriteCloneLines,sourceLines} from '../../src/server/clone-lines';
-import {applyClonePrice,noPriceCallToAction,unpricedCloneQuoteWarning,validateCloneFacts,validateClonePrice} from '../../src/server/clone-facts';
+import {rewriteCloneLines,sourceLines} from '../../src/server/modules/clone/clone-lines';
+import {applyClonePrice,noPriceCallToAction,unpricedCloneQuoteWarning,validateCloneFacts,validateClonePrice} from '../../src/server/modules/clone/clone-facts';
 
 // Adapted from ui-rewrite-repro.mts: AI acceptance and source ordering.
 const source=[{sourceLine:1,text:'这款很好。',start:0,end:2}];
@@ -114,7 +114,7 @@ test('无价时保留疑似报价并在逐句仿写提示组长，原片数量�
 
 // 11-10 live: a good 逐句仿写 draft was turned down twice for 「1个」 (这一个视频) and 「4瓶」 (the source said 四大瓶).
 test('a plain 一个 is no claim, 四大瓶 in the source covers 4瓶, and doses, durations and new counts still need evidence',async()=>{
- const {validateCloneFacts,unsupportedClaims}=await import('../../src/server/clone-facts');
+ const {validateCloneFacts,unsupportedClaims}=await import('../../src/server/modules/clone/clone-facts');
  assert.doesNotThrow(()=>validateCloneFacts([{original:'今天讲清楚怎么吃。',text:'今天这一个视频把吃法讲明白。'},{original:'选一条好的。',text:'挑一件顺手的。'}],[]));
  assert.doesNotThrow(()=>validateCloneFacts([{original:'之前一瓶的价格，现在能买四大瓶，',text:'现在能直接带走4瓶，'}],[]));
  assert.doesNotThrow(()=>validateCloneFacts([{original:'现在能买4大瓶，',text:'现在能买四瓶，'}],[]));

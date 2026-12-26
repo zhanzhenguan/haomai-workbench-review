@@ -10,8 +10,8 @@ import {buildApp} from '../../src/server/app';
 import {hashPassword} from '../../src/server/auth';
 import {AiSettingsStore} from '../../src/server/modules/ai/ai-settings';
 import {NativeAiJobs,NativeModelRequired,runNativeAiAction} from '../../src/server/modules/ai/native-ai';
-import {rewriteCloneLines} from '../../src/server/clone-lines';
-import {noPriceCallToAction} from '../../src/server/clone-facts';
+import {rewriteCloneLines} from '../../src/server/modules/clone/clone-lines';
+import {noPriceCallToAction} from '../../src/server/modules/clone/clone-facts';
 import {RelayClient} from '../../src/server/modules/ai/ai-client';
 
 const key='synthetic-native-ai-key-1234',token='synthetic-native-sph-token-5678';
