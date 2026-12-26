@@ -42,8 +42,8 @@ const MobilePublishSheet=lazyPage(()=>import('./MobilePublishSheet'),m=>m.Mobile
 const DeviceHealthPage=lazyPage(()=>import('./DeviceHealth'),m=>m.DeviceHealthPage);
 const StaffWallPage=lazyPage(()=>import('./StaffWall'),m=>m.StaffWallPage);
 const ManagePage=lazyPage(()=>import('./Manage'),m=>m.ManagePage);
-const EditingManagePage=lazyPage(()=>import('./EditingManage'),m=>m.EditingManagePage);
-const EditingPage=lazyPage(()=>import('./EditingPage'),m=>m.EditingPage);
+const EditingManagePage=lazyPage(()=>import('./features/editing/EditingManage'),m=>m.EditingManagePage);
+const EditingPage=lazyPage(()=>import('./features/editing/EditingPage'),m=>m.EditingPage);
 const AdminSettingsPage=lazyPage(()=>import('./AdminSettings'),m=>m.AdminSettingsPage);
 const AdminAuditPage=lazyPage(()=>import('./AdminAudit'),m=>m.AdminAuditPage);
 const CompanyStylesPage=lazyPage(()=>import('./features/library/CompanyStyles'),m=>m.CompanyStylesPage);

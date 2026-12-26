@@ -1,5 +1,5 @@
 import {useCallback,useEffect,useId,useRef,useState} from 'react';
-import type {EditingGroupAlert} from '../server/modules/editing/editing-dist-alerts';
+import type {EditingGroupAlert} from '../../../server/modules/editing/editing-dist-alerts';
 import {
   EDITING_AGENT_PACK_DISK_LOW_BYTES,
   type EditingAgentCommandItem,
@@ -8,9 +8,9 @@ import {
   type EditingAgentKeyCreated,
   type EditingAgentKeyItem,
   type EditingAgentMachineOverview,
-} from '../shared/editing/editing-agent';
-import {api,copyText,downloadPostFile} from './api';
-import {shanghaiDate,shanghaiTime} from './editing-dist-health';
+} from '../../../shared/editing/editing-agent';
+import {api,copyText,downloadPostFile} from '../../api';
+import {shanghaiDate,shanghaiTime} from '../../editing-dist-health';
 
 const base='/editing/dist';
 

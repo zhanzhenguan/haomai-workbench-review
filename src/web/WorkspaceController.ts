@@ -1,5 +1,5 @@
 // @ts-nocheck
-import {EditingReceiptAction} from './EditingReceiptAction';
+import {EditingReceiptAction} from './features/editing/EditingReceiptAction';
 import {editingQueueBadge} from '../shared/editing/editing-queue';
 import {qihaoScheduleMode,type QihaoPreparation} from '../shared/core/qihao';
 import {PollTimeoutNotice} from './poll-timeout';

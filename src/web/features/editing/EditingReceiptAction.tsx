@@ -1,5 +1,5 @@
 import {useEffect,useState} from 'react';
-import type {HaomaiBridge} from './bridge';
+import type {HaomaiBridge} from '../../bridge';
 
 type ReceiptCard = {id:string; taskId:string; fileKey:string; submitterId:string; queueRequestedAt:number; localSubmittedAt?:number};
 type Props = {card:ReceiptCard; host:HaomaiBridge; current:()=>boolean; refresh:()=>Promise<void>};

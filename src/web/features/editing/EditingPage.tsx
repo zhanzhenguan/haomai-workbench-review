@@ -1,18 +1,18 @@
-import {useCompanyHeader} from './company-header-context';
+import {useCompanyHeader} from '../../company-header-context';
 import {useEffect,useRef,useState} from 'react';
-import {api,copyText} from './api';
-import {goPage} from './video-read';
-import {memberNav} from './navigation';
-import {TopNav} from './TopNav';
-import type {CurrentUser} from '../shared/schema';
-import {editingChecks,editingHealthSchema,editingPacks,type EditingHealth,type EditingRelease} from '../shared/editing/editing-dist-ui';
-import {editingBridge,supportsEditingPage,type EditingState,type EditingInstall,type EditingPack,type EditingPrompts} from './editing-dist-bridge';
+import {api,copyText} from '../../api';
+import {goPage} from '../../video-read';
+import {memberNav} from '../../navigation';
+import {TopNav} from '../../TopNav';
+import type {CurrentUser} from '../../../shared/schema';
+import {editingChecks,editingHealthSchema,editingPacks,type EditingHealth,type EditingRelease} from '../../../shared/editing/editing-dist-ui';
+import {editingBridge,supportsEditingPage,type EditingState,type EditingInstall,type EditingPack,type EditingPrompts} from '../../editing-dist-bridge';
 import {checkCopy,checkFailedDetails,checkedWhen,checkLabels,checkStatus,gigabytes,isSetupMissing,
-  setupMissingCheckFix,setupMissingQueueFix,setupMissingText,shanghaiDate} from './editing-dist-health';
+  setupMissingCheckFix,setupMissingQueueFix,setupMissingText,shanghaiDate} from '../../editing-dist-health';
 import {EditingDialog,type EditingConfirmation} from './EditingDialog';
 import {EditingSetupPanel,loadSetup} from './EditingSetup';
-import type {EditingSetup,EditingSetupSaved} from '../shared/editing/editing-setup';
-import './editing-dist.css';
+import type {EditingSetup,EditingSetupSaved} from '../../../shared/editing/editing-setup';
+import '../../editing-dist.css';
 
 const base='/editing/dist';
 const oldHost='这台好麦版本太老，先更新好麦';
