@@ -14,7 +14,7 @@ import {AliveGridFrame} from "./AliveMotion";
 import {useWorkbenchVideoRead,videoNumber,videoReadProblemMessage,videoTime} from './video-read';
 import {PublishSegments} from './WorkspaceMotion';
 import {SelectionPublishRows} from './CommentSelection';
-import {LoginArrivalContext} from './LoginDoor';
+import {LoginArrivalContext} from './auth/LoginDoor';
 import {lazyPage,preloadQuietly,PageWait} from './lazy-page';
 import {MemberStuckStrip} from './MemberStuckStrip';
 // 11-09: the other member pages load on first use (or quietly after the workbench is up).

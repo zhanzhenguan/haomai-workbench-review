@@ -1,5 +1,5 @@
 import {useEffect, useRef, useState} from 'react';
-import {FlipText} from './CommentSelection';
+import {FlipText} from '../CommentSelection';
 import {parseLoginDownloadRelease, type LoginDownloadRelease} from './login-download-release';
 
 export function useLoginDownload() {

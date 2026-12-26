@@ -20,7 +20,7 @@ import {useCompanyHeader} from './company-header-context';
 import type {MemberRoute} from './navigation';
 import {PrototypeModal,Sheet} from './ui';
 import {AvatarEditor} from './Avatar';
-import {LoginArrivalContext} from './LoginDoor';
+import {LoginArrivalContext} from './auth/LoginDoor';
 import {dataPath,dataScope,initialScope} from './utils/data-path';
 import {heat,useVisibleClock,type AliveRecord,type Battle} from './AliveMotion';
 import type {Dashboard} from '../shared/core/dashboard';

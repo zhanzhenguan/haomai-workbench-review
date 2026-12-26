@@ -5,7 +5,7 @@ import {PollTimeoutNotice} from './poll-timeout';
 import {NeedsYouLook,visibleNeedsIssues} from './NeedsYouLook';
 import {actionableIssue,queueNotice} from '../shared/core/dashboard';
 import { useCallback, useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
-import {LoginArrivalContext,PrefetchedReadContext} from './LoginDoor';
+import {LoginArrivalContext,PrefetchedReadContext} from './auth/LoginDoor';
 import { beginButtonFeedback } from "./motion-feedback";
 import {PollSignal} from './page-motion-state';
 import {goPage,videoNumber,videoTime} from './video-read';
