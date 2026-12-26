@@ -1,9 +1,9 @@
-import {permissionFlags} from '../../permission-flags.js';
+import {permissionFlags} from '../../auth/permission-flags.js';
 import {createHash,randomBytes,randomUUID} from 'node:crypto';
 import {z} from 'zod';
 import sharp from 'sharp';
 import type {FastifyInstance,FastifyRequest} from 'fastify';
-import {ApiError,digest} from '../../auth.js';
+import {ApiError,digest} from '../../auth/auth.js';
 import type {LedgerDatabase} from '../../db.js';
 import type {Config} from '../../config.js';
 import {RELAY_BODY_LIMIT} from '../../library-routes.js';

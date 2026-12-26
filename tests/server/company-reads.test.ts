@@ -5,7 +5,7 @@ import {mkdtempSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {openDatabase} from '../../src/server/db';
-import {getUser,DAY} from '../../src/server/auth';
+import {getUser,DAY} from '../../src/server/auth/auth';
 import {talentRanking,getVideoData} from '../../src/server/video-data';
 import {videoFixture,videoFixtureNow as now} from '../helpers/video-data-fixture.js';
 import {latestAccountStats} from '../../src/server/account-stats-cache';

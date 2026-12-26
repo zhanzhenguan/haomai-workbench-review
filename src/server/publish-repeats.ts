@@ -1,8 +1,8 @@
 import {z} from 'zod';
-import {ApiError, type UserRow} from './auth.js';
+import {ApiError, type UserRow} from './auth/auth.js';
 import type {LedgerDatabase} from './db.js';
 import {publishingAccount} from './publish-accounts.js';
-import {resolveAccountId} from './account-identity.js';
+import {resolveAccountId} from './auth/account-identity.js';
 
 const uuid = z.string().uuid();
 const repeatMetadata = z.object({

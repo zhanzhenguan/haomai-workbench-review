@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
 import {openDatabase,type LedgerDatabase} from '../../src/server/db';
-import {DAY,getUser,type UserRow} from '../../src/server/auth';
+import {DAY,getUser,type UserRow} from '../../src/server/auth/auth';
 import {planQihao,qihaoPage,qihaoPreparations,updateQihaoTalent,updateQihaoGate,excludeQihaoSource,removeQihaoAccount,registerQihaoMade,qihaoMadeNeeds,checkQihaoPublish,reconcileQihao} from '../../src/server/modules/qihao/qihao';
 import {QIHAO_COVER_MAX_BYTES,qihaoBeijingDay,qihaoScheduleMode} from '../../src/shared/core/qihao';
 import {appendWorkspaceEvent,registerWorkspace} from '../../src/server/modules/workspace/workspace';

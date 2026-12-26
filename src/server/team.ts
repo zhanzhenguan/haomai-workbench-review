@@ -1,14 +1,14 @@
-import {accountUsedBy} from './account-identity.js';
+import {accountUsedBy} from './auth/account-identity.js';
 import type { FastifyInstance, FastifyRequest } from 'fastify';
 import { createHash, randomUUID } from 'node:crypto';
 import { z } from 'zod';
-import { ApiError, DAY, getUser, type UserRow } from './auth.js';
+import { ApiError, DAY, getUser, type UserRow } from './auth/auth.js';
 import type { Config } from './config.js';
 import type { LedgerDatabase } from './db.js';
 import type { Issue, Member, Period, TeamDashboard } from '../shared/core/dashboard.js';
 import { dayStart, periodStart, shiftPeriod } from './dashboard.js';
 import { dashboardMetrics } from './dashboard-metrics.js';
-import { isTeamLead, isTeamMember } from './team-access.js';
+import { isTeamLead, isTeamMember } from './auth/team-access.js';
 import {calculateVideoData,videoMemberMetrics} from './video-data.js';
 import {readDashboardInWorker,type DashboardWorkers} from './dashboard-workers.js';
 

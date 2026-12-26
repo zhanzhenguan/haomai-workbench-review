@@ -1,7 +1,7 @@
 import {createHash} from 'node:crypto';
 import {Solar,Lunar} from 'lunar-javascript';
 import type {LedgerDatabase} from '../../db.js';
-import {DAY,type UserRow,ApiError} from '../../auth.js';
+import {DAY,type UserRow,ApiError} from '../../auth/auth.js';
 import {hotThreshold} from '../../hot-ranking.js';
 import {namedVideos} from '../../video-names.js';
 import {workspaceRevisionReader} from '../workspace/workspace-revisions.js';

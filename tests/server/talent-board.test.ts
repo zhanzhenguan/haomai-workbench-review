@@ -1,5 +1,5 @@
 import {adTables} from '../../src/server/modules/ads/ad-tables';
-import {permissionFlags} from '../../src/server/permission-flags';
+import {permissionFlags} from '../../src/server/auth/permission-flags';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
@@ -9,9 +9,9 @@ import {join} from 'node:path';
 import {buildApp} from '../../src/server/app';
 import {openDatabase} from '../../src/server/db';
 import {readConfig} from '../../src/server/config';
-import {createSession,COOKIE,DAY,getUser} from '../../src/server/auth';
+import {createSession,COOKIE,DAY,getUser} from '../../src/server/auth/auth';
 import {assertVideoAccountRead,canReadVideoAccount,videoDataRewriteSource,calculateVideoData,getVideoData,talentRanking} from '../../src/server/video-data';
-import {isTalentBoardFilm,isTalentBoardVideo} from '../../src/server/talent-board-access';
+import {isTalentBoardFilm,isTalentBoardVideo} from '../../src/server/auth/talent-board-access';
 import {videoFixture,videoFixtureNow as now} from '../helpers/video-data-fixture.js';
 import {fakeVideoCos} from '../helpers/video-preview-fake-cos.js';
 import {newVideoPreviewKey} from '../../src/server/video-preview-storage';

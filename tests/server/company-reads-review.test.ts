@@ -6,7 +6,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import Fastify from 'fastify';
 import {openDatabase} from '../../src/server/db';
-import {getUser,DAY} from '../../src/server/auth';
+import {getUser,DAY} from '../../src/server/auth/auth';
 import {getVideoData,talentRanking,registerVideoData} from '../../src/server/video-data';
 import {videoFixture,videoFixtureNow as now} from '../helpers/video-data-fixture.js';
 import {maintainVideoData} from '../../src/server/maintenance';

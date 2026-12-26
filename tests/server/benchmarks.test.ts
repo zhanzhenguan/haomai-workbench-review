@@ -1,4 +1,4 @@
-import {permissionFlags} from '../../src/server/permission-flags';
+import {permissionFlags} from '../../src/server/auth/permission-flags';
 import {test,beforeEach,afterEach,type TestContext} from 'node:test';
 import assert from 'node:assert/strict';
 import {randomUUID,randomBytes,createHash} from 'node:crypto';
@@ -11,7 +11,7 @@ import {Solar} from 'lunar-javascript';
 import {openDatabase,migrations} from '../../src/server/db';
 import {buildApp} from '../../src/server/app';
 import {readConfig} from '../../src/server/config';
-import {createSession,DAY} from '../../src/server/auth';
+import {createSession,DAY} from '../../src/server/auth/auth';
 import {AiSettingsStore} from '../../src/server/modules/ai/ai-settings';
 import {copyDice,festivalDate,festivalList,reconcileBenchmarkVideos,readSetting,writeSetting} from '../../src/server/modules/benchmark/benchmark-domain';
 import {referencedMedia} from '../../src/server/maintenance';

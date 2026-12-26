@@ -7,7 +7,7 @@ import {join} from 'node:path';
 import {migrations,openDatabase} from '../../src/server/db';
 import {buildApp} from '../../src/server/app';
 import {readConfig} from '../../src/server/config';
-import {createSession,COOKIE,DAY,getUser} from '../../src/server/auth';
+import {createSession,COOKIE,DAY,getUser} from '../../src/server/auth/auth';
 import {beijingDay} from '../../src/server/video-data-time';
 import {getVideoData,talentRanking} from '../../src/server/video-data';
 import {getManage} from '../../src/server/manage';

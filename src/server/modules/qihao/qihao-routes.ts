@@ -1,7 +1,7 @@
 import type {FastifyInstance,FastifyRequest} from 'fastify';
 import {z} from 'zod';
 import type {LedgerDatabase} from '../../db.js';
-import {ApiError} from '../../auth.js';
+import {ApiError} from '../../auth/auth.js';
 import {requireNativeAiRequest} from '../ai/native-ai.js';
 import {registerQihaoSources} from './qihao-sources.js';
 import type {VideoStorage} from '../../config.js';

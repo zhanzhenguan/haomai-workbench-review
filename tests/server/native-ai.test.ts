@@ -7,7 +7,7 @@ import {resolve} from 'node:path';
 import {openDatabase} from '../../src/server/db';
 import {readConfig} from '../../src/server/config';
 import {buildApp} from '../../src/server/app';
-import {hashPassword} from '../../src/server/auth';
+import {hashPassword} from '../../src/server/auth/auth';
 import {AiSettingsStore} from '../../src/server/modules/ai/ai-settings';
 import {NativeAiJobs,NativeModelRequired,runNativeAiAction} from '../../src/server/modules/ai/native-ai';
 import {rewriteCloneLines} from '../../src/server/modules/clone/clone-lines';

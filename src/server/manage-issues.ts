@@ -1,5 +1,5 @@
 import type {LedgerDatabase} from './db.js';
-import {DAY} from './auth.js';
+import {DAY} from './auth/auth.js';
 import {companyRead} from './company-read-cache.js';
 import {parseLegacyManageNotification,parseManageNotifications,throttleMetrics,isThrottled,type ManageIssue,type ManageAccountIssues,type ManageIssueFlags} from '../shared/core/manage-issues.js';
 

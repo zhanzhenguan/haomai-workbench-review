@@ -5,7 +5,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {test} from 'node:test';
 import Fastify from 'fastify';
-import {ApiError, DAY, getUser, type UserRow} from '../../src/server/auth';
+import {ApiError, DAY, getUser, type UserRow} from '../../src/server/auth/auth';
 import {dayStart} from '../../src/server/dashboard';
 import {openDatabase, type LedgerDatabase} from '../../src/server/db';
 import {dashboardPublishDay} from '../../src/server/publish-day';

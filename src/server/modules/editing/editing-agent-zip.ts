@@ -2,7 +2,7 @@ import {existsSync,lstatSync,readdirSync,readFileSync} from 'node:fs';
 import {dirname,join,resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {crc32,deflateRawSync} from 'node:zlib';
-import {ApiError} from '../../auth.js';
+import {ApiError} from '../../auth/auth.js';
 
 export type ZipEntryInput={
   name:string;

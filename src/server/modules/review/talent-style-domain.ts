@@ -1,5 +1,5 @@
-import {isolatedSql,isolatedParams} from '../../permission-flags.js';
-import {ApiError,type UserRow} from '../../auth.js';
+import {isolatedSql,isolatedParams} from '../../auth/permission-flags.js';
+import {ApiError,type UserRow} from '../../auth/auth.js';
 import type {LedgerDatabase} from '../../db.js';
 import {mergeStyle,object,sameStyle,patchStyle,rowDifferent,styleRows,type StyleCard,type StyleRowKey} from '../../../shared/workspace/talent-style.js';
 export type Row=Record<string,any>;

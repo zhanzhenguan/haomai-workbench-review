@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import type { z } from 'zod';
-import { ApiError, type UserRow } from '../../auth.js';
+import { ApiError, type UserRow } from '../../auth/auth.js';
 import type { LedgerDatabase } from '../../db.js';
 import { beijingDay } from '../../video-data-time.js';
 import { batchInput, change, checkGroup, paramInput, readSettings, resolveTarget } from './ad-plan-input.js';

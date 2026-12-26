@@ -1,7 +1,7 @@
 import {isolatedSql,isolatedParams} from './permission-flags.js';
 import {randomUUID} from 'node:crypto';
 import {ApiError,audit,type UserRow} from './auth.js';
-import type {LedgerDatabase} from './db.js';
+import type {LedgerDatabase} from '../db.js';
 
 // Historical membership and current management are separate: retirement keeps attribution.
 export const accountMembershipSql=(account='a',user='?')=>`(${account}.user_id=${user} OR EXISTS(SELECT 1 FROM account_users au WHERE au.account_id=${account}.id AND au.user_id=${user}))`;

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { test, type TestContext } from 'node:test';
 import { openDatabase } from '../../src/server/db';
-import { getUser } from '../../src/server/auth';
+import { getUser } from '../../src/server/auth/auth';
 import { beginPublishAttempt, failUnstarted, preparePublish, recoverNeverPrepared, recoverPublishAttempt } from '../../src/server/publish-start';
 import { canConfirmAbsent, confirmAbsent, publicationAutoCheck, reviewWindow } from '../../src/server/publication-review';
 import {publishScheduleProblem,publishScheduleRange} from '../../src/shared/publish-schedule';

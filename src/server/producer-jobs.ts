@@ -1,14 +1,14 @@
-import {permissionFlags,isolatedSql,isolatedParams} from './permission-flags.js';
+import {permissionFlags,isolatedSql,isolatedParams} from './auth/permission-flags.js';
 import {fixedIntroEvidence} from '../shared/intro.js';
 import {categories} from './modules/benchmark/benchmark-domain.js';
 import {createHash,randomBytes,randomUUID} from 'node:crypto';
 import type {FastifyInstance,FastifyRequest} from 'fastify';
 import {z} from 'zod';
 import sharp from 'sharp';
-import {ApiError,audit,digest,type UserRow} from './auth.js';
+import {ApiError,audit,digest,type UserRow} from './auth/auth.js';
 import type {LedgerDatabase} from './db.js';
 import type {Config} from './config.js';
-import {isAccountUser,resolveAccountId} from './account-identity.js';
+import {isAccountUser,resolveAccountId} from './auth/account-identity.js';
 import {producerInput,producerProgress,producerSettings,wordSubtitles} from '../shared/editing/producer.js';
 import {putVerified,stagingKey,uploadedBytes,freezeUpload} from './modules/media/verified-upload.js';
 import {signCos,signVideoPlay} from './video-preview-storage.js';

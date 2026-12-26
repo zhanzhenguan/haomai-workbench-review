@@ -2,7 +2,7 @@ import "dotenv/config";
 import { resolve } from "node:path";
 import { randomUUID } from "node:crypto";
 import { openDatabase } from "../src/server/db.js";
-import { hashPassword, initialPassword } from "../src/server/auth.js";
+import { hashPassword, initialPassword } from "../src/server/auth/auth.js";
 import { phoneSchema } from "../src/shared/schema.js";
 const arg = (name: string) => {
   const i = process.argv.indexOf("--" + name);

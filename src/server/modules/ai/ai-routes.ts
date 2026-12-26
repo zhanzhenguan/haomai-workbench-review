@@ -3,7 +3,7 @@ import {randomUUID} from 'node:crypto';
 import {z} from 'zod';
 import sharp from 'sharp';
 import {Converter} from 'opencc-js/t2cn';
-import {ApiError} from '../../auth.js';
+import {ApiError} from '../../auth/auth.js';
 import {AiSettingsStore,RELAY_BASE} from './ai-settings.js';
 import {RelayClient,memberAiFailure} from './ai-client.js';
 import {shotsOutput,withImages} from './relay-editorial.js';

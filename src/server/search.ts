@@ -1,6 +1,6 @@
 import type { FastifyPluginAsync, FastifyRequest } from "fastify";
 import { z } from "zod";
-import { ApiError } from "./auth.js";
+import { ApiError } from "./auth/auth.js";
 import type { LedgerDatabase } from "./db.js";
 
 const searchQuery = z.object({

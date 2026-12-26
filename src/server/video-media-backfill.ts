@@ -1,5 +1,5 @@
 import type {LedgerDatabase} from './db.js';
-import {getUser,type UserRow} from './auth.js';
+import {getUser,type UserRow} from './auth/auth.js';
 import {calculateVideoData} from './video-data.js';
 import {beijingDay} from './video-data-time.js';
 

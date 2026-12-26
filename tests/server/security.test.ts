@@ -6,7 +6,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {buildApp} from '../../src/server/app';
 import {openDatabase} from '../../src/server/db';
-import {createSession,hashPassword} from '../../src/server/auth';
+import {createSession,hashPassword} from '../../src/server/auth/auth';
 import {readConfig} from '../../src/server/config';
 import {WEB_CSP_NONCE_PLACEHOLDER} from '../../src/shared/web-build';
 import {CSP_REPORT_PATH} from '../../src/server/web-csp';

@@ -1,4 +1,4 @@
-import {DAY} from '../../auth.js';
+import {DAY} from '../../auth/auth.js';
 import type {LedgerDatabase} from '../../db.js';
 
 const fallbackFlag="json_type(e.json,'$.extra.mp4Fallback')";

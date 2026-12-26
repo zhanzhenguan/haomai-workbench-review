@@ -5,7 +5,7 @@ import { mkdtempSync, readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import sharp from "sharp";
 import { buildApp } from "../../src/server/app";
-import { createSession, hashPassword } from "../../src/server/auth";
+import { createSession, hashPassword } from "../../src/server/auth/auth";
 import { readConfig } from "../../src/server/config";
 import { openDatabase, migrations } from "../../src/server/db";
 import { testOutput } from "../helpers/test-output";

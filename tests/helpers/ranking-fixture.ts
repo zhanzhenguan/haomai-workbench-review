@@ -2,7 +2,7 @@ import {randomUUID} from 'node:crypto';
 import {mkdirSync,writeFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import type {LedgerDatabase} from '../../src/server/db.js';
-import {DAY} from '../../src/server/auth.js';
+import {DAY} from '../../src/server/auth/auth.js';
 
 export const rankingNow=Date.parse('2026-10-28T12:00:00+08:00');
 export const rankingPeople=['admin','leader','member','maker1','maker2','maker3','maker4'] as const;

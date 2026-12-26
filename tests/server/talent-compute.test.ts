@@ -2,13 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
 import {openDatabase} from '../../src/server/db';
-import {getUser} from '../../src/server/auth';
+import {getUser} from '../../src/server/auth/auth';
 import {calculateVideoData,talentRanking} from '../../src/server/video-data';
 import {videoFixture,videoFixtureNow as now} from '../helpers/video-data-fixture.js';
 import {primeVideoHistory,videoWorkKey} from '../../src/server/video-data-history';
 import {beijingDay} from '../../src/server/video-data-time';
-import {DAY} from '../../src/server/auth';
-import {isTalentBoardFilm,talentBoardFilmLookup} from '../../src/server/talent-board-access';
+import {DAY} from '../../src/server/auth/auth';
+import {isTalentBoardFilm,talentBoardFilmLookup} from '../../src/server/auth/talent-board-access';
 
 test('达人相同账号集合复用计算，人员/账号/总计的可变字段仍独立',()=>{
  const db=openDatabase(':memory:');try{

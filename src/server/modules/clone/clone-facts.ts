@@ -1,4 +1,4 @@
-import {ApiError} from '../../auth.js';
+import {ApiError} from '../../auth/auth.js';
 import type {LedgerDatabase} from '../../db.js';
 
 // 个月/个小时 before 个: 一个月 is a duration and stays a claim; a bare 一个 is not (see claims()).

@@ -1,5 +1,5 @@
 import {z} from 'zod';
-import {ApiError} from '../../auth.js';
+import {ApiError} from '../../auth/auth.js';
 import type {RelayClient} from '../ai/ai-client.js';
 import {SYSTEM} from '../ai/editorial-prompts.js';
 import {applyClonePrice,unpricedCloneQuoteWarning,unsupportedClaims,validateCloneFacts} from './clone-facts.js';

@@ -1,4 +1,4 @@
-import {ApiError} from '../../auth.js';
+import {ApiError} from '../../auth/auth.js';
 import type {LedgerDatabase} from '../../db.js';
 import {editingHeartbeatTimeout,setTargets,targetVersions,type EditingGroup} from './editing-dist-config.js';
 import {editingHealthSchema,type EditingHealth} from '../../../shared/editing/editing-dist-ui.js';

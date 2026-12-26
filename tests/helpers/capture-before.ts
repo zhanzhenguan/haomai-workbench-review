@@ -1,6 +1,6 @@
 // Byte oracle from 440488f; intentionally keep the pre-optimization algorithm.
 import type {LedgerDatabase} from '../../src/server/db.js';
-import {mergedAccountIds,resolveAccountId} from '../../src/server/account-identity.js';
+import {mergedAccountIds,resolveAccountId} from '../../src/server/auth/account-identity.js';
 
 
 export type CaptureWork={externalId:string;description:string;publishedAt:number;publicationId?:string};

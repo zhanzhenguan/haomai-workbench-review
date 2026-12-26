@@ -1,8 +1,8 @@
 import { createHmac, randomBytes } from "node:crypto";
 import type { FastifyPluginAsync, FastifyRequest } from "fastify";
 import { ApiError, audit } from "./auth.js";
-import { DEFAULT_LITE_ADMIN_ORIGIN, type Config } from "./config.js";
-import type { LedgerDatabase } from "./db.js";
+import { DEFAULT_LITE_ADMIN_ORIGIN, type Config } from "../config.js";
+import type { LedgerDatabase } from "../db.js";
 
 const TICKET_TTL_MS = 60_000;
 const TICKET_LIMIT = 10;

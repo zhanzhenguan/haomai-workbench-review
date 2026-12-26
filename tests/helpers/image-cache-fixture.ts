@@ -5,7 +5,7 @@ import sharp from 'sharp';
 import {openDatabase} from '../../src/server/db';
 import {readConfig} from '../../src/server/config';
 import {buildApp} from '../../src/server/app';
-import {createSession,COOKIE,hashPassword} from '../../src/server/auth';
+import {createSession,COOKIE,hashPassword} from '../../src/server/auth/auth';
 import {videoFixture,videoFixtureNow as now} from './video-data-fixture.js';
 import {newVideoPreviewKey} from '../../src/server/video-preview-storage';
 

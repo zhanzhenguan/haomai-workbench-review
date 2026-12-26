@@ -8,7 +8,7 @@ import Database from 'better-sqlite3';
 import {openDatabase,migrations} from '../../src/server/db';
 import {buildApp} from '../../src/server/app';
 import {readConfig} from '../../src/server/config';
-import {createSession,DAY} from '../../src/server/auth';
+import {createSession,DAY} from '../../src/server/auth/auth';
 import {checkLibraryRoot,LIBRARY_ROOT_MAX} from '../../src/shared/workspace/library-root';
 
 const now=Date.parse('2026-11-04T10:00:00+08:00');

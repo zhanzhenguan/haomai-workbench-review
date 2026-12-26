@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
 import {openDatabase} from '../../src/server/db';
-import {getUser} from '../../src/server/auth';
+import {getUser} from '../../src/server/auth/auth';
 import {canReadPersonalVideoCover,getVideoData} from '../../src/server/video-data';
 import {addDelegatedMember,videoFixture,videoFixtureNow} from '../helpers/video-data-fixture.js';
 

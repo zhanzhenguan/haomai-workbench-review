@@ -20,6 +20,13 @@ const ALLOWED_MIGRATION_EXCEPTIONS = new Set([
   'src/server/migrations/intro-product-migration.ts -> src/server/modules/intro/intro-products.ts',
   'src/server/migrations/benchmark-migration.ts -> src/server/modules/benchmark/benchmark-seed.ts',
 ]);
+// M21+ 职责分层：auth/、util/ 属于 server 下层，不得反向依赖业务 modules/。
+// 已存在且经确认的合法例外，禁止再新增。
+const ROLE_LAYERS = ['auth', 'util'];
+const WEB_ROLE_DIRS = ['utils', 'auth'];
+const ALLOWED_ROLE_MODULE_EXCEPTIONS = new Set([
+  'src/server/auth/auth.ts -> src/server/modules/media/avatar-store.ts',
+]);
 // M19 归档暴露的既有 web -> server 运行时引用，禁止再新增
 const ALLOWED_WEB_EXCEPTIONS = new Set([
   'src/web/features/overview/Overview.tsx -> src/server/video-data-time.ts',
@@ -53,7 +60,11 @@ function resolveImport(fromFile, spec) {
 
 const IMPORT_RE = /(?:from\s+|import\s*\(\s*)(['"])(\.[^'"]+)\1/g;
 const violations = [];
-const files = [...walk(SERVER), ...walk(WEB_FEATURES)];
+const files = [
+  ...walk(SERVER),
+  ...walk(WEB_FEATURES),
+  ...WEB_ROLE_DIRS.flatMap((d) => walk(`src/web/${d}`)),
+];
 
 for (const file of files) {
   const text = readFileSync(join(ROOT, file), 'utf8');
@@ -66,6 +77,14 @@ for (const file of files) {
     if (target.startsWith(SERVER + '/modules/')) {
       if (file.startsWith(SERVER + '/infra/')) {
         violations.push(`${file} -> ${target} (infra 禁止依赖 modules)`);
+      }
+      for (const layer of ROLE_LAYERS) {
+        if (file.startsWith(`${SERVER}/${layer}/`)) {
+          const edge = `${file} -> ${target}`;
+          if (!ALLOWED_ROLE_MODULE_EXCEPTIONS.has(edge)) {
+            violations.push(`${edge} (${layer} 职责层禁止依赖 modules)`);
+          }
+        }
       }
       if (file.startsWith(SERVER + '/migrations/')) {
         const edge = `${file} -> ${target}`;
@@ -82,10 +101,12 @@ for (const file of files) {
         }
       }
     }
-    if (!typeOnly && file.startsWith(WEB_FEATURES + '/') && target.startsWith(SERVER + '/')) {
+    const webGuarded = file.startsWith(WEB_FEATURES + '/') ||
+      WEB_ROLE_DIRS.some((d) => file.startsWith(`src/web/${d}/`));
+    if (!typeOnly && webGuarded && target.startsWith(SERVER + '/')) {
       const edge = `${file} -> ${target}`;
       if (!ALLOWED_WEB_EXCEPTIONS.has(edge)) {
-        violations.push(`${edge} (web/features 禁止运行时依赖 server)`);
+        violations.push(`${edge} (web 分层目录禁止运行时依赖 server)`);
       }
     }
   }

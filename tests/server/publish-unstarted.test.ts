@@ -6,7 +6,7 @@ import {resolve} from 'node:path';
 import {openDatabase} from '../../src/server/db';
 import {buildApp} from '../../src/server/app';
 import {readConfig} from '../../src/server/config';
-import {audit,createSession} from '../../src/server/auth';
+import {audit,createSession} from '../../src/server/auth/auth';
 import {testOutput} from '../helpers/test-output';
 
 // All identities and authentication are synthetic and remain in memory.

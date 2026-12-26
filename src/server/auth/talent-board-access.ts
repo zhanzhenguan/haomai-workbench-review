@@ -1,4 +1,4 @@
-import type {LedgerDatabase} from './db.js';
+import type {LedgerDatabase} from '../db.js';
 import {ApiError,DAY,type UserRow} from './auth.js';
 import {resolveAccountId} from './account-identity.js';
 

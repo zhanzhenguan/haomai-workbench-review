@@ -1,4 +1,4 @@
-import {ApiError,DAY} from '../../auth.js';
+import {ApiError,DAY} from '../../auth/auth.js';
 import type {LedgerDatabase} from '../../db.js';
 
 type Rejection='disk'|'capacity';

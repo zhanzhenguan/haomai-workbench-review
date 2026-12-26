@@ -1,4 +1,4 @@
-import {permissionFlags} from '../../src/server/permission-flags';
+import {permissionFlags} from '../../src/server/auth/permission-flags';
 import {beforeEach,afterEach,test} from 'node:test';
 import assert from 'node:assert/strict';
 import {randomUUID,createHash} from 'node:crypto';
@@ -7,7 +7,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import Database from 'better-sqlite3';
 import {openDatabase,migrations} from '../../src/server/db';
-import {createSession} from '../../src/server/auth';
+import {createSession} from '../../src/server/auth/auth';
 import {buildApp} from '../../src/server/app';
 import {readConfig} from '../../src/server/config';
 import {PRODUCER_LEASE,sweepProducerLeases} from '../../src/server/producer-jobs';

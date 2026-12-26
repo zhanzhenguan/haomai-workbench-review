@@ -1,12 +1,12 @@
 import {adTables} from './modules/ads/ad-tables.js';
-import {permissionFlags,isolatedSql,isolatedParams} from './permission-flags.js';
-import {resolveAccountId} from './account-identity.js';
-import {isTalentBoardFilm} from './talent-board-access.js';
+import {permissionFlags,isolatedSql,isolatedParams} from './auth/permission-flags.js';
+import {resolveAccountId} from './auth/account-identity.js';
+import {isTalentBoardFilm} from './auth/talent-board-access.js';
 import {exportKey} from '../shared/ad.js';
 import type {FastifyInstance,FastifyRequest,FastifyReply} from 'fastify';
 import {assertManageAccount,assertManageViewer,managePeriod,managePeriodFields} from './manage.js';
 import {z} from 'zod';
-import {ApiError,DAY,getUser,type UserRow} from './auth.js';
+import {ApiError,DAY,getUser,type UserRow} from './auth/auth.js';
 import {videoPreviewEnabled,type Config} from './config.js';
 import type {LedgerDatabase} from './db.js';
 import {requireStatsAccount} from './publish-accounts.js';

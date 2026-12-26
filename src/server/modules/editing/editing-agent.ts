@@ -1,6 +1,6 @@
 import {createHash,randomBytes,randomUUID} from 'node:crypto';
 import {z} from 'zod';
-import {ApiError,audit,type UserRow} from '../../auth.js';
+import {ApiError,audit,type UserRow} from '../../auth/auth.js';
 import type {Config} from '../../config.js';
 import type {LedgerDatabase} from '../../db.js';
 import type {EditingGroup} from './editing-dist-config.js';

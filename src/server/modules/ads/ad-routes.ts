@@ -1,11 +1,11 @@
-import {permissionFlags,isolatedSql,isolatedParams} from '../../permission-flags.js';
+import {permissionFlags,isolatedSql,isolatedParams} from '../../auth/permission-flags.js';
 import {registerAdPlans} from './ad-plan-routes.js';
 import {adTables} from './ad-tables.js';
 import {createHash,randomBytes,randomUUID} from 'node:crypto';
 import type {FastifyInstance,FastifyRequest} from 'fastify';
 import type {LedgerDatabase} from '../../db.js';
 import type {Config} from '../../config.js';
-import {ApiError,audit,digest} from '../../auth.js';
+import {ApiError,audit,digest} from '../../auth/auth.js';
 import {adAccounts,adHeartbeat,adOverviewQuery,adReaderId,adReaderName,adStatus,adVideoDays,exportKey,adFilmQuery,adSettings} from '../../../shared/ad.js';
 import {adDate,adMatches,adOverview,adSourceStatus,adFilmDetail,adSettingsKey} from './ad-data.js';
 type Guard=(req:FastifyRequest)=>Promise<void>;

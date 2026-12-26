@@ -1,9 +1,9 @@
 import { z } from 'zod';
 import type { LedgerDatabase } from '../../db.js';
-import { ApiError, type UserRow } from '../../auth.js';
+import { ApiError, type UserRow } from '../../auth/auth.js';
 import { assertAdViewer } from './ad-data.js';
-import { resolveAccountId } from '../../account-identity.js';
-import { permissionFlags } from '../../permission-flags.js';
+import { resolveAccountId } from '../../auth/account-identity.js';
+import { permissionFlags } from '../../auth/permission-flags.js';
 import { planDefaults } from './ad-plan-rules.js';
 
 export const label = (max: number) => z.string().trim().min(1).max(max);

@@ -1,7 +1,7 @@
 // Synthetic data only. Shared by API and loopback browser acceptance tests.
 import {randomUUID} from 'node:crypto';
 import type {LedgerDatabase} from '../../src/server/db';
-import {DAY} from '../../src/server/auth';
+import {DAY} from '../../src/server/auth/auth';
 import {beijingDay} from '../../src/server/video-data';
 export const videoFixtureNow=Date.parse('2026-11-02T09:30:00+08:00');
 export function videoFixture(db:LedgerDatabase,hash:string,now=videoFixtureNow){

@@ -1,7 +1,7 @@
-import {permissionFlags} from '../src/server/permission-flags.js';
+import {permissionFlags} from '../src/server/auth/permission-flags.js';
 import { randomUUID } from "node:crypto";
 import type { LedgerDatabase } from "../src/server/db.js";
-import { hashPassword, initialPassword, DAY } from "../src/server/auth.js";
+import { hashPassword, initialPassword, DAY } from "../src/server/auth/auth.js";
 import type { Role } from "../src/shared/schema.js";
 import { discardDemoMedia } from "../src/server/maintenance.js";
 import {seedVideoDataDemo} from './video-data-demo.js';

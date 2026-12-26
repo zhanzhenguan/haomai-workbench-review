@@ -1,7 +1,7 @@
 import type { FastifyInstance, FastifyRequest } from 'fastify';
 import { z } from 'zod';
 import type { LedgerDatabase } from '../../db.js';
-import { ApiError } from '../../auth.js';
+import { ApiError } from '../../auth/auth.js';
 import { assertAdViewer } from './ad-data.js';
 import { analyze, decide, expire, listParams, putParams, upload } from './ad-plan-analysis.js';
 import { enqueue, finish, lease, listRequests, type Reader } from './ad-plan-queue.js';

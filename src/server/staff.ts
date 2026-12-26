@@ -1,8 +1,8 @@
 import Database from 'better-sqlite3';
 import type { FastifyPluginAsync, FastifyRequest } from 'fastify';
 import { z } from 'zod';
-import { assertScope } from './access.js';
-import { ApiError, audit, getUser, type UserRow } from './auth.js';
+import { assertScope } from './auth/access.js';
+import { ApiError, audit, getUser, type UserRow } from './auth/auth.js';
 import type { Config } from './config.js';
 import type { LedgerDatabase } from './db.js';
 import { staffActivity } from './staff-activity.js';

@@ -1,4 +1,4 @@
-import { DAY, scope, type UserRow } from './auth.js';
+import { DAY, scope, type UserRow } from './auth/auth.js';
 import { backlogFromInputs, readBacklogInputs } from './modules/review/backlog.js';
 import type { LedgerDatabase } from './db.js';
 import { privateText } from './staff-snapshot-filter.js';

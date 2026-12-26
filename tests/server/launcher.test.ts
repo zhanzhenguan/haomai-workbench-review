@@ -8,7 +8,7 @@ import {Worker} from 'node:worker_threads';
 import {openDatabase} from '../../src/server/db';
 import {buildApp} from '../../src/server/app';
 import {readConfig} from '../../src/server/config';
-import {createSession,COOKIE} from '../../src/server/auth';
+import {createSession,COOKIE} from '../../src/server/auth/auth';
 
 async function fixture(onDisk=false){
  const root=mkdtempSync(join(tmpdir(),'launcher-')),file=join(root,'fixture.sqlite'),db=openDatabase(onDisk?file:':memory:'),config=readConfig({DATA_DIR:root,COOKIE_SECURE:'false',SESSION_SECRET:randomUUID()+randomUUID()});let at=Date.parse('2026-11-15T23:59:00+08:00');

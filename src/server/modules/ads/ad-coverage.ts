@@ -1,7 +1,7 @@
 import type {LedgerDatabase} from '../../db.js';
 import {combineAdCoverage,type AdCoverage} from '../../../shared/ad.js';
 import {adTables} from './ad-tables.js';
-import {isolatedParams,isolatedSql} from '../../permission-flags.js';
+import {isolatedParams,isolatedSql} from '../../auth/permission-flags.js';
 
 const DAY=86400000;
 const HOUR=3600000;

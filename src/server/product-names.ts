@@ -1,5 +1,5 @@
 import type {LedgerDatabase} from './db.js';
-import type {UserRow} from './auth.js';
+import type {UserRow} from './auth/auth.js';
 import {normalizedProductName,type ProductAlias} from '../shared/product-names.js';
 import type {CopyProductEntry} from '../shared/workspace/copy-product-mismatch.js';
 import {categories} from './modules/benchmark/benchmark-domain.js';

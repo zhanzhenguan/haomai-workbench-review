@@ -1,5 +1,5 @@
 import type {LedgerDatabase} from './db.js';
-import {mergedAccountIds,resolveAccountId} from './account-identity.js';
+import {mergedAccountIds,resolveAccountId} from './auth/account-identity.js';
 import {captureCandidates} from './publication-capture.js';
 import type {Statement} from 'better-sqlite3';
 

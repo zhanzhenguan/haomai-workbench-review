@@ -1,4 +1,4 @@
-import {permissionFlags} from '../../src/server/permission-flags';
+import {permissionFlags} from '../../src/server/auth/permission-flags';
 import {testOutput} from '../helpers/test-output';
 import { test } from "node:test";
 import assert from "node:assert/strict";

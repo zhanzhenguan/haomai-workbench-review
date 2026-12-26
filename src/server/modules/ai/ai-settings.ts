@@ -1,7 +1,7 @@
 import { createCipheriv, createDecipheriv, randomBytes, randomUUID } from "node:crypto";
 import type { LedgerDatabase } from "../../db.js";
 import type { Config } from "../../config.js";
-import { ApiError, DAY } from "../../auth.js";
+import { ApiError, DAY } from "../../auth/auth.js";
 import { z } from "zod";
 
 export const RELAY_BASE = "https://api.apimart.ai/v1";

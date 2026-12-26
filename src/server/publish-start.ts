@@ -1,5 +1,5 @@
 import type {LedgerDatabase} from './db.js';
-import {ApiError, audit, type UserRow} from './auth.js';
+import {ApiError, audit, type UserRow} from './auth/auth.js';
 import {publishNeedsReimport} from '../shared/publish-failure.js';
 import {findIntro} from './modules/intro/intros.js';
 import {introTalentError,introTalentResolver} from './modules/intro/intro-talent.js';

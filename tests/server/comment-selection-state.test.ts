@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {commentSelectionMessage,commentSelectionTime,type CommentSelectionRow} from '../../src/shared/publish/comment-selection';
 import {localSelection,selectionForFilm,selectionProblems} from '../../src/web/comment-selection-state';
 import {migrations,openDatabase} from '../../src/server/db';
-import {getUser} from '../../src/server/auth';
+import {getUser} from '../../src/server/auth/auth';
 import {calculateVideoData} from '../../src/server/video-data';
 import {videoFixture,videoFixtureNow as now} from '../helpers/video-data-fixture.js';
 

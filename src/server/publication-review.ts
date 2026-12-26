@@ -1,5 +1,5 @@
 import type {LedgerDatabase} from './db.js';
-import {ApiError,audit,type UserRow} from './auth.js';
+import {ApiError,audit,type UserRow} from './auth/auth.js';
 
 export const CAPTURE_DAYS=7*86400000;
 // 11-10 (沈一鸣、程野): a row cut off mid-publish waited for 好麦's own 作品列表 check (1, 10 and 40 minutes after,

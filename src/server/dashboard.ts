@@ -1,14 +1,14 @@
 import {queueNotice} from '../shared/core/dashboard.js';
-import {accountUsedBy} from './account-identity.js';
-import {permissionFlags} from './permission-flags.js';
+import {accountUsedBy} from './auth/account-identity.js';
+import {permissionFlags} from './auth/permission-flags.js';
 import {producerNotices} from './producer-jobs.js';
 import { dashboardMetrics, dashboardNamedVideos } from "./dashboard-metrics.js";
 import {calculateVideoData,videoMemberMetrics,getVideoData} from './video-data.js';
 import type { FastifyInstance, FastifyRequest } from "fastify";
 import { createHash, randomUUID } from "node:crypto";
 import { z } from "zod";
-import { ApiError, audit, DAY, getUser, type UserRow } from "./auth.js";
-import { assertScope } from "./access.js";
+import { ApiError, audit, DAY, getUser, type UserRow } from "./auth/auth.js";
+import { assertScope } from "./auth/access.js";
 import {groupHotRanking, hotRanking, hotThreshold, requestHotPreviews} from './hot-ranking.js';
 import type { LedgerDatabase } from "./db.js";
 import type { Config } from "./config.js";

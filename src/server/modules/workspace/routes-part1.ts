@@ -1,4 +1,4 @@
-import {permissionFlags} from '../../permission-flags.js';
+import {permissionFlags} from '../../auth/permission-flags.js';
 import {workspaceDeliveries} from './workspace-delivery.js';
 import {attachWorkspaceFilterData,type WorkspaceFilterItemSource} from './workspace-filter-data.js';
 import {workspaceEditingQueue} from './workspace-editing-queue.js';
@@ -9,7 +9,7 @@ import {readClonePriceReview} from '../clone/clone-price-review.js';
 import {rewriteCloneLines,sourceLines as cloneSourceLines} from '../clone/clone-lines.js';
 import {perfEnabled} from '../../perf.js';
 import {latestAccountStats} from '../../account-stats-cache.js';
-import {accountUserSql,isAccountUser,resolveAccountId} from '../../account-identity.js';
+import {accountUserSql,isAccountUser,resolveAccountId} from '../../auth/account-identity.js';
 import { aliasLooksWrong } from "../../../shared/workspace/product-word.js";
 import {dedupFileProduct} from '../../../shared/workspace/product-guess.js';
 import {sameProduct} from '../../../shared/product-names.js';
@@ -28,7 +28,7 @@ import {
 import { resolve } from "node:path";
 import sharp from "sharp";
 import { z } from "zod";
-import { ApiError, audit, DAY, getUser, type UserRow } from "../../auth.js";
+import { ApiError, audit, DAY, getUser, type UserRow } from "../../auth/auth.js";
 import type { LedgerDatabase } from "../../db.js";
 import {digitalHumanEnabled,videoPreviewEnabled,type Config} from "../../config.js";
 import {signStableImage,signVideoPlay,videoPreviewLookup} from '../../video-preview-storage.js';

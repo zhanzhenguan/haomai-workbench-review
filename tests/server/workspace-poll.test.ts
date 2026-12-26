@@ -6,7 +6,7 @@ import {mkdtempSync,rmSync} from 'node:fs';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {openDatabase} from '../../src/server/db';
-import {getUser,DAY} from '../../src/server/auth';
+import {getUser,DAY} from '../../src/server/auth/auth';
 import {readConfig} from '../../src/server/config';
 import {registerWorkspace} from '../../src/server/modules/workspace/workspace';
 import {registerBenchmarks} from '../../src/server/modules/benchmark/benchmark-routes';

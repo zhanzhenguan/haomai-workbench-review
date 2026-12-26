@@ -8,7 +8,7 @@ import {copyFixture,copyNow,qiuliProducts} from '../helpers/copy-library-fixture
 import {writeSetting} from '../../src/server/modules/benchmark/benchmark-domain';
 import {buildApp} from '../../src/server/app';
 import {readConfig} from '../../src/server/config';
-import {createSession} from '../../src/server/auth';
+import {createSession} from '../../src/server/auth/auth';
 import {AiSettingsStore} from '../../src/server/modules/ai/ai-settings';
 import {createCopyProductMatcher} from '../../src/shared/workspace/copy-product-mismatch';
 

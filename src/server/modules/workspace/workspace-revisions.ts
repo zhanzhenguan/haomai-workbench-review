@@ -1,6 +1,6 @@
-import type {UserRow} from '../../auth.js';
+import type {UserRow} from '../../auth/auth.js';
 import type {LedgerDatabase} from '../../db.js';
-import {accountUserSql} from '../../account-identity.js';
+import {accountUserSql} from '../../auth/account-identity.js';
 
 type Key=[scope:string,id:string];
 export const workspaceQihaoSlotRef="json_extract(CASE WHEN json_valid(s.source_json) THEN s.source_json END,'$.qihao.slotId')";

@@ -1,5 +1,5 @@
 import {z} from 'zod';
-import {ApiError,getUser} from '../../auth.js';
+import {ApiError,getUser} from '../../auth/auth.js';
 import type {LedgerDatabase} from '../../db.js';
 import {queueReason} from '../../../shared/queue-reason.js';
 import {appendWorkspaceEvent} from '../workspace/workspace.js';

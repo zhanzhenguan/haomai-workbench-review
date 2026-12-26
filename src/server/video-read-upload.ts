@@ -1,6 +1,6 @@
 import {createHash} from 'node:crypto';
 import type {AccountReading, AccountStats} from '../shared/workspace/ingest.js';
-import {ApiError} from './auth.js';
+import {ApiError} from './auth/auth.js';
 import type {LedgerDatabase} from './db.js';
 
 export const videoReadUploadMigration={

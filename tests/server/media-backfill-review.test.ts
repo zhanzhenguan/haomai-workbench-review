@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
 import {performance} from 'node:perf_hooks';
 import {openDatabase} from '../../src/server/db';
-import {getUser,DAY} from '../../src/server/auth';
+import {getUser,DAY} from '../../src/server/auth/auth';
 import {mediaBackfillCandidates,missingMediaMessage} from '../../src/server/video-media-backfill';
 
 test('百条作品补预览：保留点播和发布证据的优先级，历史表读取次数不随作品数增长',t=>{

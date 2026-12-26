@@ -9,7 +9,7 @@ import {tmpdir} from 'node:os';
 import {openDatabase} from '../../src/server/db';
 import {buildApp} from '../../src/server/app';
 import {readConfig} from '../../src/server/config';
-import {createSession,DAY} from '../../src/server/auth';
+import {createSession,DAY} from '../../src/server/auth/auth';
 
 let db:ReturnType<typeof openDatabase>,app:Awaited<ReturnType<typeof buildApp>>,dir:string,at:number;
 const ids:Record<string,string>={},headers:Record<string,Record<string,string>>={};

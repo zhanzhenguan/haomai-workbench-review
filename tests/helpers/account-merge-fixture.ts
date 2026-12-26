@@ -1,6 +1,6 @@
 import {createHash} from 'node:crypto';
 import type {LedgerDatabase} from '../../src/server/db';
-import {DAY} from '../../src/server/auth';
+import {DAY} from '../../src/server/auth/auth';
 export const mergeNow=Date.parse('2026-11-05T09:30:00+08:00');
 export const stableId=(key:string)=>{const h=createHash('sha256').update(key).digest('hex');return h.slice(0,8)+'-'+h.slice(8,12)+'-4'+h.slice(13,16)+'-a'+h.slice(17,20)+'-'+h.slice(20,32);};
 export const referenceGroups:[string,string,string[],string[]][]=[

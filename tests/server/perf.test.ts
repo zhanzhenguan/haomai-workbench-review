@@ -17,7 +17,7 @@ import { PERF_BRIDGES, PERF_QUERY_BRIDGES } from '../../src/shared/core/perf';
 import {ingestHostPerf} from '../../src/web/host-perf';
 import { buildApp } from '../../src/server/app';
 import { readConfig } from '../../src/server/config';
-import { createSession } from '../../src/server/auth';
+import { createSession } from '../../src/server/auth/auth';
 const at = Date.parse('2026-11-06T12:00:00+08:00'), DAY = 86400000;
 const identity = { deviceId: 'fixture-computer', clientVersion: '1.2.23', webVersion: 'index-abcdefgh.js', connection: { rtt: 35, downlink: 10, effectiveType: '4g' } };
 function row(extra: Partial<PerfRow> = {}): PerfRow { return { minute: Math.floor(at / 60000) * 60000, kind: 'page', name: 'data', page: 'data', status: 'ok', method: '', count: 2, total: 3000, max: 2000, hist: [[6, 1], [8, 1]], bytes: 0, last: at, server: 1000, road: 1500, local: 500, ...extra }; }

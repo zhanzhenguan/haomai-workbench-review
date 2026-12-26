@@ -11,7 +11,7 @@ import {migrations,openDatabase} from '../../src/server/db';
 import {introProductMigration} from '../../src/server/migrations/intro-product-migration';
 import {readConfig} from '../../src/server/config';
 import {buildApp} from '../../src/server/app';
-import {createSession,getUser} from '../../src/server/auth';
+import {createSession,getUser} from '../../src/server/auth/auth';
 import {introList,suggestIntro,cleanupIntros,introProduct} from '../../src/server/modules/intro/intros';
 import {INTRO_ERRORS,WORKSPACE_INTRO_BATCH_SIZE,supportsIntro} from '../../src/shared/intro';
 import {IntroSha256} from '../../src/web/intro-hash.worker';

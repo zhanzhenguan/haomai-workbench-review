@@ -9,7 +9,7 @@ import sharp from "sharp";
 import { openDatabase, migrations } from "../../src/server/db";
 import { buildApp } from "../../src/server/app";
 import { readConfig } from "../../src/server/config";
-import { hashPassword, getUser } from "../../src/server/auth";
+import { hashPassword, getUser } from "../../src/server/auth/auth";
 import { appendWorkspaceEvent } from "../../src/server/modules/workspace/workspace";
 import { checkDraft } from "../../src/server/modules/ai/editorial";
 import {setPerfEnabled} from '../../src/server/perf';

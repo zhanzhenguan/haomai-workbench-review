@@ -1,4 +1,4 @@
-import {permissionFlags,isolatedSql,isolatedParams} from '../../permission-flags.js';
+import {permissionFlags,isolatedSql,isolatedParams} from '../../auth/permission-flags.js';
 import {coverCache,missingCover} from '../media/cover-cache.js';
 import {registerBenchmarkPreviews} from './benchmark-previews.js';
 import {randomUUID} from 'node:crypto';
@@ -9,7 +9,7 @@ import {z} from 'zod';
 import type {FastifyInstance,FastifyRequest} from 'fastify';
 import type {LedgerDatabase} from '../../db.js';
 import type {Config} from '../../config.js';
-import {ApiError,DAY,audit} from '../../auth.js';
+import {ApiError,DAY,audit} from '../../auth/auth.js';
 import {beijingDay} from '../ai/ai-settings.js';
 import type {RelayClient} from '../ai/ai-client.js';
 import {requireAiBridge,requireNativeAiRequest,runNativeAiAction} from '../ai/native-ai.js';

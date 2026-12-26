@@ -1,4 +1,4 @@
-import {DAY} from '../../auth.js';
+import {DAY} from '../../auth/auth.js';
 import type {LedgerDatabase} from '../../db.js';
 import {pruneEditingBudgets} from './editing-dist-budget.js';
 import {humanEditingQuestion} from './editing-dist-alerts.js';

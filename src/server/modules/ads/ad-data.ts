@@ -1,13 +1,13 @@
-import {permissionFlags,isolatedSql,isolatedParams} from '../../permission-flags.js';
+import {permissionFlags,isolatedSql,isolatedParams} from '../../auth/permission-flags.js';
 import {adTables} from './ad-tables.js';
 import type {LedgerDatabase} from '../../db.js';
-import {ApiError,DAY,type UserRow} from '../../auth.js';
+import {ApiError,DAY,type UserRow} from '../../auth/auth.js';
 import {beijingDay} from '../../video-data-time.js';
 import {adSettings,exportKey,combineAdCoverage,type AdMetrics,type AdPeriod,type AdFilm,type AdHour} from '../../../shared/ad.js';
 import {adWorkCoverage,adWorkDays} from './ad-coverage.js';
 import {videoName} from '../../../shared/video-name.js';
 import {videoNamingInput} from '../../video-names.js';
-import {accountOverlaps} from '../../account-identity.js';
+import {accountOverlaps} from '../../auth/account-identity.js';
 import {primeVideoHistory,videoReads,videoWorkKey,videoDayObservation,preferVideoObservation,type VideoObservation} from '../../video-data-history.js';
 
 type Numbers={cost_fen:number;amount_fen:number;orders:number;read_at:number};

@@ -111,7 +111,7 @@ export function createServerModules(options: {
       await app.register(import("../publish-calendar.js"), { db: ctx.db, now: ctx.now, auth: ctx.systemAuth });
     } },
     { name: "sso", async register(app, ctx) {
-      await app.register(import("../lite-sso.js"), { db: ctx.db, config: ctx.config, now: ctx.now, auth: ctx.admin });
+      await app.register(import("../auth/lite-sso.js"), { db: ctx.db, config: ctx.config, now: ctx.now, auth: ctx.admin });
     } },
     // ── 片头 / 对标 / 复刻 ──
     { name: "intro", register(app, ctx) {

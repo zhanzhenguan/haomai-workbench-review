@@ -1,7 +1,7 @@
 import {z} from 'zod';
 import type {FastifyInstance,FastifyRequest} from 'fastify';
 import type {LedgerDatabase} from './db.js';
-import {ApiError,audit} from './auth.js';
+import {ApiError,audit} from './auth/auth.js';
 import {hotRanking,groupHotRanking} from './hot-ranking.js';
 
 export function registerHotRemovals(app:FastifyInstance,db:LedgerDatabase,now:()=>number,auth:(r:FastifyRequest)=>Promise<void>){

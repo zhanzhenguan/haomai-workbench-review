@@ -1,5 +1,5 @@
 import {randomUUID} from 'node:crypto';
-import {ApiError} from '../../auth.js';
+import {ApiError} from '../../auth/auth.js';
 import type {LedgerDatabase} from '../../db.js';
 
 type PriceReview={product_id:string;price_cents:number|null;changed:number};

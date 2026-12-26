@@ -1,6 +1,6 @@
 import {createHash,randomUUID} from 'node:crypto';
 import {z} from 'zod';
-import {ApiError,DAY} from '../../auth.js';
+import {ApiError,DAY} from '../../auth/auth.js';
 import type {VideoStorage} from '../../config.js';
 import type {LedgerDatabase} from '../../db.js';
 import {packName,versionName,type EditingGroup} from './editing-dist-config.js';

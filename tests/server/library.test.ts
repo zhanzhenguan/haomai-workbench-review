@@ -9,7 +9,7 @@ import sharp from 'sharp';
 import {openDatabase,migrations} from '../../src/server/db';
 import {buildApp} from '../../src/server/app';
 import {readConfig} from '../../src/server/config';
-import {createSession} from '../../src/server/auth';
+import {createSession} from '../../src/server/auth/auth';
 import {fakeVideoCos,fixtureMp4} from '../helpers/video-preview-fake-cos.js';
 import {libraryProduct,librarySnapshot,taskLibrary} from '../../src/server/library-domain';
 import {applyClonePrice,noPriceCallToAction,validateCloneFacts,validateClonePrice} from '../../src/server/modules/clone/clone-facts';

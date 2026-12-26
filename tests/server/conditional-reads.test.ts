@@ -5,7 +5,7 @@ import { randomUUID } from "node:crypto";
 import { openDatabase } from "../../src/server/db";
 import { buildApp } from "../../src/server/app";
 import { readConfig } from "../../src/server/config";
-import { hashPassword } from "../../src/server/auth";
+import { hashPassword } from "../../src/server/auth/auth";
 
 const password = "ConditionalReads2026";
 let now = Date.parse("2026-11-09T10:00:00+08:00");

@@ -1,6 +1,6 @@
 import type {FastifyInstance,FastifyRequest} from 'fastify';
 import {z} from 'zod';
-import {ApiError} from '../../auth.js';
+import {ApiError} from '../../auth/auth.js';
 import type {Config} from '../../config.js';
 import type {LedgerDatabase} from '../../db.js';
 import type {EditingGroup} from './editing-dist-config.js';

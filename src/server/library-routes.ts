@@ -1,10 +1,10 @@
-import {isolatedSql,isolatedParams} from './permission-flags.js';
+import {isolatedSql,isolatedParams} from './auth/permission-flags.js';
 import {randomUUID} from 'node:crypto';
 import sharp from 'sharp';
 import {makeOutfitAvatar} from './modules/media/outfit-avatar.js';
 import {z} from 'zod';
 import type {FastifyInstance,FastifyRequest} from 'fastify';
-import {ApiError,audit,type UserRow} from './auth.js';
+import {ApiError,audit,type UserRow} from './auth/auth.js';
 import type {LedgerDatabase} from './db.js';
 import type {Config} from './config.js';
 import {signCos,signStableImage,signVideoPlay} from './video-preview-storage.js';

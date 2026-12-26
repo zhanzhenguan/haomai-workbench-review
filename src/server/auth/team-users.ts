@@ -1,7 +1,7 @@
 import {isolatedSql,isolatedParams} from './permission-flags.js';
 import { ApiError, getUser, type UserRow } from './auth.js';
-import type { LedgerDatabase } from './db.js';
-import type { UserInput } from '../shared/schema.js';
+import type { LedgerDatabase } from '../db.js';
+import type { UserInput } from '../../shared/schema.js';
 
 export function teamState(db: LedgerDatabase, id: string) {
   const u = getUser(db, id)!;

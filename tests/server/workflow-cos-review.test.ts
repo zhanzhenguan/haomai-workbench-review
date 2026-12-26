@@ -8,7 +8,7 @@ import Database from 'better-sqlite3';
 import {migrations,openDatabase} from '../../src/server/db';
 import {buildApp} from '../../src/server/app';
 import {readConfig,type Config,type WorkflowStorage} from '../../src/server/config';
-import {COOKIE,createSession,digest} from '../../src/server/auth';
+import {COOKIE,createSession,digest} from '../../src/server/auth/auth';
 import {createEditingAgentKey} from '../../src/server/modules/editing/editing-agent';
 import {signCos} from '../../src/server/video-preview-storage';
 import {headWorkflowObject,newWorkflowKey,signWorkflowCos,signWorkflowPlay,signWorkflowUpload,workflowKeyKind,workflowReviewEnabled} from '../../src/server/modules/review/workflow-cos';

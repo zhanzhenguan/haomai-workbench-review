@@ -5,7 +5,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import test from 'node:test';
 import Fastify from 'fastify';
-import {createSession,getUser} from '../../src/server/auth';
+import {createSession,getUser} from '../../src/server/auth/auth';
 import {readConfig} from '../../src/server/config';
 import {getDashboard,registerDashboard} from '../../src/server/dashboard';
 import {DashboardWorkers} from '../../src/server/dashboard-workers';

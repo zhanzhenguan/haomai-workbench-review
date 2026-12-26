@@ -4,7 +4,7 @@ import {randomUUID} from 'node:crypto';
 import {openDatabase,type LedgerDatabase} from '../../src/server/db';
 import {matchPublication} from '../../src/server/publication-match';
 import {planAccountMerge,applyAccountMerge,planJson,sha256,decisionSha256,databaseFingerprint} from '../../src/server/account-merge';
-import {resolveAccountId} from '../../src/server/account-identity';
+import {resolveAccountId} from '../../src/server/auth/account-identity';
 
 const now=Date.parse('2026-11-05T09:30:00+08:00'),sent=now-86400000;
 function fixture(){

@@ -4,7 +4,7 @@ import {readFileSync,readdirSync} from 'node:fs';
 import {join} from 'node:path';
 import ts from 'typescript';
 import {openDatabase} from '../../src/server/db';
-import {getUser} from '../../src/server/auth';
+import {getUser} from '../../src/server/auth/auth';
 import {getVideoData} from '../../src/server/video-data';
 import {videoDataTransport} from '../../src/server/video-data-transport';
 import {selectionProblems,selectionForFilm} from '../../src/web/comment-selection-state';

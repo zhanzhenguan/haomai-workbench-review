@@ -1,6 +1,6 @@
-import {permissionFlags} from './permission-flags.js';
+import {permissionFlags} from './auth/permission-flags.js';
 import type {LedgerDatabase} from './db.js';
-import {mergedAccountIds,resolveAccountId} from './account-identity.js';
+import {mergedAccountIds,resolveAccountId} from './auth/account-identity.js';
 import {legacyFailureClass,noSendEvidenceSql} from './publish-failure-evidence.js';
 
 export type CaptureWork={externalId:string;description:string;publishedAt:number;publicationId?:string};

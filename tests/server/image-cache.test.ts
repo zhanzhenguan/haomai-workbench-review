@@ -5,7 +5,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {randomUUID} from 'node:crypto';
 import {imageCacheFixture} from '../helpers/image-cache-fixture.js';
-import {getUser} from '../../src/server/auth';
+import {getUser} from '../../src/server/auth/auth';
 import {getVideoData} from '../../src/server/video-data';
 let f:Awaited<ReturnType<typeof imageCacheFixture>>;
 const headers:Record<string,Record<string,string>>={};

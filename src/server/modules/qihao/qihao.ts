@@ -1,8 +1,8 @@
 import {randomUUID} from 'node:crypto';
-import {ApiError,DAY,type UserRow} from '../../auth.js';
+import {ApiError,DAY,type UserRow} from '../../auth/auth.js';
 import type {LedgerDatabase} from '../../db.js';
-import {isTeamLead,isTeamMember} from '../../team-access.js';
-import {isAccountUser,mergedAccountIds} from '../../account-identity.js';
+import {isTeamLead,isTeamMember} from '../../auth/team-access.js';
+import {isAccountUser,mergedAccountIds} from '../../auth/account-identity.js';
 import {manageIssues} from '../../manage-issues.js';
 import {qihaoBeijingDay,qihaoScheduleMode,type QihaoPageData,type QihaoPreparation,type QihaoPublication} from '../../../shared/core/qihao.js';
 

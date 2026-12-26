@@ -1,10 +1,10 @@
-import {permissionFlags} from '../../permission-flags.js';
+import {permissionFlags} from '../../auth/permission-flags.js';
 import { randomUUID } from "node:crypto";
 import { mkdir, readFile, rename, unlink, utimes, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import type { FastifyInstance, preHandlerHookHandler } from "fastify";
 import sharp from "sharp";
-import { ApiError, getUser } from "../../auth.js";
+import { ApiError, getUser } from "../../auth/auth.js";
 import type { LedgerDatabase } from "../../db.js";
 import { avatarAt, avatarPath, safeAvatarId } from "./avatar-store.js";
 import type { Config } from "../../config.js";

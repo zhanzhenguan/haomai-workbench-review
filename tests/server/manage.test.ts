@@ -8,7 +8,7 @@ import sharp from 'sharp';
 import {openDatabase,migrations} from '../../src/server/db';
 import {buildApp} from '../../src/server/app';
 import {readConfig} from '../../src/server/config';
-import {createSession,COOKIE,getUser,DAY} from '../../src/server/auth';
+import {createSession,COOKIE,getUser,DAY} from '../../src/server/auth/auth';
 import {getManage,inferredTalent} from '../../src/server/manage';
 import {calculateVideoData} from '../../src/server/video-data';
 import {beijingDay} from '../../src/server/video-data-time';

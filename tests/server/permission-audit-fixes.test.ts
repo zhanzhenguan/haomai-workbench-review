@@ -1,4 +1,4 @@
-import {permissionFlags} from '../../src/server/permission-flags';
+import {permissionFlags} from '../../src/server/auth/permission-flags';
 import assert from 'node:assert/strict';
 import {createHash,randomUUID} from 'node:crypto';
 import {mkdirSync,mkdtempSync,rmSync,writeFileSync} from 'node:fs';
@@ -8,7 +8,7 @@ import {test,type TestContext} from 'node:test';
 import argon2 from 'argon2';
 import Database from 'better-sqlite3';
 import {buildApp} from '../../src/server/app';
-import {audit,COOKIE,createSession,DAY,getUser,hashPassword} from '../../src/server/auth';
+import {audit,COOKIE,createSession,DAY,getUser,hashPassword} from '../../src/server/auth/auth';
 import {adDate} from '../../src/server/modules/ads/ad-data';
 import {readConfig} from '../../src/server/config';
 import {openDatabase,migrations} from '../../src/server/db';

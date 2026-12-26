@@ -6,7 +6,7 @@ import path from 'node:path';
 import {openDatabase} from '../../src/server/db';
 import {buildApp} from '../../src/server/app';
 import {readConfig} from '../../src/server/config';
-import {hashPassword,getUser} from '../../src/server/auth';
+import {hashPassword,getUser} from '../../src/server/auth/auth';
 import {appendWorkspaceEvent} from '../../src/server/modules/workspace/workspace';
 const product='药知堂氨基丁酸酸枣仁片',wrong='修正水飞蓟籽油葛根片',url='weixinstorehs/29867521137576';
 const stamp=Date.parse('2026-10-27T14:30:00+08:00');

@@ -1,4 +1,4 @@
-import {withAccountUsers,isActiveAccount} from './account-identity.js';
+import {withAccountUsers,isActiveAccount} from './auth/account-identity.js';
 import {latestAccountStats} from './account-stats-cache.js';
 import type { LedgerDatabase } from './db.js';
 import type { Metrics } from '../shared/core/dashboard.js';

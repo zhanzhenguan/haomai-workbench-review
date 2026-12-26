@@ -1,5 +1,5 @@
 import type {LedgerDatabase} from './db.js';
-import {ApiError,type UserRow} from './auth.js';
+import {ApiError,type UserRow} from './auth/auth.js';
 
 export type LibraryRow=Record<string,any>;
 export const imageKinds=['front','back','detail'] as const;

@@ -1,7 +1,7 @@
-import {permissionFlags} from './permission-flags.js';
+import {permissionFlags} from './auth/permission-flags.js';
 import type {LedgerDatabase} from './db.js';
-import {ApiError,type AuthContext,type UserRow} from './auth.js';
-import {accountUserSql,accountMembershipSql,resolveAccountId,mergedAccountIds} from './account-identity.js';
+import {ApiError,type AuthContext,type UserRow} from './auth/auth.js';
+import {accountUserSql,accountMembershipSql,resolveAccountId,mergedAccountIds} from './auth/account-identity.js';
 import {accountWorkCounts} from './account-stats-cache.js';
 const samePublishingGroup='(? IS NOT NULL AND a.group_id=? AND u.group_id=?)';
 const publishingScope = `${accountUserSql()} OR ${samePublishingGroup}`;

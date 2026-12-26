@@ -1,7 +1,7 @@
 import {createHash} from 'node:crypto';
 import {setImmediate as yieldTurn} from 'node:timers/promises';
 import type {LedgerDatabase} from './db.js';
-import {ApiError} from './auth.js';
+import {ApiError} from './auth/auth.js';
 import {categories,fingerprint} from './modules/benchmark/benchmark-domain.js';
 import {filenameTalent} from '../shared/video-name.js';
 import {normalizedProductName} from '../shared/product-names.js';

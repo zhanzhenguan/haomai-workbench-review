@@ -1,7 +1,7 @@
 import {randomUUID} from 'node:crypto';
 import {z} from 'zod';
 import type {FastifyInstance,FastifyRequest} from 'fastify';
-import {ApiError} from '../../auth.js';
+import {ApiError} from '../../auth/auth.js';
 import type {VideoStorage} from '../../config.js';
 import type {LedgerDatabase} from '../../db.js';
 import {signCos} from '../../video-preview-storage.js';

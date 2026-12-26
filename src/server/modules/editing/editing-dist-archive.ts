@@ -5,7 +5,7 @@ import {join} from 'node:path';
 import {addAbortSignal,Readable,Transform} from 'node:stream';
 import {pipeline} from 'node:stream/promises';
 import {open,type Entry,type ZipFile} from 'yauzl';
-import {ApiError} from '../../auth.js';
+import {ApiError} from '../../auth/auth.js';
 import {editingDiskFreeBytes} from './editing-dist-alerts.js';
 import {credentialIn,privatePath} from '../../../shared/editing/editing-dist-credentials.mjs';
 

@@ -4,7 +4,7 @@ import { randomUUID } from "node:crypto";
 import { openDatabase } from "../../src/server/db";
 import { buildApp } from "../../src/server/app";
 import { readConfig } from "../../src/server/config";
-import { DAY, hashPassword } from "../../src/server/auth";
+import { DAY, hashPassword } from "../../src/server/auth/auth";
 import {
   dayStart,
   periodStart,
@@ -12,7 +12,7 @@ import {
   getDashboard,
   elapsedWork,
 } from "../../src/server/dashboard";
-import { getUser } from "../../src/server/auth";
+import { getUser } from "../../src/server/auth/auth";
 import { hotRanking } from "../../src/server/hot-ranking";
 import type { Dashboard } from "../../src/shared/core/dashboard";
 const fixed = Date.parse("2026-10-24T14:30:12+08:00"),

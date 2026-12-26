@@ -4,7 +4,7 @@ import {mkdtempSync, rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {test} from 'node:test';
-import {getUser} from '../../src/server/auth';
+import {getUser} from '../../src/server/auth/auth';
 import {readConfig} from '../../src/server/config';
 import {openDatabase} from '../../src/server/db';
 import {readStaffWorkspace} from '../../src/server/staff-workspace';

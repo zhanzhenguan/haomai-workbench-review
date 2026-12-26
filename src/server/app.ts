@@ -1,10 +1,10 @@
-import { permissionFlags, isolatedSql, isolatedParams } from './permission-flags.js';
-import { loginBackoff } from './login-backoff.js';
+import { permissionFlags, isolatedSql, isolatedParams } from './auth/permission-flags.js';
+import { loginBackoff } from './auth/login-backoff.js';
 import { installPerfHooks, registerPerf, perfEnabled } from './perf.js';
 import { installCooperativeReads } from './cooperative-reads.js';
 import { DashboardWorkers } from './dashboard-workers.js';
-import { accountDisplay, accountUserSql, addAccountUser, syncUserAccounts, userAccounts } from './account-identity.js';
-import { saveTeam, teamState, teamAssignments, teamAssignmentChanges } from "./team-users.js";
+import { accountDisplay, accountUserSql, addAccountUser, syncUserAccounts, userAccounts } from './auth/account-identity.js';
+import { saveTeam, teamState, teamAssignments, teamAssignmentChanges } from "./auth/team-users.js";
 import Fastify, { type FastifyRequest, type FastifyReply } from "fastify";
 import cookie from "@fastify/cookie";
 import helmet from "@fastify/helmet";
@@ -43,7 +43,7 @@ import {
   verifyPassword,
   type SessionRow,
   type UserRow,
-} from "./auth.js";
+} from "./auth/auth.js";
 import {
   loginSchema,
   passwordSchema,

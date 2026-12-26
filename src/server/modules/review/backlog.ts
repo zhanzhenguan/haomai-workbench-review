@@ -1,7 +1,7 @@
 import {z} from 'zod';
 import type {FastifyInstance, FastifyRequest} from 'fastify';
-import {ApiError, audit, DAY, getUser} from '../../auth.js';
-import {assertScope} from '../../access.js';
+import {ApiError, audit, DAY, getUser} from '../../auth/auth.js';
+import {assertScope} from '../../auth/access.js';
 import type {LedgerDatabase} from '../../db.js';
 import type {Config} from '../../config.js';
 import {queueReason,problemReason,missingVideoDeliveryReason} from '../../../shared/queue-reason.js';

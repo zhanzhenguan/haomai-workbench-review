@@ -1,6 +1,6 @@
 import {hostVersionFromAgent,oldHostMessage} from '../../src/shared/core/old-host';
 import {test} from "node:test";import assert from "node:assert/strict";import {randomUUID} from "node:crypto";
-import {readConfig,digitalHumanEnabled} from "../../src/server/config";import {openDatabase} from "../../src/server/db";import {buildApp} from "../../src/server/app";import {createSession} from "../../src/server/auth";import {seedDemo} from "../../scripts/demo-data";
+import {readConfig,digitalHumanEnabled} from "../../src/server/config";import {openDatabase} from "../../src/server/db";import {buildApp} from "../../src/server/app";import {createSession} from "../../src/server/auth/auth";import {seedDemo} from "../../scripts/demo-data";
 test("数字人名单默认关闭、逗号去空白、精确手机号、星号全开；workspace只返回当前人的布尔值",async()=>{
   const now=Date.parse("2026-10-26T10:00:00Z"),db=openDatabase(":memory:");await seedDemo(db,{now,testPassword:"fixture-only"});
   const other=db.prepare("SELECT id FROM users WHERE role='member' AND phone<>'13800138003' LIMIT 1").get() as {id:string};

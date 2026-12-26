@@ -3,7 +3,7 @@ import {randomUUID} from 'node:crypto';
 import type {LedgerDatabase} from '../../src/server/db';
 import {adDate} from '../../src/server/modules/ads/ad-data';
 import {beijingDay} from '../../src/server/video-data-time';
-import {DAY} from '../../src/server/auth';
+import {DAY} from '../../src/server/auth/auth';
 import type {manageFixture} from './manage-fixture.js';
 
 export const overviewFixtureNow=Date.parse('2026-11-21T16:50:00+08:00');

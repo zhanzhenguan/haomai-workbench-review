@@ -1,7 +1,7 @@
-import {resolveAccountId} from './account-identity.js';
+import {resolveAccountId} from './auth/account-identity.js';
 import type {FastifyInstance,FastifyRequest} from 'fastify';
 import {z} from 'zod';
-import {ApiError,DAY,getUser,type UserRow} from './auth.js';
+import {ApiError,DAY,getUser,type UserRow} from './auth/auth.js';
 import type {LedgerDatabase} from './db.js';
 import {requireStatsAccount} from './publish-accounts.js';
 import {mediaBackfillCandidates} from './video-media-backfill.js';

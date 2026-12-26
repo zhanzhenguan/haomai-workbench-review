@@ -1,15 +1,15 @@
 import type {FastifyInstance,FastifyRequest} from 'fastify';
 import {z} from 'zod';
 import type {LedgerDatabase} from './db.js';
-import {ApiError,DAY,type UserRow} from './auth.js';
-import {isTeamLead,isTeamMember} from './team-access.js';
+import {ApiError,DAY,type UserRow} from './auth/auth.js';
+import {isTeamLead,isTeamMember} from './auth/team-access.js';
 import {latestStatsFrom} from './latest-stats.js';
 import {companyRead} from './company-read-cache.js';
 import {beijingDay} from './video-data-time.js';
 import {adDate,adPeriodDays,adMatches,adMetrics,adFreshness,adSourceStatus,adHourly,assertAdViewer} from './modules/ads/ad-data.js';
 import {adWorkCoverage,adWorkDays} from './modules/ads/ad-coverage.js';
 import {canonicalExternalWork,combineAdCoverage,type AdCoverage} from '../shared/ad.js';
-import {accountOverlaps,isActiveAccount} from './account-identity.js';
+import {accountOverlaps,isActiveAccount} from './auth/account-identity.js';
 import {calculateVideoData} from './video-data.js';
 import {defaultVideoReadDay,primeVideoHistory,videoDayObservation,preferVideoObservation,videoReads,videoBatchSize,completeVideoBatch,type VideoRead,type VideoObservation} from './video-data-history.js';
 import {videoName} from '../shared/video-name.js';
@@ -19,7 +19,7 @@ import {manageIssues,matchIssueFilms} from './manage-issues.js';
 import {manageLogin,unknownManageLogin} from './manage-login.js';
 import {publishedSeatsByAccount,publishSeats} from './publish-day.js';
 import {adTables} from './modules/ads/ad-tables.js';
-import {isolatedParams,isolatedSql,permissionFlags} from './permission-flags.js';
+import {isolatedParams,isolatedSql,permissionFlags} from './auth/permission-flags.js';
 
 /** The page's selected period. Account sub-requests (cover, preview, issues) carry it so the same rows are authorized. */
 export const managePeriodFields={period:z.enum(['day','week','month','today']).default('day'),day:z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional()};

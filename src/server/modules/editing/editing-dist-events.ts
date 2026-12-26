@@ -1,6 +1,6 @@
 import {createHash,randomUUID} from 'node:crypto';
 import {z} from 'zod';
-import {ApiError,DAY} from '../../auth.js';
+import {ApiError,DAY} from '../../auth/auth.js';
 import {chargeEditingBudget} from './editing-dist-budget.js';
 import {editingGroupAlerts,editingHelpIsBlock,humanEditingQuestion,type editingServerStatus,type OfflineTaskWindow} from './editing-dist-alerts.js';
 import {editingHeartbeatTimeout,readControl,readGroupConfig,targetVersions,type EditingGroup,type TargetVersions} from './editing-dist-config.js';

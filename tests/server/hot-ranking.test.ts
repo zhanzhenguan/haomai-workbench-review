@@ -6,11 +6,11 @@ import {resolve} from 'node:path';
 import {openDatabase} from '../../src/server/db';
 import {buildApp} from '../../src/server/app';
 import {readConfig,type Config} from '../../src/server/config';
-import {createSession,DAY,getUser} from '../../src/server/auth';
+import {createSession,DAY,getUser} from '../../src/server/auth/auth';
 import {groupHotRanking,hotRanking,hotThreshold,visibleHot} from '../../src/server/hot-ranking';
 import {applyAccountMerge,decisionSha256,planAccountMerge,planJson,sha256} from '../../src/server/account-merge';
-import {removeAccountUser} from '../../src/server/account-identity';
-import {permissionFlags} from '../../src/server/permission-flags';
+import {removeAccountUser} from '../../src/server/auth/account-identity';
+import {permissionFlags} from '../../src/server/auth/permission-flags';
 import {testOutput} from '../helpers/test-output';
 import {rankingFixture,rankingNow} from '../helpers/ranking-fixture';
 

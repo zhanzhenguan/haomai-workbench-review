@@ -1,6 +1,6 @@
 import Database from 'better-sqlite3';
 import {parentPort,workerData} from 'node:worker_threads';
-import {getUser} from './auth.js';
+import {getUser} from './auth/auth.js';
 import {getDashboard} from './dashboard.js';
 import {getTeam} from './team.js';
 import {workspaceScopeVersions} from './modules/workspace/workspace-revisions.js';

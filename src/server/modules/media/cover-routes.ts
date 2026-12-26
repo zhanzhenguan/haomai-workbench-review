@@ -6,7 +6,7 @@ import sharp from 'sharp';
 import {z} from 'zod';
 import type {LedgerDatabase} from '../../db.js';
 import type {Config} from '../../config.js';
-import {ApiError} from '../../auth.js';
+import {ApiError} from '../../auth/auth.js';
 import {coverCache,missingCover} from './cover-cache.js';
 export function registerCoverRoutes(app:FastifyInstance,db:LedgerDatabase,config:Config,now:()=>number,auth:(req:FastifyRequest)=>Promise<void>){
   app.post('/api/workspace/hot-source/cover',{preHandler:auth,bodyLimit:4*1024*1024},async req=>{

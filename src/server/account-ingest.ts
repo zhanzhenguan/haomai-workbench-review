@@ -1,4 +1,4 @@
-import {permissionFlags} from './permission-flags.js';
+import {permissionFlags} from './auth/permission-flags.js';
 import type {FastifyInstance,FastifyRequest} from 'fastify';
 import {randomUUID} from 'node:crypto';
 import {mkdir,writeFile,readFile} from 'node:fs/promises';
@@ -7,9 +7,9 @@ import sharp from 'sharp';
 import {accountSalesBatch,accountAvatarInput} from '../shared/core/account-ingest.js';
 import type {LedgerDatabase} from './db.js';
 import type {Config} from './config.js';
-import {ApiError,DAY,audit} from './auth.js';
+import {ApiError,DAY,audit} from './auth/auth.js';
 import {requireSalesSource,requireStatsAccount} from './publish-accounts.js';
-import {resolveAccountId,recordAccountFinder} from './account-identity.js';
+import {resolveAccountId,recordAccountFinder} from './auth/account-identity.js';
 import {adDate} from './modules/ads/ad-data.js';
 import {beijingDay} from './video-data-time.js';
 import {assertManageAccount} from './manage.js';

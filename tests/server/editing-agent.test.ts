@@ -8,7 +8,7 @@ import {afterEach,beforeEach,mock,test} from 'node:test';
 import Database from 'better-sqlite3';
 import {fromBuffer as openZipBuffer,type Entry,type ZipFile} from 'yauzl';
 import {buildApp} from '../../src/server/app';
-import {COOKIE,createSession} from '../../src/server/auth';
+import {COOKIE,createSession} from '../../src/server/auth/auth';
 import {readConfig} from '../../src/server/config';
 import {migrations,openDatabase} from '../../src/server/db';
 import {editingOverview} from '../../src/server/modules/editing/editing-dist-events';

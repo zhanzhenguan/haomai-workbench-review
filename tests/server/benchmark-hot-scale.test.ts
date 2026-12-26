@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
 import {openDatabase} from '../../src/server/db';
-import {DAY} from '../../src/server/auth';
+import {DAY} from '../../src/server/auth/auth';
 import {reconcileBenchmarkVideos} from '../../src/server/modules/benchmark/benchmark-domain';
 
 test('爆款归因按转发阈值搜索覆盖索引，保留首个合格快照、未来边界和历史功劳',()=>{

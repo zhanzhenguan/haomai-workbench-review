@@ -3,7 +3,7 @@ import type {FastifyInstance,FastifyRequest} from 'fastify';
 import type {LedgerDatabase} from './db.js';
 import type {Config} from './config.js';
 import type {RelayClient} from './modules/ai/ai-client.js';
-import {ApiError} from './auth.js';
+import {ApiError} from './auth/auth.js';
 import {CopyLibrary} from './copy-library.js';
 import {fingerprint} from './modules/benchmark/benchmark-domain.js';
 import {NativeModelRequired,requireAiBridge,type NativeAiOperation} from './modules/ai/native-ai.js';

@@ -1,8 +1,8 @@
-import {resolveAccountId} from './account-identity.js';
+import {resolveAccountId} from './auth/account-identity.js';
 import type { FastifyInstance, FastifyRequest } from "fastify";
 import type { LedgerDatabase } from "./db.js";
 import { makePrefs } from "../shared/editing/make.js";
-import { ApiError } from "./auth.js";
+import { ApiError } from "./auth/auth.js";
 import {createHash} from 'node:crypto';
 import {remixRequest} from '../shared/publish/remix.js';
 import type {RelayClient} from './modules/ai/ai-client.js';
@@ -12,7 +12,7 @@ import {planRemix} from './remix/plan.js';
 import {buildSpliceCatalog} from './remix/spliceCatalog.js';
 import {makeRetention} from '../shared/editing/make-policy.js';
 import {z} from 'zod';
-import {audit} from './auth.js';
+import {audit} from './auth/auth.js';
 
 export function registerMake(app: FastifyInstance, db: LedgerDatabase, now: () => number,
   auth: (request: FastifyRequest) => Promise<void>, ai: RelayClient) {

@@ -5,10 +5,10 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test, type TestContext } from 'node:test';
 import { buildApp } from '../../src/server/app';
-import { COOKIE, createSession } from '../../src/server/auth';
+import { COOKIE, createSession } from '../../src/server/auth/auth';
 import { readConfig } from '../../src/server/config';
 import { openDatabase } from '../../src/server/db';
-import { signLiteTicket } from '../../src/server/lite-sso';
+import { signLiteTicket } from '../../src/server/auth/lite-sso';
 
 // Public test vector shared with the external administration app.
 const fixtureSecret = 'sso-test-secret-0123456789abcdef0123456789';

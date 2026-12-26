@@ -1,7 +1,7 @@
-import { DAY, type UserRow } from './auth.js';
+import { DAY, type UserRow } from './auth/auth.js';
 import type { LedgerDatabase } from './db.js';
 import { dayStart } from './dashboard.js';
-import { accountUserSql, resolveAccountId } from './account-identity.js';
+import { accountUserSql, resolveAccountId } from './auth/account-identity.js';
 import { latestAccountStats } from './account-stats-cache.js';
 import { captureAccountRead } from './publication-review.js';
 import { currentStatsAccountIds, publishingAccounts } from './publish-accounts.js';
