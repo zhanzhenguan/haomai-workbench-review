@@ -1,4 +1,4 @@
-import {CompanyPageHead} from './CompanyPageHead';
+import {CompanyPageHead} from './features/company/CompanyPageHead';
 import {useContext,useEffect,useLayoutEffect,useMemo,useRef,useState,type CSSProperties,type MouseEvent,type ReactNode} from 'react';
 import type {CurrentUser} from '../shared/schema';
 import {compareManageSales,manageTotals,manageMoney as money,managePlays as num,type ManageData,type ManageTotals,type ManageAccount,type ManageTalent,type ManageFilmMetrics,type ManageFilmRanking} from '../shared/manage';
@@ -19,7 +19,7 @@ import {hasManageIssues,ManageIssueDrawer,ManageIssueMarks,ManageIssueSummary,ma
 import {LoginArrivalContext,PrefetchedReadContext} from './LoginDoor';
 import {LauncherProvider,LauncherBar,LauncherCap} from './LauncherBrake';
 import {CoverImage} from './CoverImage';
-import {CompanyAccountsMatrix,hasMatrixIssue} from './CompanyAccountsMatrix';
+import {CompanyAccountsMatrix,hasMatrixIssue} from './features/accounts/CompanyAccountsMatrix';
 type Film=VideoData['films'][number]&ManageFilmMetrics;
 const DAY=86_400_000;
 const playCoverage=(t:ManageTotals)=>t.playCoverage&&t.playCoverage.read<t.playCoverage.expected?`${t.playCoverage.read}/${t.playCoverage.expected} 已读`:undefined;

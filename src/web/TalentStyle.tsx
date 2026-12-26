@@ -1,6 +1,6 @@
 import {useEffect,useRef,useState} from 'react';
 import {api} from './api';
-import {LibraryImage} from './CompanyLibrary';
+import {LibraryImage} from './features/library/CompanyLibrary';
 import {PrototypeModal} from './LibraryModal';
 import {stylesRead,styleWrite,uploadStyleIntro,type StyleOverview,type TalentStyle,type StyleSample} from './talent-style-api';
 import {withWebUpload} from './build-refresh';

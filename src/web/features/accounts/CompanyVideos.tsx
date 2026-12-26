@@ -1,11 +1,11 @@
 import * as Dialog from '@radix-ui/react-dialog';
 import type {ReactNode} from 'react';
-import type {VideoData} from '../server/video-data';
-import {AdWatchNumbers} from './AdLedger';
-import {CompanyPageHead} from './CompanyPageHead';
-import {CoverImage} from './CoverImage';
-import {videoNumber as number, videoTime} from './video-read';
-import './company-gemini-3.css';
+import type {VideoData} from '../../../server/video-data';
+import {AdWatchNumbers} from '../../AdLedger';
+import {CompanyPageHead} from '../company/CompanyPageHead';
+import {CoverImage} from '../../CoverImage';
+import {videoNumber as number, videoTime} from '../../video-read';
+import '../../company-gemini-3.css';
 
 type Film = VideoData['films'][number];
 type Choice = {label:string; sel:boolean; pick:()=>void};

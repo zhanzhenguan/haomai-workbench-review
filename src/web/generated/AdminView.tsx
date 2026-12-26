@@ -9,7 +9,7 @@ import {ManagedVideo} from "../ManagedVideo";
 import css from "./Admin.css?inline";
 import {HotCover} from "../HotCover";
 import {HotRemoveButton,HotRemoved} from "../HotRemoval";
-import {CompanyLibraryNav} from "../CompanyLibrary";
+import {CompanyLibraryNav} from "../features/library/CompanyLibrary";
 import {TopNav} from "../TopNav";
 import {PageMotionFrame,PageNumber,PageNumericText,PageClock,PageBars,PageWait,PageProgress,PageCheck,PageSkeleton,PageImport,PageLineChart,PageSettingResult,PageCollapse} from "../PageMotion";
 import {TodayBattle,Heat,AliveCountdown,AliveNumber,HotEmbers,ExtractWater} from "../AliveMotion";

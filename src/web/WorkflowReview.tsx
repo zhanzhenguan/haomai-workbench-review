@@ -3,7 +3,7 @@ import type {CurrentUser} from '../shared/schema';
 import {clipTime,workflowRejectReasons,workflowReviewStatuses,workflowReviewStatusLabel,WORKFLOW_NOTE_LIMIT,
   type WorkflowRejectReason,type WorkflowReviewItem,type WorkflowReviewPage as ReviewPage,type WorkflowReviewStatus} from '../shared/workflow-review';
 import {api,HttpError} from './api';
-import {CompanyPageHead} from './CompanyPageHead';
+import {CompanyPageHead} from './features/company/CompanyPageHead';
 import {useCompanyHeader} from './company-header-context';
 import {goPage,memberNav} from './navigation';
 import {TopNav} from './TopNav';

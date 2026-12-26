@@ -1,8 +1,8 @@
 import {useRef,useState,type FormEvent} from 'react';
-import type {QihaoAccount,QihaoBridge,QihaoGroup,QihaoPageData,QihaoSlot} from '../shared/qihao';
-import type {Mutate,SettingsSelection} from './Qihao';
-import {QihaoBattery,QihaoLibrary,qihaoTimeLabel,type qihaoProgressStore} from './QihaoLibrary';
-import './company-gemini-4.css';
+import type {QihaoAccount,QihaoBridge,QihaoGroup,QihaoPageData,QihaoSlot} from '../../../shared/qihao';
+import type {Mutate,SettingsSelection} from '../../Qihao';
+import {QihaoBattery,QihaoLibrary,qihaoTimeLabel,type qihaoProgressStore} from '../../QihaoLibrary';
+import '../../company-gemini-4.css';
 
 const fmt=(n:number|null)=>n===null?'—':n.toLocaleString('en-US');
 const signed=(n:number)=>(n>=0?'+':'')+fmt(n);

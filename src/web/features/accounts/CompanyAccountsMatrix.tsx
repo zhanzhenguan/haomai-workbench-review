@@ -1,12 +1,12 @@
 import * as Dialog from '@radix-ui/react-dialog';
 import type {MouseEvent, ReactNode} from 'react';
-import {manageMoney, type ManageAccount, type ManageGroup, type ManageTalent, type ManageTotals} from '../shared/manage';
-import {CoverImage} from './CoverImage';
-import {companyPaths} from './company-navigation';
-import {goPage} from './video-read';
-import {hasManageIssues, ManageIssueMarks} from './ManageIssues';
-import './company-gemini-3.css';
-import './company-gemini-4.css';
+import {manageMoney, type ManageAccount, type ManageGroup, type ManageTalent, type ManageTotals} from '../../../shared/manage';
+import {CoverImage} from '../../CoverImage';
+import {companyPaths} from '../../company-navigation';
+import {goPage} from '../../video-read';
+import {hasManageIssues, ManageIssueMarks} from '../../ManageIssues';
+import '../../company-gemini-3.css';
+import '../../company-gemini-4.css';
 
 const periods = [['today','今天'],['day','昨天'],['week','近 7 天'],['month','本月']];
 const sorts = [['sales','按今日成交排'],['roi','按投流投产排'],['count','按发片排']];

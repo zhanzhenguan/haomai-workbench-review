@@ -9,7 +9,7 @@ import {useCompanySnapshots} from './company-header-context';
 import {editingNavigation,goEditing,goPage} from './navigation';
 import {companyPaths as p,cutGroupPath,type CutPath} from './company-navigation';
 import {useBuildNavigation} from './build-refresh';
-import {CompanyPageHead} from './CompanyPageHead';
+import {CompanyPageHead} from './features/company/CompanyPageHead';
 import {EditingDialog,type EditingConfirmation} from './EditingDialog';
 import {EditingDeliverySettings} from './EditingDeliverySettings';
 import {EditingAgentPanel} from './EditingAgentPanel';

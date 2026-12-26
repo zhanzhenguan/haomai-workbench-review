@@ -1,14 +1,14 @@
 import * as Dialog from '@radix-ui/react-dialog';
 import {useEffect,useState,type MouseEvent,type ReactNode} from 'react';
-import type {useDashboard} from './dashboard';
-import type {BenchmarkUI} from './BenchmarkUI';
-import {CoverImage} from './CoverImage';
-import {HotRemoveButton, HotRemoved} from './HotRemoval';
-import {ManagedVideo} from './ManagedVideo';
-import {companyPaths} from './company-navigation';
-import {useBuildNavigation} from './build-refresh';
-import {goPage} from './video-read';
-import './company-gemini-3.css';
+import type {useDashboard} from '../../dashboard';
+import type {BenchmarkUI} from '../../BenchmarkUI';
+import {CoverImage} from '../../CoverImage';
+import {HotRemoveButton, HotRemoved} from '../../HotRemoval';
+import {ManagedVideo} from '../../ManagedVideo';
+import {companyPaths} from '../../company-navigation';
+import {useBuildNavigation} from '../../build-refresh';
+import {goPage} from '../../video-read';
+import '../../company-gemini-3.css';
 
 const uncategorized='未分类';
 const num=(n:number)=>n.toLocaleString('en-US');

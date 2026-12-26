@@ -6,9 +6,9 @@ import {useCallback,useContext,useEffect,useLayoutEffect,useRef,useState} from '
 import type {CurrentUser} from '../shared/schema';
 import type {VideoData} from '../server/video-data';
 import {TalentBoard} from './TalentBoard';
-import {CompanyTalentsPage} from './CompanyDataPages';
-import {CompanyHaitun} from './CompanyHaitun';
-import {CompanyVideos,type CompanyVideoBoardValues} from './CompanyVideos';
+import {CompanyTalentsPage} from './features/library/CompanyDataPages';
+import {CompanyHaitun} from './features/accounts/CompanyHaitun';
+import {CompanyVideos,type CompanyVideoBoardValues} from './features/accounts/CompanyVideos';
 import {companyPaths,memberCompanyLocation} from './company-navigation';
 import {ProgressiveDataView as DataView} from './ProgressiveDataView';
 import {DataWatch,requestVideoPreview,type PreviewResult} from './DataWatch';

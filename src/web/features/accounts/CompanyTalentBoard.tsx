@@ -1,14 +1,14 @@
 import {useEffect, useState} from 'react';
-import type {talentRanking, VideoData} from '../server/video-data';
-import type {CurrentUser} from '../shared/schema';
-import {compareVideoPlays} from '../shared/video-data-ranking';
-import {UnassignedTalents, useAccountTalents} from './AccountTalent';
-import {api, copyText} from './api';
-import {Avatar} from './Avatar';
-import {DataWatch, requestVideoPreview} from './DataWatch';
-import {CoverImage} from './CoverImage';
-import {videoNumber as num} from './video-read';
-import './company-gemini-3.css';
+import type {talentRanking, VideoData} from '../../../server/video-data';
+import type {CurrentUser} from '../../../shared/schema';
+import {compareVideoPlays} from '../../../shared/video-data-ranking';
+import {UnassignedTalents, useAccountTalents} from '../../AccountTalent';
+import {api, copyText} from '../../api';
+import {Avatar} from '../../Avatar';
+import {DataWatch, requestVideoPreview} from '../../DataWatch';
+import {CoverImage} from '../../CoverImage';
+import {videoNumber as num} from '../../video-read';
+import '../../company-gemini-3.css';
 
 type Ranking=ReturnType<typeof talentRanking>;
 type Talent=Ranking['talents'][number];

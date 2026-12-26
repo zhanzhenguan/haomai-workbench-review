@@ -1,6 +1,6 @@
-import {CompanyPageHead} from './CompanyPageHead';
-import {TalentStylePage} from './TalentStyle';
-import './company-library.css';
+import {CompanyPageHead} from '../company/CompanyPageHead';
+import {TalentStylePage} from '../../TalentStyle';
+import '../../company-library.css';
 
 export function CompanyStylesPage({theme}:{theme:string}){
   return <div className="company-ui g4-styles" data-theme={theme}><main className="lib style-lib">

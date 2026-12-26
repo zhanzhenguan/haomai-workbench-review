@@ -1,10 +1,10 @@
 import './overview-slot.css';
-import {OverviewData} from './CompanyBoard';
+import {OverviewData} from './features/company/CompanyBoard';
 import {CompanyHeaderSummary,useCompanyHeader,useCompanyDashboardSnapshot} from './company-header-context';
 import {companyPaths as p} from './company-navigation';
 import {useCompanyHot} from './company-hot';
-import {CompanyHotWall} from './CompanyHotWall';
-import {CompanyCloneProgress} from './CompanyCloneProgress';
+import {CompanyHotWall} from './features/company/CompanyHotWall';
+import {CompanyCloneProgress} from './features/company/CompanyCloneProgress';
 import { useRef, useState, useEffect } from "react";
 import { AvatarEditor } from "./Avatar";
 import { LeaderView } from "./generated/LeaderView";

@@ -1,20 +1,20 @@
 import {useLayoutEffect,useRef,useState,useSyncExternalStore,type MouseEvent,type ReactNode} from 'react';
-import type {CurrentUser} from '../shared/schema';
-import type {ManageData} from '../shared/manage';
-import {roleLabels} from '../shared/role-labels';
-import {Avatar,AvatarEditor} from './Avatar';
-import {AppearanceSetting} from './appearance';
-import {api,logoutRequest} from './api';
-import {accountSearchPath,companyNavigation,companyPaths,companySearchSections,type CompanyIcon,type CompanyLink,type CompanySection} from './company-navigation';
-import {CompanyHeaderContext} from './company-header-context';
+import type {CurrentUser} from '../../../shared/schema';
+import type {ManageData} from '../../../shared/manage';
+import {roleLabels} from '../../../shared/role-labels';
+import {Avatar,AvatarEditor} from '../../Avatar';
+import {AppearanceSetting} from '../../appearance';
+import {api,logoutRequest} from '../../api';
+import {accountSearchPath,companyNavigation,companyPaths,companySearchSections,type CompanyIcon,type CompanyLink,type CompanySection} from '../../company-navigation';
+import {CompanyHeaderContext} from '../../company-header-context';
 import {CompanySearch} from './CompanySearch';
-import {CompanyAlerts,CompanyWater} from './CompanyStatus';
-import {cutTotals,CompanySnapshots} from './company-snapshots';
-import {goPage} from './video-read';
-import {useBuildNavigation} from './build-refresh';
-import {editingPagePath} from './navigation';
-import {Sheet} from './ui';
-import './company-shell.css';
+import {CompanyAlerts,CompanyWater} from '../accounts/CompanyStatus';
+import {cutTotals,CompanySnapshots} from '../../company-snapshots';
+import {goPage} from '../../video-read';
+import {useBuildNavigation} from '../../build-refresh';
+import {editingPagePath} from '../../navigation';
+import {Sheet} from '../../ui';
+import '../../company-shell.css';
 
 const icons:Record<CompanyIcon|'side'|'menu'|'more'|'x'|'moon'|'sun'|'search',ReactNode>={
   chart: <> <path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/> </>,

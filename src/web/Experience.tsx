@@ -1,4 +1,4 @@
-import {CompanyPageHead} from './CompanyPageHead';
+import {CompanyPageHead} from './features/company/CompanyPageHead';
 import {useCompanyHeader} from './company-header-context';
 import {PollTimeoutNotice} from './poll-timeout';
 import { useEffect, useState } from 'react';

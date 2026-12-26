@@ -1,6 +1,6 @@
 import {useEffect,useLayoutEffect,useRef,useState,type CSSProperties,type KeyboardEvent as ReactKeyboardEvent,type MouseEvent,type PointerEvent as ReactPointerEvent} from 'react';
 import {createPortal} from 'react-dom';
-import {useLibraryEntries} from './CompanyLibrary';
+import {useLibraryEntries} from './features/library/CompanyLibrary';
 import {PageNumericText} from './PageMotion';
 import type {NavItem} from './navigation';
 import {useBuildNavigation} from './build-refresh';

@@ -1,11 +1,11 @@
 import {useState,type ReactNode} from 'react';
-import type {CurrentUser} from '../shared/schema';
-import type {VideoData} from '../server/video-data';
-import {CompanyTalentBoard} from './CompanyTalentBoard';
-import {CompanyPageHead} from './CompanyPageHead';
-import dataStyles from './generated/Data.css?inline';
-import {webStyleNonce} from './web-style-nonce';
-import './company-data-pages.css';
+import type {CurrentUser} from '../../../shared/schema';
+import type {VideoData} from '../../../server/video-data';
+import {CompanyTalentBoard} from '../accounts/CompanyTalentBoard';
+import {CompanyPageHead} from '../company/CompanyPageHead';
+import dataStyles from '../../generated/Data.css?inline';
+import {webStyleNonce} from '../../web-style-nonce';
+import '../../company-data-pages.css';
 
 export function DataLayout({theme,children}:{theme:string;children:ReactNode}){
   // The original DataView supplies these scoped styles when the same cards are embedded.

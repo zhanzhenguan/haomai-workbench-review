@@ -1,20 +1,20 @@
-import {CompanyPageHead} from './CompanyPageHead';
-import {useCompanyHeader} from './company-header-context';
+import {CompanyPageHead} from '../company/CompanyPageHead';
+import {useCompanyHeader} from '../../company-header-context';
 import {CompanyAssetRows} from './CompanyAssetLibrary';
 import {useEffect,useReducer,useRef,useState,type ReactNode,type PointerEvent} from 'react';
-import {ProductPrice} from './ProductPrice';
-import {CoverImage} from './CoverImage';
-import {PrototypeModal} from './LibraryModal';
-import type {CurrentUser} from '../shared/schema';
-import {approvedImage,getProducts,getTalents,imageLabels,imageMetadata,isLibraryManager,libraryWrite,requiredImages,uploadLibraryFile,uploadProductImage,visibleImage,voiceMetadata,type ImageKind,type LibraryAccount,type LibraryProduct,type LibraryTalent,type LibraryOutfit,type UploadState} from './company-library-api';
-import './company-library.css';
-import {ACCOUNT_TALENTS_CHANGED,TalentAccountCount} from './AccountTalent';
-import {nativeAuthBridge} from './bridge';
-import {supportsIntro} from '../shared/intro';
-import {companyPaths} from './company-navigation';
-import {currentMotion} from './motion-preference';
-import {useBuildNavigation} from './build-refresh';
-import {goPage} from './navigation';
+import {ProductPrice} from '../../ProductPrice';
+import {CoverImage} from '../../CoverImage';
+import {PrototypeModal} from '../../LibraryModal';
+import type {CurrentUser} from '../../../shared/schema';
+import {approvedImage,getProducts,getTalents,imageLabels,imageMetadata,isLibraryManager,libraryWrite,requiredImages,uploadLibraryFile,uploadProductImage,visibleImage,voiceMetadata,type ImageKind,type LibraryAccount,type LibraryProduct,type LibraryTalent,type LibraryOutfit,type UploadState} from '../../company-library-api';
+import '../../company-library.css';
+import {ACCOUNT_TALENTS_CHANGED,TalentAccountCount} from '../../AccountTalent';
+import {nativeAuthBridge} from '../../bridge';
+import {supportsIntro} from '../../../shared/intro';
+import {companyPaths} from '../../company-navigation';
+import {currentMotion} from '../../motion-preference';
+import {useBuildNavigation} from '../../build-refresh';
+import {goPage} from '../../navigation';
 
 function useIntroNav(){const host=typeof window==='undefined'?undefined:nativeAuthBridge(),[available,setAvailable]=useState(!host);useEffect(()=>{let alive=true;if(host)void Promise.resolve(host.getDevice?.()).then(d=>{if(alive)setAvailable(supportsIntro(d?.clientVersion));}).catch(()=>{});return()=>{alive=false;};},[]);return available;}
 /** 素材库三个入口（开头库要好麦版本够新）；顶栏里收成一个“素材库”下拉。 */

@@ -3,7 +3,7 @@ import './company-gemini-2.css';
 import {useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {createPortal} from 'react-dom';
 import {useCompanyHeader} from './company-header-context';
-import {CompanyPageHead} from './CompanyPageHead';
+import {CompanyPageHead} from './features/company/CompanyPageHead';
 import type {CurrentUser} from '../shared/schema';
 import {api} from './api';
 import {CoverImage} from './CoverImage';

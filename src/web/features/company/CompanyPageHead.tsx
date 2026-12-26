@@ -1,7 +1,7 @@
 import type {ReactNode} from 'react';
 import {createPortal} from 'react-dom';
-import {useCompanyHeadSlots} from './company-header-context';
-import './company-page-head.css';
+import {useCompanyHeadSlots} from '../../company-header-context';
+import '../../company-page-head.css';
 
 type Props={
   title:string;

@@ -1,9 +1,9 @@
 import * as Dialog from '@radix-ui/react-dialog';
 import {useEffect,useState,type ReactNode} from 'react';
-import {COPY_LIBRARY_FREQUENT_USES,type CopyCard,type CopyDetail,type CopyLibraryView,type CopySort,type CopyTier} from '../shared/copy-library';
-import {Avatar} from './Avatar';
-import {CompanyPageHead} from './CompanyPageHead';
-import './company-gemini-3.css';
+import {COPY_LIBRARY_FREQUENT_USES,type CopyCard,type CopyDetail,type CopyLibraryView,type CopySort,type CopyTier} from '../../../shared/copy-library';
+import {Avatar} from '../../Avatar';
+import {CompanyPageHead} from '../company/CompanyPageHead';
+import '../../company-gemini-3.css';
 
 const tiers=['own','company','benchmark'] as const;
 const sorts=[['talents','用的达人最多'],['plays','播放最高'],['recent','最新']] as const;

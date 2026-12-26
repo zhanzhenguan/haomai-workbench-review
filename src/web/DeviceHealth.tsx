@@ -1,4 +1,4 @@
-import {CompanyPageHead} from './CompanyPageHead';
+import {CompanyPageHead} from './features/company/CompanyPageHead';
 import * as Dialog from '@radix-ui/react-dialog';
 import {useEffect,useRef,useState,type CSSProperties} from 'react';
 import type {CurrentUser} from '../shared/schema';

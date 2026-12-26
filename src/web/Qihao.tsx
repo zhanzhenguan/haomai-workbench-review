@@ -1,4 +1,4 @@
-import {CompanyPageHead} from './CompanyPageHead';
+import {CompanyPageHead} from './features/company/CompanyPageHead';
 import * as Dialog from '@radix-ui/react-dialog';
 import {memo,useCallback,useEffect,useMemo,useRef,useState,type FormEvent} from 'react';
 import type {QihaoBridge,QihaoAccount,QihaoCover,QihaoGroup,QihaoPageData,QihaoSourceProgress,QihaoTalent} from '../shared/qihao';
@@ -12,7 +12,7 @@ import {useCompanyHeader} from './company-header-context';
 import {RightDrawer} from './RightDrawer';
 import {animateQihao} from './qihao-motion';
 import {QihaoBattery,QihaoLibrary,qihaoProgressStore,qihaoTimeLabel} from './QihaoLibrary';
-import {CompanyQihao} from './CompanyQihao';
+import {CompanyQihao} from './features/accounts/CompanyQihao';
 import './qihao.css';
 
 const fmt=(n:number|null)=>n===null?'—':n.toLocaleString('en-US');

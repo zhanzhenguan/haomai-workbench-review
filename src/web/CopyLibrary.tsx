@@ -1,5 +1,5 @@
-import {CompanyCopyLibrary} from './CompanyCopyLibrary';
-import {CompanyPageHead} from './CompanyPageHead';
+import {CompanyCopyLibrary} from './features/library/CompanyCopyLibrary';
+import {CompanyPageHead} from './features/company/CompanyPageHead';
 import {useCompanyHeader} from './company-header-context';
 import {useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {api,copyText} from './api';

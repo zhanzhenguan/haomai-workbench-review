@@ -1,11 +1,11 @@
 import {useEffect,useState} from 'react';
-import type {CurrentUser} from '../shared/schema';
-import {api} from './api';
+import type {CurrentUser} from '../../../shared/schema';
+import {api} from '../../api';
 import {LibraryImage} from './CompanyLibrary';
-import {approvedImage,isLibraryManager,type LibraryProduct,type LibraryTalent} from './company-library-api';
-import {companyPaths} from './company-navigation';
-import {goPage} from './video-read';
-import './company-gemini-4.css';
+import {approvedImage,isLibraryManager,type LibraryProduct,type LibraryTalent} from '../../company-library-api';
+import {companyPaths} from '../../company-navigation';
+import {goPage} from '../../video-read';
+import '../../company-gemini-4.css';
 
 type Category={name:string;products:string[]};
 type Assignment={talentId:string|null;groupName:string|null;ownerName:string};

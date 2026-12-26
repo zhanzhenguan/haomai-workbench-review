@@ -1,7 +1,7 @@
 import {useEffect,useState} from 'react';
 import {useCompanyHeader} from './company-header-context';
 import {AdminAuditList,readAdminAudit,type AuditLog} from './AdminAuditList';
-import {CompanyPageHead} from './CompanyPageHead';
+import {CompanyPageHead} from './features/company/CompanyPageHead';
 import './admin-audit.css';
 import './company-gemini-4.css';
 

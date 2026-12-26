@@ -1,6 +1,6 @@
 
 import type {CurrentUser} from '../shared/schema';
-import {CompanyPageHead} from './CompanyPageHead';
+import {CompanyPageHead} from './features/company/CompanyPageHead';
 import {OverviewGroupTable,OverviewTrend,useOverviewBoard,useOverviewManage} from './OverviewGroupsPanel';
 
 export function OverviewGroupsPage({user,theme}:{user:CurrentUser;theme:string}){

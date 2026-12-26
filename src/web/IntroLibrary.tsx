@@ -1,4 +1,4 @@
-import {CompanyPageHead} from './CompanyPageHead';
+import {CompanyPageHead} from './features/company/CompanyPageHead';
 import {useCompanyHeader} from './company-header-context';
 import './company-gemini-4.css';
 import {useCallback,useEffect,useLayoutEffect,useRef,useState} from 'react';
@@ -8,7 +8,7 @@ import type {Intro,IntroLibraryData,IntroTalent} from '../shared/intro';
 import {getIntros,getIntroTalents,introWrite,introDuration,uploadIntro} from './intro-api';
 import {IntroTalentAvatar} from './IntroTalentAvatar';
 import {IntroPreviewVideo} from './IntroPreviewVideo';
-import {CompanyLibraryNav,LibraryHomeButton,stageLight} from './CompanyLibrary';
+import {CompanyLibraryNav,LibraryHomeButton,stageLight} from './features/library/CompanyLibrary';
 import './intro-library.css';
 
 const reducedMotion='(prefers-reduced-motion: reduce)';

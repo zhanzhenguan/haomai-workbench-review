@@ -1,13 +1,13 @@
 import './overview-slot.css';
 import {Experience,BackupAlert} from './Experience';
 import {CompanyHeaderSummary,useCompanyHeader,useCompanyDashboardSnapshot} from './company-header-context';
-import {CompanyPageHead} from './CompanyPageHead';
-import {OverviewData} from './CompanyBoard';
+import {CompanyPageHead} from './features/company/CompanyPageHead';
+import {OverviewData} from './features/company/CompanyBoard';
 import {Roster} from './Roster';
 import {companyPaths as p} from './company-navigation';
 import {useCompanyHot} from './company-hot';
-import {CompanyHotWall} from './CompanyHotWall';
-import {CompanyCloneProgress} from './CompanyCloneProgress';
+import {CompanyHotWall} from './features/company/CompanyHotWall';
+import {CompanyCloneProgress} from './features/company/CompanyCloneProgress';
 import {goPage} from './video-read';
 import { useEffect, useRef, useState } from "react";
 import { AvatarEditor } from "./Avatar";

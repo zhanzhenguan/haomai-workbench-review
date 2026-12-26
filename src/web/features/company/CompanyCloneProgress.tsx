@@ -1,8 +1,8 @@
 import {useEffect,useState} from 'react';
-import {api} from './api';
-import {cloneStatus,canRetry,useClone} from './CloneEntry';
-import {blockedNote,cloneBlocked} from './clone-blocked';
-import './company-gemini-3.css';
+import {api} from '../../api';
+import {cloneStatus,canRetry,useClone} from '../../CloneEntry';
+import {blockedNote,cloneBlocked} from '../../clone-blocked';
+import '../../company-gemini-3.css';
 
 type Status={settings:{concurrency:number;confirmLines:boolean};queue:{status:string;count:number}[];
   needsAttention:{key:string;title:string;sub:string}[];workers:{id:string;name:string;revoked_at:number|null;online:boolean;activeJobs:number}[]};

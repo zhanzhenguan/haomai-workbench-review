@@ -2,7 +2,7 @@ import {ManagedVideo} from './ManagedVideo';
 import {useEffect,useRef,useState,type CSSProperties,type RefObject} from 'react';
 import {motion,useReducedMotion} from 'framer-motion';
 import {PrototypeModal} from './LibraryModal';
-import {LibraryImage,UploadSlot,stageLight,goPage} from './CompanyLibrary';
+import {LibraryImage,UploadSlot,stageLight,goPage} from './features/library/CompanyLibrary';
 import {getProducts,getTalents,imageLabels,requiredImages,visibleImage,isLibraryManager} from './company-library-api';
 import {cloneWaitText,estimateClone,mayConfirmClone,moveCloneRange,rangeLength,rangeTime,type SourceRange} from './clone-range';
 import type {CloneController} from './CloneEntry';

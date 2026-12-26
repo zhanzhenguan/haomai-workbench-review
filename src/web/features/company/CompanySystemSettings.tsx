@@ -1,9 +1,9 @@
 import {useEffect,type ReactNode} from 'react';
 import {CompanyPageHead} from './CompanyPageHead';
-import {MakeAdminCard} from './MakeAdmin';
-import {PageSettingResult} from './PageMotion';
-import {perfReady} from './perf';
-import './company-gemini-4.css';
+import {MakeAdminCard} from '../../MakeAdmin';
+import {PageSettingResult} from '../../PageMotion';
+import {perfReady} from '../../perf';
+import '../../company-gemini-4.css';
 
 function Panel({title,children,className=''}:{title:string;children:ReactNode;className?:string}){
   return <section className={'panel '+className} aria-label={title}><div className="panel-head"><h2>{title}</h2></div>

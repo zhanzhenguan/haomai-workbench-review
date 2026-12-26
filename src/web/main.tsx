@@ -15,7 +15,7 @@ import {loginVideoDataPath} from './data-path';
 import {lazyPage,preloadQuietly} from './lazy-page';
 import {editingPagePath,memberRoute,setCloudReviewVisible,setEditingVisible,type MemberRoute} from './navigation';
 import {companyLocation,companyPaths as cp,companyRoutePath,isCutPath,memberCompanyLocation,memberManagePath,memberQihaoPath,memberReviewsPath} from './company-navigation';
-import {CompanyShell} from './CompanyShell';
+import {CompanyShell} from './features/company/CompanyShell';
 import {editingBridge} from './editing-dist-bridge';
 import {goPage} from './video-read';
 import {BuildRefreshBar} from './BuildRefresh';
@@ -46,8 +46,8 @@ const EditingManagePage=lazyPage(()=>import('./EditingManage'),m=>m.EditingManag
 const EditingPage=lazyPage(()=>import('./EditingPage'),m=>m.EditingPage);
 const AdminSettingsPage=lazyPage(()=>import('./AdminSettings'),m=>m.AdminSettingsPage);
 const AdminAuditPage=lazyPage(()=>import('./AdminAudit'),m=>m.AdminAuditPage);
-const CompanyStylesPage=lazyPage(()=>import('./CompanyStyles'),m=>m.CompanyStylesPage);
-const CompanyLibraryPage=lazyPage(()=>import('./CompanyLibrary'),m=>m.CompanyLibraryPage);
+const CompanyStylesPage=lazyPage(()=>import('./features/library/CompanyStyles'),m=>m.CompanyStylesPage);
+const CompanyLibraryPage=lazyPage(()=>import('./features/library/CompanyLibrary'),m=>m.CompanyLibraryPage);
 const IntroLibraryPage=lazyPage(()=>import('./IntroLibrary'),m=>m.IntroLibraryPage);
 const CloneRoot=lazyPage(()=>import('./CloneEntry'),m=>m.CloneRoot,null);
 // The member pages Member.tsx opens. Fetching them from here too lets an address like /workspace/hot start
