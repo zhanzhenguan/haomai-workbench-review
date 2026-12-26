@@ -4,7 +4,7 @@
 
 ## 测试契约约束
 
-- `tests/web/publish-paste-relax-controller.test.ts`：`ts.transpileModule(readFileSync("../src/web/WorkspaceController.ts"))` + `vm.runInNewContext` 单文件转译加载，跨文件 `import` 在 mock require 下不可用。
+- `tests/web/publish-paste-relax-controller.test.ts`：`ts.transpileModule(readFileSync("../src/web/features/workspace/WorkspaceController.ts"))` + `vm.runInNewContext` 单文件转译加载，跨文件 `import` 在 mock require 下不可用。
 - `tests/server/library-catalog.test.ts`：正则 `/  recognizeProduct\(name: string\) \{([\s\S]*?)\n  \}/` 直接从本文件提取方法体。
 - `tests/server/workspace-delivery.test.ts`：esbuild 按单文件入口打包模拟。
 
