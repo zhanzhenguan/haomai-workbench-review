@@ -1,4 +1,4 @@
-import { beijingDay } from '../../util/video-data-time.js';
+import { beijingDay } from '../../utils/video-data-time.js';
 
 export const HOUR = 3_600_000;
 export const planDefaults = { maxConcurrent: 1, intervalSeconds: 60, idleHours: 2, idleCostFen: 2000 };

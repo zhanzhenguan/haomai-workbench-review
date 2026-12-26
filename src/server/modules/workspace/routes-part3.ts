@@ -13,7 +13,7 @@ import {accountUserSql,isAccountUser,resolveAccountId} from '../../auth/account-
 import { aliasLooksWrong } from "../../../shared/workspace/product-word.js";
 import {dedupFileProduct} from '../../../shared/workspace/product-guess.js';
 import {sameProduct} from '../../../shared/product-names.js';
-import { refreshCommentSelectionHabit } from '../../util/comment-selection.js';
+import { refreshCommentSelectionHabit } from '../../utils/comment-selection.js';
 import type { FastifyInstance, FastifyRequest } from "fastify";
 import {videoDataRewriteSource} from '../video/video-data.js';
 import { randomUUID, createHash } from "node:crypto";

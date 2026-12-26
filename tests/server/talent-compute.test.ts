@@ -6,7 +6,7 @@ import {getUser} from '../../src/server/auth/auth';
 import {calculateVideoData,talentRanking} from '../../src/server/modules/video/video-data';
 import {videoFixture,videoFixtureNow as now} from '../helpers/video-data-fixture.js';
 import {primeVideoHistory,videoWorkKey} from '../../src/server/modules/video/video-data-history';
-import {beijingDay} from '../../src/server/util/video-data-time';
+import {beijingDay} from '../../src/server/utils/video-data-time';
 import {DAY} from '../../src/server/auth/auth';
 import {isTalentBoardFilm,talentBoardFilmLookup} from '../../src/server/auth/talent-board-access';
 

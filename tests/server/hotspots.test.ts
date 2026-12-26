@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {openDatabase} from '../../src/server/db';
 import {DAY} from '../../src/server/auth/auth';
 import {hotRanking} from '../../src/server/modules/hot/hot-ranking';
-import {latestStatsFrom} from '../../src/server/util/latest-stats';
+import {latestStatsFrom} from '../../src/server/utils/latest-stats';
 import {nextWorkspaceBoundary} from '../../src/server/modules/workspace/workspace-poll';
 import {copyDice,reconcileBenchmarkVideos} from '../../src/server/modules/benchmark/benchmark-domain';
 import {captureCandidates} from '../../src/server/modules/publish/publication-capture';

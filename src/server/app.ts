@@ -1,7 +1,7 @@
 import { permissionFlags, isolatedSql, isolatedParams } from './auth/permission-flags.js';
 import { loginBackoff } from './auth/login-backoff.js';
 import { installPerfHooks, registerPerf, perfEnabled } from './modules/perf/perf.js';
-import { installCooperativeReads } from './util/cooperative-reads.js';
+import { installCooperativeReads } from './utils/cooperative-reads.js';
 import { DashboardWorkers } from './modules/dashboard/dashboard-workers.js';
 import { accountDisplay, accountUserSql, addAccountUser, syncUserAccounts, userAccounts } from './auth/account-identity.js';
 import { saveTeam, teamState, teamAssignments, teamAssignmentChanges } from "./auth/team-users.js";
@@ -52,7 +52,7 @@ import {
   type UserInput,
 } from "../shared/schema.js";
 import { checkLibraryRoot } from "../shared/workspace/library-root.js";
-import { groupLibraryRootsOverlap } from "./util/group-library-roots.js";
+import { groupLibraryRootsOverlap } from "./utils/group-library-roots.js";
 import { createServerContext } from "./context.js";
 import { createServerModules } from "./modules/index.js";
 

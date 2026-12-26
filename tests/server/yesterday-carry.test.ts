@@ -8,7 +8,7 @@ import {migrations,openDatabase} from '../../src/server/db';
 import {buildApp} from '../../src/server/app';
 import {readConfig} from '../../src/server/infra/config';
 import {createSession,COOKIE,DAY,getUser} from '../../src/server/auth/auth';
-import {beijingDay} from '../../src/server/util/video-data-time';
+import {beijingDay} from '../../src/server/utils/video-data-time';
 import {getVideoData,talentRanking} from '../../src/server/modules/video/video-data';
 import {getManage} from '../../src/server/modules/library/manage';
 import {latestAccountStats} from '../../src/server/modules/account/account-stats-cache';

@@ -9,7 +9,7 @@ import {getUser,DAY} from '../../src/server/auth/auth';
 import {talentRanking,getVideoData} from '../../src/server/modules/video/video-data';
 import {videoFixture,videoFixtureNow as now} from '../helpers/video-data-fixture.js';
 import {latestAccountStats} from '../../src/server/modules/account/account-stats-cache';
-import {latestStatsFrom} from '../../src/server/util/latest-stats';
+import {latestStatsFrom} from '../../src/server/utils/latest-stats';
 
 function fixture(file=':memory:'){
  const db=openDatabase(file),f=videoFixture(db,'',now),tid=randomUUID();

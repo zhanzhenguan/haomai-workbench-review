@@ -14,8 +14,8 @@ import {putVerified,stagingKey,uploadedBytes,freezeUpload} from '../media/verifi
 import {signCos,signVideoPlay} from '../video/video-preview-storage.js';
 import {applyClonePrice,unpricedCloneQuoteWarning,validateCloneFacts,validateClonePrice,verifiedProductFacts} from '../clone/clone-facts.js';
 import {readClonePriceReview,verifyClonePriceReview} from '../clone/clone-price-review.js';
-import {producerCard} from '../../util/producer-card.js';
-import {producerVideoDuration} from '../../util/producer-video-duration.js';
+import {producerCard} from '../../utils/producer-card.js';
+import {producerVideoDuration} from '../../utils/producer-video-duration.js';
 import {libraryProduct,libraryTalent,libraryOutfit,librarySnapshot,taskLibrary,approvedImages} from '../library/library-domain.js';
 import {visibleHot} from '../hot/hot-ranking.js';
 import {videoDataRewriteSource} from '../video/video-data.js';

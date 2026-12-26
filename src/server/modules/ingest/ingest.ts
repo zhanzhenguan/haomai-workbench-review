@@ -9,7 +9,7 @@ import {isAccountUser,resolveAccountId,recordAccountFinder,accountUserSql} from 
 import {publicationMatcher} from '../publish/publication-match.js';
 import {validMp4} from '../media/verified-upload.js';
 import {captureCandidates,failedNeedsReview,platformIdentityAvailable,preparedOnDevice,type CaptureItem} from '../publish/publication-capture.js';
-import { refreshCommentSelectionHabit } from '../../util/comment-selection.js';
+import { refreshCommentSelectionHabit } from '../../utils/comment-selection.js';
 import {hasPublishRepeats} from '../publish/publish-repeats.js';
 import {isTeamMember} from "../../auth/team-access.js";
 import type { FastifyInstance, FastifyRequest } from "fastify";

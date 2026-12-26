@@ -11,7 +11,7 @@ import {ApiError,DAY,audit} from '../../auth/auth.js';
 import {requireSalesSource,requireStatsAccount} from '../publish/publish-accounts.js';
 import {resolveAccountId,recordAccountFinder} from '../../auth/account-identity.js';
 import {adDate} from '../ads/ad-data.js';
-import {beijingDay} from '../../util/video-data-time.js';
+import {beijingDay} from '../../utils/video-data-time.js';
 import {assertManageAccount} from '../library/manage.js';
 type Guard=(req:FastifyRequest)=>Promise<void>;
 const future=(at:number,now:number)=>{if(at>now+300000)throw new ApiError(400,'FUTURE_TIME','报数时间不能超过服务器五分钟');};

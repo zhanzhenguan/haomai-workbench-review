@@ -1,5 +1,5 @@
 import type {LedgerDatabase} from '../../db.js';
-import {beijingDay} from '../../util/video-data-time.js';
+import {beijingDay} from '../../utils/video-data-time.js';
 
 const DAY=86400000;
 export const carriedExtraKeys=['follows','sharesChat','sharesSns','fullPlayRate','avgPlayTimeSec','fastFlipRate'] as const;

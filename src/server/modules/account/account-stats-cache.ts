@@ -1,5 +1,5 @@
 import type {LedgerDatabase} from '../../db.js';
-import {selectAccountStatReadHeads} from '../../util/account-stat-read-heads.js';
+import {selectAccountStatReadHeads} from '../../utils/account-stat-read-heads.js';
 import {workspaceScopeVersions} from '../workspace/workspace-revisions.js';
 
 type NumericStat={id:string;account_id:string;external_id:string;video_id:string|null;published_at:number;captured_at:number;plays:number;yesterday_plays:number|null;shares:number;likes:number};

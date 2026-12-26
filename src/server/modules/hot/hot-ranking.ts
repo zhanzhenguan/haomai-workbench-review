@@ -7,7 +7,7 @@ import type {Hot} from '../../../shared/core/dashboard.js';
 import {namedVideos} from '../video/video-names.js';
 import {videoPreviewLookup} from '../video/video-preview-storage.js';
 import {videoPreviewEnabled,type Config} from '../../infra/config.js';
-import {beijingDay} from '../../util/video-data-time.js';
+import {beijingDay} from '../../utils/video-data-time.js';
 import {workspaceRevisionReader} from '../workspace/workspace-revisions.js';
 
 const KEY = 'hot-ranking-v1';

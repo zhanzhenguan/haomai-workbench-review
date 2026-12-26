@@ -1,7 +1,7 @@
 import {permissionFlags} from '../../auth/permission-flags.js';
 import type {LedgerDatabase} from '../../db.js';
 import {mergedAccountIds,resolveAccountId} from '../../auth/account-identity.js';
-import {legacyFailureClass,noSendEvidenceSql} from '../../util/publish-failure-evidence.js';
+import {legacyFailureClass,noSendEvidenceSql} from '../../utils/publish-failure-evidence.js';
 
 export type CaptureWork={externalId:string;description:string;publishedAt:number;publicationId?:string};
 export type CaptureItem={id:string;job_id:string;publication_id:string;video_id:string;account_id:string;user_id:string;demo:number;result:string;description:string;scheduled_at:number|null;external_id:string|null;published_at:number|null;sent_at:number|null;[key:string]:any};

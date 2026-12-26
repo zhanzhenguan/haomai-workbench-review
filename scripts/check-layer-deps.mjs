@@ -16,9 +16,9 @@ const ALLOWED_MIGRATION_EXCEPTIONS = new Set([
   'src/server/migrations/intro-product-migration.ts -> src/server/modules/intro/intro-products.ts',
   'src/server/migrations/benchmark-migration.ts -> src/server/modules/benchmark/benchmark-seed.ts',
 ]);
-// M21+ 职责分层：auth/、util/ 属于 server 下层，不得反向依赖业务 modules/。
+// M21+ 职责分层：auth/、utils/ 属于 server 下层，不得反向依赖业务 modules/。
 // 已存在且经确认的合法例外，禁止再新增。
-const ROLE_LAYERS = ['auth', 'util'];
+const ROLE_LAYERS = ['auth', 'utils'];
 // M29：web/auth 已并入 src/web/features/auth/，由 WEB_FEATURES 覆盖，不再单列。
 const WEB_ROLE_DIRS = ['utils'];
 const ALLOWED_ROLE_MODULE_EXCEPTIONS = new Set([
@@ -26,9 +26,9 @@ const ALLOWED_ROLE_MODULE_EXCEPTIONS = new Set([
 ]);
 // M19 归档暴露的既有 web -> server 运行时引用，禁止再新增
 const ALLOWED_WEB_EXCEPTIONS = new Set([
-  'src/web/features/overview/Overview.tsx -> src/server/util/video-data-time.ts',
+  'src/web/features/overview/Overview.tsx -> src/server/utils/video-data-time.ts',
   // M27 目录归属归档后暴露的既有 web -> server 运行时引用（原 Manage.tsx 位于 web 根目录，不受分层检查）
-  'src/web/features/admin/Manage.tsx -> src/server/util/video-data-time.ts',
+  'src/web/features/admin/Manage.tsx -> src/server/utils/video-data-time.ts',
 ]);
 
 function walk(dir) {

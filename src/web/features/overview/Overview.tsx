@@ -1,6 +1,6 @@
 import {lazy,Suspense,useEffect,useId,useLayoutEffect,useRef,useState,type ReactNode} from 'react';
 import {manageMoney,managePlays,manageTotals,type ManageData,type ManageGroup,type ManagePeriod,type ManageTalent,type ManageTotals,type OverviewSecondary} from '../../../shared/core/manage';
-import {beijingDay} from '../../../server/util/video-data-time';
+import {beijingDay} from '../../../server/utils/video-data-time';
 import {adTime} from '../../utils/ad-freshness';
 import {CoverImage} from '../publish/CoverImage';
 import {adUnavailable,metrics,overviewData,overviewMoney,overviewPeriod,periods,values,type Metric} from '../../utils/overview-data';

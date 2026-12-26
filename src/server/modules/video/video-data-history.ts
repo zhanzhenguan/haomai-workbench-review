@@ -1,6 +1,6 @@
 import type {LedgerDatabase} from '../../db.js';
-import {beijingDay} from '../../util/video-data-time.js';
-import {statCaptureDay,statDayAtRowid} from '../../util/account-stat-days.js';
+import {beijingDay} from '../../utils/video-data-time.js';
+import {statCaptureDay,statDayAtRowid} from '../../utils/account-stat-days.js';
 import {workspaceScopeVersions} from '../workspace/workspace-revisions.js';
 const DAY=86400000;
 export type VideoDaily=[capturedAt:number,plays:number,shares:number,yesterdayPlays:number|null,publishedAt:number,reportedAt:number|null];

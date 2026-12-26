@@ -2,7 +2,7 @@
 import {randomUUID} from 'node:crypto';
 import type {LedgerDatabase} from '../../src/server/db';
 import {adDate} from '../../src/server/modules/ads/ad-data';
-import {beijingDay} from '../../src/server/util/video-data-time';
+import {beijingDay} from '../../src/server/utils/video-data-time';
 import {DAY} from '../../src/server/auth/auth';
 import type {manageFixture} from './manage-fixture.js';
 
