@@ -1,4 +1,3 @@
-// @ts-nocheck
 // GENERATED from the approved Login.dc.html. Edit the controller or generator, not this mirror.
 import { Fragment } from "react";
 import { PrototypeModal } from "../ui";
