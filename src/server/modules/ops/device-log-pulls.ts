@@ -6,12 +6,12 @@ import {setTimeout as delay} from 'node:timers/promises';
 import {crc32} from 'node:zlib';
 import type {FastifyInstance,FastifyRequest} from 'fastify';
 import {fromBuffer,type Entry,type ZipFile} from 'yauzl';
-import {uuidPattern} from '../shared/core/device-diagnostics.js';
-import {logPullMaxBytes,logPullVersion,type DeviceLogPull,type LogArchive} from '../shared/core/device-log-pull.js';
-import {z} from '../shared/core/zod.js';
-import {ApiError,DAY,audit,equalDigest,getUser,type UserRow} from './auth.js';
-import type {Config} from './config.js';
-import type {LedgerDatabase} from './db.js';
+import {uuidPattern} from '../../../shared/core/device-diagnostics.js';
+import {logPullMaxBytes,logPullVersion,type DeviceLogPull,type LogArchive} from '../../../shared/core/device-log-pull.js';
+import {z} from '../../../shared/core/zod.js';
+import {ApiError,DAY,audit,equalDigest,getUser,type UserRow} from '../../auth.js';
+import type {Config} from '../../config.js';
+import type {LedgerDatabase} from '../../db.js';
 import {requireDeviceScope,requireReportingDevice,scope} from './device-diagnostics.js';
 
 const MAX_AGE=7*DAY, CLAIM_WINDOW=30*60_000, SWEEP_INTERVAL=60*60_000;

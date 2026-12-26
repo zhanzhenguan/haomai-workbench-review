@@ -1,6 +1,6 @@
 import {appendWorkspaceEvent} from './modules/workspace/workspace.js';
-import type {DeviceDiagnosticQueue} from './device-diagnostic-queue.js';
-import type {HealthSample} from './device-diagnostic-store.js';
+import type {DeviceDiagnosticQueue} from './modules/ops/device-diagnostic-queue.js';
+import type {HealthSample} from './modules/ops/device-diagnostic-store.js';
 import {permissionFlags} from './permission-flags.js';
 import {recordIntroUse} from './modules/intro/intros.js';
 import {coverCache,missingCover} from './cover-cache.js';

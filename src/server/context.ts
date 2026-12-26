@@ -2,7 +2,7 @@ import type { FastifyInstance, FastifyRequest } from "fastify";
 import type { LedgerDatabase } from "./db.js";
 import type { Config } from "./config.js";
 import type { RelayClient } from "./ai-client.js";
-import type { DeviceDiagnosticQueue } from "./device-diagnostic-queue.js";
+import type { DeviceDiagnosticQueue } from "./modules/ops/device-diagnostic-queue.js";
 import type { DashboardWorkers } from "./dashboard-workers.js";
 import type { registerCopyLibrary } from "./copy-library-routes.js";
 

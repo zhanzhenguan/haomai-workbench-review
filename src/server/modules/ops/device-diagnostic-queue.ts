@@ -2,7 +2,7 @@ import {createRequire} from 'node:module';
 import {fileURLToPath} from 'node:url';
 import {Worker} from 'node:worker_threads';
 import type {DiagnosticJob,DiagnosticResult} from './device-diagnostic-store.js';
-import {ApiError} from './auth.js';
+import {ApiError} from '../../auth.js';
 
 const unavailable=()=>new ApiError(429,'DIAGNOSTIC_BUSY','诊断服务正在处理，请稍后重试');
 type Work={finish:(result:unknown)=>void;fail:()=>void};

@@ -1,10 +1,10 @@
 import type {FastifyInstance,FastifyRequest} from 'fastify';
-import {z} from '../shared/core/zod.js';
-import {categories,diagnosticMime,uuidPattern} from '../shared/core/device-diagnostics.js';
-import type {HealthList,HealthRow} from '../shared/workspace/device-health-view.js';
-import {ApiError,DAY,type UserRow} from './auth.js';
-import type {LedgerDatabase} from './db.js';
-import {compareClientVersions,latestReleaseVersion} from './perf-store.js';
+import {z} from '../../../shared/core/zod.js';
+import {categories,diagnosticMime,uuidPattern} from '../../../shared/core/device-diagnostics.js';
+import type {HealthList,HealthRow} from '../../../shared/workspace/device-health-view.js';
+import {ApiError,DAY,type UserRow} from '../../auth.js';
+import type {LedgerDatabase} from '../../db.js';
+import {compareClientVersions,latestReleaseVersion} from '../../perf-store.js';
 import {deviceLimits,type DeviceSignal} from './device-diagnostic-store.js';
 import type {DeviceDiagnosticQueue} from './device-diagnostic-queue.js';
 

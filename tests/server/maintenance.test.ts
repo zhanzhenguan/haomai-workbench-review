@@ -24,7 +24,7 @@ import {
   maintenanceLock,
 } from "../../src/server/maintenance";
 import { seedDemo, wipeDemo } from "../../scripts/demo-data";
-import { backupLooksComplete, sha } from "../../src/server/backup-files";
+import { backupLooksComplete, sha } from "../../src/server/modules/ops/backup-files";
 import { createHash } from "node:crypto";
 import { readdirSync, truncateSync } from "node:fs";
 const DAY = 86400000,
