@@ -6,7 +6,7 @@ import {memberNav} from '../../navigation';
 import {TopNav} from '../../TopNav';
 import type {CurrentUser} from '../../../shared/schema';
 import {editingChecks,editingHealthSchema,editingPacks,type EditingHealth,type EditingRelease} from '../../../shared/editing/editing-dist-ui';
-import {editingBridge,supportsEditingPage,type EditingState,type EditingInstall,type EditingPack,type EditingPrompts} from '../../editing-dist-bridge';
+import {editingBridge,supportsEditingPage,type EditingState,type EditingInstall,type EditingPack,type EditingPrompts} from '../../utils/editing-dist-bridge';
 import {checkCopy,checkFailedDetails,checkedWhen,checkLabels,checkStatus,gigabytes,isSetupMissing,
   setupMissingCheckFix,setupMissingQueueFix,setupMissingText,shanghaiDate} from '../../editing-dist-health';
 import {EditingDialog,type EditingConfirmation} from './EditingDialog';

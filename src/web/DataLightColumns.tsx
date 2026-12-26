@@ -1,6 +1,6 @@
 import {compareVideoPlays} from '../shared/video-data-ranking';
 import {useEffect,useId,useMemo,useRef,useState,type CSSProperties,type MouseEvent,type PointerEvent} from 'react';
-import {clamp,easeOut,mix,useDataCanvas,type CanvasFrame} from './DataCanvas';
+import {clamp,easeOut,mix,useDataCanvas,type CanvasFrame} from './utils/DataCanvas';
 import type {DataPhase} from './DataMotion';
 import './data-light-columns.css';
 

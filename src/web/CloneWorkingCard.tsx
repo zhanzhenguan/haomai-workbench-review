@@ -1,8 +1,8 @@
 import type {CSSProperties} from 'react';
 import {StableImage,type CloneController} from './CloneEntry';
 import {mediaObjectPath} from '../shared/media-expiry';
-import {lineChanges} from './clone-line-diff';
-import {cloneBlocked,blockedNote,cloneCancellable,BLOCKED_LABEL} from './clone-blocked';
+import {lineChanges} from './utils/clone-line-diff';
+import {cloneBlocked,blockedNote,cloneCancellable,BLOCKED_LABEL} from './utils/clone-blocked';
 
 const stages=['拆原片','写台词','出画面','合成','做好'];
 

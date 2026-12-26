@@ -3,7 +3,7 @@ import {manageMoney,managePlays,manageTotals,type ManageData,type ManageGroup,ty
 import {beijingDay} from '../../../server/util/video-data-time';
 import {adTime} from '../../ad-freshness';
 import {CoverImage} from '../../CoverImage';
-import {adUnavailable,metrics,overviewData,overviewMoney,overviewPeriod,periods,values,type Metric} from '../../overview-data';
+import {adUnavailable,metrics,overviewData,overviewMoney,overviewPeriod,periods,values,type Metric} from '../../utils/overview-data';
 import boardStyles from '../../overview.css?inline';
 import {webStyleNonce} from '../../web-style-nonce';
 import {useCompanySnapshots} from '../../company-header-context';

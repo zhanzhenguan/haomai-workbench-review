@@ -2,8 +2,8 @@ import {useEffect,useState} from 'react';
 import type {CurrentUser} from '../../../shared/schema';
 import {api} from '../../api';
 import {LibraryImage} from './CompanyLibrary';
-import {approvedImage,isLibraryManager,type LibraryProduct,type LibraryTalent} from '../../company-library-api';
-import {companyPaths} from '../../company-navigation';
+import {approvedImage,isLibraryManager,type LibraryProduct,type LibraryTalent} from '../../utils/company-library-api';
+import {companyPaths} from '../../utils/company-navigation';
 import {goPage} from '../../video-read';
 import '../../company-gemini-4.css';
 

@@ -3,7 +3,7 @@ import {useEffect,useId,useLayoutEffect,useRef,useState,type ComponentType,type 
 import {roleLabels} from '../../../shared/core/role-labels';
 import {api} from '../../api';
 import {editingFieldFocused,useBuildNavigation} from '../../build-refresh';
-import {companyPaths,type CompanyIcon,type CompanySection} from '../../company-navigation';
+import {companyPaths,type CompanyIcon,type CompanySection} from '../../utils/company-navigation';
 import {goPage} from '../../navigation';
 import '../../company-search.css';
 

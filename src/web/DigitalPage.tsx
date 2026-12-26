@@ -6,7 +6,7 @@ import {AliveGridFrame,useVisibleClock} from "./AliveMotion";
 import {Sheet} from "./ui";
 import {BrandConfirmSheet} from "./BrandConfirm";
 import {prepareMakingView} from "./digital-making";
-import {useDigitalItemFocus} from './digital-item-focus';
+import {useDigitalItemFocus} from './utils/digital-item-focus';
 function DigitalClock({source}:{source:string}){
   const now=useVisibleClock(1000),base=useRef({source,at:Date.now()});
   if(base.current.source!==source)base.current={source,at:Date.now()};

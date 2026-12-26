@@ -1,16 +1,16 @@
 import {timedBridge} from './perf';
-import type {DigitalHumanBridge} from "./digital-types";
-import {MockDigitalBridge} from "./mock-digital";
+import type {DigitalHumanBridge} from "./utils/digital-types";
+import {MockDigitalBridge} from "./utils/mock-digital";
 import type { FileReference } from "../shared/workspace/workspace";
 import {shareLinks,type ExtractApi,type ExtractJob} from "../shared/extract";
 import { fixtures } from "./generated/MockFixtures";
-import { MockExtract } from "./mock-extract";
+import { MockExtract } from "./utils/mock-extract";
 import {MockVideoReadBridge} from './video-read';
 import type {NativeAiBridge} from '../shared/native-ai';
 import type {QihaoBridge} from '../shared/core/qihao';
 import type {ExportRecognition,ExportChoice} from '../shared/editing/workflow';
 import type { MakeBridge } from "../shared/editing/make";
-import { MakeMock } from "./MakeMock";
+import { MakeMock } from "./utils/MakeMock";
 export interface NativeSession {
   token: string;
   deviceId: string;
@@ -60,7 +60,7 @@ export interface PublishProgress {
 export type PublishRunState = 'running' | 'pausing' | 'paused' | 'stopping';
 export interface LibraryState {path: string; source: 'local' | 'group' | 'legacy' | 'none'; error?: string}
 export interface HaomaiBridge extends Partial<MakeBridge> {
-  editDist?: import('./editing-dist-bridge').EditingBridge;
+  editDist?: import('./utils/editing-dist-bridge').EditingBridge;
   localVideo?(input:{videoId:string}):Promise<{playable:true;url:string}|{playable:false;code:string;reason:string}>;
   downloadFolder?():Promise<{folderRef:string;path:string}|null>;
   openDownloadFolder?():Promise<{opened:true;path:string}|{opened:false;code:'DOWNLOAD_FOLDER_UNAVAILABLE'|'DOWNLOAD_FOLDER_OPEN_FAILED';reason:string}>;

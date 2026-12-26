@@ -11,12 +11,12 @@ import { canPlayLoginDoor, claimOpeningDoor, LoginArrivalContext, LoginDoor, Ope
 import { restoreNativeSession } from "./api";
 import { useTheme } from "./ui";
 import type { CurrentUser } from "../shared/schema";
-import {loginVideoDataPath} from './data-path';
+import {loginVideoDataPath} from './utils/data-path';
 import {lazyPage,preloadQuietly} from './lazy-page';
 import {editingPagePath,memberRoute,setCloudReviewVisible,setEditingVisible,type MemberRoute} from './navigation';
-import {companyLocation,companyPaths as cp,companyRoutePath,isCutPath,memberCompanyLocation,memberManagePath,memberQihaoPath,memberReviewsPath} from './company-navigation';
+import {companyLocation,companyPaths as cp,companyRoutePath,isCutPath,memberCompanyLocation,memberManagePath,memberQihaoPath,memberReviewsPath} from './utils/company-navigation';
 import {CompanyShell} from './features/company/CompanyShell';
-import {editingBridge} from './editing-dist-bridge';
+import {editingBridge} from './utils/editing-dist-bridge';
 import {goPage} from './video-read';
 import {BuildRefreshBar} from './BuildRefresh';
 import {OldHostBar} from './OldHostBar';

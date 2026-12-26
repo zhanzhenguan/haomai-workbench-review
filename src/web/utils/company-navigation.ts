@@ -1,5 +1,5 @@
-import type {CurrentUser} from '../shared/schema';
-import type {ManageData} from '../shared/core/manage';
+import type {CurrentUser} from '../../shared/schema';
+import type {ManageData} from '../../shared/core/manage';
 
 const addresses={
   overview:['/','/'],

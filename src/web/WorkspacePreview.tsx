@@ -4,7 +4,7 @@ import {ManagedVideo} from './ManagedVideo';
 import {IntroPreviewVideo} from './features/intro/IntroPreviewVideo';
 import type {Intro} from '../shared/intro';
 import {copyText} from './api';
-import {introDuration} from './intro-api';
+import {introDuration} from './utils/intro-api';
 import './intro-library.css';
 
 export function WorkspacePreviewTitle({title,canCopy}:{title:string;canCopy:boolean}){

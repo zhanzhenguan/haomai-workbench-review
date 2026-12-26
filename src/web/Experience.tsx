@@ -3,7 +3,7 @@ import {useCompanyHeader} from './company-header-context';
 import {PollTimeoutNotice} from './poll-timeout';
 import { useEffect, useState } from 'react';
 import { api } from './api';
-import {companyPaths} from './company-navigation';
+import {companyPaths} from './utils/company-navigation';
 import {goPage} from './video-read';
 import { configurePerf, perfReady } from './perf';
 import { PERF_LABELS } from '../shared/core/perf';

@@ -1,5 +1,5 @@
-import {extractFixtures} from "./generated/mock-extract-fixtures";
-import {shareLinks,type ExtractApi,type ExtractJob} from "../shared/extract";
+import {extractFixtures} from "../generated/mock-extract-fixtures";
+import {shareLinks,type ExtractApi,type ExtractJob} from "../../shared/extract";
 const wait=(n:number)=>new Promise(r=>setTimeout(r,n));
 export class MockExtract implements ExtractApi {
   jobs:ExtractJob[]=[];folder="下载\\好麦提取";active=0;completedToday=new Set<string>();transcriptions=new Set<string>();

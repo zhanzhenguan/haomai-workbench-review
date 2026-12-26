@@ -2,7 +2,7 @@ import {useCallback,useEffect,useLayoutEffect,useRef,useState,type CSSProperties
 import {createPortal} from 'react-dom';
 import {canMove,PageNumber} from './PageMotion';
 import './alive-motion.css';
-import {useOffscreenPaint} from './offscreen-paint';
+import {useOffscreenPaint} from './utils/offscreen-paint';
 import {currentMotion,useMotionPreference} from './motion-preference';
 
 type Point = {x:number;y:number};

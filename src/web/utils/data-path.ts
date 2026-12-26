@@ -1,6 +1,6 @@
 // Which video-data request a page opens with. Kept apart from Data.tsx so the first screen can ask for it
 // during the login door without loading the whole video-data page.
-import type { CurrentUser } from "../shared/schema";
+import type { CurrentUser } from "../../shared/schema";
 export const savedScope=()=>{try{return localStorage.getItem('haomai.video-data.scope')==='team'?'team':'me';}catch{return 'me';}};
 export const initialScope=(user:CurrentUser)=>!user.teamLead?'me':matchMedia('(max-width:900px)').matches&&!window.haomaiBridge?.videoData?'team':savedScope();
 export const dataScope=(user:CurrentUser,scope:string)=>user.role==='admin'?'all':user.role==='leader'?'group':scope;

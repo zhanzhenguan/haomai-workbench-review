@@ -1,5 +1,5 @@
 import {PollTimeoutNotice} from './poll-timeout';
-import {BenchmarkCheckCache} from './benchmark-check-cache';
+import {BenchmarkCheckCache} from './utils/benchmark-check-cache';
 import {ExtractUiController} from "./generated/ExtractUiController";
 import {bridge} from "./bridge";
 import {api,copyText} from "./api";

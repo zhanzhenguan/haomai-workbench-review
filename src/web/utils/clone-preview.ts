@@ -1,4 +1,4 @@
-import type {SourceRange} from './clone-range';
+import type {SourceRange} from '../clone-range';
 import type {CloneStrip} from './clone-types';
 
 // A cropped preview uses local seconds; the range and playhead use source seconds.

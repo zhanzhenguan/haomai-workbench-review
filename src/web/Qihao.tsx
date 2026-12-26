@@ -10,7 +10,7 @@ import {memberNav,qihaoPath} from './navigation';
 import {TopNav} from './TopNav';
 import {useCompanyHeader} from './company-header-context';
 import {RightDrawer} from './RightDrawer';
-import {animateQihao} from './qihao-motion';
+import {animateQihao} from './utils/qihao-motion';
 import {QihaoBattery,QihaoLibrary,qihaoProgressStore,qihaoTimeLabel} from './QihaoLibrary';
 import {CompanyQihao} from './features/accounts/CompanyQihao';
 import './qihao.css';

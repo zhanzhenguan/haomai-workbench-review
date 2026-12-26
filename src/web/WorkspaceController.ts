@@ -22,7 +22,7 @@ import type {FolderRegistrationSkip, FolderSkipStatus} from "../shared/workspace
 import type {PublishDraft,PublishDraftPatch} from '../shared/publish/publish-draft';
 import {sameProduct,createProductMatcher} from '../shared/product-names';
 import {copyBrandMismatch,copyBrandWarning} from '../shared/workspace/copy-brand-mismatch';
-import {brandConfirmRows} from './brand-confirm';
+import {brandConfirmRows} from './utils/brand-confirm';
 import {
   api,
   clockParts,
@@ -35,7 +35,7 @@ import {readPublicationBatches, publishReplyWithin, refreshPublicationRun, publi
 import {publishNeedsReimport} from '../shared/publish-failure';
 import {publishScheduleRange,publishScheduleProblem} from '../shared/publish-schedule';
 import {DRAFT_CLEANED,draftKeep} from '../shared/publish/draft-storage';
-import {dateLabel,defaultDraftDate,groupDraftDates,type DraftDate} from './draft-dates';
+import {dateLabel,defaultDraftDate,groupDraftDates,type DraftDate} from './utils/draft-dates';
 import {groupPublishDates,advanceDateCompletions} from './publish-dates';
 import {downloadWorkspaceVideos} from './workspace-downloads';
 import {DaySelect,DownloadControls,DownloadCardResult,PublishDayControls,PublishDateEmpty} from './features/publish/PublishDateControls';
@@ -57,7 +57,7 @@ import {PublishReviewStore} from './publish-review';
 import {PublishRepeatPicker} from './publish-repeat-picker';
 import {ReviewMarks} from './review-marks';
 import {deliveryLabel,publishReviewDates,reviewedDates} from './review-dates';
-import {flipReviewCards,reviewCardPositions,reviewComet,reviewTarget,visibleReviewCards} from './review-transfer';
+import {flipReviewCards,reviewCardPositions,reviewComet,reviewTarget,visibleReviewCards} from './utils/review-transfer';
 import {canMove} from './PageMotion';
 import {MarkReviewed,MarkReviewedBatch,PublishMembershipTag,PublishReviewPanel,ReviewAction,ReviewBatchAction,ReviewUndo,ReviewPreviewArrows,ReviewPreviewHeader,ReviewMarkedDate,ReviewStamp,flyToPublishReview} from './features/publish/PublishReview';
 import {DiscardedVideos} from './DiscardedVideos';

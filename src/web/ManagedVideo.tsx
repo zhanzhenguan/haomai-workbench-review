@@ -1,6 +1,6 @@
 import {forwardRef, useLayoutEffect, useRef, type VideoHTMLAttributes} from 'react';
 import {privateVideoSource} from './api';
-import {queueVideo} from './video-queue';
+import {queueVideo} from './utils/video-queue';
 import {useCover} from './CoverImage';
 
 /** No wrapper or styling: retain the existing video box, poster and controls. */

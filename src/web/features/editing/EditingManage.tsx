@@ -7,7 +7,7 @@ import {CloseEditingHelpButton,CloseStaleEditingHelp} from '../../CloseStaleEdit
 import {api} from '../../api';
 import {useCompanySnapshots} from '../../company-header-context';
 import {editingNavigation,goEditing,goPage} from '../../navigation';
-import {companyPaths as p,cutGroupPath,type CutPath} from '../../company-navigation';
+import {companyPaths as p,cutGroupPath,type CutPath} from '../../utils/company-navigation';
 import {useBuildNavigation} from '../../build-refresh';
 import {CompanyPageHead} from '../company/CompanyPageHead';
 import {EditingDialog,type EditingConfirmation} from './EditingDialog';

@@ -5,7 +5,7 @@ import {roleLabels} from '../../../shared/core/role-labels';
 import {Avatar,AvatarEditor} from '../../Avatar';
 import {AppearanceSetting} from '../../appearance';
 import {api,logoutRequest} from '../../api';
-import {accountSearchPath,companyNavigation,companyPaths,companySearchSections,type CompanyIcon,type CompanyLink,type CompanySection} from '../../company-navigation';
+import {accountSearchPath,companyNavigation,companyPaths,companySearchSections,type CompanyIcon,type CompanyLink,type CompanySection} from '../../utils/company-navigation';
 import {CompanyHeaderContext} from '../../company-header-context';
 import {CompanySearch} from './CompanySearch';
 import {CompanyAlerts,CompanyWater} from '../accounts/CompanyStatus';

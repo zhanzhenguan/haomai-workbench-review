@@ -5,7 +5,7 @@ import type {BenchmarkUI} from '../../BenchmarkUI';
 import {CoverImage} from '../../CoverImage';
 import {HotRemoveButton, HotRemoved} from '../../HotRemoval';
 import {ManagedVideo} from '../../ManagedVideo';
-import {companyPaths} from '../../company-navigation';
+import {companyPaths} from '../../utils/company-navigation';
 import {useBuildNavigation} from '../../build-refresh';
 import {goPage} from '../../video-read';
 import '../../company-gemini-3.css';

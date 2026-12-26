@@ -1,7 +1,7 @@
 import {editingItemTab} from '../shared/editing/editing-queue';
 import {normalizedProductName} from '../shared/product-names';
 import type {WorkspaceFilterData} from '../shared/workspace/workspace';
-import type {DraftDate} from './draft-dates';
+import type {DraftDate} from './utils/draft-dates';
 
 export const workspaceFilterTabs = [
   ['pub', '可以发'], ['reviewed', '已审'], ['jy', '剪映里'], ['make', '正在做'], ['done', '已发'],

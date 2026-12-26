@@ -1,6 +1,6 @@
 import {compareVideoPlays} from '../shared/video-data-ranking';
 import {editingNavigation,goEditing,goManage} from './navigation';
-import {companyPaths} from './company-navigation';
+import {companyPaths} from './utils/company-navigation';
 import {PollTimeoutNotice} from './poll-timeout';
 import {NeedsYouLook,visibleNeedsIssues} from './NeedsYouLook';
 import {actionableIssue,queueNotice} from '../shared/core/dashboard';

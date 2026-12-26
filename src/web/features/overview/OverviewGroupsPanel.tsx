@@ -6,9 +6,9 @@ import {api} from '../../api';
 import {adTime} from '../../ad-freshness';
 import {useCompanySnapshots} from '../../company-header-context';
 import {goPage} from '../../navigation';
-import {companyPaths} from '../../company-navigation';
+import {companyPaths} from '../../utils/company-navigation';
 import {PageLineChart} from '../../PageMotion';
-import {values} from '../../overview-data';
+import {values} from '../../utils/overview-data';
 import '../../company-gemini-2.css';
 
 const refreshMs=5*60_000;

@@ -1,4 +1,4 @@
-import {draftKeep} from '../shared/publish/draft-storage';
+import {draftKeep} from '../../shared/publish/draft-storage';
 
 type DraftDateItem = {
   id: string;

@@ -1,5 +1,5 @@
 import {useEffect,useRef} from 'react';
-import {clamp,easeOut,mix,smooth,useDataCanvas,type CanvasFrame} from './DataCanvas';
+import {clamp,easeOut,mix,smooth,useDataCanvas,type CanvasFrame} from './utils/DataCanvas';
 import type {DataPhase} from './DataMotion';
 
 type Sample={x:number;y:number;w:number;gap:boolean;nx:number;ny:number};

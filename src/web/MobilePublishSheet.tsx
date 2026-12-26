@@ -13,7 +13,7 @@ import {
 } from "../shared/publish/mobile-publish-sheet";
 import { api, HttpError } from "./api";
 import type { CurrentUser } from "../shared/schema";
-import { companyPaths, memberReviewsPath } from "./company-navigation";
+import { companyPaths, memberReviewsPath } from "./utils/company-navigation";
 import type {
   MobileData,
   MobilePlan,
@@ -23,7 +23,7 @@ import {
   accounts as demoAccounts,
   demoClips,
   products as demoProducts,
-} from "./mobile-publish-sheet-mock";
+} from "./utils/mobile-publish-sheet-mock";
 import "./mobile-publish-sheet.css";
 
 type Draft = { created: number; rows: Entry[]; step: number; number: string };

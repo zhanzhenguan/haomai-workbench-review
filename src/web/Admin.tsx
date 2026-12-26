@@ -4,8 +4,8 @@ import {CompanyHeaderSummary,useCompanyHeader,useCompanyDashboardSnapshot} from 
 import {CompanyPageHead} from './features/company/CompanyPageHead';
 import {OverviewData} from './features/company/CompanyBoard';
 import {Roster} from './Roster';
-import {companyPaths as p} from './company-navigation';
-import {useCompanyHot} from './company-hot';
+import {companyPaths as p} from './utils/company-navigation';
+import {useCompanyHot} from './utils/company-hot';
 import {CompanyHotWall} from './features/company/CompanyHotWall';
 import {CompanyCloneProgress} from './features/company/CompanyCloneProgress';
 import {goPage} from './video-read';

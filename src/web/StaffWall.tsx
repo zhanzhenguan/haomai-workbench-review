@@ -5,7 +5,7 @@ import type {CurrentUser} from '../shared/schema';
 import {api} from './api';
 import {CompanyPageHead} from './features/company/CompanyPageHead';
 import {useCompanyDashboardSnapshot} from './company-header-context';
-import {companyPaths} from './company-navigation';
+import {companyPaths} from './utils/company-navigation';
 import {StaffDrawer, StaffNumbers, StaffTimeline, type StaffActivity} from './StaffDrawer';
 import {dashboardPath, isToday, needsNudge, online, StaffAvatar, staffRole, staffText, timeOf, useStaffNudge, useStaffRead} from './StaffWorkspace';
 import './staff-wall.css';

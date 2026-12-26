@@ -1,5 +1,5 @@
-import type {ManageAccount,ManageData,ManagePeriod,ManageTotals,OverviewSecondary} from '../shared/core/manage';
-import {api} from './api';
+import type {ManageAccount,ManageData,ManagePeriod,ManageTotals,OverviewSecondary} from '../../shared/core/manage';
+import {api} from '../api';
 
 export const periods=[['today','今天'],['day','昨天'],['week','近 7 天'],['month','本月']] as const;
 const money=new Intl.NumberFormat('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});

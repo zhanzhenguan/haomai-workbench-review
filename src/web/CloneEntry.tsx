@@ -4,16 +4,16 @@ import {useEffect,useLayoutEffect,useReducer,useRef,useState,type CSSProperties}
 import {CloneChoice,CloneDraftChoice,CloneStart} from './CloneStart';
 import {LibraryCloneStart,LibraryCloneProgress} from './LibraryCloneStage';
 import {defaultCloneRange,rangeLength,rewriteSeconds} from './clone-range';
-import {getProducts,getTalents,type LibraryProduct,type LibraryTalent,type ImageKind,type UploadState,uploadProductImage} from './company-library-api';
-import {cloneLibraryHost,type ClonePreview,type CloneProduct} from './clone-types';
+import {getProducts,getTalents,type LibraryProduct,type LibraryTalent,type ImageKind,type UploadState,uploadProductImage} from './utils/company-library-api';
+import {cloneLibraryHost,type ClonePreview,type CloneProduct} from './utils/clone-types';
 import {CloneWorkingCard} from './CloneWorkingCard';
-import {cloneBlocked,blockedNote,blockedLine,cloneCancellable,BLOCKED_LABEL} from './clone-blocked';
-import {matchLibraryProduct} from './clone-product-match';
+import {cloneBlocked,blockedNote,blockedLine,cloneCancellable,BLOCKED_LABEL} from './utils/clone-blocked';
+import {matchLibraryProduct} from './utils/clone-product-match';
 import {api,privateMedia} from './api';
 import {stableMediaSource} from '../shared/media-expiry';
 import type {CurrentUser} from '../shared/schema';
 import type {ProducerResolution} from '../shared/editing/producer';
-import type {CloneBridge,ClonePrepared,CloneSource} from './clone-types';
+import type {CloneBridge,ClonePrepared,CloneSource} from './utils/clone-types';
 import './clone.css';
 import './clone-layout.css';
 

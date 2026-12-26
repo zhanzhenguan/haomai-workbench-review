@@ -1,5 +1,5 @@
-import {api} from './api';
-import type {StyleCard,StyleRowKey} from '../shared/workspace/talent-style';
+import {api} from '../api';
+import type {StyleCard,StyleRowKey} from '../../shared/workspace/talent-style';
 export interface StyleSample{id:string;talentId:string;groupId:string;status:'queued'|'running'|'ready'|'failed'|'cancelled';draftVersion:number;step:number;percent:number;elapsedSec:number;etaSec:number|null;source:{title:string;deliveredAt:string}|null;frameCount:number;framesFrom?:number;frames?:string[];beforeUrl:string|null;afterUrl:string|null;diffs:string[];checks:{passed:boolean;notes:string[]}|null;reason:string|null;createdAt:string;updatedAt:string;workerAvailable:boolean}
 export interface TalentStyle{id:string;name:string;names:string[];avatarUrl:string|null;active:StyleCard|null;draft:StyleCard|null;lower:StyleCard;shown:StyleCard;draftVersion:number;changed:StyleRowKey[];overrides:StyleRowKey[];since:string|null;history:{id:string;at:string;by:string;sampleId:string|null}[];recent:{id:string;url:string|null;readyAt:string}[];intro:{file:string;transition:string;asset:{sha256:string;bytes:number};seconds:number|null;url:string}|null;sample:StyleSample|null;canActivate:boolean;sampleWorkerAvailable:boolean}
 export interface StyleOverview{group:{id:string;name:string};groups:{id:string;name:string}[];defaults:StyleCard;talents:TalentStyle[]}

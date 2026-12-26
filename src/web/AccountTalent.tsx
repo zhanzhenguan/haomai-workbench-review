@@ -7,7 +7,7 @@ import {CompanyPageHead} from './features/company/CompanyPageHead';
 import type {CurrentUser} from '../shared/schema';
 import {api} from './api';
 import {CoverImage} from './CoverImage';
-import {getTalents,libraryWrite,type LibraryTalent} from './company-library-api';
+import {getTalents,libraryWrite,type LibraryTalent} from './utils/company-library-api';
 import './account-talent.css';
 
 export const ACCOUNT_TALENTS_CHANGED='haomai-account-talents-changed';

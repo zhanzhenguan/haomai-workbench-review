@@ -1,6 +1,6 @@
-import { fixtures } from "./generated/MockFixtures";
-import { api } from "./api";
-import {dedupPacks, dedupPackForDecoration, type DedupPack, type MakeBridge, type MakeSource, type MakeVersion, type MakeProgress, type MakeResourceKind, type MakeResourceState, type MakeState} from "../shared/editing/make";
+import { fixtures } from "../generated/MockFixtures";
+import { api } from "../api";
+import {dedupPacks, dedupPackForDecoration, type DedupPack, type MakeBridge, type MakeSource, type MakeVersion, type MakeProgress, type MakeResourceKind, type MakeResourceState, type MakeState} from "../../shared/editing/make";
 
 /** Demo-only bridge. Its paths are mock references and never name writable local files. */
 export class MakeMock implements MakeBridge {

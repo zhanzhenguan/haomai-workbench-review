@@ -1,6 +1,6 @@
 import {useRef,useSyncExternalStore,type ReactNode,type RefObject} from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
-import {companyPaths as p,cutGroupPath} from '../../company-navigation';
+import {companyPaths as p,cutGroupPath} from '../../utils/company-navigation';
 import {useBuildNavigation} from '../../build-refresh';
 import {goPage} from '../../video-read';
 import {adDayFormat,adTime} from '../../ad-freshness';

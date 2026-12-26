@@ -7,7 +7,7 @@ import {useSegmentSliders} from './SegmentSlider';
 import {useDataMotion} from './DataMotion';
 import {LoginArrivalContext} from './LoginDoor';
 import {AliveLayer,AliveTicker,useAliveMotion,aliveNumber,type AliveRecord} from './AliveMotion';
-import {useOffscreenPaint} from './offscreen-paint';
+import {useOffscreenPaint} from './utils/offscreen-paint';
 import {useMotionPreference} from './motion-preference';
 
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;

@@ -1,4 +1,4 @@
-import {ReviewStorage} from './review-storage';
+import {ReviewStorage} from './utils/review-storage';
 
 type Result = {video_id: string; result: string; message?: string};
 type Row = {id: string; st: string};

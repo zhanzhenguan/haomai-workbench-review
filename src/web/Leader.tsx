@@ -1,8 +1,8 @@
 import './overview-slot.css';
 import {OverviewData} from './features/company/CompanyBoard';
 import {CompanyHeaderSummary,useCompanyHeader,useCompanyDashboardSnapshot} from './company-header-context';
-import {companyPaths as p} from './company-navigation';
-import {useCompanyHot} from './company-hot';
+import {companyPaths as p} from './utils/company-navigation';
+import {useCompanyHot} from './utils/company-hot';
 import {CompanyHotWall} from './features/company/CompanyHotWall';
 import {CompanyCloneProgress} from './features/company/CompanyCloneProgress';
 import { useRef, useState, useEffect } from "react";
@@ -16,7 +16,7 @@ import type { CurrentUser } from "../shared/schema";
 import {MakeSourceCounts} from './MakeSourceCounts';
 import {GroupAccountTalents} from './AccountTalent';
 import {BenchmarkLayer} from './BenchmarkUI';
-import {useLeaderWaveCounts} from './leader-wave-counts';
+import {useLeaderWaveCounts} from './utils/leader-wave-counts';
 export function LeaderPage({
   user,
   theme,

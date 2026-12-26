@@ -1,4 +1,4 @@
-import {canMove} from './PageMotion';
+import {canMove} from '../PageMotion';
 
 const scope = '.pm-Main';
 const easing = 'cubic-bezier(.5,0,.25,1)';

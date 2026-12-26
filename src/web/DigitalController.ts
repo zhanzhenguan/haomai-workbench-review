@@ -5,7 +5,7 @@ import {memberNav} from "./navigation";
 import {api,copyText,clockParts,dateText} from "./api";
 import {createCopyProductMatcher} from "../shared/workspace/copy-product-mismatch";
 import {copyBrandMismatch,copyBrandWarning} from "../shared/workspace/copy-brand-mismatch";
-import {brandConfirmRows,brandConfirmed,markBrandConfirmed} from "./brand-confirm";
+import {brandConfirmRows,brandConfirmed,markBrandConfirmed} from "./utils/brand-confirm";
 import {beginButtonFeedback} from "./motion-feedback";
 import {sameDigitalSnapshot,captureDigitalSnapshot} from './digital-snapshot';
 import {firstRunProgress, missingVoiceHint, type FirstRunProgress, type GuideAction} from "./digital-first-run";

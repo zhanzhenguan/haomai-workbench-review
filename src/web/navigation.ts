@@ -1,4 +1,4 @@
-import {companyPaths,editingPagePath,memberManagePath,memberQihaoPath,memberReviewsPath} from './company-navigation';
+import {companyPaths,editingPagePath,memberManagePath,memberQihaoPath,memberReviewsPath} from './utils/company-navigation';
 
 export {editingPagePath};
 export type MemberRoute="manage"|"workbench"|"digital"|"submit"|"remix"|"dedup"|"publish"|"hot"|"data"|"copy"|"extract"|"editing"|"team"|"qihao"|"clone"|"reviews";

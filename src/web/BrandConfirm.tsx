@@ -1,7 +1,7 @@
 // 11-29 用户定：文稿牌子和产品对不上时，必须点“确认没错，接着交”才能交；点“回去改”就不交。
 // 只在真对不上时弹；一次交多篇合成一个弹窗；同一篇（同产品、同正文）确认过就不再问。
 import {Sheet} from './ui';
-import {markBrandConfirmed,type BrandConfirm} from './brand-confirm';
+import {markBrandConfirmed,type BrandConfirm} from './utils/brand-confirm';
 import './brand-confirm.css';
 
 export function BrandConfirmSheet({value,busy,onBack}:{value:BrandConfirm;busy?:boolean;onBack:()=>void}){

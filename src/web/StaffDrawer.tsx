@@ -1,7 +1,7 @@
 
 import * as Dialog from '@radix-ui/react-dialog';
 import type {Member} from '../shared/core/dashboard';
-import {companyPaths} from './company-navigation';
+import {companyPaths} from './utils/company-navigation';
 import {goPage} from './navigation';
 import {relativeTime, staffRole, StaffWorkspace, staffText, timeOf, type StaffBoardRead, type StaffNudge} from './StaffWorkspace';
 
