@@ -1,4 +1,4 @@
-import type { Account, Clip } from "../shared/mobile-publish-sheet";
+import type { Account, Clip } from "../shared/publish/mobile-publish-sheet";
 
 export const accounts: Account[] = [
   {

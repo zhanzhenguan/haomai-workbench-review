@@ -1,4 +1,4 @@
-import type {ManageLogin} from '../shared/manage.js';
+import type {ManageLogin} from '../shared/core/manage.js';
 import {companyRead} from './company-read-cache.js';
 import type {LedgerDatabase} from './db.js';
 

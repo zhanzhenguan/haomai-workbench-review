@@ -1,6 +1,6 @@
 import {parse} from 'csv-parse/browser/esm/sync';
-import {folderFileStem} from './folder-label.js';
-import {isProductLink} from './product-link.js';
+import {folderFileStem} from './workspace/folder-label.js';
+import {isProductLink} from './workspace/product-link.js';
 
 export const layoutError = '表格的列和预想的不一样，请连表头一起复制再粘';
 const columns = ['产品', '链接', '状态', '视频名称', '发布标题', '账号', '发布日期'] as const;

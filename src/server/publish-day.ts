@@ -1,6 +1,6 @@
 import type {LedgerDatabase} from './db.js';
 import {DAY} from './auth.js';
-import type {PublishStanding} from '../shared/dashboard.js';
+import type {PublishStanding} from '../shared/core/dashboard.js';
 
 type Person={id:string;name:string;group_id:string|null;group_name:string|null};
 export const publishPair=(videoId:string,accountId:string)=>JSON.stringify([videoId,accountId]);

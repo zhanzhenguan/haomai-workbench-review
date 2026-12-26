@@ -1,6 +1,6 @@
 import {CoverImage} from './CoverImage';
 import {useCallback,useEffect,useLayoutEffect,useRef,useState,type ReactNode} from 'react';
-import {commentSelectionMessage,type CommentSelectionRow} from '../shared/comment-selection';
+import {commentSelectionMessage,type CommentSelectionRow} from '../shared/publish/comment-selection';
 import {bridge} from './bridge';
 import {localSelection,selectionProblems,type SelectionFilm} from './comment-selection-state';
 import './comment-selection.css';

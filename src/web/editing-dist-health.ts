@@ -1,4 +1,4 @@
-import type {EditingCheckItem,EditingHealth} from '../shared/editing-dist-ui';
+import type {EditingCheckItem,EditingHealth} from '../shared/editing/editing-dist-ui';
 
 export const checkLabels={tools:'必备工具',disk:'硬盘',share:'到共享盘',
   codex:'Codex',internet:'外网',material:'素材',queue:'领活'};

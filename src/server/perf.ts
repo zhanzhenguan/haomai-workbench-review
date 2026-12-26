@@ -1,5 +1,5 @@
 import { PerfStore } from './perf-store.js';
-import {HOST_PERF_NAMES} from '../shared/host-perf-names.js';
+import {HOST_PERF_NAMES} from '../shared/core/host-perf-names.js';
 export { PerfStore } from './perf-store.js';
 import { performance } from 'node:perf_hooks';
 import { readFile } from 'node:fs/promises';
@@ -7,8 +7,8 @@ import { join } from 'node:path';
 import { z } from 'zod';
 import type { FastifyInstance, FastifyRequest } from 'fastify';
 import type { LedgerDatabase } from './db.js';
-import { PERF_ACTIONS, PERF_BRIDGES, PERF_PAGES, addHistogram, safeDevice, safeVersion, perfMethod, type PerfRow, type PerfBatch } from '../shared/perf.js';
-import { PERF_ROUTES, perfRoute } from '../shared/perf-routes.js';
+import { PERF_ACTIONS, PERF_BRIDGES, PERF_PAGES, addHistogram, safeDevice, safeVersion, perfMethod, type PerfRow, type PerfBatch } from '../shared/core/perf.js';
+import { PERF_ROUTES, perfRoute } from '../shared/core/perf-routes.js';
 const HOUR = 3600000, DAY = 24 * HOUR;
 const number = z.number().finite().nonnegative().max(86400000), stamp = z.number().int().nonnegative();
 const status = z.enum(['200', '304', '4xx', '5xx', 'network', 'timeout', 'ok', 'fail', 'event', 'longtask', 'api-5xx', 'api-network', 'api-timeout', 'bridge-fail', 'script', 'not-ready']);

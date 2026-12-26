@@ -8,7 +8,7 @@ import {CopyLibrary} from './copy-library.js';
 import {fingerprint} from './benchmark-domain.js';
 import {NativeModelRequired,requireAiBridge,type NativeAiOperation} from './native-ai.js';
 import {RelayEditorialProvider} from './relay-editorial.js';
-import {modelResultAction} from '../shared/workspace.js';
+import {modelResultAction} from '../shared/workspace/workspace.js';
 import {signStableImage} from './video-preview-storage.js';
 
 type Guard=(req:FastifyRequest)=>Promise<void>;

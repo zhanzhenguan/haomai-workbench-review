@@ -1,7 +1,7 @@
 
 import {useEffect,useRef,useState,useSyncExternalStore} from 'react';
-import type {Dashboard, Group, Period} from '../shared/dashboard';
-import {manageMoney, type ManageData, type ManagePeriod, type ManageTotals} from '../shared/manage';
+import type {Dashboard, Group, Period} from '../shared/core/dashboard';
+import {manageMoney, type ManageData, type ManagePeriod, type ManageTotals} from '../shared/core/manage';
 import {api} from './api';
 import {adTime} from './ad-freshness';
 import {useCompanySnapshots} from './company-header-context';

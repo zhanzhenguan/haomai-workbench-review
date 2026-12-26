@@ -11,7 +11,7 @@ import {CloneResolution,RollingEstimate} from './CloneResolution';
 import {cloneEstimateNote} from './clone-range';
 import {previewBounds,previewSeek,stripFrameStyle} from './clone-preview';
 import {ProductPrice} from './ProductPrice';
-import {firstQuoteLine} from '../shared/quote-line';
+import {firstQuoteLine} from '../shared/publish/quote-line';
 import {lineChanges} from './clone-line-diff';
 import {cloneBlocked,blockedLine,BLOCKED_LABEL} from './clone-blocked';
 

@@ -3,7 +3,7 @@ import {availableParallelism} from 'node:os';
 import {fileURLToPath} from 'node:url';
 import {Worker} from 'node:worker_threads';
 import type {FastifyReply,FastifyRequest} from 'fastify';
-import type {Dashboard,Period,TeamDashboard} from '../shared/dashboard.js';
+import type {Dashboard,Period,TeamDashboard} from '../shared/core/dashboard.js';
 import {getUser} from './auth.js';
 import type {Config} from './config.js';
 import type {LedgerDatabase} from './db.js';

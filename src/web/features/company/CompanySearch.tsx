@@ -1,6 +1,6 @@
 import * as Dialog from '@radix-ui/react-dialog';
 import {useEffect,useId,useLayoutEffect,useRef,useState,type ComponentType,type KeyboardEvent,type RefObject} from 'react';
-import {roleLabels} from '../../../shared/role-labels';
+import {roleLabels} from '../../../shared/core/role-labels';
 import {api} from '../../api';
 import {editingFieldFocused,useBuildNavigation} from '../../build-refresh';
 import {companyPaths,type CompanyIcon,type CompanySection} from '../../company-navigation';

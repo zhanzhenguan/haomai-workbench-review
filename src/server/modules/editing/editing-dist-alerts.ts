@@ -1,12 +1,12 @@
 import fs from 'node:fs/promises';
-import {editingPatrolAlertAfterMs} from '../../../shared/editing-dist-ui.js';
+import {editingPatrolAlertAfterMs} from '../../../shared/editing/editing-dist-ui.js';
 import {
   EDITING_AGENT_PACK_DISK_LOW_BYTES,
   type AgentHeartbeatSnapshot,
   type EditingAgentAlertKind,
   type EditingAgentGroupOverview,
   type EditingAgentMachineOverview,
-} from '../../../shared/editing-agent.js';
+} from '../../../shared/editing/editing-agent.js';
 import type {LedgerDatabase} from '../../db.js';
 import type {EditingGroup} from './editing-dist-config.js';
 import {readEditingRejections} from './editing-dist-budget.js';

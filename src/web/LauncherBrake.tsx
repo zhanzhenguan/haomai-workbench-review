@@ -1,7 +1,7 @@
 import {createContext,useCallback,useContext,useEffect,useLayoutEffect,useRef,useState,type ReactNode,type CSSProperties} from 'react';
 import type {CurrentUser} from '../shared/schema';
-import type {LauncherControl,LauncherStatus,LauncherTalent} from '../shared/launcher';
-import {manageMoney as money} from '../shared/manage';
+import type {LauncherControl,LauncherStatus,LauncherTalent} from '../shared/core/launcher';
+import {manageMoney as money} from '../shared/core/manage';
 import {api,HttpError} from './api';
 import './launcher-brake.css';
 

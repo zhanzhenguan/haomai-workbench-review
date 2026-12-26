@@ -9,7 +9,7 @@ import {openDatabase,migrations} from '../src/server/db.js';
 import {buildApp} from '../src/server/app.js';
 import {readConfig} from '../src/server/config.js';
 import {createSession,DAY} from '../src/server/auth.js';
-import {checkLibraryRoot,LIBRARY_ROOT_MAX} from '../src/shared/library-root.js';
+import {checkLibraryRoot,LIBRARY_ROOT_MAX} from '../src/shared/workspace/library-root.js';
 
 const now=Date.parse('2026-11-04T10:00:00+08:00');
 const unc='\\\\192.168.1.10\\share\\demo\\团队模块\\团队共享素材库';

@@ -4,7 +4,7 @@ import {randomUUID} from 'node:crypto';
 import {PerfBuffer} from '../src/web/perf.js';
 import {ingestHostPerf,hostPerfLabel} from '../src/web/host-perf.js';
 import {restoreBatch} from '../src/web/perf-pending.js';
-import {WORKFLOW_PERF_NAMES} from '../src/shared/workflow-perf.js';
+import {WORKFLOW_PERF_NAMES} from '../src/shared/editing/workflow-perf.js';
 import {perfBatchSchema,PerfStore} from '../src/server/perf.js';
 import {openDatabase} from '../src/server/db.js';
 

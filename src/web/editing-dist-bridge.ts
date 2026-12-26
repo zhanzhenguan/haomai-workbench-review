@@ -1,4 +1,4 @@
-import type {EditingHealth,EditingPackName} from '../shared/editing-dist-ui';
+import type {EditingHealth,EditingPackName} from '../shared/editing/editing-dist-ui';
 
 export type EditingPack=EditingPackName;
 type Versions=Record<Exclude<EditingPack,'asr'>,string|null>&{asr?:string|null};

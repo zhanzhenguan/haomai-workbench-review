@@ -7,7 +7,7 @@ import {publishScheduleProblem} from '../shared/publish-schedule.js';
 import {verifyIntroObject,type IntroObject} from './modules/intro/intro-object.js';
 import type {VideoStorage} from './config.js';
 import {qihaoAutoAllowed} from './qihao.js';
-import {qihaoBeijingDay} from '../shared/qihao.js';
+import {qihaoBeijingDay} from '../shared/core/qihao.js';
 import {INTRO_ERRORS,supportsIntro} from '../shared/intro.js';
 
 const UNSTARTED_WAIT_MS=10*60_000,RECOVERY_CHECK_MS=60_000;

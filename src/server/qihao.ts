@@ -4,7 +4,7 @@ import type {LedgerDatabase} from './db.js';
 import {isTeamLead,isTeamMember} from './team-access.js';
 import {isAccountUser,mergedAccountIds} from './account-identity.js';
 import {manageIssues} from './manage-issues.js';
-import {qihaoBeijingDay,qihaoScheduleMode,type QihaoPageData,type QihaoPreparation,type QihaoPublication} from '../shared/qihao.js';
+import {qihaoBeijingDay,qihaoScheduleMode,type QihaoPageData,type QihaoPreparation,type QihaoPublication} from '../shared/core/qihao.js';
 
 type Settings = {
   group_id:string;fan_gate:number;cooldown_days:number;repeat_days:number;sample_days:number;top_fraction:number;bottom_fraction:number;

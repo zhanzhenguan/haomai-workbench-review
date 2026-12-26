@@ -1,7 +1,7 @@
 import {useState} from 'react';
 import {Sheet} from './ui';
 import type {WorkspaceController} from './WorkspaceController';
-import type {DraftStorageSnapshot,DraftCleanupResult} from '../shared/draft-storage';
+import type {DraftStorageSnapshot,DraftCleanupResult} from '../shared/publish/draft-storage';
 import './DraftStorage.css';
 const gb=(bytes:number)=>(Math.max(0,bytes)/1024**3).toFixed(2)+' GB';
 const date=(value:string)=>value?new Date(value).toLocaleDateString('zh-CN'):'日期未记录';

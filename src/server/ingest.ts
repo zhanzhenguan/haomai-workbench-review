@@ -24,7 +24,7 @@ import {
 } from "node:fs";
 import { resolve } from "node:path";
 import sharp from "sharp";
-import { eventBatch, statsBatch, readStatsBatch, accountReadBatch, isoMillis, type IngestEvent, type AccountReading, type AccountStats } from "../shared/ingest.js";
+import { eventBatch, statsBatch, readStatsBatch, accountReadBatch, isoMillis, type IngestEvent, type AccountReading, type AccountStats } from "../shared/workspace/ingest.js";
 import {requireLegacyRead,stageReadBatch,stageReadReceipt} from './video-read-upload.js';
 import {registerStatsCovers} from './video-data-covers.js';
 import {registerVideoPreviews} from './video-preview.js';
@@ -41,7 +41,7 @@ import {groupProductAliases} from './product-names.js';
 import {accountOwnerDevice,publishingAccount,requireStatsAccount,type StatsAccount as Account} from './publish-accounts.js';
 import { getDashboard, oldVersion } from "./dashboard.js";
 import {createHash} from 'node:crypto';
-import {notificationBatch} from '../shared/make-observations.js';
+import {notificationBatch} from '../shared/editing/make-observations.js';
 import {statsCarry,comparableStatsExtra} from './account-stats-carry.js';
 import type {Statement} from 'better-sqlite3';
 // Old schema migration fixtures also replay video events through this projector.

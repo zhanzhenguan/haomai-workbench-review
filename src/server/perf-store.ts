@@ -1,7 +1,7 @@
 import type { LedgerDatabase } from './db.js';
 import type { Statement } from 'better-sqlite3';
-import { PERF_MAX_MS, PERF_WAIT_OPERATIONS, perfWait, perfLong, percentile, type PerfRow, type PerfBatch } from '../shared/perf.js';
-import { PERF_BRIDGE_LABELS } from '../shared/perf-labels.js';
+import { PERF_MAX_MS, PERF_WAIT_OPERATIONS, perfWait, perfLong, percentile, type PerfRow, type PerfBatch } from '../shared/core/perf.js';
+import { PERF_BRIDGE_LABELS } from '../shared/core/perf-labels.js';
 
 const HOUR = 3600000, DAY = 24 * HOUR;
 export type PerfIdentity = { userId: string; deviceId: string; clientVersion: string; webVersion: string; connection: PerfBatch['connection'] };

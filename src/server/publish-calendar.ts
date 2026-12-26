@@ -1,7 +1,7 @@
 
 import type {FastifyPluginAsync, FastifyRequest} from 'fastify';
 import {z} from 'zod';
-import type {CalendarCounts, PublishCalendarDay, PublishCalendarMonth} from '../shared/publish-calendar.js';
+import type {CalendarCounts, PublishCalendarDay, PublishCalendarMonth} from '../shared/publish/publish-calendar.js';
 import {ApiError, DAY, getUser, type UserRow} from './auth.js';
 import {festivalDate} from './benchmark-domain.js';
 import {dayStart} from './dashboard.js';

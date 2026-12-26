@@ -1,5 +1,5 @@
 import sharp from 'sharp';
-import {QIHAO_COVER_MAX_BYTES,QIHAO_COVER_SHORT_EDGE} from '../shared/qihao.js';
+import {QIHAO_COVER_MAX_BYTES,QIHAO_COVER_SHORT_EDGE} from '../shared/core/qihao.js';
 import {ApiError} from './auth.js';
 import type {VideoStorage} from './config.js';
 import type {LedgerDatabase} from './db.js';

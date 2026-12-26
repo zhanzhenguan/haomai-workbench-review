@@ -1,4 +1,4 @@
-import {queueNotice} from '../shared/dashboard.js';
+import {queueNotice} from '../shared/core/dashboard.js';
 import {accountUsedBy} from './account-identity.js';
 import {permissionFlags} from './permission-flags.js';
 import {producerNotices} from './producer-jobs.js';
@@ -20,7 +20,7 @@ import type {
   Issue,
   Period,
   Hot,
-} from "../shared/dashboard.js";
+} from "../shared/core/dashboard.js";
 import {dashboardPublishDay} from './publish-day.js';
 import {namedVideos} from './video-names.js';
 import {readDashboardInWorker,type DashboardWorkers} from './dashboard-workers.js';

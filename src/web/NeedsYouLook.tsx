@@ -1,6 +1,6 @@
 import {Fragment,useState} from 'react';
-import type {Issue,Member} from '../shared/dashboard';
-import {actionableIssue} from '../shared/dashboard';
+import type {Issue,Member} from '../shared/core/dashboard';
+import {actionableIssue} from '../shared/core/dashboard';
 import {ReturnedReason} from './ReturnedLook';
 import './needs-you-look.css';
 

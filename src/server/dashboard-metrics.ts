@@ -1,7 +1,7 @@
 import {withAccountUsers,isActiveAccount} from './account-identity.js';
 import {latestAccountStats} from './account-stats-cache.js';
 import type { LedgerDatabase } from './db.js';
-import type { Metrics } from '../shared/dashboard.js';
+import type { Metrics } from '../shared/core/dashboard.js';
 import {dashboardInputs} from './dashboard-inputs.js';
 import {namedVideos} from './video-names.js';
 import {publishPair} from './publish-day.js';

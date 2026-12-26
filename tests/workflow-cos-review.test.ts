@@ -12,7 +12,7 @@ import {COOKIE,createSession,digest} from '../src/server/auth.js';
 import {createEditingAgentKey} from '../src/server/modules/editing/editing-agent.js';
 import {signCos} from '../src/server/video-preview-storage.js';
 import {headWorkflowObject,newWorkflowKey,signWorkflowCos,signWorkflowPlay,signWorkflowUpload,workflowKeyKind,workflowReviewEnabled} from '../src/server/workflow-cos.js';
-import {clipTime} from '../src/shared/workflow-review.js';
+import {clipTime} from '../src/shared/editing/workflow-review.js';
 import {fakeVideoCos,fixtureMp4} from './video-preview-fake-cos.js';
 
 const secret=randomUUID()+randomUUID(),MB=1024*1024;

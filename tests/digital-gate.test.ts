@@ -1,4 +1,4 @@
-import {hostVersionFromAgent,oldHostMessage} from '../src/shared/old-host.js';
+import {hostVersionFromAgent,oldHostMessage} from '../src/shared/core/old-host.js';
 import {test} from "node:test";import assert from "node:assert/strict";import {randomUUID} from "node:crypto";
 import {readConfig,digitalHumanEnabled} from "../src/server/config.js";import {openDatabase} from "../src/server/db.js";import {buildApp} from "../src/server/app.js";import {createSession} from "../src/server/auth.js";import {seedDemo} from "../scripts/demo-data.js";
 test("数字人名单默认关闭、逗号去空白、精确手机号、星号全开；workspace只返回当前人的布尔值",async()=>{

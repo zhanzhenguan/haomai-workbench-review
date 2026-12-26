@@ -11,7 +11,7 @@ import {AdminSettingsView} from "./generated/AdminSettingsView";
 import {api,invalidateSession,type HttpError} from "./api";
 import {startClock,stopClock,clockValues,uiAction} from "./page-runtime";
 import {beginButtonFeedback} from "./motion-feedback";
-import {checkLibraryRoot} from "../shared/library-root";
+import {checkLibraryRoot} from "../shared/workspace/library-root";
 type LibraryGroup={id:string;name:string;libraryRoot:string};
 import {Sheet} from "./ui";
 import {nativeAuthBridge} from './bridge';

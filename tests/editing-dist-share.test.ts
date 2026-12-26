@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import type {EditingCheckItem} from '../src/shared/editing-dist-ui.js';
+import type {EditingCheckItem} from '../src/shared/editing/editing-dist-ui.js';
 import {checkCopy} from '../src/web/editing-dist-health.js';
 
 const share=(value:EditingCheckItem['value'],status:EditingCheckItem['status']='bad',group='四组')=>

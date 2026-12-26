@@ -1,6 +1,6 @@
 
 import {useContext,useEffect,useRef,useState,type RefCallback} from 'react';
-import type {Dashboard, Metrics} from '../shared/dashboard';
+import type {Dashboard, Metrics} from '../shared/core/dashboard';
 import type {CurrentUser} from '../shared/schema';
 import {AliveTicker,TodayBattle} from './AliveMotion';
 import {CompanyPageHead} from './features/company/CompanyPageHead';

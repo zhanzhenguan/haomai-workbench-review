@@ -1,4 +1,4 @@
-import {z} from './zod.js';
+import {z} from '../core/zod.js';
 import {aiLabel,productLink} from './publication.js';
 
 const date=z.string().regex(/^(?:\d{4}-\d{2}-\d{2})?$/u);

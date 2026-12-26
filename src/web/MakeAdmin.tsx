@@ -1,7 +1,7 @@
 import {useEffect,useState} from 'react';
 import {api} from './api';
 import {Sheet} from './ui';
-import type {MakeRetention} from '../shared/make-policy';
+import type {MakeRetention} from '../shared/editing/make-policy';
 interface Notifications {items:{id:string;accountId:string;account:string;person:string;capturedAt:number;raw:string}[];nextCursor:string|null;accounts:{id:string;name:string}[]}
 export function MakeAdmin({close}:{close:()=>void}){
   return <Sheet title="混剪、去重设置" onClose={close}><MakeAdminCard showTitle={false}/></Sheet>;

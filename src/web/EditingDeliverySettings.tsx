@@ -1,5 +1,5 @@
 import {useEffect,useState} from 'react';
-import type {EditingDeliveryMode,EditingDeliverySettings as Settings} from '../shared/editing-dist-ui';
+import type {EditingDeliveryMode,EditingDeliverySettings as Settings} from '../shared/editing/editing-dist-ui';
 import {api} from './api';
 
 type Change={default:EditingDeliveryMode}|{senderId:string;mode:EditingDeliveryMode|null};

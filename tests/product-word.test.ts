@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {productWordFrom, aliasLooksWrong} from '../src/shared/product-word.js';
+import {productWordFrom, aliasLooksWrong} from '../src/shared/workspace/product-word.js';
 
 const accounts = ['安然生活号', '周周见日常', '青禾生活号', '小山雀好物'];
 

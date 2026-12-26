@@ -1,6 +1,6 @@
 
 import {useCallback, useEffect, useMemo, useState} from 'react';
-import type {Dashboard, Member} from '../shared/dashboard';
+import type {Dashboard, Member} from '../shared/core/dashboard';
 import type {CurrentUser} from '../shared/schema';
 import {api} from './api';
 import {CompanyPageHead} from './features/company/CompanyPageHead';

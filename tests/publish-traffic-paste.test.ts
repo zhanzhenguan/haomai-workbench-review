@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {aiLabels} from '../src/shared/publication.js';
+import {aiLabels} from '../src/shared/publish/publication.js';
 import type {PublishPasteRow} from '../src/shared/publish-sheet-paste.js';
 import {publishPastePreview} from '../src/web/publish-sheet-preview.js';
-import {isTrafficSheet, planTrafficSheetPaste, trafficPasteMessages, trafficScheduleIssue} from '../src/shared/publish-traffic-paste.js';
+import {isTrafficSheet, planTrafficSheetPaste, trafficPasteMessages, trafficScheduleIssue} from '../src/shared/publish/publish-traffic-paste.js';
 import {trafficCopynameFixture} from './helpers/traffic-copyname-fixture.js';
 import {trafficRepeatFixture} from './helpers/traffic-repeat-fixture.js';
 

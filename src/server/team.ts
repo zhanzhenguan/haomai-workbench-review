@@ -5,7 +5,7 @@ import { z } from 'zod';
 import { ApiError, DAY, getUser, type UserRow } from './auth.js';
 import type { Config } from './config.js';
 import type { LedgerDatabase } from './db.js';
-import type { Issue, Member, Period, TeamDashboard } from '../shared/dashboard.js';
+import type { Issue, Member, Period, TeamDashboard } from '../shared/core/dashboard.js';
 import { dayStart, periodStart, shiftPeriod } from './dashboard.js';
 import { dashboardMetrics } from './dashboard-metrics.js';
 import { isTeamLead, isTeamMember } from './team-access.js';

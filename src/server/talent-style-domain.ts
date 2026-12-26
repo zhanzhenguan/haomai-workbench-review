@@ -1,7 +1,7 @@
 import {isolatedSql,isolatedParams} from './permission-flags.js';
 import {ApiError,type UserRow} from './auth.js';
 import type {LedgerDatabase} from './db.js';
-import {mergeStyle,object,sameStyle,patchStyle,rowDifferent,styleRows,type StyleCard,type StyleRowKey} from '../shared/talent-style.js';
+import {mergeStyle,object,sameStyle,patchStyle,rowDifferent,styleRows,type StyleCard,type StyleRowKey} from '../shared/workspace/talent-style.js';
 export type Row=Record<string,any>;
 export const iso=(at:number)=>new Date(at).toISOString();
 export const parseCard=(json:string|null):StyleCard|null=>json?JSON.parse(json):null;

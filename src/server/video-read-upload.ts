@@ -1,5 +1,5 @@
 import {createHash} from 'node:crypto';
-import type {AccountReading, AccountStats} from '../shared/ingest.js';
+import type {AccountReading, AccountStats} from '../shared/workspace/ingest.js';
 import {ApiError} from './auth.js';
 import type {LedgerDatabase} from './db.js';
 

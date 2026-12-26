@@ -1,12 +1,12 @@
 import {parse} from 'csv-parse/browser/esm/sync';
-import {folderFileStem} from './folder-label.js';
-import {aiLabels} from './product-link.js';
-import {publishScheduleProblem} from './publish-schedule.js';
+import {folderFileStem} from '../workspace/folder-label.js';
+import {aiLabels} from '../workspace/product-link.js';
+import {publishScheduleProblem} from '../publish-schedule.js';
 import {
   choosePublishPasteAccount, publicationDate, layoutError, nameKey, normalizeNameWidth, resolvePublishPasteRow, pasteDateLabel, publishPasteOccurrences, pasteLock, lockedPasteIssue,
   type PublishPasteAccount, type PublishPasteChange, type PublishPasteIssue, type PublishPastePlan,
   type PublishPastePlanLine, type PublishPasteRow,
-} from './publish-sheet-paste.js';
+} from '../publish-sheet-paste.js';
 
 const headers = [
   ['视频路径', '路径'], ['视频描述', '描述', '发布标题'], ['定时日期', '日期', '发布日期'],

@@ -10,7 +10,7 @@ import {openDatabase,migrations} from '../src/server/db.js';
 import {buildApp,readWebBuild} from '../src/server/app.js';
 import {readConfig} from '../src/server/config.js';
 import {createSession,DAY} from '../src/server/auth.js';
-import {DRAFT_KEEP_DAYS,draftKeep} from '../src/shared/draft-storage.js';
+import {DRAFT_KEEP_DAYS,draftKeep} from '../src/shared/publish/draft-storage.js';
 import {entryName,webBuildFromHtml} from '../src/shared/web-build.js';
 
 const start=Date.parse('2026-11-04T10:00:00+08:00'),K=DRAFT_KEEP_DAYS;

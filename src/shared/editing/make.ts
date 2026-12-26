@@ -1,4 +1,4 @@
-import { z } from "./zod.js";
+import { z } from "../core/zod.js";
 
 export const makePrefs = z.object({
   remixMode: z.enum(["interleave", "fusion"]).default("interleave"),

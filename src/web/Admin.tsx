@@ -19,7 +19,7 @@ import { useDashboard } from "./dashboard";
 import {AdminAuditList,readAdminAudit,type AuditLog} from './AdminAuditList';
 import {BenchmarkLayer} from './BenchmarkUI';
 import {MakeSourceCounts} from './MakeSourceCounts';
-import { roleLabels } from "../shared/role-labels";
+import { roleLabels } from "../shared/core/role-labels";
 import type { CurrentUser, Person, Role } from "../shared/schema";
 import {useAccountTalents,AccountTalentLine} from './AccountTalent';
 

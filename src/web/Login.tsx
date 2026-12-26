@@ -14,7 +14,7 @@ import { useClock } from "./ui";
 import { buttonFeedback } from "./motion-feedback";
 import { LoginBars } from "./LoginDoor";
 import { useLoginDownload } from "./LoginDownload";
-import { roleLabels } from "../shared/role-labels";
+import { roleLabels } from "../shared/core/role-labels";
 import type { CurrentUser } from "../shared/schema";
 
 export function loginDestinationText(user: CurrentUser) {

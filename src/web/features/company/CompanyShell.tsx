@@ -1,7 +1,7 @@
 import {useLayoutEffect,useRef,useState,useSyncExternalStore,type MouseEvent,type ReactNode} from 'react';
 import type {CurrentUser} from '../../../shared/schema';
-import type {ManageData} from '../../../shared/manage';
-import {roleLabels} from '../../../shared/role-labels';
+import type {ManageData} from '../../../shared/core/manage';
+import {roleLabels} from '../../../shared/core/role-labels';
 import {Avatar,AvatarEditor} from '../../Avatar';
 import {AppearanceSetting} from '../../appearance';
 import {api,logoutRequest} from '../../api';

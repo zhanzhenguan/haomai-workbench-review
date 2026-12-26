@@ -1,7 +1,7 @@
 import {useSyncExternalStore} from 'react';
 import './build-refresh.css';
 import {buildRefreshView,subscribeBuildRefresh} from './build-refresh';
-import {hostVersionFromAgent,oldHostMessage} from '../shared/old-host';
+import {hostVersionFromAgent,oldHostMessage} from '../shared/core/old-host';
 
 /** 网页本身需要刷新时，先显示网页新版提示条。 */
 export function OldHostBar({theme}:{theme:string}){

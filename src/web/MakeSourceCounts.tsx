@@ -1,6 +1,6 @@
 import {useState} from 'react';
 import {api} from './api';
-import type {Dashboard} from '../shared/dashboard';
+import type {Dashboard} from '../shared/core/dashboard';
 export function MakeSourceCounts({data,onRestored}:{data:Dashboard;onRestored?:()=>Promise<void>}){
   const [showExpired,setShowExpired]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState('');
   const [scope,setScope]=useState('all'),selected=scope==='all'?data.total:data.groups.find(row=>row.id===scope)||data.members.find(row=>row.id===scope)||data.total;

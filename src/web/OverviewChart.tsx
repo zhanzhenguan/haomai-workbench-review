@@ -1,6 +1,6 @@
 import {useEffect,useRef,useState,type MouseEvent} from 'react';
 import type {AdHour} from '../shared/ad';
-import type {ManagePeriod} from '../shared/manage';
+import type {ManagePeriod} from '../shared/core/manage';
 import {MetricValue} from './Overview';
 import {overviewYuan} from './overview-data';
 

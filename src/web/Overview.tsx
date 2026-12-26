@@ -1,5 +1,5 @@
 import {lazy,Suspense,useEffect,useId,useLayoutEffect,useRef,useState,type ReactNode} from 'react';
-import {manageMoney,managePlays,manageTotals,type ManageData,type ManageGroup,type ManagePeriod,type ManageTalent,type ManageTotals,type OverviewSecondary} from '../shared/manage';
+import {manageMoney,managePlays,manageTotals,type ManageData,type ManageGroup,type ManagePeriod,type ManageTalent,type ManageTotals,type OverviewSecondary} from '../shared/core/manage';
 import {beijingDay} from '../server/video-data-time';
 import {adTime} from './ad-freshness';
 import {CoverImage} from './CoverImage';

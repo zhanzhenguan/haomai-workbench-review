@@ -1,4 +1,4 @@
-import type {MakeVersion} from '../shared/make';
+import type {MakeVersion} from '../shared/editing/make';
 import {dateLabel, groupByDraftDate, type DraftDate} from './draft-dates';
 
 export function groupDedupDates(rows: MakeVersion[], today: string) {

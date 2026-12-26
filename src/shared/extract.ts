@@ -13,7 +13,7 @@ export interface ExtractJob {
   codecNote?:string;
   transcript?:{text:string;segments:{start:number;end:number;text:string}[]};
   transcriptFailed?:boolean;savedPath:string;reason?:string;createdAt:number;completedAt?:number;
-  batchId?:string;batchCreatedAt?:number;batchSize?:number;dedupKey?:string;statistics?:import('./benchmark.js').BenchmarkStats;
+  batchId?:string;batchCreatedAt?:number;batchSize?:number;dedupKey?:string;statistics?:import('./workspace/benchmark.js').BenchmarkStats;
 }
 export interface ExtractApi {
   start(input:{text:string}):Promise<{accepted:ExtractJob[];ignored:{text:string;reason:string}[]}>;

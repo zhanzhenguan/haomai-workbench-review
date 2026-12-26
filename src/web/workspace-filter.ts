@@ -1,6 +1,6 @@
-import {editingItemTab} from '../shared/editing-queue';
+import {editingItemTab} from '../shared/editing/editing-queue';
 import {normalizedProductName} from '../shared/product-names';
-import type {WorkspaceFilterData} from '../shared/workspace';
+import type {WorkspaceFilterData} from '../shared/workspace/workspace';
 import type {DraftDate} from './draft-dates';
 
 export const workspaceFilterTabs = [

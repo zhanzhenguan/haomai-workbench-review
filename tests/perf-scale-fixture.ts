@@ -2,8 +2,8 @@
 // only timing/version values and names synthetic colleagues for screenshots.
 import { randomUUID } from 'node:crypto';
 import { PerfStore, type PerfIdentity } from '../src/server/perf-store.js';
-import { PERF_PAGES, PERF_ACTIONS, PERF_BRIDGES, addHistogram, type PerfRow } from '../src/shared/perf.js';
-import { PERF_ROUTES } from '../src/shared/perf-routes.js';
+import { PERF_PAGES, PERF_ACTIONS, PERF_BRIDGES, addHistogram, type PerfRow } from '../src/shared/core/perf.js';
+import { PERF_ROUTES } from '../src/shared/core/perf-routes.js';
 const DAY = 86400000, HOUR = 3600000;
 export const SCALE_NOW = Date.UTC(2026, 10, 6, 4);
 export function seedPerfScale(store: PerfStore, devices = 30, hours = 12, days = 7, visual = false, retainedExtras = false) {

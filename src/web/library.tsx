@@ -3,7 +3,7 @@ import {useEffect,useRef,useState} from 'react';
 import {api} from './api';
 import {beginButtonFeedback} from './motion-feedback';
 import type {LibraryState} from './bridge';
-import {checkLibraryRoot,LIBRARY_ROOT_HINT,LIBRARY_ROOT_MAX} from '../shared/library-root';
+import {checkLibraryRoot,LIBRARY_ROOT_HINT,LIBRARY_ROOT_MAX} from '../shared/workspace/library-root';
 import './library.css';
 
 // 11-04: the shared-drive folder that holds 「剪辑协作」. Members see what this 好麦 uses;

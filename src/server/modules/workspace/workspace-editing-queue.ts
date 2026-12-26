@@ -1,5 +1,5 @@
 import type {LedgerDatabase} from '../../db.js';
-import type {EditingQueueState} from '../../../shared/editing-queue.js';
+import type {EditingQueueState} from '../../../shared/editing/editing-queue.js';
 import {backlogContext} from '../../backlog.js';
 
 export function workspaceEditingQueue(db: LedgerDatabase, userId: string, at: number) {

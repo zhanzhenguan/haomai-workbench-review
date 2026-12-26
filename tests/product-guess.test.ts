@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {dedupFileProduct, guessProduct, nameSegments} from '../src/shared/product-guess.js';
+import {dedupFileProduct, guessProduct, nameSegments} from '../src/shared/workspace/product-guess.js';
 
 // 11-04 用户定的认产品规则；例子和宿主那边一样。
 const catalog = ['诺特兰德益生菌', '诺特益生菌', '诺特兰德骨胶原', '诺特骨胶原', '牛友约牛肉丸', '活力28洗衣液',

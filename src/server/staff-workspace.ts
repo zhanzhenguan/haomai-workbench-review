@@ -15,9 +15,9 @@ import { workspaceDeliveries } from './modules/workspace/workspace-delivery.js';
 import { attachWorkspaceFilterData, type WorkspaceFilterItemSource } from './modules/workspace/workspace-filter-data.js';
 import { workspaceEditingQueue } from './modules/workspace/workspace-editing-queue.js';
 import { workspaceQihaoSlotRef } from './modules/workspace/workspace-revisions.js';
-import { workspaceVideoLabels } from '../shared/folder-label.js';
-import { dedupFileProduct } from '../shared/product-guess.js';
-import type { PublishDraft } from '../shared/publish-draft.js';
+import { workspaceVideoLabels } from '../shared/workspace/folder-label.js';
+import { dedupFileProduct } from '../shared/workspace/product-guess.js';
+import type { PublishDraft } from '../shared/publish/publish-draft.js';
 
 const emptyImage =
   "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='640'/%3E";

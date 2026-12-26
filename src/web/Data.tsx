@@ -23,7 +23,7 @@ import {AvatarEditor} from './Avatar';
 import {LoginArrivalContext} from './LoginDoor';
 import {dataPath,dataScope,initialScope} from './data-path';
 import {heat,useVisibleClock,type AliveRecord,type Battle} from './AliveMotion';
-import type {Dashboard} from '../shared/dashboard';
+import type {Dashboard} from '../shared/core/dashboard';
 import {goPage,useVideoRead,videoNumber as num,videoReadProblemMessage,videoTime as time} from './video-read';
 import {SelectionTodo,useRecentCommentSelection,selectionWash} from './CommentSelection';
 import {selectionForFilm,type SelectionFilm} from './comment-selection-state';

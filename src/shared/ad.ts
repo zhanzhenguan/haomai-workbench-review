@@ -1,4 +1,4 @@
-import {z} from './zod.js';
+import {z} from './core/zod.js';
 
 export type AdFreshness={lastSuccessAt:number|null;needLogin:boolean;coverage?:AdCoverage};
 export type AdCoverage={read:number;expected:number;incomplete:number;through:number|null;staleAt:number|null};

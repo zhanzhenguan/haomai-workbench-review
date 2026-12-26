@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {firstQuoteLine} from '../src/shared/quote-line.js';
+import {firstQuoteLine} from '../src/shared/publish/quote-line.js';
 
 test('认报价句：真台词、关键词、首句和选段原句号',()=>{
  const neutral='咱们选维生素，尽量选这种复合型的维生素B，种类更多，营养更好';

@@ -19,7 +19,7 @@ import {
   revokeEditingAgentKey,
   submitEditingAgentCommandResult,
 } from './editing-agent.js';
-import {EDITING_AGENT_HEARTBEAT_DISK_MIN_BYTES} from '../../../shared/editing-agent.js';
+import {EDITING_AGENT_HEARTBEAT_DISK_MIN_BYTES} from '../../../shared/editing/editing-agent.js';
 
 type Guard=(req:FastifyRequest)=>Promise<void>;
 type ManagedGroup=(req:FastifyRequest)=>EditingGroup;

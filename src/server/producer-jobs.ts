@@ -9,7 +9,7 @@ import {ApiError,audit,digest,type UserRow} from './auth.js';
 import type {LedgerDatabase} from './db.js';
 import type {Config} from './config.js';
 import {isAccountUser,resolveAccountId} from './account-identity.js';
-import {producerInput,producerProgress,producerSettings,wordSubtitles} from '../shared/producer.js';
+import {producerInput,producerProgress,producerSettings,wordSubtitles} from '../shared/editing/producer.js';
 import {putVerified,stagingKey,uploadedBytes,freezeUpload} from './verified-upload.js';
 import {signCos,signVideoPlay} from './video-preview-storage.js';
 import {applyClonePrice,unpricedCloneQuoteWarning,validateCloneFacts,validateClonePrice,verifiedProductFacts} from './clone-facts.js';

@@ -1,5 +1,5 @@
 
-import type {Dashboard} from '../shared/dashboard';
+import type {Dashboard} from '../shared/core/dashboard';
 import type {ReactNode} from 'react';
 import {CompanyPageHead} from './features/company/CompanyPageHead';
 import {useOverviewRead} from './OverviewGroupsPanel';

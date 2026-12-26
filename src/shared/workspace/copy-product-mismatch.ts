@@ -1,4 +1,4 @@
-import {normalizedProductName} from './product-names.js';
+import {normalizedProductName} from '../product-names.js';
 
 export interface CopyProductEntry {
   name: string;

@@ -1,6 +1,6 @@
 import type {LedgerDatabase} from '../../db.js';
 import {resolveAccountId} from '../../account-identity.js';
-import {folderFileStem} from '../../../shared/folder-label.js';
+import {folderFileStem} from '../../../shared/workspace/folder-label.js';
 import {filenameTalent} from '../../../shared/video-name.js';
 import {fixedIntroEvidence,type IntroKind} from '../../../shared/intro.js';
 

@@ -1,4 +1,4 @@
-import {z} from './zod.js';
+import {z} from '../core/zod.js';
 const uuid=z.string().uuid();
 export const producerResolution=z.enum(['480P','720P']);
 export type ProducerResolution=z.infer<typeof producerResolution>;

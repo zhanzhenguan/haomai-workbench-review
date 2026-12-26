@@ -7,7 +7,7 @@ import type {LedgerDatabase} from './db.js';
 import type {Config} from './config.js';
 import {isTeamLead} from './team-access.js';
 import {adDate} from './modules/ads/ad-data.js';
-import type {LauncherControl,LauncherLeaseBusy,LauncherPrecheck,LauncherStatus,LauncherTalent} from '../shared/launcher.js';
+import type {LauncherControl,LauncherLeaseBusy,LauncherPrecheck,LauncherStatus,LauncherTalent} from '../shared/core/launcher.js';
 
 const MINUTE=60000,LEASE=120000;
 type Machine={id:string;group_id:string;name:string;key_hash:string|null;code_hash:string|null;code_expires_at:number|null;paired_at:number|null;revoked_at:number|null;last_seen_at:number|null;state:string;running_talents_json:string};

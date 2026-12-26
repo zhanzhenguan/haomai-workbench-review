@@ -51,7 +51,7 @@ import {
   type Person,
   type UserInput,
 } from "../shared/schema.js";
-import { checkLibraryRoot } from "../shared/library-root.js";
+import { checkLibraryRoot } from "../shared/workspace/library-root.js";
 import { groupLibraryRootsOverlap } from "./group-library-roots.js";
 import { createServerContext } from "./context.js";
 import { createServerModules } from "./modules/index.js";

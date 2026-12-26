@@ -1,4 +1,4 @@
-import type {MakeVersion} from '../shared/make';
+import type {MakeVersion} from '../shared/editing/make';
 import type {WorkspaceDownloadResult} from './workspace-downloads';
 
 const normalize = (path: string) => path.replaceAll('/', '\\').replace(/\\+$/, '').toLowerCase();

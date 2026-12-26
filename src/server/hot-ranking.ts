@@ -3,7 +3,7 @@ import type {FastifyInstance, FastifyRequest} from 'fastify';
 import {z} from 'zod';
 import {ApiError, audit, DAY, type UserRow} from './auth.js';
 import type {LedgerDatabase} from './db.js';
-import type {Hot} from '../shared/dashboard.js';
+import type {Hot} from '../shared/core/dashboard.js';
 import {namedVideos} from './video-names.js';
 import {videoPreviewLookup} from './video-preview-storage.js';
 import {videoPreviewEnabled,type Config} from './config.js';

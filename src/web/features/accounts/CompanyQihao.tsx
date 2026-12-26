@@ -1,5 +1,5 @@
 import {useRef,useState,type FormEvent} from 'react';
-import type {QihaoAccount,QihaoBridge,QihaoGroup,QihaoPageData,QihaoSlot} from '../../../shared/qihao';
+import type {QihaoAccount,QihaoBridge,QihaoGroup,QihaoPageData,QihaoSlot} from '../../../shared/core/qihao';
 import type {Mutate,SettingsSelection} from '../../Qihao';
 import {QihaoBattery,QihaoLibrary,qihaoTimeLabel,type qihaoProgressStore} from '../../QihaoLibrary';
 import '../../company-gemini-4.css';

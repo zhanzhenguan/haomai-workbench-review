@@ -1,6 +1,6 @@
-import {folderFileStem} from '../shared/folder-label';
+import {folderFileStem} from '../shared/workspace/folder-label';
 import {nameKey, pasteLock, type PublishPastePlan, type PublishPastePlanLine} from '../shared/publish-sheet-paste';
-import type {TrafficPastePlan, TrafficPasteSourceChoice} from '../shared/publish-traffic-paste';
+import type {TrafficPastePlan, TrafficPasteSourceChoice} from '../shared/publish/publish-traffic-paste';
 
 function unmatchedStatus({issue, lockedRow}: PublishPastePlanLine) {
  switch (issue?.kind) {

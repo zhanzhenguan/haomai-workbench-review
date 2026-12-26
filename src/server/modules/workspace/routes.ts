@@ -3,15 +3,15 @@ import {workspaceDeliveries} from './workspace-delivery.js';
 import {attachWorkspaceFilterData,type WorkspaceFilterItemSource} from './workspace-filter-data.js';
 import {workspaceEditingQueue} from './workspace-editing-queue.js';
 import {readReviewMarks,saveReviewMarks} from '../../review-marks.js';
-import {publishDraftPatch,type PublishDraft} from '../../../shared/publish-draft.js';
+import {publishDraftPatch,type PublishDraft} from '../../../shared/publish/publish-draft.js';
 import {libraryProduct} from '../../library-domain.js';
 import {readClonePriceReview} from '../../clone-price-review.js';
 import {rewriteCloneLines,sourceLines as cloneSourceLines} from '../../clone-lines.js';
 import {perfEnabled} from '../../perf.js';
 import {latestAccountStats} from '../../account-stats-cache.js';
 import {accountUserSql,isAccountUser,resolveAccountId} from '../../account-identity.js';
-import { aliasLooksWrong } from "../../../shared/product-word.js";
-import {dedupFileProduct} from '../../../shared/product-guess.js';
+import { aliasLooksWrong } from "../../../shared/workspace/product-word.js";
+import {dedupFileProduct} from '../../../shared/workspace/product-guess.js';
 import {sameProduct} from '../../../shared/product-names.js';
 import { refreshCommentSelectionHabit } from '../../comment-selection.js';
 import type { FastifyInstance, FastifyRequest } from "fastify";
@@ -43,7 +43,7 @@ import {
   chatAction,
   modelResultAction,
   publishingPlan,
-} from "../../../shared/workspace.js";
+} from "../../../shared/workspace/workspace.js";
 import { MockEditorialProvider, checkDraft, type Draft } from "../../editorial.js";
 import { RelayClient,memberAiFailure } from "../../ai-client.js";
 import { AiSettingsStore, beijingDay } from "../../ai-settings.js";
@@ -53,15 +53,15 @@ import {editorialProduct,submitProduct} from '../../../shared/editorial-product.
 import {assertQihaoRegistration,checkQihaoPublish,registerQihaoMade} from '../../qihao.js';
 import {NativeModelRequired,requireAiBridge,requireNativeAiRequest,type NativeAiOperation} from '../../native-ai.js';
 
-import { eventBatch } from "../../../shared/ingest.js";
-import { productLink } from "../../../shared/publication.js";
+import { eventBatch } from "../../../shared/workspace/ingest.js";
+import { productLink } from "../../../shared/publish/publication.js";
 import {publishingAccount,publishingAccounts,currentStatsAccountIds} from '../../publish-accounts.js';
 import {beginPublishAttempt,preparePublish,recheckPublishIntro,missingPublishIntroObject,recoverPublishAttempt,failUnstarted,recoverNeverPrepared,publishIntroMismatch,hasRemotePrepare,introDeviceSupports,introUnavailable,failPublishIntro,failPublishPreflight,hasQihaoPublishSession} from '../../publish-start.js';
 import {publishScheduleProblem} from '../../../shared/publish-schedule.js';
 import {failedNeedsReview,platformIdentityAvailable} from '../../publication-capture.js';
 import {canConfirmAbsent,captureCheckProblem,confirmAbsent,legacyCaptureDevice,recordCaptureCheck,captureAccountRead,publicationAutoCheck} from '../../publication-review.js';
 import {titledVideos} from '../../video-names.js';
-import {folderFileStem, workspaceVideoLabels} from '../../../shared/folder-label.js';
+import {folderFileStem, workspaceVideoLabels} from '../../../shared/workspace/folder-label.js';
 import {workspacePublishDay} from '../../publish-day.js';
 import {editableRepeat,ownedRepeat,repeatCreation,repeatPublishLock,updateRepeatMetadata,workspaceRepeats} from '../../publish-repeats.js';
 import {benchmarkRow} from '../../benchmark-domain.js';

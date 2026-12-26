@@ -1,4 +1,4 @@
-import { z } from "./zod.js";
+import { z } from "./core/zod.js";
 export const phoneSchema = z
   .string()
   .transform((v) => v.replace(/\s/g, ""))
@@ -56,7 +56,7 @@ export const userSchema = z
   });
 export type Role = z.infer<typeof roleSchema>;
 export type UserInput = z.infer<typeof userSchema>;
-export { roleLabels } from "./role-labels.js";
+export { roleLabels } from "./core/role-labels.js";
 export interface CurrentUser {
   id: string;
   name: string;

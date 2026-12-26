@@ -3,7 +3,7 @@ import {editingNavigation,goEditing,goManage} from './navigation';
 import {companyPaths} from './company-navigation';
 import {PollTimeoutNotice} from './poll-timeout';
 import {NeedsYouLook,visibleNeedsIssues} from './NeedsYouLook';
-import {actionableIssue,queueNotice} from '../shared/dashboard';
+import {actionableIssue,queueNotice} from '../shared/core/dashboard';
 import { useCallback, useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
 import {LoginArrivalContext,PrefetchedReadContext} from './LoginDoor';
 import { beginButtonFeedback } from "./motion-feedback";
@@ -25,7 +25,7 @@ import type {
   Issue,
   Member,
   Period,
-} from "../shared/dashboard";
+} from "../shared/core/dashboard";
 import type {AliveRecord,Battle} from './AliveMotion';
 const fmt = (n: number) => n.toLocaleString("en-US");
 const dashboardArc=(index:number,total:number)=>{

@@ -4,7 +4,7 @@ import {randomUUID} from 'node:crypto';
 import {openDatabase,type LedgerDatabase} from '../src/server/db.js';
 import {DAY,getUser,type UserRow} from '../src/server/auth.js';
 import {planQihao,qihaoPage,qihaoPreparations,updateQihaoTalent,updateQihaoGate,excludeQihaoSource,removeQihaoAccount,registerQihaoMade,qihaoMadeNeeds,checkQihaoPublish,reconcileQihao} from '../src/server/qihao.js';
-import {QIHAO_COVER_MAX_BYTES,qihaoBeijingDay,qihaoScheduleMode} from '../src/shared/qihao.js';
+import {QIHAO_COVER_MAX_BYTES,qihaoBeijingDay,qihaoScheduleMode} from '../src/shared/core/qihao.js';
 import {appendWorkspaceEvent,registerWorkspace} from '../src/server/modules/workspace/workspace.js';
 import {registerQihao} from '../src/server/qihao-routes.js';
 import {readConfig} from '../src/server/config.js';

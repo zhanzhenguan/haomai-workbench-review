@@ -9,7 +9,7 @@ import type {Config} from './config.js';
 import {RELAY_BODY_LIMIT} from './library-routes.js';
 import {signCos,signStableImage,signVideoPlay} from './video-preview-storage.js';
 import {freezeUpload,stagingKey} from './verified-upload.js';
-import {mergeStyle,object,styleRows,type StyleCard} from '../shared/talent-style.js';
+import {mergeStyle,object,styleRows,type StyleCard} from '../shared/workspace/talent-style.js';
 import {iso,parseCard,styleManager,styleGroup,styleTalent,styleLayer,layerCard,talentNames,ensureStyleNames,bumpStyleVersion,cancelStyleSamples,sweepStyleLeases,editStyle,changedRows,importMatches,splitStyleCard,readyStyleIntro,publishedTalentStyle,styleDraftId,styleGroups,talentStyleDraft,type Row} from './talent-style-domain.js';
 
 type Guard=(req:FastifyRequest)=>Promise<void>;

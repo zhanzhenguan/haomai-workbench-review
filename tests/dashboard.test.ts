@@ -14,7 +14,7 @@ import {
 } from "../src/server/dashboard.js";
 import { getUser } from "../src/server/auth.js";
 import { hotRanking } from "../src/server/hot-ranking.js";
-import type { Dashboard } from "../src/shared/dashboard.js";
+import type { Dashboard } from "../src/shared/core/dashboard.js";
 const fixed = Date.parse("2026-10-24T14:30:12+08:00"),
   password = "DashboardTest2026";
 let now = fixed,

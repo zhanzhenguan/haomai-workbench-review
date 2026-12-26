@@ -1,5 +1,5 @@
-import { isProductLink, type aiLabels } from "./product-link.js";
-import type { WorkflowReviewItem } from "./workflow-review.js";
+import { isProductLink, type aiLabels } from "../workspace/product-link.js";
+import type { WorkflowReviewItem } from "../editing/workflow-review.js";
 
 export type Clip = Pick<
   WorkflowReviewItem,

@@ -1,5 +1,5 @@
 import {z} from 'zod';
-import {checkLibraryRoot,LIBRARY_ROOT_MAX} from './library-root.js';
+import {checkLibraryRoot,LIBRARY_ROOT_MAX} from '../workspace/library-root.js';
 import {privatePath} from './editing-dist-credentials.mjs';
 
 // 12-01：剪辑页“本组设置”。组长只填素材在哪、开几个窗口，整份组配置由服务器按默认值拼出来。

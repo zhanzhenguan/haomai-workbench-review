@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {WorkspaceLabelCache} from '../src/web/workspace-label-cache';
-import {workspaceVideoLabels,folderFileStem} from '../src/shared/folder-label';
+import {workspaceVideoLabels,folderFileStem} from '../src/shared/workspace/folder-label';
 import {shortVideoId,videoListNames} from '../src/shared/video-name';
 function uncached(items:any[]){
  const labels=new Map<string,string>();for(const st of new Set(items.map(i=>i.st))){const list=items.filter(i=>i.st===st),names=workspaceVideoLabels(list);list.forEach((i,k)=>labels.set(i.id,names[k]||i.product));}

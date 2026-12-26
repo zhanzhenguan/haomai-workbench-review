@@ -12,6 +12,7 @@
     "build": "tsc -p tsconfig.server.json && node scripts/copy-server-assets.mjs && tsc -p tsconfig.ops.json && vite build",
     "start": "node dist/server/index.js",
     "typecheck": "tsc --noEmit && tsc -p tsconfig.server.json --noEmit",
+    "check:deps": "node scripts/check-layer-deps.mjs",
     "migrate": "node scripts/run-command.mjs migrate",
     "create-admin": "node scripts/run-command.mjs create-admin",
     "seed:demo": "node scripts/run-command.mjs demo seed",

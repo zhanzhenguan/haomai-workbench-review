@@ -1,9 +1,9 @@
-import {workRawFlags,rawWorkObservations} from "./make-observations.js";
-import { z } from "./zod.js";
-import {healthSchema} from "./device-diagnostics.js";
-import {fixedIntroEvidence} from "./intro.js";
-import { makeInfo } from "./make.js";
-import { productLink as link, aiLabel } from "./publication.js";
+import {workRawFlags,rawWorkObservations} from "../editing/make-observations.js";
+import { z } from "../core/zod.js";
+import {healthSchema} from "../core/device-diagnostics.js";
+import {fixedIntroEvidence} from "../intro.js";
+import { makeInfo } from "../editing/make.js";
+import { productLink as link, aiLabel } from "../publish/publication.js";
 const id = z
   .string()
   .uuid()

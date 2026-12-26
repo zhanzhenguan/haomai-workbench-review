@@ -1,11 +1,11 @@
-import { z } from "./zod.js";
-import { productLink, aiLabel } from "./publication.js";
+import { z } from "../core/zod.js";
+import { productLink, aiLabel } from "../publish/publication.js";
 export type WorkspaceFilterData = {
   accounts: {id: string; name: string; talentId?: string | null; talentName?: string | null; avatar?: string}[];
   talents?: {id: string; name: string; avatar?: string}[];
   categories: {name: string; products: string[]}[];
 };
-export { makePrefs, makeInfo } from "./make.js";
+export { makePrefs, makeInfo } from "../editing/make.js";
 export const uuid = z
   .string()
   .uuid()

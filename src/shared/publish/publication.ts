@@ -1,5 +1,5 @@
-import { z } from "./zod.js";
-import { aiLabels, isProductLink } from "./product-link.js";
+import { z } from "../core/zod.js";
+import { aiLabels, isProductLink } from "../workspace/product-link.js";
 
 export { aiLabels, isProductLink };
 export const productLink = z.string().max(2048).refine(isProductLink,

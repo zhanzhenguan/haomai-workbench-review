@@ -1,5 +1,5 @@
 // Fixed host vocabulary mirrored from the 1.2.27 host; never derive labels from arguments.
-import {WORKFLOW_PERF_NAMES} from './workflow-perf.js';
+import {WORKFLOW_PERF_NAMES} from '../editing/workflow-perf.js';
 export const HOST_PERF_NAMES = [
   ...WORKFLOW_PERF_NAMES,
   "startup.process",

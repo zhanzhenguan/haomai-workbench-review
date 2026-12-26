@@ -4,7 +4,7 @@ import {LibraryImage} from './features/library/CompanyLibrary';
 import {PrototypeModal} from './LibraryModal';
 import {stylesRead,styleWrite,uploadStyleIntro,type StyleOverview,type TalentStyle,type StyleSample} from './talent-style-api';
 import {withWebUpload} from './build-refresh';
-import {styleRows,styleValue,styleLabel,styleTag,styleSteps,ownCover,coverForChoice,sameStyle,type StyleRowKey} from '../shared/talent-style';
+import {styleRows,styleValue,styleLabel,styleTag,styleSteps,ownCover,coverForChoice,sameStyle,type StyleRowKey} from '../shared/workspace/talent-style';
 import './talent-style.css';
 import './company-gemini-4.css';
 

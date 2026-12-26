@@ -17,7 +17,7 @@ import {referencedMedia} from '../src/server/maintenance.js';
 import {overviewFixtureNow,seedOverview} from './overview-fixture.js';
 import {manageFixture} from './manage-fixture.js';
 import {planAccountMerge,applyAccountMerge,planJson,sha256,decisionSha256} from '../src/server/account-merge.js';
-import {manageMoney} from '../src/shared/manage.js';
+import {manageMoney} from '../src/shared/core/manage.js';
 const allAccounts=(d:ReturnType<typeof getManage>)=>d.groups.flatMap(g=>g.talents.flatMap(t=>t.accounts));
 test('管理金额：百元以下两位分、百元起取整千分位、万元起一位万，边界和大额一致',()=>{
  for(const [fen,expected] of [[0,'¥0'],[1,'¥0.01'],[9999,'¥99.99'],[10000,'¥100'],[10049,'¥100'],[10050,'¥101'],[291000,'¥2,910'],[366667,'¥3,667'],[183333,'¥1,833'],[583333,'¥5,833'],[999999,'¥10,000'],[1000000,'¥1.0万'],[1200000,'¥1.2万'],[5800000,'¥5.8万'],[100000000,'¥100.0万']] as const)assert.equal(manageMoney(fen),expected);

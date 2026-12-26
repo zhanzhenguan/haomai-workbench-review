@@ -5,7 +5,7 @@ import {api,copyText} from './api';
 import {nativeAuthBridge} from './bridge';
 import {Sheet} from './ui';
 import type {CurrentUser} from '../shared/schema';
-import type {BenchmarkSource,BenchmarkPrepare} from '../shared/benchmark';
+import type {BenchmarkSource,BenchmarkPrepare} from '../shared/workspace/benchmark';
 
 const platform=(p:string)=>({wechat:'视频号',douyin:'抖音',file:'拖进来的'}[p]||p);
 const fmt=(n:number)=>Number(n||0).toLocaleString('en-US');

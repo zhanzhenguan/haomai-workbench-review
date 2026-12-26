@@ -8,7 +8,7 @@ import {AiSettingsStore,RELAY_BASE} from './ai-settings.js';
 import {RelayClient,memberAiFailure} from './ai-client.js';
 import {shotsOutput,withImages} from './relay-editorial.js';
 import {NativeModelRequired,requireAiBridge,requireNativeAiRequest} from './native-ai.js';
-import {uuid,modelResultAction} from '../shared/workspace.js';
+import {uuid,modelResultAction} from '../shared/workspace/workspace.js';
 import * as P from './editorial-prompts.js';
 
 type Guard=(req:FastifyRequest)=>Promise<void>;

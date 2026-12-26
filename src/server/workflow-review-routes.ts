@@ -8,7 +8,7 @@ import {authenticateEditingAgent,touchEditingAgentKey} from './modules/editing/e
 import {isTeamLead} from './team-access.js';
 import {WORKFLOW_MIME,WORKFLOW_OBJECT_LIMIT,headWorkflowObject,newWorkflowKey,signWorkflowPlay,signWorkflowUpload,workflowGroupEnabled,workflowKeyKind,workflowReviewEnabled} from './workflow-cos.js';
 import {WORKFLOW_NOTE_LIMIT,workflowRejectReasonLabel,workflowRejectReasons,workflowReviewStatuses,workflowReviewStatusLabel,
-  type WorkflowRejectReason,type WorkflowReviewItem,type WorkflowReviewPage,type WorkflowReviewStatus} from '../shared/workflow-review.js';
+  type WorkflowRejectReason,type WorkflowReviewItem,type WorkflowReviewPage,type WorkflowReviewStatus} from '../shared/editing/workflow-review.js';
 
 type Guard=(req:FastifyRequest)=>Promise<void>;
 type Reader=(req:FastifyRequest)=>{id:string;demo:number;created_by:string;groupIds:string[]};

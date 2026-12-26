@@ -5,9 +5,9 @@ import {ApiError} from './auth.js';
 import {categories,fingerprint} from './benchmark-domain.js';
 import {filenameTalent} from '../shared/video-name.js';
 import {normalizedProductName} from '../shared/product-names.js';
-import {createCopyProductMatcher,splitCopyProductScript} from '../shared/copy-product-mismatch.js';
+import {createCopyProductMatcher,splitCopyProductScript} from '../shared/workspace/copy-product-mismatch.js';
 import {copyProductCatalog} from './product-names.js';
-import type {CopyCard,CopyCategory,CopyDetail,CopyPage,CopySort,CopyTalent,CopyTier} from '../shared/copy-library.js';
+import type {CopyCard,CopyCategory,CopyDetail,CopyPage,CopySort,CopyTalent,CopyTier} from '../shared/workspace/copy-library.js';
 
 export const copyGroupKey=(text:string)=>Array.from(text.normalize('NFKC').replace(/[\p{P}\p{Z}\s]/gu,'')).slice(0,40).join('');
 type Video={id:string;copy:string;product:string;submitted_at:number;filename:string|null;talent_id:string|null;plays:number|null};

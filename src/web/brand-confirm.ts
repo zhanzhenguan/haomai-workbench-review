@@ -1,6 +1,6 @@
 // 11-29 用户定：文稿牌子和产品对不上时，必须点“确认没错，接着交”才能交；点“回去改”就不交。
 // 只在真对不上时弹；一次交多篇合成一个弹窗；同一篇（同产品、同正文）确认过就不再问（存在这台电脑上）。
-import {copyBrandMismatch,copyBrandSentence} from '../shared/copy-brand-mismatch';
+import {copyBrandMismatch,copyBrandSentence} from '../shared/workspace/copy-brand-mismatch';
 
 export interface BrandConfirmRow {label:string;product:string;text:string;sentence:string}
 export interface BrandConfirm {rows:BrandConfirmRow[];proceed:()=>void}

@@ -1,7 +1,7 @@
 import {CompanyPageHead} from './features/company/CompanyPageHead';
 import * as Dialog from '@radix-ui/react-dialog';
 import {memo,useCallback,useEffect,useMemo,useRef,useState,type FormEvent} from 'react';
-import type {QihaoBridge,QihaoAccount,QihaoCover,QihaoGroup,QihaoPageData,QihaoSourceProgress,QihaoTalent} from '../shared/qihao';
+import type {QihaoBridge,QihaoAccount,QihaoCover,QihaoGroup,QihaoPageData,QihaoSourceProgress,QihaoTalent} from '../shared/core/qihao';
 import {api} from './api';
 import {bridge,qihaoPreparationBridge} from './bridge';
 import type {CurrentUser} from '../shared/schema';

@@ -1,6 +1,6 @@
 import * as Dialog from '@radix-ui/react-dialog';
 import {memo,useCallback,useEffect,useLayoutEffect,useMemo,useRef,useState,useSyncExternalStore} from 'react';
-import {qihaoBeijingDay,QIHAO_PREVIEW_SHORT_EDGE,QIHAO_PREVIEW_VIDEO_KBPS,type QihaoBridge,type QihaoPublication,type QihaoSource,type QihaoTalent} from '../shared/qihao';
+import {qihaoBeijingDay,QIHAO_PREVIEW_SHORT_EDGE,QIHAO_PREVIEW_VIDEO_KBPS,type QihaoBridge,type QihaoPublication,type QihaoSource,type QihaoTalent} from '../shared/core/qihao';
 import {shareLinks} from '../shared/extract';
 
 const DAY=86_400_000;

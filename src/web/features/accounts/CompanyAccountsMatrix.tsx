@@ -1,6 +1,6 @@
 import * as Dialog from '@radix-ui/react-dialog';
 import type {MouseEvent, ReactNode} from 'react';
-import {manageMoney, type ManageAccount, type ManageGroup, type ManageTalent, type ManageTotals} from '../../../shared/manage';
+import {manageMoney, type ManageAccount, type ManageGroup, type ManageTalent, type ManageTotals} from '../../../shared/core/manage';
 import {CoverImage} from '../../CoverImage';
 import {companyPaths} from '../../company-navigation';
 import {goPage} from '../../video-read';

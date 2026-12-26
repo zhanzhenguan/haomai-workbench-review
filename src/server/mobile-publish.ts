@@ -6,7 +6,7 @@ import type { LedgerDatabase } from "./db.js";
 import type { Config } from "./config.js";
 import { workflowGroupEnabled, workflowReviewEnabled } from "./workflow-cos.js";
 import { resolveAccountId, mergedAccountIds } from "./account-identity.js";
-import { aiLabels, isProductLink } from "../shared/product-link.js";
+import { aiLabels, isProductLink } from "../shared/workspace/product-link.js";
 import {
   checkSheet,
   minute,
@@ -18,7 +18,7 @@ import {
   type Entry,
   type MobileData,
   type MobilePlan,
-} from "../shared/mobile-publish-sheet.js";
+} from "../shared/publish/mobile-publish-sheet.js";
 
 const id = z.string().min(1).max(128);
 const row = z

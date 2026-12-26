@@ -1,5 +1,5 @@
 import type {EditorialProvider} from '../editorial.js';
-import type {RemixPlanRequest, RemixPlanReply} from '../../shared/remix.js';
+import type {RemixPlanRequest, RemixPlanReply} from '../../shared/publish/remix.js';
 import {buildSpliceCatalog} from './spliceCatalog.js';
 import {buildSpliceSegmentationMessages, compileSemanticSpliceCatalogs} from './spliceSemanticCatalog.js';
 import {buildSplicePlanningMessages, buildSpliceAuditMessages, MIN_SCRIPT_FUSION_REPLACEMENTS} from './splicePlanner.js';

@@ -10,7 +10,7 @@ import {buildApp} from '../src/server/app.js';
 import {readConfig} from '../src/server/config.js';
 import {createSession} from '../src/server/auth.js';
 import {AiSettingsStore} from '../src/server/ai-settings.js';
-import {createCopyProductMatcher} from '../src/shared/copy-product-mismatch.js';
+import {createCopyProductMatcher} from '../src/shared/workspace/copy-product-mismatch.js';
 
 test('前40字按NFKC归组，去标点空白、按Unicode字，保留40字以后不同的全文',()=>{
   const key='ＡＢＣ，'+ '文'.repeat(38);assert.equal(copyGroupKey(key),'ABC'+'文'.repeat(37));

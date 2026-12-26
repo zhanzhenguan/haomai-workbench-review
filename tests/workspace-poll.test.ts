@@ -13,7 +13,7 @@ import {registerBenchmarks} from '../src/server/benchmark-routes.js';
 import {workspaceInputTables} from '../src/server/migrations/workspace-poll-migration.js';
 import {nextWorkspaceBoundary} from '../src/server/modules/workspace/workspace-poll.js';
 import {QUEUE_MAX_AGE} from '../src/server/backlog.js';
-import {editingItemTab} from '../src/shared/editing-queue.js';
+import {editingItemTab} from '../src/shared/editing/editing-queue.js';
 import {MainUiController} from '../src/web/generated/MainUiController.js';
 import {perfEnabled,setPerfEnabled} from '../src/server/perf.js';
 import {reconcileBenchmarkVideos} from '../src/server/benchmark-domain.js';

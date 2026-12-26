@@ -1,7 +1,7 @@
 // @ts-nocheck
 import {EditingReceiptAction} from './EditingReceiptAction';
-import {editingQueueBadge} from '../shared/editing-queue';
-import {qihaoScheduleMode,type QihaoPreparation} from '../shared/qihao';
+import {editingQueueBadge} from '../shared/editing/editing-queue';
+import {qihaoScheduleMode,type QihaoPreparation} from '../shared/core/qihao';
 import {PollTimeoutNotice} from './poll-timeout';
 import {withWebUpload} from './build-refresh';
 import {WorkspaceLabelCache} from './workspace-label-cache';
@@ -17,11 +17,11 @@ import {ReturnedTop,ReturnedList} from './ReturnedLook';
 import {isClearedVideoReturn,missingVideoDeliveryReason,oldHostClearedVideoMessage} from '../shared/queue-reason';
 // Main v37 supplies presentation; this adapter replaces example mutations with API/bridge operations.
 import { MainUiController } from "./generated/MainUiController";
-import { isProductLink } from "../shared/product-link";
-import type {FolderRegistrationSkip, FolderSkipStatus} from "../shared/workspace";
-import type {PublishDraft,PublishDraftPatch} from '../shared/publish-draft';
+import { isProductLink } from "../shared/workspace/product-link";
+import type {FolderRegistrationSkip, FolderSkipStatus} from "../shared/workspace/workspace";
+import type {PublishDraft,PublishDraftPatch} from '../shared/publish/publish-draft';
 import {sameProduct,createProductMatcher} from '../shared/product-names';
-import {copyBrandMismatch,copyBrandWarning} from '../shared/copy-brand-mismatch';
+import {copyBrandMismatch,copyBrandWarning} from '../shared/workspace/copy-brand-mismatch';
 import {brandConfirmRows} from './brand-confirm';
 import {
   api,
@@ -34,7 +34,7 @@ import { bridge, qihaoPreparationBridge } from "./bridge";
 import {readPublicationBatches, publishReplyWithin, refreshPublicationRun, publicationNeedsCheck, publishedTimeText, publicationLoginReason, publicationBridgeRecord, canRetryPublication, publicationFailureSubtitle} from './publish-capture';
 import {publishNeedsReimport} from '../shared/publish-failure';
 import {publishScheduleRange,publishScheduleProblem} from '../shared/publish-schedule';
-import {DRAFT_CLEANED,draftKeep} from '../shared/draft-storage';
+import {DRAFT_CLEANED,draftKeep} from '../shared/publish/draft-storage';
 import {dateLabel,defaultDraftDate,groupDraftDates,type DraftDate} from './draft-dates';
 import {groupPublishDates,advanceDateCompletions} from './publish-dates';
 import {downloadWorkspaceVideos} from './workspace-downloads';
@@ -43,15 +43,15 @@ import { beginButtonFeedback } from "./motion-feedback";
 import {heat,publishHourlyHeat} from './AliveMotion';
 import {PollSignal,publishedOut,publishMotion} from './page-motion-state';
 import {videoName} from '../shared/video-name';
-import {folderFileStem} from '../shared/folder-label';
-import {publishTalent,publishAccountAssignments} from '../shared/publish-sheet-choices';
+import {folderFileStem} from '../shared/workspace/folder-label';
+import {publishTalent,publishAccountAssignments} from '../shared/publish/publish-sheet-choices';
 import {nameKey, pasteLock, pasteLockText, planPublishSheetPaste, publishPasteMessages, resolvePublishPasteRow, type PublishPasteChange, type PublishPastePlan} from '../shared/publish-sheet-paste';
-import {isTrafficSheet, planTrafficSheetPaste, trafficPasteMessages, trafficScheduleIssue, type TrafficPasteChange, type TrafficPastePlan} from '../shared/publish-traffic-paste';
-import {productWordFrom} from '../shared/product-word';
-import {guessProduct,nameSegments} from '../shared/product-guess';
+import {isTrafficSheet, planTrafficSheetPaste, trafficPasteMessages, trafficScheduleIssue, type TrafficPasteChange, type TrafficPastePlan} from '../shared/publish/publish-traffic-paste';
+import {productWordFrom} from '../shared/workspace/product-word';
+import {guessProduct,nameSegments} from '../shared/workspace/product-guess';
 import {importMotionRows} from './page-motion-import';
 import {rememberLocalCover,localCover} from './workspace-media';
-import {commentSelectionTime,commentSelectionMessage,type CommentSelectionRow} from '../shared/comment-selection';
+import {commentSelectionTime,commentSelectionMessage,type CommentSelectionRow} from '../shared/publish/comment-selection';
 import {publishPastePreview} from './publish-sheet-preview';
 import {PublishReviewStore} from './publish-review';
 import {PublishRepeatPicker} from './publish-repeat-picker';

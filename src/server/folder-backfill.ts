@@ -1,7 +1,7 @@
 import {createHash, randomUUID} from 'node:crypto';
 import type {LedgerDatabase} from './db.js';
 import {backlogMigration} from './migrations/backlog-migration.js';
-import {folderFileStem} from '../shared/folder-label.js';
+import {folderFileStem} from '../shared/workspace/folder-label.js';
 
 type Row=Record<string,any>;
 type Image={videos:Row[];publications:Row[];account_stats:Row[];publish_items:Row[]};

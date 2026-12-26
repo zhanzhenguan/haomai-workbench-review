@@ -1,4 +1,4 @@
-import type {MakeSource} from '../shared/make';
+import type {MakeSource} from '../shared/editing/make';
 // 工作台 rows give their length as `dur` ("m:ss", "" when not known) and keep the cover's own
 // address in `coverSource` (`img` may already be a blob, or '' after a failed load). The picker
 // reads covers with the login, as the 工作台 does, and shows no length it does not know.

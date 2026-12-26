@@ -4,7 +4,7 @@ import {randomUUID} from 'node:crypto';
 import {PerfBuffer} from '../src/web/perf.js';
 import {PerfStore,perfBatchSchema} from '../src/server/perf.js';
 import {openDatabase} from '../src/server/db.js';
-import {addHistogram,type PerfRow,type PerfBatch} from '../src/shared/perf.js';
+import {addHistogram,type PerfRow,type PerfBatch} from '../src/shared/core/perf.js';
 const at=Date.parse('2026-11-06T12:00:00+08:00');
 const identity={deviceId:'fixture',clientVersion:'1.2.23',webVersion:'index-abcdefgh.js',connection:{rtt:150,downlink:1.75,effectiveType:'4g'}};
 function row(kind:PerfRow['kind'],name:string,ms:number,status='ok'):PerfRow{

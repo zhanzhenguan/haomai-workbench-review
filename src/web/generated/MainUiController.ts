@@ -1,6 +1,6 @@
 // @ts-nocheck
 // GENERATED from Main v37; presentation state only. WorkspaceController supplies real data/actions.
-import {editingItemTab,editingItemLabel} from '../../shared/editing-queue';
+import {editingItemTab,editingItemLabel} from '../../shared/editing/editing-queue';
 class UiState { props={}; state={}; onChange=()=>{}; setState(p){Object.assign(this.state,typeof p==='function'?p(this.state):p);this.onChange();} }
 
 export class MainUiController extends UiState {

@@ -1,4 +1,4 @@
-import type {CommentSelectionRow} from '../shared/comment-selection';
+import type {CommentSelectionRow} from '../shared/publish/comment-selection';
 
 export type SelectionFilm={id:string;accountId:string;externalId:string;videoId?:string|null;commentSelectionOpen?:boolean;title?:string;coverUrl?:string|null};
 export function localSelection(film:SelectionFilm,rows:CommentSelectionRow[]){

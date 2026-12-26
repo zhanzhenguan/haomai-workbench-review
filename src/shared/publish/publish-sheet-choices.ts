@@ -1,4 +1,4 @@
-import {folderFileStem} from './folder-label.js';
+import {folderFileStem} from '../workspace/folder-label.js';
 
 const datePrefix = /^(?:\d{4}-\d{1,2}-\d{1,2}|\d{1,2}月\d{1,2}日|\d{1,2}\.\d{1,2}|(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01]))(?!\d)[.\s-]*/u;
 

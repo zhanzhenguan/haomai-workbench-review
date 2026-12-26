@@ -1,4 +1,4 @@
-import type {ProducerResolution} from '../shared/producer';
+import type {ProducerResolution} from '../shared/editing/producer';
 import {AnimatePresence,motion,useReducedMotion} from 'framer-motion';
 import './resolution-look.css';
 

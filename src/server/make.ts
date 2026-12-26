@@ -1,16 +1,16 @@
 import {resolveAccountId} from './account-identity.js';
 import type { FastifyInstance, FastifyRequest } from "fastify";
 import type { LedgerDatabase } from "./db.js";
-import { makePrefs } from "../shared/make.js";
+import { makePrefs } from "../shared/editing/make.js";
 import { ApiError } from "./auth.js";
 import {createHash} from 'node:crypto';
-import {remixRequest} from '../shared/remix.js';
+import {remixRequest} from '../shared/publish/remix.js';
 import type {RelayClient} from './ai-client.js';
 import {RelayEditorialProvider} from './relay-editorial.js';
 import {requireAiBridge,runNativeAiAction} from './native-ai.js';
 import {planRemix} from './remix/plan.js';
 import {buildSpliceCatalog} from './remix/spliceCatalog.js';
-import {makeRetention} from '../shared/make-policy.js';
+import {makeRetention} from '../shared/editing/make-policy.js';
 import {z} from 'zod';
 import {audit} from './auth.js';
 

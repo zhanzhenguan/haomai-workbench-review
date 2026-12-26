@@ -1,6 +1,6 @@
 import {useContext,useEffect,useState} from 'react';
 import type {AdFilm,AdPeriod} from '../../../shared/ad';
-import type {ManageData} from '../../../shared/manage';
+import type {ManageData} from '../../../shared/core/manage';
 import type {CurrentUser} from '../../../shared/schema';
 import {AdFilms,AdReceipt,useAdLedger} from '../../AdLedger';
 import {adFreshnessTime} from '../../ad-freshness';

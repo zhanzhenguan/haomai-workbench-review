@@ -12,11 +12,11 @@ import {downloadLifetime,finishEditingUpload,prepareEditingUpload,prepareLogInpu
   editingReleases,readLog,signedEditingDownload,statePacks,stateRules,type UploadActor} from './editing-dist-storage.js';
 import {editingStyles} from '../../talent-style-routes.js';
 import {changeEditingRollback,saveEditingMachine} from './editing-dist-machines.js';
-import {editingHealthSchema,editingHelpReasonLimit} from '../../../shared/editing-dist-ui.js';
+import {editingHealthSchema,editingHelpReasonLimit} from '../../../shared/editing/editing-dist-ui.js';
 import {versionName} from './editing-dist-config.js';
 import {readQueueSnapshots} from './editing-dist-snapshots.js';
 import {changeDelivery,deliveryChange,deliveryFile,deliverySettings,downloadDelivery} from './editing-dist-delivery.js';
-import {editingSetupInput} from '../../../shared/editing-setup.js';
+import {editingSetupInput} from '../../../shared/editing/editing-setup.js';
 import {closeStaleEditingHelp,editingDiskFreeBytes,editingServerStatus} from './editing-dist-alerts.js';
 import {recordEditingRejection} from './editing-dist-budget.js';
 import {expireEditingAgentCommands} from './editing-agent.js';

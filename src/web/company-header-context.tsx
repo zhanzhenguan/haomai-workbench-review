@@ -1,6 +1,6 @@
 import {createContext,useContext,useLayoutEffect,useRef,type MutableRefObject,type ReactNode} from 'react';
 import {createPortal} from 'react-dom';
-import type {Dashboard} from '../shared/dashboard';
+import type {Dashboard} from '../shared/core/dashboard';
 import type {CompanySnapshots} from './company-snapshots';
 
 type HeadSlots={description:HTMLElement|null;actions:HTMLElement|null};

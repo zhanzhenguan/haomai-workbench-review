@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import type {MakeVersion} from '../src/shared/make';
+import type {MakeVersion} from '../src/shared/editing/make';
 import {groupDedupDates} from '../src/web/dedup-dates';
 import {legacyDownloadSuccesses,legacyDownloadSummary} from '../src/web/make-download-results';
 

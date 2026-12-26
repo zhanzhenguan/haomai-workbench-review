@@ -1,7 +1,7 @@
 import type {LedgerDatabase} from './db.js';
 import type {UserRow} from './auth.js';
 import {normalizedProductName,type ProductAlias} from '../shared/product-names.js';
-import type {CopyProductEntry} from '../shared/copy-product-mismatch.js';
+import type {CopyProductEntry} from '../shared/workspace/copy-product-mismatch.js';
 import {categories} from './benchmark-domain.js';
 
 export function copyProductCatalog(db:LedgerDatabase,demo:number):CopyProductEntry[]{

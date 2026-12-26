@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {folderFileStem, workspaceVideoLabels} from '../src/shared/folder-label.js';
-import {publishAccountAssignments, publishTalent} from '../src/shared/publish-sheet-choices.js';
+import {folderFileStem, workspaceVideoLabels} from '../src/shared/workspace/folder-label.js';
+import {publishAccountAssignments, publishTalent} from '../src/shared/publish/publish-sheet-choices.js';
 import {videoListNames} from '../src/shared/video-name.js';
 
 test('达人识别跳过日期和没有对应号的产品段', () => {

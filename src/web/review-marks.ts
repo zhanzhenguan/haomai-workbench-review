@@ -1,5 +1,5 @@
 import {ReviewStorage} from './review-storage';
-import {REVIEW_MARK_BATCH_SIZE,REVIEW_MARK_ID_LIMIT,type ReviewMarkChange,type ReviewMarksSnapshot} from '../shared/review-marks';
+import {REVIEW_MARK_BATCH_SIZE,REVIEW_MARK_ID_LIMIT,type ReviewMarkChange,type ReviewMarksSnapshot} from '../shared/core/review-marks';
 
 type Listener = () => void;
 type PendingMark = ReviewMarkChange & {change: string; at?: number};

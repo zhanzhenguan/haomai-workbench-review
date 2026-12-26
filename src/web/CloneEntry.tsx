@@ -1,4 +1,4 @@
-import {editingItemTab} from '../shared/editing-queue';
+import {editingItemTab} from '../shared/editing/editing-queue';
 import {ManagedVideo} from './ManagedVideo';
 import {useEffect,useLayoutEffect,useReducer,useRef,useState,type CSSProperties} from 'react';
 import {CloneChoice,CloneDraftChoice,CloneStart} from './CloneStart';
@@ -12,7 +12,7 @@ import {matchLibraryProduct} from './clone-product-match';
 import {api,privateMedia} from './api';
 import {stableMediaSource} from '../shared/media-expiry';
 import type {CurrentUser} from '../shared/schema';
-import type {ProducerResolution} from '../shared/producer';
+import type {ProducerResolution} from '../shared/editing/producer';
 import type {CloneBridge,ClonePrepared,CloneSource} from './clone-types';
 import './clone.css';
 import './clone-layout.css';

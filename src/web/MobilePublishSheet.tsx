@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { aiLabels } from "../shared/product-link";
-import { clipTime } from "../shared/workflow-review";
+import { aiLabels } from "../shared/workspace/product-link";
+import { clipTime } from "../shared/editing/workflow-review";
 import {
   beijing,
   checkSheet,
@@ -10,7 +10,7 @@ import {
   shift,
   timestamp,
   type Entry,
-} from "../shared/mobile-publish-sheet";
+} from "../shared/publish/mobile-publish-sheet";
 import { api, HttpError } from "./api";
 import type { CurrentUser } from "../shared/schema";
 import { companyPaths, memberReviewsPath } from "./company-navigation";
@@ -18,7 +18,7 @@ import type {
   MobileData,
   MobilePlan,
   Issue,
-} from "../shared/mobile-publish-sheet";
+} from "../shared/publish/mobile-publish-sheet";
 import {
   accounts as demoAccounts,
   demoClips,

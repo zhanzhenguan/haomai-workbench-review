@@ -1,6 +1,6 @@
 import * as Dialog from '@radix-ui/react-dialog';
 import {useEffect,useState,type ReactNode} from 'react';
-import {COPY_LIBRARY_FREQUENT_USES,type CopyCard,type CopyDetail,type CopyLibraryView,type CopySort,type CopyTier} from '../../../shared/copy-library';
+import {COPY_LIBRARY_FREQUENT_USES,type CopyCard,type CopyDetail,type CopyLibraryView,type CopySort,type CopyTier} from '../../../shared/workspace/copy-library';
 import {Avatar} from '../../Avatar';
 import {CompanyPageHead} from '../company/CompanyPageHead';
 import '../../company-gemini-3.css';

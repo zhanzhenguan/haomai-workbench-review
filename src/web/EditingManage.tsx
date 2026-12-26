@@ -1,6 +1,6 @@
 import {useCallback,useEffect,useRef,useState,useSyncExternalStore,type CSSProperties} from 'react';
 import type {CurrentUser} from '../shared/schema';
-import {editingHelpReasonLimit,editingPatrolAlertAfterMs,editingSteps,stepForStage,type EditingHelpRequest} from '../shared/editing-dist-ui';
+import {editingHelpReasonLimit,editingPatrolAlertAfterMs,editingSteps,stepForStage,type EditingHelpRequest} from '../shared/editing/editing-dist-ui';
 import type {EditingGroupAlert} from '../server/modules/editing/editing-dist-alerts';
 import {cutTotals,type EditingOverview as Overview} from './company-snapshots';
 import {CloseEditingHelpButton,CloseStaleEditingHelp} from './CloseStaleEditingHelp';

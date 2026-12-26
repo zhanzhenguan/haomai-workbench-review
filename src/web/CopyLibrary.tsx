@@ -9,7 +9,7 @@ import {memberNav,type MemberRoute} from './navigation';
 import {goPage} from './video-read';
 import type {CurrentUser} from '../shared/schema';
 import {shareLinks,type ExtractJob} from '../shared/extract';
-import {COPY_LIBRARY_FREQUENT_USES,type CopyCard,type CopyDetail,type CopyLibraryView,type CopyPage,type CopyRewrite,type CopySort,type CopyTalent,type CopyTier} from '../shared/copy-library';
+import {COPY_LIBRARY_FREQUENT_USES,type CopyCard,type CopyDetail,type CopyLibraryView,type CopyPage,type CopyRewrite,type CopySort,type CopyTalent,type CopyTier} from '../shared/workspace/copy-library';
 import './copy-library.css';
 
 const num=(n:number)=>n.toLocaleString('en-US');

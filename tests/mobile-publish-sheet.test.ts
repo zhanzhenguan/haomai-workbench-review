@@ -7,7 +7,7 @@ import {
   type Account,
   type Clip,
   type Entry,
-} from "../src/shared/mobile-publish-sheet.js";
+} from "../src/shared/publish/mobile-publish-sheet.js";
 
 const now = Date.parse("2026-12-24T02:00:00Z");
 const clips: Clip[] = ["a", "b", "c"].map((id) => ({

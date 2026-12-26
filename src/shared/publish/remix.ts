@@ -1,4 +1,4 @@
-import {z} from './zod.js';
+import {z} from '../core/zod.js';
 const sentence=z.object({text:z.string().min(1).max(20000),start:z.number().nonnegative(),end:z.number().positive()}).strict();
 const token=z.object({text:z.string().min(1).max(200),start:z.number().nonnegative()}).strict();
 export const remixAsr=z.object({durationSeconds:z.number().positive().max(3600),sentences:z.array(sentence).min(1).max(2000),tokens:z.array(token).min(1).max(30000)}).strict();

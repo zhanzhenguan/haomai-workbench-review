@@ -11,7 +11,7 @@ import {publishingAccounts,publishingAccount,personalStatsAccounts,currentStatsA
 import {calculateVideoData,getVideoData,beijingDay,talentRanking} from '../src/server/video-data.js';
 import {dashboardMetrics} from '../src/server/dashboard-metrics.js';
 import {videoFixture} from './video-data-fixture.js';
-import {publishTalent} from '../src/shared/publish-sheet-choices.js';
+import {publishTalent} from '../src/shared/publish/publish-sheet-choices.js';
 import {matchPublication} from '../src/server/publication-match.js';
 import {mergeFixture,mergeNow as now} from './account-merge-fixture.js';
 import {planAccountMerge,planJson,planMarkdown,sha256,applyAccountMerge,databaseFingerprint,decisionSha256,decisionJson} from '../src/server/account-merge.js';

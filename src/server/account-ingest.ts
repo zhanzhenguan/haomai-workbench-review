@@ -4,7 +4,7 @@ import {randomUUID} from 'node:crypto';
 import {mkdir,writeFile,readFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import sharp from 'sharp';
-import {accountSalesBatch,accountAvatarInput} from '../shared/account-ingest.js';
+import {accountSalesBatch,accountAvatarInput} from '../shared/core/account-ingest.js';
 import type {LedgerDatabase} from './db.js';
 import type {Config} from './config.js';
 import {ApiError,DAY,audit} from './auth.js';

@@ -8,7 +8,7 @@ import {
   type EditingAgentKeyCreated,
   type EditingAgentKeyItem,
   type EditingAgentMachineOverview,
-} from '../shared/editing-agent';
+} from '../shared/editing/editing-agent';
 import {api,copyText,downloadPostFile} from './api';
 import {shanghaiDate,shanghaiTime} from './editing-dist-health';
 

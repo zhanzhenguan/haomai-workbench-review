@@ -1,4 +1,4 @@
-import {combineAdCoverage,type AdCoverage,type AdFreshness,type AdHour} from './ad.js';
+import {combineAdCoverage,type AdCoverage,type AdFreshness,type AdHour} from '../ad.js';
 
 export type ManagePeriod='today'|'day'|'week'|'month';
 export type ManageFilmRanking='ad'|'plays';

@@ -1,7 +1,7 @@
 import type {LedgerDatabase} from './db.js';
 import {DAY} from './auth.js';
 import {companyRead} from './company-read-cache.js';
-import {parseLegacyManageNotification,parseManageNotifications,throttleMetrics,isThrottled,type ManageIssue,type ManageAccountIssues,type ManageIssueFlags} from '../shared/manage-issues.js';
+import {parseLegacyManageNotification,parseManageNotifications,throttleMetrics,isThrottled,type ManageIssue,type ManageAccountIssues,type ManageIssueFlags} from '../shared/core/manage-issues.js';
 
 // MAX(captured_at) selects the accompanying plays/publication from that same
 // snapshot. The existing unique account/work/capture key prevents ties.

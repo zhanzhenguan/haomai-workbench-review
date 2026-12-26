@@ -11,7 +11,7 @@ import {createSession,COOKIE,DAY,getUser} from '../src/server/auth.js';
 import {backlogContext,QUEUE_MAX_AGE} from '../src/server/backlog.js';
 import {getDashboard} from '../src/server/dashboard.js';
 import {problemReason,returnedFallback} from '../src/shared/queue-reason.js';
-import {editingItemTab} from '../src/shared/editing-queue.js';
+import {editingItemTab} from '../src/shared/editing/editing-queue.js';
 
 const now=Date.parse('2026-11-14T12:00:00+08:00'),submitted=now-2*DAY;
 async function fixture(){

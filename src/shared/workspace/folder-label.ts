@@ -1,4 +1,4 @@
-import {shortVideoId, videoListNames, type VideoNameInput} from './video-name.js';
+import {shortVideoId, videoListNames, type VideoNameInput} from '../video-name.js';
 
 export function folderFileStem(filename = '') {
   return filename.replace(/^.*[\\/]/u, '').replace(/\.(?:mp4|mov|m4v|mkv|avi|webm)$/iu, '');

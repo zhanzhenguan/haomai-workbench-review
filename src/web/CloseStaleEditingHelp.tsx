@@ -1,5 +1,5 @@
 import {useState} from 'react';
-import {editingHelpReasonLimit} from '../shared/editing-dist-ui';
+import {editingHelpReasonLimit} from '../shared/editing/editing-dist-ui';
 import {api} from './api';
 import type {CompanySnapshots} from './company-snapshots';
 

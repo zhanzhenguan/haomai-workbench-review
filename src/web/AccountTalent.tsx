@@ -1,4 +1,4 @@
-import type {Dashboard, Member} from '../shared/dashboard';
+import type {Dashboard, Member} from '../shared/core/dashboard';
 import './company-gemini-2.css';
 import {useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {createPortal} from 'react-dom';

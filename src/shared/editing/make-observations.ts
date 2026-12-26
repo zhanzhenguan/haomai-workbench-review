@@ -1,4 +1,4 @@
-import {z} from './zod.js';
+import {z} from '../core/zod.js';
 const boundedJson=(value:unknown)=>{try{return new TextEncoder().encode(JSON.stringify(value)).byteLength<=16384;}catch{return false;}};
 export const workRawFlags=z.object({flag:z.unknown().optional(),visibleType:z.unknown().optional(),permissionFlag:z.unknown().optional(),originalInfo:z.object({auditOriginalFlag:z.unknown().optional()}).strict().optional(),status:z.unknown().optional()}).strict().refine(boundedJson,'作品原始字段过大');
 export const rawWorkObservations=z.array(z.object({externalId:z.string().min(1).max(200),rawFlags:workRawFlags}).strict()).max(20);

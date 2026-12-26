@@ -1,4 +1,4 @@
-import {dedupPacks, dedupPackForDecoration, type DedupPack} from "../shared/make";
+import {dedupPacks, dedupPackForDecoration, type DedupPack} from "../shared/editing/make";
 import "./dedup-packs.css";
 
 const cards = {
