@@ -1,4 +1,4 @@
-import type {AdCoverage,AdFreshness} from '../shared/ad';
+import type {AdCoverage,AdFreshness} from '../../shared/ad';
 
 const clockFormat=new Intl.DateTimeFormat('zh-CN',{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:'Asia/Shanghai'});
 export const adDayFormat=new Intl.DateTimeFormat('zh-CN',{month:'2-digit',day:'2-digit',timeZone:'Asia/Shanghai'});

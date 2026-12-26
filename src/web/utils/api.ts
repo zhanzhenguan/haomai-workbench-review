@@ -1,12 +1,12 @@
 import {queueCover} from './cover-queue';
 import {configurePerf,stopPerf,measuredFetch,perfMetadata} from './perf';
-import type { CurrentUser } from "../shared/schema";
+import type { CurrentUser } from "../../shared/schema";
 import { nativeAuthBridge, type NativeSession } from "./bridge";
-import {isAiResultPath,nativeAiMessages,type NeedModelResponse} from '../shared/native-ai';
+import {isAiResultPath,nativeAiMessages,type NeedModelResponse} from '../../shared/native-ai';
 import {clearLocalCovers} from './workspace-media';
-import {WEB_BUILD_HEADER} from '../shared/web-build';
+import {WEB_BUILD_HEADER} from '../../shared/web-build';
 import {noteServerBuild,withWebUpload} from './build-refresh';
-import {MEDIA_RENEW_MARGIN,responseMediaExpiry} from '../shared/media-expiry';
+import {MEDIA_RENEW_MARGIN,responseMediaExpiry} from '../../shared/media-expiry';
 export class HttpError extends Error {
   constructor(
     public status: number,

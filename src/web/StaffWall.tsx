@@ -2,7 +2,7 @@
 import {useCallback, useEffect, useMemo, useState} from 'react';
 import type {Dashboard, Member} from '../shared/core/dashboard';
 import type {CurrentUser} from '../shared/schema';
-import {api} from './api';
+import {api} from './utils/api';
 import {CompanyPageHead} from './features/company/CompanyPageHead';
 import {useCompanyDashboardSnapshot} from './company-header-context';
 import {companyPaths} from './utils/company-navigation';

@@ -1,6 +1,6 @@
-import { PERF_ACTIONS, PERF_BRIDGES, PERF_PAGES, safeDevice, safeVersion, type PerfBatch, type PerfRow, type PerfDetail } from '../shared/core/perf';
-import { PERF_ROUTES } from '../shared/core/perf-routes';
-import {HOST_PERF_NAMES} from '../shared/core/host-perf-names';
+import { PERF_ACTIONS, PERF_BRIDGES, PERF_PAGES, safeDevice, safeVersion, type PerfBatch, type PerfRow, type PerfDetail } from '../../shared/core/perf';
+import { PERF_ROUTES } from '../../shared/core/perf-routes';
+import {HOST_PERF_NAMES} from '../../shared/core/host-perf-names';
 
 export const PERF_PENDING_KEY = 'haomai.perf-pending';
 export type PerfStorage = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;

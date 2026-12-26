@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {aiLabels} from '../../src/shared/publish/publication';
 import type {PublishPasteRow} from '../../src/shared/publish-sheet-paste';
-import {publishPastePreview} from '../../src/web/publish-sheet-preview';
+import {publishPastePreview} from '../../src/web/utils/publish-sheet-preview';
 import {isTrafficSheet, planTrafficSheetPaste, trafficPasteMessages, trafficScheduleIssue} from '../../src/shared/publish/publish-traffic-paste';
 import {trafficCopynameFixture} from '../helpers/traffic-copyname-fixture';
 import {trafficRepeatFixture} from '../helpers/traffic-repeat-fixture';

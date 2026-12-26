@@ -1,4 +1,4 @@
-import {FULL_VIDEO_CHANGED_MESSAGE, publishNeedsReimport} from '../shared/publish-failure.js';
+import {FULL_VIDEO_CHANGED_MESSAGE, publishNeedsReimport} from '../../shared/publish-failure.js';
 
 export function canRetryPublication(item: any) {
   return item.result === 'failed' && item.can_retry === true && !publishNeedsReimport(item.message);

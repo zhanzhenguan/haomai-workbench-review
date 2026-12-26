@@ -1,5 +1,5 @@
 export interface SourceRange {startSec:number;endSec:number}
-import type {ProducerResolution} from '../shared/editing/producer';
+import type {ProducerResolution} from '../../shared/editing/producer';
 export const CLONE_MINUTES_PER_SEGMENT=8;
 export function cloneDurationSeconds(data:{duration?:unknown;sourceDuration?:unknown;dur?:unknown},prepared?:number){
  for(const value of [prepared,data.duration,data.sourceDuration,data.dur]){

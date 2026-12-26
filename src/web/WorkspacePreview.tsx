@@ -3,7 +3,7 @@ import {CoverImage,useCover} from './CoverImage';
 import {ManagedVideo} from './ManagedVideo';
 import {IntroPreviewVideo} from './features/intro/IntroPreviewVideo';
 import type {Intro} from '../shared/intro';
-import {copyText} from './api';
+import {copyText} from './utils/api';
 import {introDuration} from './utils/intro-api';
 import './intro-library.css';
 

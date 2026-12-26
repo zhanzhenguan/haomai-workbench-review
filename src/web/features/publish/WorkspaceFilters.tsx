@@ -3,7 +3,7 @@ import {CoverImage} from '../../CoverImage';
 import {
   emptyWorkspaceFilter, isWorkspaceFilterActive, unassignedTalentId, workspaceSources,
   type WorkspaceFilter, type WorkspaceSuggestion,
-} from '../../workspace-filter';
+} from '../../utils/workspace-filter';
 import '../../workspace-filter.css';
 
 type Option = {id: string; name: string; count: number; avatar?: string};

@@ -2,10 +2,10 @@
 import {useEffect,useRef,useState,useSyncExternalStore} from 'react';
 import type {Dashboard, Group, Period} from '../../../shared/core/dashboard';
 import {manageMoney, type ManageData, type ManagePeriod, type ManageTotals} from '../../../shared/core/manage';
-import {api} from '../../api';
-import {adTime} from '../../ad-freshness';
+import {api} from '../../utils/api';
+import {adTime} from '../../utils/ad-freshness';
 import {useCompanySnapshots} from '../../company-header-context';
-import {goPage} from '../../navigation';
+import {goPage} from '../../utils/navigation';
 import {companyPaths} from '../../utils/company-navigation';
 import {PageLineChart} from '../../PageMotion';
 import {values} from '../../utils/overview-data';

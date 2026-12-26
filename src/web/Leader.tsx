@@ -10,7 +10,7 @@ import { AvatarEditor } from "./Avatar";
 import { LeaderView } from "./generated/LeaderView";
 import { useDashboard } from "./dashboard";
 import { Sheet } from "./ui";
-import { api } from "./api";
+import { api } from "./utils/api";
 import { buttonFeedback } from "./motion-feedback";
 import type { CurrentUser } from "../shared/schema";
 import {MakeSourceCounts} from './MakeSourceCounts';

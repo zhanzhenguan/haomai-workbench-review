@@ -1,7 +1,7 @@
 import {useState} from 'react';
 import {editingHelpReasonLimit} from '../shared/editing/editing-dist-ui';
-import {api} from './api';
-import type {CompanySnapshots} from './company-snapshots';
+import {api} from './utils/api';
+import type {CompanySnapshots} from './utils/company-snapshots';
 
 export function CloseEditingHelpButton({label,message,className,submit}:{
   label:string;message:string;className:string;submit:(reason:string)=>Promise<void>;

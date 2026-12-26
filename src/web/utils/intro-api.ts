@@ -1,5 +1,5 @@
-import {api} from '../api';
-import {withWebUpload} from '../build-refresh';
+import {api} from './api';
+import {withWebUpload} from './build-refresh';
 import {INTRO_MAX_BYTES,type IntroLibraryData,type IntroTalent} from '../../shared/intro';
 export const getIntros=()=>api('/library/intros?kind=all') as Promise<IntroLibraryData>;
 export async function getIntroTalents():Promise<IntroTalent[]>{
@@ -12,7 +12,7 @@ export async function getIntroTalents():Promise<IntroTalent[]>{
 export const introWrite=(path:string,body:unknown={},method='POST')=>api('/library/intros/'+path,{method,body});
 export function introDuration(ms:number){const s=Math.round(ms/1000);return s<60?s+'s':Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
 export function hashIntro(file:File):Promise<string>{
-  const worker=new Worker(new URL('../intro-hash.worker.ts',import.meta.url),{type:'module'});
+  const worker=new Worker(new URL('./intro-hash.worker.ts',import.meta.url),{type:'module'});
   return new Promise((resolve,reject)=>{worker.onmessage=e=>{worker.terminate();e.data.error?reject(new Error(e.data.error)):resolve(e.data.hash);};worker.onerror=()=>{worker.terminate();reject(new Error('文件没读完整，请重新传'));};worker.postMessage(file);});
 }
 export async function introMetadata(file:File){

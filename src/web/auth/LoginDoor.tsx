@@ -1,6 +1,6 @@
 import {createContext, useEffect, useLayoutEffect, useRef, useState, type CSSProperties} from 'react';
 import type {CurrentUser} from '../../shared/schema';
-import {api} from '../api';
+import {api} from '../utils/api';
 import {Avatar} from '../Avatar';
 import '../login-door.css';
 

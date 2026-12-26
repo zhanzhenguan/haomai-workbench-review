@@ -1,7 +1,7 @@
 import {createContext,useContext,useLayoutEffect,useRef,type MutableRefObject,type ReactNode} from 'react';
 import {createPortal} from 'react-dom';
 import type {Dashboard} from '../shared/core/dashboard';
-import type {CompanySnapshots} from './company-snapshots';
+import type {CompanySnapshots} from './utils/company-snapshots';
 
 type HeadSlots={description:HTMLElement|null;actions:HTMLElement|null};
 type HeaderContext={account:MutableRefObject<(()=>void)|null>;summary:HTMLElement|null;pageHead?:HeadSlots;snapshots:CompanySnapshots;openAlerts:()=>void};

@@ -1,7 +1,7 @@
-import {currentVideoData,currentReadState,videoScanLabel,unreadVideoAccountIds} from './video-data-roster';
+import {currentVideoData,currentReadState,videoScanLabel,unreadVideoAccountIds} from './utils/video-data-roster';
 import {rankVideoRows,videoPeriodPlays,compareVideoPlays} from '../shared/video-data-ranking';
 import {ScanRows} from './ScanRows';
-import {PollTimeoutNotice} from './poll-timeout';
+import {PollTimeoutNotice} from './utils/poll-timeout';
 import {useCallback,useContext,useEffect,useLayoutEffect,useRef,useState} from 'react';
 import type {CurrentUser} from '../shared/schema';
 import type {VideoData} from '../server/modules/video/video-data';
@@ -14,19 +14,19 @@ import {ProgressiveDataView as DataView} from './ProgressiveDataView';
 import {DataWatch,requestVideoPreview,type PreviewResult} from './DataWatch';
 import {AdLedgerProvider,adAsFilm} from './AdLedger';
 import type {AdFilm} from '../shared/ad';
-import {api,copyText,logoutRequest} from './api';
-import {memberNav} from './navigation';
+import {api,copyText,logoutRequest} from './utils/api';
+import {memberNav} from './utils/navigation';
 import {useCompanyHeader} from './company-header-context';
-import type {MemberRoute} from './navigation';
+import type {MemberRoute} from './utils/navigation';
 import {PrototypeModal,Sheet} from './ui';
 import {AvatarEditor} from './Avatar';
 import {LoginArrivalContext} from './auth/LoginDoor';
 import {dataPath,dataScope,initialScope} from './utils/data-path';
 import {heat,useVisibleClock,type AliveRecord,type Battle} from './AliveMotion';
 import type {Dashboard} from '../shared/core/dashboard';
-import {goPage,useVideoRead,videoNumber as num,videoReadProblemMessage,videoTime as time} from './video-read';
+import {goPage,useVideoRead,videoNumber as num,videoReadProblemMessage,videoTime as time} from './utils/video-read';
 import {SelectionTodo,useRecentCommentSelection,selectionWash} from './CommentSelection';
-import {selectionForFilm,type SelectionFilm} from './comment-selection-state';
+import {selectionForFilm,type SelectionFilm} from './utils/comment-selection-state';
 
 type Film=VideoData['films'][number];
 

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {makingState,elapsedProduction,batchMaking,prepareMakingView} from '../../src/web/digital-making';
+import {makingState,elapsedProduction,batchMaking,prepareMakingView} from '../../src/web/utils/digital-making';
 
 test('four steps use real stages and never count handoff as editing completed',()=>{
   assert.deepEqual(makingState({status:'queued'}).steps,['','','','']);

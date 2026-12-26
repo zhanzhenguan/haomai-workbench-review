@@ -1,5 +1,5 @@
 import {useEffect,useState} from 'react';
-import {api} from './api';
+import {api} from './utils/api';
 import {Sheet} from './ui';
 import type {MakeRetention} from '../shared/editing/make-policy';
 interface Notifications {items:{id:string;accountId:string;account:string;person:string;capturedAt:number;raw:string}[];nextCursor:string|null;accounts:{id:string;name:string}[]}

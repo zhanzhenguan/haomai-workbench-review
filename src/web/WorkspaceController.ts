@@ -2,13 +2,13 @@
 import {EditingReceiptAction} from './features/editing/EditingReceiptAction';
 import {editingQueueBadge} from '../shared/editing/editing-queue';
 import {qihaoScheduleMode,type QihaoPreparation} from '../shared/core/qihao';
-import {PollTimeoutNotice} from './poll-timeout';
-import {withWebUpload} from './build-refresh';
-import {WorkspaceLabelCache} from './workspace-label-cache';
+import {PollTimeoutNotice} from './utils/poll-timeout';
+import {withWebUpload} from './utils/build-refresh';
+import {WorkspaceLabelCache} from './utils/workspace-label-cache';
 import {WorkspaceFilterEmpty,WorkspaceFilters,WorkspaceTitleMatch} from './features/publish/WorkspaceFilters';
 import {WorkspaceFilterCache,clearWorkspaceSelection,emptyWorkspaceFilter,filteredWorkspaceDates,
   isWorkspaceFilterActive,isWorkspaceFilterTab,readWorkspaceFilter,sameWorkspaceFilter,saveWorkspaceFilter,workspaceFilterTabs,
-  workspaceSource,workspaceSources,type WorkspaceFilter} from './workspace-filter';
+  workspaceSource,workspaceSources,type WorkspaceFilter} from './utils/workspace-filter';
 import {loadWorkspaceIntros,publishIntro,renderWorkspaceIntros} from './workspace-intros';
 import {introError} from '../shared/intro';
 import {startTransition,createElement} from 'react';
@@ -29,19 +29,19 @@ import {
   dateText,
   copyText,
   invalidateSession,
-} from "./api";
-import { bridge, qihaoPreparationBridge } from "./bridge";
-import {readPublicationBatches, publishReplyWithin, refreshPublicationRun, publicationNeedsCheck, publishedTimeText, publicationLoginReason, publicationBridgeRecord, canRetryPublication, publicationFailureSubtitle} from './publish-capture';
+} from "./utils/api";
+import { bridge, qihaoPreparationBridge } from "./utils/bridge";
+import {readPublicationBatches, publishReplyWithin, refreshPublicationRun, publicationNeedsCheck, publishedTimeText, publicationLoginReason, publicationBridgeRecord, canRetryPublication, publicationFailureSubtitle} from './utils/publish-capture';
 import {publishNeedsReimport} from '../shared/publish-failure';
 import {publishScheduleRange,publishScheduleProblem} from '../shared/publish-schedule';
 import {DRAFT_CLEANED,draftKeep} from '../shared/publish/draft-storage';
 import {dateLabel,defaultDraftDate,groupDraftDates,type DraftDate} from './utils/draft-dates';
-import {groupPublishDates,advanceDateCompletions} from './publish-dates';
-import {downloadWorkspaceVideos} from './workspace-downloads';
+import {groupPublishDates,advanceDateCompletions} from './utils/publish-dates';
+import {downloadWorkspaceVideos} from './utils/workspace-downloads';
 import {DaySelect,DownloadControls,DownloadCardResult,PublishDayControls,PublishDateEmpty} from './features/publish/PublishDateControls';
 import { beginButtonFeedback } from "./motion-feedback";
 import {heat,publishHourlyHeat} from './AliveMotion';
-import {PollSignal,publishedOut,publishMotion} from './page-motion-state';
+import {PollSignal,publishedOut,publishMotion} from './utils/page-motion-state';
 import {videoName} from '../shared/video-name';
 import {folderFileStem} from '../shared/workspace/folder-label';
 import {publishTalent,publishAccountAssignments} from '../shared/publish/publish-sheet-choices';
@@ -49,19 +49,19 @@ import {nameKey, pasteLock, pasteLockText, planPublishSheetPaste, publishPasteMe
 import {isTrafficSheet, planTrafficSheetPaste, trafficPasteMessages, trafficScheduleIssue, type TrafficPasteChange, type TrafficPastePlan} from '../shared/publish/publish-traffic-paste';
 import {productWordFrom} from '../shared/workspace/product-word';
 import {guessProduct,nameSegments} from '../shared/workspace/product-guess';
-import {importMotionRows} from './page-motion-import';
-import {rememberLocalCover,localCover} from './workspace-media';
+import {importMotionRows} from './utils/page-motion-import';
+import {rememberLocalCover,localCover} from './utils/workspace-media';
 import {commentSelectionTime,commentSelectionMessage,type CommentSelectionRow} from '../shared/publish/comment-selection';
-import {publishPastePreview} from './publish-sheet-preview';
-import {PublishReviewStore} from './publish-review';
+import {publishPastePreview} from './utils/publish-sheet-preview';
+import {PublishReviewStore} from './utils/publish-review';
 import {PublishRepeatPicker} from './publish-repeat-picker';
-import {ReviewMarks} from './review-marks';
-import {deliveryLabel,publishReviewDates,reviewedDates} from './review-dates';
+import {ReviewMarks} from './utils/review-marks';
+import {deliveryLabel,publishReviewDates,reviewedDates} from './utils/review-dates';
 import {flipReviewCards,reviewCardPositions,reviewComet,reviewTarget,visibleReviewCards} from './utils/review-transfer';
 import {canMove} from './PageMotion';
 import {MarkReviewed,MarkReviewedBatch,PublishMembershipTag,PublishReviewPanel,ReviewAction,ReviewBatchAction,ReviewUndo,ReviewPreviewArrows,ReviewPreviewHeader,ReviewMarkedDate,ReviewStamp,flyToPublishReview} from './features/publish/PublishReview';
 import {DiscardedVideos} from './DiscardedVideos';
-import {activeDiscards,deliveryDay,type DiscardEvent,type DiscardedVideo} from './discarded-videos';
+import {activeDiscards,deliveryDay,type DiscardEvent,type DiscardedVideo} from './utils/discarded-videos';
 // renderVals asks for today repeatedly while a date flight is running. Reuse
 // ICU formatters rather than constructing them inside each workspace update.
 const beijingDay = new Intl.DateTimeFormat('en-CA', {

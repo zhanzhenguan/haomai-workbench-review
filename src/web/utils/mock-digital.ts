@@ -67,7 +67,7 @@ export function firstRunDigitalFixture(initial: FirstRunFixtureStage, withSince 
   const numbers = [8, 4, 3];
   const accountId = "fixture-hifly";
   const state = {
-    a2e: {} as import("../digital-first-run").A2eStatus,
+    a2e: {} as import("./digital-first-run").A2eStatus,
     talents: people.map(talent => ({talent, voice:"", voiceName:"", avatarGroup:talent})),
     preferredAccountId:accountId, hiflyAccounts:[{id:accountId, status:"ready", name:"爆发 2 号", message:"能交",
       materials:people.map((name, i) => ({name, materials:Array.from({length:numbers[i]}, (_, n) => ({

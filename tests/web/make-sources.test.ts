@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {mergeMakeSources} from '../../src/web/make-sources';
+import {mergeMakeSources} from '../../src/web/utils/make-sources';
 
 test('流量重发：挑片列表不把旧历史的 repost key 当作另一份本机素材',()=>{
   const sources=mergeMakeSources([{fileKey:'original',filename:'本机.mp4',product:'',copy:'',duration:12}], [

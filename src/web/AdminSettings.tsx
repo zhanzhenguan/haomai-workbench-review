@@ -1,20 +1,20 @@
-import {editingNavigation,goEditing,goManage} from './navigation';
+import {editingNavigation,goEditing,goManage} from './utils/navigation';
 import {CompanyPageHead} from './features/company/CompanyPageHead';
 import {useCompanyHeader} from './company-header-context';
-import {PollTimeoutNotice} from './poll-timeout';
+import {PollTimeoutNotice} from './utils/poll-timeout';
 import {ExperienceSettings} from './Experience';
 import {CompanySystemSettings} from './features/company/CompanySystemSettings';
 import {useEffect,useReducer,useRef,useState} from "react";
 import {AvatarEditor} from "./Avatar";
 import {AdminSettingsUiController} from "./generated/AdminSettingsUiController";
 import {AdminSettingsView} from "./generated/AdminSettingsView";
-import {api,invalidateSession,type HttpError} from "./api";
-import {startClock,stopClock,clockValues,uiAction} from "./page-runtime";
+import {api,invalidateSession,type HttpError} from "./utils/api";
+import {startClock,stopClock,clockValues,uiAction} from "./utils/page-runtime";
 import {beginButtonFeedback} from "./motion-feedback";
 import {checkLibraryRoot} from "../shared/workspace/library-root";
 type LibraryGroup={id:string;name:string;libraryRoot:string};
 import {Sheet} from "./ui";
-import {nativeAuthBridge} from './bridge';
+import {nativeAuthBridge} from './utils/bridge';
 import {MakeAdminCard} from './MakeAdmin';
 import {BenchmarkUI,BenchmarkLayer} from './BenchmarkUI';
 

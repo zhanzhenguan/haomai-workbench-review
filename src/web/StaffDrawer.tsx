@@ -2,7 +2,7 @@
 import * as Dialog from '@radix-ui/react-dialog';
 import type {Member} from '../shared/core/dashboard';
 import {companyPaths} from './utils/company-navigation';
-import {goPage} from './navigation';
+import {goPage} from './utils/navigation';
 import {relativeTime, staffRole, StaffWorkspace, staffText, timeOf, type StaffBoardRead, type StaffNudge} from './StaffWorkspace';
 
 const activityLabels = {submitted: '交片', imported: '导入', published: '发布成功', returned: '被退回', read: '拿数据', stuck: '待核对'} as const;

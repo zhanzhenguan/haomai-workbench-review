@@ -1,5 +1,5 @@
-import {api} from '../api';
-import {withWebUpload} from '../build-refresh';
+import {api} from './api';
+import {withWebUpload} from './build-refresh';
 import {cloneLibraryHost} from './clone-types';
 
 export type ImageKind='front'|'back'|'detail';

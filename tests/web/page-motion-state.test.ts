@@ -1,5 +1,5 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';
-import {finiteProgress,queueAhead,readyTransitions,publishedOut,publishMotion,PollSignal} from '../../src/web/page-motion-state';
+import {finiteProgress,queueAhead,readyTransitions,publishedOut,publishMotion,PollSignal} from '../../src/web/utils/page-motion-state';
 test('progress accepts only actual finite percent values',()=>{for(const p of [0,41,100])assert.equal(finiteProgress(p),p);for(const p of [undefined,null,'41',NaN,Infinity,-1,101])assert.equal(finiteProgress(p),undefined);});
 test('queue position follows creation time, never UUID lexical order',()=>{const jobs=[{id:'z',createdAt:10,status:'queued'},{id:'a',createdAt:30,status:'queued'},{id:'b',createdAt:20,status:'queued'},{id:'c',createdAt:1,status:'done'}];assert.equal(queueAhead(jobs,jobs[1]),2);assert.equal(queueAhead(jobs,jobs[0]),0);});
 test('ready feedback requires same ID make to pub/jy',()=>{const old=new Map([['a','make'],['b','make'],['c','pub']]);assert.deepEqual(readyTransitions(old,[{id:'a',st:'pub'},{id:'b',st:'jy'},{id:'c',st:'pub'},{id:'new',st:'pub'}]),['a','b']);});

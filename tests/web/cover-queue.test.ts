@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {observeCover,coverPriority,releaseCover} from '../../src/web/cover-queue';
+import {observeCover,coverPriority,releaseCover} from '../../src/web/utils/cover-queue';
 
 test('queued covers release their entry observer and keep visibility priority until removal',()=>{
   const original=Object.getOwnPropertyDescriptors(globalThis),instances:FakeObserver[]=[];

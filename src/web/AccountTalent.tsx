@@ -5,7 +5,7 @@ import {createPortal} from 'react-dom';
 import {useCompanyHeader} from './company-header-context';
 import {CompanyPageHead} from './features/company/CompanyPageHead';
 import type {CurrentUser} from '../shared/schema';
-import {api} from './api';
+import {api} from './utils/api';
 import {CoverImage} from './CoverImage';
 import {getTalents,libraryWrite,type LibraryTalent} from './utils/company-library-api';
 import './account-talent.css';

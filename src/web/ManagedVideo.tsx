@@ -1,5 +1,5 @@
 import {forwardRef, useLayoutEffect, useRef, type VideoHTMLAttributes} from 'react';
-import {privateVideoSource} from './api';
+import {privateVideoSource} from './utils/api';
 import {queueVideo} from './utils/video-queue';
 import {useCover} from './CoverImage';
 

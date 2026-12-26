@@ -1,4 +1,4 @@
-import type {VideoData} from '../server/modules/video/video-data';
+import type {VideoData} from '../../server/modules/video/video-data';
 import type {VideoReadState} from './video-read';
 
 export function currentVideoData<T extends Pick<VideoData,'isMine'|'accounts'|'summary'>>(data:T,accountIds?:string[]):T {

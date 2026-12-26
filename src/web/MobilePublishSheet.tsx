@@ -11,7 +11,7 @@ import {
   timestamp,
   type Entry,
 } from "../shared/publish/mobile-publish-sheet";
-import { api, HttpError } from "./api";
+import { api, HttpError } from "./utils/api";
 import type { CurrentUser } from "../shared/schema";
 import { companyPaths, memberReviewsPath } from "./utils/company-navigation";
 import type {

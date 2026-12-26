@@ -1,16 +1,16 @@
 import {timedBridge} from './perf';
-import type {DigitalHumanBridge} from "./utils/digital-types";
-import {MockDigitalBridge} from "./utils/mock-digital";
-import type { FileReference } from "../shared/workspace/workspace";
-import {shareLinks,type ExtractApi,type ExtractJob} from "../shared/extract";
-import { fixtures } from "./generated/MockFixtures";
-import { MockExtract } from "./utils/mock-extract";
+import type {DigitalHumanBridge} from "./digital-types";
+import {MockDigitalBridge} from "./mock-digital";
+import type { FileReference } from "../../shared/workspace/workspace";
+import {shareLinks,type ExtractApi,type ExtractJob} from "../../shared/extract";
+import { fixtures } from "../generated/MockFixtures";
+import { MockExtract } from "./mock-extract";
 import {MockVideoReadBridge} from './video-read';
-import type {NativeAiBridge} from '../shared/native-ai';
-import type {QihaoBridge} from '../shared/core/qihao';
-import type {ExportRecognition,ExportChoice} from '../shared/editing/workflow';
-import type { MakeBridge } from "../shared/editing/make";
-import { MakeMock } from "./utils/MakeMock";
+import type {NativeAiBridge} from '../../shared/native-ai';
+import type {QihaoBridge} from '../../shared/core/qihao';
+import type {ExportRecognition,ExportChoice} from '../../shared/editing/workflow';
+import type { MakeBridge } from "../../shared/editing/make";
+import { MakeMock } from "./MakeMock";
 export interface NativeSession {
   token: string;
   deviceId: string;
@@ -60,7 +60,7 @@ export interface PublishProgress {
 export type PublishRunState = 'running' | 'pausing' | 'paused' | 'stopping';
 export interface LibraryState {path: string; source: 'local' | 'group' | 'legacy' | 'none'; error?: string}
 export interface HaomaiBridge extends Partial<MakeBridge> {
-  editDist?: import('./utils/editing-dist-bridge').EditingBridge;
+  editDist?: import('./editing-dist-bridge').EditingBridge;
   localVideo?(input:{videoId:string}):Promise<{playable:true;url:string}|{playable:false;code:string;reason:string}>;
   downloadFolder?():Promise<{folderRef:string;path:string}|null>;
   openDownloadFolder?():Promise<{opened:true;path:string}|{opened:false;code:'DOWNLOAD_FOLDER_UNAVAILABLE'|'DOWNLOAD_FOLDER_OPEN_FAILED';reason:string}>;
@@ -78,11 +78,11 @@ export interface HaomaiBridge extends Partial<MakeBridge> {
   library?: {get():Promise<LibraryState>; choose():Promise<LibraryState|null|void>; clear():Promise<LibraryState|void>};
   publishControl?(input: {action: 'pause' | 'resume' | 'stop'}): Promise<{runState: PublishRunState}>;
   editing?:{resubmit?(input:{videoId:string;copy?:string;requirements?:string;mode?:'recut';sourceTaskId?:string}):Promise<{fileKey:string;videoId:string;taskId:string}>;status(input:{videoIds:string[];includeBatch?:boolean}):Promise<{rows:{videoId:string;eligible:boolean;batchCount?:number}[]}>;withdraw(input:{videoId:string;batch?:boolean}):Promise<{withdrawnVideoIds:string[];refused:number;message:string}>;duplicates(input:{files:{fileKey:string}[];localOnly?:boolean}):Promise<{duplicates:{hash:string;name:string;at:number}[];count?:number;incomplete?:boolean;ownActive?:{fileKey:string;at:number;canWithdraw:boolean;taskId?:string;videoId?:string;state?:'queued'|'editing'|'completed'|'received'|'returned'|'failed'|'unknown'}[]}>};
-  benchmark?:import('../shared/workspace/benchmark').BenchmarkBridge;
+  benchmark?:import('../../shared/workspace/benchmark').BenchmarkBridge;
   videoData?:import('./video-read').VideoReadBridge;
-  commentSelection?:import('../shared/publish/comment-selection').CommentSelectionBridge;
+  commentSelection?:import('../../shared/publish/comment-selection').CommentSelectionBridge;
   recoverUnstarted?(input:{records:unknown[]}):Promise<{failed:unknown[]}>;
-  drafts?:import('../shared/publish/draft-storage').DraftStorageBridge;
+  drafts?:import('../../shared/publish/draft-storage').DraftStorageBridge;
   ai?:NativeAiBridge;
   digitalHuman?:DigitalHumanBridge;
   qihao?: QihaoBridge;

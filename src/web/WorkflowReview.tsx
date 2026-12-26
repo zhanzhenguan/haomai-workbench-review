@@ -2,10 +2,10 @@ import {useCallback,useEffect,useLayoutEffect,useRef,useState,type ReactNode} fr
 import type {CurrentUser} from '../shared/schema';
 import {clipTime,workflowRejectReasons,workflowReviewStatuses,workflowReviewStatusLabel,WORKFLOW_NOTE_LIMIT,
   type WorkflowRejectReason,type WorkflowReviewItem,type WorkflowReviewPage as ReviewPage,type WorkflowReviewStatus} from '../shared/editing/workflow-review';
-import {api,HttpError} from './api';
+import {api,HttpError} from './utils/api';
 import {CompanyPageHead} from './features/company/CompanyPageHead';
 import {useCompanyHeader} from './company-header-context';
-import {goPage,memberNav} from './navigation';
+import {goPage,memberNav} from './utils/navigation';
 import {TopNav} from './TopNav';
 import './workflow-review.css';
 

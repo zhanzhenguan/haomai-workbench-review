@@ -1,4 +1,4 @@
-import {api} from '../api';
+import {api} from './api';
 /** Order-independent key sets share both the result and any pending check. */
 export class BenchmarkCheckCache {
   private entries=new Map<string,{at:number;items:any[];pending?:Promise<any[]>}>();

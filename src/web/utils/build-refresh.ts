@@ -2,7 +2,7 @@ import {timedBridge} from './perf';
 import {createContext,useContext,useRef,type MouseEvent,type PointerEvent,type RefObject} from 'react';
 // When the server says a newer page build is live, refresh by itself
 // only when nothing can be lost; otherwise show a thin bar and let the person click. 好麦 used to need a full restart.
-import { entryName, WEB_BUILD_HEADER } from "../shared/web-build";
+import { entryName, WEB_BUILD_HEADER } from "../../shared/web-build";
 
 export type BuildRefreshView = { phase: "idle" | "prompt" | "countdown"; seconds: number };
 export const IDLE_MS = 2 * 60000;

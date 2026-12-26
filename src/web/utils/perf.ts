@@ -1,9 +1,9 @@
-import { PERF_ACTIONS, PERF_BRIDGES, PERF_PAGES, PERF_QUERY_BRIDGES, PERF_MAX_MS, perfWait, perfLong, addHistogram, safeDevice, safeVersion, perfMethod, serverTiming, splitTime, type PerfRow, type PerfDetail, type PerfBatch, type RequestInterval } from '../shared/core/perf';
-import { perfRoute } from '../shared/core/perf-routes';
-import { entryName } from '../shared/web-build';
+import { PERF_ACTIONS, PERF_BRIDGES, PERF_PAGES, PERF_QUERY_BRIDGES, PERF_MAX_MS, perfWait, perfLong, addHistogram, safeDevice, safeVersion, perfMethod, serverTiming, splitTime, type PerfRow, type PerfDetail, type PerfBatch, type RequestInterval } from '../../shared/core/perf';
+import { perfRoute } from '../../shared/core/perf-routes';
+import { entryName } from '../../shared/web-build';
 import { PERF_PENDING_KEY, restoreBatch, type PerfStorage } from './perf-pending';
 import {ingestHostPerf} from './host-perf';
-import {companyPaths} from './utils/company-navigation';
+import {companyPaths} from './company-navigation';
 const FIVE_MINUTES = 300000;
 type Input = Partial<PerfRow> & Pick<PerfRow, 'kind' | 'name' | 'page' | 'status'>;
 type Identity = Omit<PerfBatch, 'id' | 'rows' | 'details'>;

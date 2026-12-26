@@ -1,6 +1,6 @@
-import {HOST_PERF_NAMES} from '../shared/core/host-perf-names';
-import {bridgeLabel} from '../shared/core/perf-labels';
-import type {PerfRow} from '../shared/core/perf';
+import {HOST_PERF_NAMES} from '../../shared/core/host-perf-names';
+import {bridgeLabel} from '../../shared/core/perf-labels';
+import type {PerfRow} from '../../shared/core/perf';
 
 const names=new Set<string>(HOST_PERF_NAMES);
 const labels:Record<string,string>={

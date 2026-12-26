@@ -3,15 +3,15 @@ import {test} from 'node:test';
 import {readFileSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
 import ts from 'typescript';
-import * as capture from '../../src/web/publish-capture';
+import * as capture from '../../src/web/utils/publish-capture';
 import * as paste from '../../src/shared/publish-sheet-paste';
 import * as failure from '../../src/shared/publish-failure';
 import * as products from '../../src/shared/product-names';
-import * as workspaceFilter from '../../src/web/workspace-filter';
-import * as workspaceLabels from '../../src/web/workspace-label-cache';
-import * as publishDates from '../../src/web/publish-dates';
-import * as publishReview from '../../src/web/publish-review';
-import * as reviewMarks from '../../src/web/review-marks';
+import * as workspaceFilter from '../../src/web/utils/workspace-filter';
+import * as workspaceLabels from '../../src/web/utils/workspace-label-cache';
+import * as publishDates from '../../src/web/utils/publish-dates';
+import * as publishReview from '../../src/web/utils/publish-review';
+import * as reviewMarks from '../../src/web/utils/review-marks';
 import * as schedule from '../../src/shared/publish-schedule';
 import * as queueReason from '../../src/shared/queue-reason';
 import * as intro from '../../src/shared/intro';
@@ -35,30 +35,30 @@ function fixture(request?:(route:string,options:any)=>Promise<unknown>) {
     exports, Intl, Date, console,
     require: (name: string) => {
       if (name === './generated/MainUiController') return {MainUiController: Ui};
-      if (name === './poll-timeout') return {PollTimeoutNotice: class {}};
-      if (name === './page-motion-state') return {PollSignal: class {}};
-      if (name === './bridge') return {
+      if (name === './utils/poll-timeout') return {PollTimeoutNotice: class {}};
+      if (name === './utils/page-motion-state') return {PollSignal: class {}};
+      if (name === './utils/bridge') return {
         bridge: () => host,
         qihaoPreparationBridge: (bridgeHost = host) => {
           const qihao = bridgeHost?.qihao;
           return typeof qihao?.list === 'function' && typeof qihao?.prepare === 'function' ? qihao : undefined;
         },
       };
-      if (name === './api') return {api: request??(async () => controller.activeJob)};
+      if (name === './utils/api') return {api: request??(async () => controller.activeJob)};
       if (name === '../shared/publish-sheet-paste') return paste;
-      if (name === './publish-capture') return capture;
+      if (name === './utils/publish-capture') return capture;
       if (name === '../shared/publish-failure') return failure;
       if (name === '../shared/product-names') return products;
-      if (name === './workspace-filter') return workspaceFilter;
-      if (name === './workspace-label-cache') return workspaceLabels;
-      if (name === './publish-dates') return publishDates;
-      if (name === './publish-review') return publishReview;
-      if (name === './review-marks') return reviewMarks;
+      if (name === './utils/workspace-filter') return workspaceFilter;
+      if (name === './utils/workspace-label-cache') return workspaceLabels;
+      if (name === './utils/publish-dates') return publishDates;
+      if (name === './utils/publish-review') return publishReview;
+      if (name === './utils/review-marks') return reviewMarks;
       if (name === '../shared/publish-schedule') return schedule;
       if (name === '../shared/queue-reason') return queueReason;
       if (name === '../shared/intro') return intro;
       if (name === './workspace-intros') return {loadWorkspaceIntros: async () => {}};
-      if (name === './workspace-media') return {rememberLocalCover: () => {}, localCover: () => ''};
+      if (name === './utils/workspace-media') return {rememberLocalCover: () => {}, localCover: () => ''};
       return {};
     },
   });

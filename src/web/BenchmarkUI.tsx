@@ -1,8 +1,8 @@
-import {PollTimeoutNotice} from './poll-timeout';
+import {PollTimeoutNotice} from './utils/poll-timeout';
 import {useClone,cloneUI} from './CloneEntry';
 import {useEffect,useReducer,useRef,useState} from 'react';
-import {api,copyText} from './api';
-import {nativeAuthBridge} from './bridge';
+import {api,copyText} from './utils/api';
+import {nativeAuthBridge} from './utils/bridge';
 import {Sheet} from './ui';
 import type {CurrentUser} from '../shared/schema';
 import type {BenchmarkSource,BenchmarkPrepare} from '../shared/workspace/benchmark';

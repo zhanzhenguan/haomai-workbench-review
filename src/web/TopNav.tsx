@@ -2,8 +2,8 @@ import {useEffect,useLayoutEffect,useRef,useState,type CSSProperties,type Keyboa
 import {createPortal} from 'react-dom';
 import {useLibraryEntries} from './features/library/CompanyLibrary';
 import {PageNumericText} from './PageMotion';
-import type {NavItem} from './navigation';
-import {useBuildNavigation} from './build-refresh';
+import type {NavItem} from './utils/navigation';
+import {useBuildNavigation} from './utils/build-refresh';
 import './top-nav.css';
 
 // 11-29 用户定的方案丙：

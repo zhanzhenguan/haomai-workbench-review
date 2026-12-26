@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
 import ts from 'typescript';
 
-const compiled=ts.transpileModule(readFileSync(new URL('../../src/web/api.ts',import.meta.url),'utf8'),{
+const compiled=ts.transpileModule(readFileSync(new URL('../../src/web/utils/api.ts',import.meta.url),'utf8'),{
   compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022},
 }).outputText;
 function fixture(fetcher:(url:string,options:any)=>Promise<any>){
@@ -13,9 +13,9 @@ function fixture(fetcher:(url:string,options:any)=>Promise<any>){
     exports,AbortController,DOMException,FormData,URL,Date,JSON,Headers,
     setTimeout:(fn:()=>void,ms:number)=>{deadlines.push(ms);return setTimeout(fn,5);},clearTimeout,
     require:(name:string)=>name==='./perf'?{measuredFetch:fetcher,configurePerf:()=>{}}:
-      name==='./bridge'?{nativeAuthBridge:()=>null}:name==='../shared/media-expiry'?{MEDIA_RENEW_MARGIN:0,responseMediaExpiry:()=>Infinity}:
+      name==='./bridge'?{nativeAuthBridge:()=>null}:name==='../../shared/media-expiry'?{MEDIA_RENEW_MARGIN:0,responseMediaExpiry:()=>Infinity}:
       name==='./build-refresh'?{noteServerBuild:()=>{},withWebUpload:(upload:()=>Promise<unknown>)=>upload()}:
-      name==='../shared/web-build'?{WEB_BUILD_HEADER:'x-haomai-build'}: {},
+      name==='../../shared/web-build'?{WEB_BUILD_HEADER:'x-haomai-build'}: {},
   });
   return {api:exports.api,deadlines};
 }

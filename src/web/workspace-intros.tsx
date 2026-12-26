@@ -1,4 +1,4 @@
-import {api} from './api';
+import {api} from './utils/api';
 import {introDuration} from './utils/intro-api';
 import {IntroPicker,IntroAttachment} from './features/intro/IntroPicker';
 import {INTRO_ERRORS,WORKSPACE_INTRO_BATCH_SIZE,introError,type Intro,type IntroContext,type IntroContextResult,type WorkspaceIntroData} from '../shared/intro';

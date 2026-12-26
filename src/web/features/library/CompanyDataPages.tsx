@@ -4,7 +4,7 @@ import type {VideoData} from '../../../server/modules/video/video-data';
 import {CompanyTalentBoard} from '../accounts/CompanyTalentBoard';
 import {CompanyPageHead} from '../company/CompanyPageHead';
 import dataStyles from '../../generated/Data.css?inline';
-import {webStyleNonce} from '../../web-style-nonce';
+import {webStyleNonce} from '../../utils/web-style-nonce';
 import '../../company-data-pages.css';
 
 export function DataLayout({theme,children}:{theme:string;children:ReactNode}){

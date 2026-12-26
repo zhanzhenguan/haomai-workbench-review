@@ -3,11 +3,11 @@ import type {talentRanking, VideoData} from '../../../server/modules/video/video
 import type {CurrentUser} from '../../../shared/schema';
 import {compareVideoPlays} from '../../../shared/video-data-ranking';
 import {UnassignedTalents, useAccountTalents} from '../../AccountTalent';
-import {api, copyText} from '../../api';
+import {api, copyText} from '../../utils/api';
 import {Avatar} from '../../Avatar';
 import {DataWatch, requestVideoPreview} from '../../DataWatch';
 import {CoverImage} from '../../CoverImage';
-import {videoNumber as num} from '../../video-read';
+import {videoNumber as num} from '../../utils/video-read';
 import '../../company-gemini-3.css';
 
 type Ranking=ReturnType<typeof talentRanking>;

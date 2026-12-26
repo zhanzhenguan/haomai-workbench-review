@@ -1,11 +1,11 @@
 // @ts-nocheck
-import {perfPageBegin,perfReady} from './perf';
+import {perfPageBegin,perfReady} from './utils/perf';
 import {useEffect,useLayoutEffect,useRef} from "react";
 import {DigitalHumanView} from "./generated/DigitalHumanView";
 import {AliveGridFrame,useVisibleClock} from "./AliveMotion";
 import {Sheet} from "./ui";
 import {BrandConfirmSheet} from "./BrandConfirm";
-import {prepareMakingView} from "./digital-making";
+import {prepareMakingView} from "./utils/digital-making";
 import {useDigitalItemFocus} from './utils/digital-item-focus';
 function DigitalClock({source}:{source:string}){
   const now=useVisibleClock(1000),base=useRef({source,at:Date.now()});

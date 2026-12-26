@@ -1,5 +1,5 @@
 import {useEffect,useRef,useState} from 'react';
-import type {VideoReadProblem,VideoReadState} from './video-read';
+import type {VideoReadProblem,VideoReadState} from './utils/video-read';
 import './scan-look.css';
 
 type ScanGroup={key:string;id:string;names:string;first:string;count:number};

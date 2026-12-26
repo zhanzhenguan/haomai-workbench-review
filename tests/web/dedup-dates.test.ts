@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import type {MakeVersion} from '../../src/shared/editing/make';
-import {groupDedupDates} from '../../src/web/dedup-dates';
-import {legacyDownloadSuccesses,legacyDownloadSummary} from '../../src/web/make-download-results';
+import {groupDedupDates} from '../../src/web/utils/dedup-dates';
+import {legacyDownloadSuccesses,legacyDownloadSummary} from '../../src/web/utils/make-download-results';
 
 function row(id: string, patch: Partial<MakeVersion> = {}): MakeVersion {
   return {

@@ -3,8 +3,8 @@ import type {CurrentUser} from '../../shared/schema';
 import {useBenchmarks} from '../BenchmarkUI';
 import {CloneAdmin,CloneJobs,CloneTodoNotice,useClone} from '../CloneEntry';
 import {companyPaths as p} from './company-navigation';
-import {goPage} from '../video-read';
-import {useBuildNavigation} from '../build-refresh';
+import {goPage} from './video-read';
+import {useBuildNavigation} from './build-refresh';
 
 export function useCompanyHot(role:'Admin'|'Leader',user:CurrentUser,path:string,say:(message:string)=>void){
   const overview=path===p.overview;

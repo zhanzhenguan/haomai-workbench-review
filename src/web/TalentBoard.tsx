@@ -1,11 +1,11 @@
 import {compareVideoPlays} from '../shared/video-data-ranking';
 import {useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react';
 import type {VideoData,talentRanking} from '../server/modules/video/video-data';
-import {api,copyText,privateMedia} from './api';
+import {api,copyText,privateMedia} from './utils/api';
 import {DataWatch,requestVideoPreview} from './DataWatch';
-import {goPage} from './video-read';
-import {talentMarkup,type BoardAccount} from './talent-board-markup';
-import {mountTalentEffects} from './talent-board-effects';
+import {goPage} from './utils/video-read';
+import {talentMarkup,type BoardAccount} from './utils/talent-board-markup';
+import {mountTalentEffects} from './utils/talent-board-effects';
 import type {CurrentUser} from '../shared/schema';
 import {useAccountTalents,UnassignedTalents} from './AccountTalent';
 import {useMotionPreference} from './motion-preference';

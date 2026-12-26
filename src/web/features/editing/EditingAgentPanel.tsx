@@ -9,8 +9,8 @@ import {
   type EditingAgentKeyItem,
   type EditingAgentMachineOverview,
 } from '../../../shared/editing/editing-agent';
-import {api,copyText,downloadPostFile} from '../../api';
-import {shanghaiDate,shanghaiTime} from '../../editing-dist-health';
+import {api,copyText,downloadPostFile} from '../../utils/api';
+import {shanghaiDate,shanghaiTime} from '../../utils/editing-dist-health';
 
 const base='/editing/dist';
 

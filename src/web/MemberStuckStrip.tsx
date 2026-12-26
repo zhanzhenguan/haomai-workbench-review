@@ -1,6 +1,6 @@
 import {useLayoutEffect,useRef,useState} from 'react';
 import {createPortal} from 'react-dom';
-import {goPage} from './video-read';
+import {goPage} from './utils/video-read';
 import './member-stuck-strip.css';
 
 export interface StuckStripPayload {

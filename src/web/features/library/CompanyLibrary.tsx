@@ -9,12 +9,12 @@ import type {CurrentUser} from '../../../shared/schema';
 import {approvedImage,getProducts,getTalents,imageLabels,imageMetadata,isLibraryManager,libraryWrite,requiredImages,uploadLibraryFile,uploadProductImage,visibleImage,voiceMetadata,type ImageKind,type LibraryAccount,type LibraryProduct,type LibraryTalent,type LibraryOutfit,type UploadState} from '../../utils/company-library-api';
 import '../../company-library.css';
 import {ACCOUNT_TALENTS_CHANGED,TalentAccountCount} from '../../AccountTalent';
-import {nativeAuthBridge} from '../../bridge';
+import {nativeAuthBridge} from '../../utils/bridge';
 import {supportsIntro} from '../../../shared/intro';
 import {companyPaths} from '../../utils/company-navigation';
 import {currentMotion} from '../../motion-preference';
-import {useBuildNavigation} from '../../build-refresh';
-import {goPage} from '../../navigation';
+import {useBuildNavigation} from '../../utils/build-refresh';
+import {goPage} from '../../utils/navigation';
 
 function useIntroNav(){const host=typeof window==='undefined'?undefined:nativeAuthBridge(),[available,setAvailable]=useState(!host);useEffect(()=>{let alive=true;if(host)void Promise.resolve(host.getDevice?.()).then(d=>{if(alive)setAvailable(supportsIntro(d?.clientVersion));}).catch(()=>{});return()=>{alive=false;};},[]);return available;}
 /** 素材库三个入口（开头库要好麦版本够新）；顶栏里收成一个“素材库”下拉。 */

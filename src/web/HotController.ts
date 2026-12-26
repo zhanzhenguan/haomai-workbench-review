@@ -1,15 +1,15 @@
-import {PollTimeoutNotice} from './poll-timeout';
+import {PollTimeoutNotice} from './utils/poll-timeout';
 import { HotUiController } from "./generated/HotUiController";
-import { api,copyText } from "./api";
-import {withWebUpload} from './build-refresh';
-import { bridge } from "./bridge";
-import { memberNav,type MemberRoute } from "./navigation";
+import { api,copyText } from "./utils/api";
+import {withWebUpload} from './utils/build-refresh';
+import { bridge } from "./utils/bridge";
+import { memberNav,type MemberRoute } from "./utils/navigation";
 import { shareLinks } from "../shared/extract";
-import { startClock,stopClock,clockValues,uiAction } from "./page-runtime";
+import { startClock,stopClock,clockValues,uiAction } from "./utils/page-runtime";
 import {editorialProduct,submitProduct} from '../shared/editorial-product';
 import {hotItemTitle} from '../shared/video-name';
-import {draftWarnings} from './draft-warnings';
-import {PollSignal} from './page-motion-state';
+import {draftWarnings} from './utils/draft-warnings';
+import {PollSignal} from './utils/page-motion-state';
 import {flyToSubmit} from './PageMotion';
 import {BenchmarkUI} from './BenchmarkUI';
 

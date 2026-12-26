@@ -1,4 +1,4 @@
-import {compareVideoPlays as compare} from '../shared/video-data-ranking';
+import {compareVideoPlays as compare} from '../../shared/video-data-ranking';
 // Mechanically adapted from the user-approved v6 reference. All data strings are escaped by the adapter.
 export type BoardFilm={id?:string;cv:string;product:string;at?:string;y:number|null;total?:number;label?:string|null;likes?:number;shares?:number;comments?:number;canRewrite?:boolean;person?:string;fullPlayRate?:number|null;avgPlayTimeSec?:number|string;shareUrl?:string};
 type Coverage={read:number;expected:number;hasValues:boolean};

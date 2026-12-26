@@ -3,7 +3,7 @@ import { Fragment } from "react";
 import { PrototypeModal } from "../ui";
 import { Avatar } from "../Avatar";
 import {CoverImage} from "../CoverImage";
-import {webStyleNonce} from "../web-style-nonce";
+import {webStyleNonce} from "../utils/web-style-nonce";
 import css from "./Login.css?inline";
 import {LogoPet} from "../LogoPet";
 import {PageMotionFrame,PageNumber,PageNumericText,PageClock,PageBars,PageWait,PageProgress,PageCheck,PageSkeleton,PageImport,PageLineChart,PageSettingResult,PageCollapse} from "../PageMotion";

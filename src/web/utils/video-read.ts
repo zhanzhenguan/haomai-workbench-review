@@ -4,7 +4,7 @@ import {timedBridge} from './perf';
 import {useCallback,useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {api} from './api';
 import {bridge} from './bridge';
-import type {WorkbenchReadSummary} from '../server/modules/video/video-data';
+import type {WorkbenchReadSummary} from '../../server/modules/video/video-data';
 
 export type VideoReadProblem={accountId:string;accountName:string;result:'scan_required'|'not_logged_here'|'failed'|'quota_reached'|'upload_pending'|'upload_failed';message:string;scan?:{reason:'unselected'|'expired';accounts:string}};
 export type VideoReadState={version:1;status:'idle'|'reading'|'scan_required'|'completed'|'failed';done:number;total:number;completedAt?:number;cooldownAt?:number|null;problems:VideoReadProblem[];openingLogin?:boolean;loginMessage?:string;accountIds?:string[]};

@@ -1,9 +1,9 @@
 import {useEffect,useRef,useState} from 'react';
-import {api} from './api';
+import {api} from './utils/api';
 import {LibraryImage} from './features/library/CompanyLibrary';
 import {PrototypeModal} from './LibraryModal';
 import {stylesRead,styleWrite,uploadStyleIntro,type StyleOverview,type TalentStyle,type StyleSample} from './utils/talent-style-api';
-import {withWebUpload} from './build-refresh';
+import {withWebUpload} from './utils/build-refresh';
 import {styleRows,styleValue,styleLabel,styleTag,styleSteps,ownCover,coverForChoice,sameStyle,type StyleRowKey} from '../shared/workspace/talent-style';
 import './talent-style.css';
 import './company-gemini-4.css';

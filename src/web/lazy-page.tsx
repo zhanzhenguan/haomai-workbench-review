@@ -3,7 +3,7 @@
 // between pages stays instant. If a page file is gone (a new release went live while this page stayed open),
 // use the same refresh protection as the version bar.
 import { Component, Suspense, createElement, lazy, useState, type ComponentType, type ReactNode } from "react";
-import { noteMissingPage, refreshNow } from './build-refresh';
+import { noteMissingPage, refreshNow } from './utils/build-refresh';
 
 class PageLoadError extends Error {
   constructor(readonly reason: unknown) { super("页面文件没取到"); }

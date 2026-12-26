@@ -1,8 +1,8 @@
 import {CoverImage} from './CoverImage';
 import {useCallback,useEffect,useLayoutEffect,useRef,useState,type ReactNode} from 'react';
 import {commentSelectionMessage,type CommentSelectionRow} from '../shared/publish/comment-selection';
-import {bridge} from './bridge';
-import {localSelection,selectionProblems,type SelectionFilm} from './comment-selection-state';
+import {bridge} from './utils/bridge';
+import {localSelection,selectionProblems,type SelectionFilm} from './utils/comment-selection-state';
 import './comment-selection.css';
 
 const ease='cubic-bezier(.16,1,.3,1)';

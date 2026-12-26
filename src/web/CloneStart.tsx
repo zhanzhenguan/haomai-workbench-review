@@ -2,7 +2,7 @@ import {useEffect,useRef,useState} from 'react';
 import type {CloneController} from './CloneEntry';
 import {CoverImage} from './CoverImage';
 import {CloneResolution,RollingEstimate} from './CloneResolution';
-import {cloneDurationSeconds,cloneEstimateNote,estimateClone} from './clone-range';
+import {cloneDurationSeconds,cloneEstimateNote,estimateClone} from './utils/clone-range';
 
 type ChoiceOption={value:string;label:string};
 const submissionTime=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});

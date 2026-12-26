@@ -9,12 +9,12 @@ import {readConfig} from '../../src/server/infra/config';
 import {openDatabase} from '../../src/server/db';
 import {readStaffWorkspace} from '../../src/server/modules/staff/staff-workspace';
 import {appendWorkspaceEvent, getWorkspace} from '../../src/server/modules/workspace/workspace';
-import {groupPublishDates} from '../../src/web/publish-dates';
-import {reviewedDates,publishReviewDates} from '../../src/web/review-dates';
+import {groupPublishDates} from '../../src/web/utils/publish-dates';
+import {reviewedDates,publishReviewDates} from '../../src/web/utils/review-dates';
 import {
   WorkspaceFilterCache, clearWorkspaceSelection, emptyWorkspaceFilter, filteredWorkspaceDates,
   readWorkspaceFilter, saveWorkspaceFilter, unassignedTalentId, workspaceSource,
-} from '../../src/web/workspace-filter';
+} from '../../src/web/utils/workspace-filter';
 
 test('工作台按 fileKey、制作线和文件夹标记识别来源，流量与来源独立', () => {
   const base = {id: 'film', st: 'pub', fromFolder: true, traffic: true};

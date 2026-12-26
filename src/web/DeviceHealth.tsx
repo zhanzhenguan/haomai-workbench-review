@@ -5,7 +5,7 @@ import type {CurrentUser} from '../shared/schema';
 import {reasons,type Diagnostic,type DeviceHealth} from '../shared/core/device-diagnostics';
 import type {HealthList,HealthRow,HealthTimeline} from '../shared/workspace/device-health-view';
 import {logPullVersion,type DeviceLogPull} from '../shared/core/device-log-pull';
-import {api,downloadPrivateFile} from './api';
+import {api,downloadPrivateFile} from './utils/api';
 import {RightDrawer} from './RightDrawer';
 import {useCompanySnapshots} from './company-header-context';
 import './manage.css';

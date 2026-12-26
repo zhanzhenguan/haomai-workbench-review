@@ -3,7 +3,7 @@ import { Fragment } from "react";
 import { PrototypeModal } from "../ui";
 import { Avatar } from "../Avatar";
 import {CoverImage} from "../CoverImage";
-import {webStyleNonce} from "../web-style-nonce";
+import {webStyleNonce} from "../utils/web-style-nonce";
 import css from "./AdminSettings.css?inline";
 import {CompanyLibraryNav} from "../features/library/CompanyLibrary";
 import {TopNav} from "../TopNav";

@@ -1,10 +1,10 @@
 import {useEffect,useState} from 'react';
 import type {CurrentUser} from '../../../shared/schema';
-import {api} from '../../api';
+import {api} from '../../utils/api';
 import {LibraryImage} from './CompanyLibrary';
 import {approvedImage,isLibraryManager,type LibraryProduct,type LibraryTalent} from '../../utils/company-library-api';
 import {companyPaths} from '../../utils/company-navigation';
-import {goPage} from '../../video-read';
+import {goPage} from '../../utils/video-read';
 import '../../company-gemini-4.css';
 
 type Category={name:string;products:string[]};

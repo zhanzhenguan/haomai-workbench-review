@@ -1,5 +1,5 @@
-import type {MakeVersion} from '../shared/editing/make';
-import {dateLabel, groupByDraftDate, type DraftDate} from './utils/draft-dates';
+import type {MakeVersion} from '../../shared/editing/make';
+import {dateLabel, groupByDraftDate, type DraftDate} from './draft-dates';
 
 export function groupDedupDates(rows: MakeVersion[], today: string) {
   return groupByDraftDate(rows, row => row.status === 'done' ? row.completedAt ?? row.createdAt : row.createdAt)

@@ -3,7 +3,7 @@ import * as Dialog from '@radix-ui/react-dialog';
 import {useCallback,useEffect,useRef,useState} from 'react';
 import type {CalendarCounts, PublishCalendarDay, PublishCalendarMonth} from '../shared/publish/publish-calendar';
 import type {CurrentUser} from '../shared/schema';
-import {api} from './api';
+import {api} from './utils/api';
 import {FestivalPanel} from './BenchmarkUI';
 import {CompanyPageHead} from './features/company/CompanyPageHead';
 import './company-gemini-2.css';

@@ -4,7 +4,7 @@ import type {VideoData} from '../../../server/modules/video/video-data';
 import {AdWatchNumbers} from '../../AdLedger';
 import {CompanyPageHead} from '../company/CompanyPageHead';
 import {CoverImage} from '../../CoverImage';
-import {videoNumber as number, videoTime} from '../../video-read';
+import {videoNumber as number, videoTime} from '../../utils/video-read';
 import '../../company-gemini-3.css';
 
 type Film = VideoData['films'][number];

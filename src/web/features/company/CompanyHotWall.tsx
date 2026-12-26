@@ -6,8 +6,8 @@ import {CoverImage} from '../../CoverImage';
 import {HotRemoveButton, HotRemoved} from '../../HotRemoval';
 import {ManagedVideo} from '../../ManagedVideo';
 import {companyPaths} from '../../utils/company-navigation';
-import {useBuildNavigation} from '../../build-refresh';
-import {goPage} from '../../video-read';
+import {useBuildNavigation} from '../../utils/build-refresh';
+import {goPage} from '../../utils/video-read';
 import '../../company-gemini-3.css';
 
 const uncategorized='未分类';

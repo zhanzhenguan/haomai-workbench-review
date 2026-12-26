@@ -7,7 +7,7 @@ import {openDatabase} from '../../src/server/db';
 import {getUser} from '../../src/server/auth/auth';
 import {getVideoData} from '../../src/server/modules/video/video-data';
 import {videoDataTransport} from '../../src/server/modules/video/video-data-transport';
-import {selectionProblems,selectionForFilm} from '../../src/web/comment-selection-state';
+import {selectionProblems,selectionForFilm} from '../../src/web/utils/comment-selection-state';
 import {videoFixture,videoFixtureNow as now} from '../helpers/video-data-fixture.js';
 
 test('删掉的字段没有被VideoData前端消费者读取，保留全部有用的extra数字',()=>{

@@ -1,12 +1,12 @@
-import {PollTimeoutNotice} from './poll-timeout';
+import {PollTimeoutNotice} from './utils/poll-timeout';
 import {BenchmarkCheckCache} from './utils/benchmark-check-cache';
 import {ExtractUiController} from "./generated/ExtractUiController";
-import {bridge} from "./bridge";
-import {api,copyText} from "./api";
+import {bridge} from "./utils/bridge";
+import {api,copyText} from "./utils/api";
 import {shareLinks,type ExtractJob} from "../shared/extract";
-import {memberNav,type MemberRoute} from "./navigation";
-import {startClock,stopClock,clockValues,uiAction} from "./page-runtime";
-import {finiteProgress,queueAhead,PollSignal} from './page-motion-state';
+import {memberNav,type MemberRoute} from "./utils/navigation";
+import {startClock,stopClock,clockValues,uiAction} from "./utils/page-runtime";
+import {finiteProgress,queueAhead,PollSignal} from './utils/page-motion-state';
 import {BenchmarkUI} from './BenchmarkUI';
 function completedNote(job?:ExtractJob){
   if(job?.status!=='done')return;

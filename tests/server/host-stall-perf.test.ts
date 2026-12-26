@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
-import {PerfBuffer} from '../../src/web/perf';
-import {ingestHostPerf,hostPerfLabel} from '../../src/web/host-perf';
-import {restoreBatch} from '../../src/web/perf-pending';
+import {PerfBuffer} from '../../src/web/utils/perf';
+import {ingestHostPerf,hostPerfLabel} from '../../src/web/utils/host-perf';
+import {restoreBatch} from '../../src/web/utils/perf-pending';
 import {perfBatchSchema,PerfStore} from '../../src/server/modules/perf/perf';
 import {openDatabase} from '../../src/server/db';
 const at=Date.parse('2026-11-13T12:00:00+08:00');

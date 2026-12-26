@@ -1,4 +1,4 @@
-import {api} from './api';
+import {api} from './utils/api';
 import {PageHistoryRow} from './PageMotion';
 
 export type AuditLog={id:string;createdAt:number;actorName:string;action:string;targetId:string|null};

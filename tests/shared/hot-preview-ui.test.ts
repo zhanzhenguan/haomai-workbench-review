@@ -20,8 +20,8 @@ function controller(api:(...args:any[])=>Promise<any>,media:(url:string)=>Promis
  const time=clock();
  class Base{state:any={};onChange=()=>{};setState(p:any){Object.assign(this.state,typeof p==='function'?p(this.state):p);this.onChange();}}
  const {HotController}=load('src/web/HotController.ts',{
-  './build-refresh':{withWebUpload:(work:()=>Promise<unknown>)=>work()},
-  './generated/HotUiController':{HotUiController:Base},'./api':{api,privateMedia:media},'./bridge':{bridge:()=>undefined},'./navigation':{},'../shared/extract':{},'./page-runtime':{stopClock(){}},'../shared/editorial-product':{},'../shared/video-name':{hotItemTitle},'./draft-warnings':{},'./page-motion-state':{PollSignal:class{success(){}}},'./PageMotion':{},'./BenchmarkUI':{BenchmarkUI:class{data={};stop(){}}},'./poll-timeout':{PollTimeoutNotice:class{}},
+  './utils/build-refresh':{withWebUpload:(work:()=>Promise<unknown>)=>work()},
+  './generated/HotUiController':{HotUiController:Base},'./utils/api':{api,privateMedia:media},'./utils/bridge':{bridge:()=>undefined},'./utils/navigation':{},'../shared/extract':{},'./utils/page-runtime':{stopClock(){}},'../shared/editorial-product':{},'../shared/video-name':{hotItemTitle},'./utils/draft-warnings':{},'./utils/page-motion-state':{PollSignal:class{success(){}}},'./PageMotion':{},'./BenchmarkUI':{BenchmarkUI:class{data={};stop(){}}},'./utils/poll-timeout':{PollTimeoutNotice:class{}},
  },{...time,Date:time.Date,clearInterval(){},window:{dispatchEvent(){},addEventListener(){},removeEventListener(){}}});
  const c=new HotController({},'light',()=>{},()=>{},()=>{});return {c,time};
 }
@@ -66,16 +66,16 @@ const jsx=(type:any,props:any)=>({type,props});
 
 test('clone start uses the authenticated cover cache, has a clean failed placeholder and never prepares a video',async()=>{
  let fetches=0,fail=false;const requestHeaders:string[][]=[];
- const media=load('src/web/api.ts',{
+ const media=load('src/web/utils/api.ts',{
   './cover-queue':{queueCover:(run:()=>any)=>run()},'./perf':{configurePerf(){},stopPerf(){},measuredFetch:async(_url:string,options:any)=>{fetches++;requestHeaders.push(Object.keys(options.headers));assert.equal(options.credentials,'omit');return {ok:!fail,status:fail?403:200,headers:new Headers(),blob:async()=>new Blob(['fixture image'])};}},
-  './bridge':{nativeAuthBridge:()=>({getSession:async()=>({deviceId:'fixture-device'})})},'../shared/native-ai':{},'./workspace-media':{},'../shared/web-build':{WEB_BUILD_HEADER:'x-haomai-build'},'./build-refresh':{noteServerBuild(){}},'../shared/media-expiry':{},
+  './bridge':{nativeAuthBridge:()=>({getSession:async()=>({deviceId:'fixture-device'})})},'../../shared/native-ai':{},'./workspace-media':{},'../../shared/web-build':{WEB_BUILD_HEADER:'x-haomai-build'},'./build-refresh':{noteServerBuild(){}},'../../shared/media-expiry':{},
  });
  await media.restoreNativeSession();await media.privateMedia('/api/media/cover',true);
- const coverHooks=hooks(),cover=load('src/web/CoverImage.tsx',{'react':coverHooks.react,'react/jsx-runtime':{jsx,jsxs:jsx},'./api':media,'./cover-queue':{observeCover:(_element:any,start:()=>void)=>{start();return()=>{};},coverPriority:()=>0}},{Image:class{src='';async decode(){}}});
+ const coverHooks=hooks(),cover=load('src/web/CoverImage.tsx',{'react':coverHooks.react,'react/jsx-runtime':{jsx,jsxs:jsx},'./utils/api':media,'./utils/cover-queue':{observeCover:(_element:any,start:()=>void)=>{start();return()=>{};},coverPriority:()=>0}},{Image:class{src='';async decode(){}}});
  const renderCover=()=>coverHooks.render(()=>cover.CoverImage({src:'/api/media/cover',alt:''}));
  const first=renderCover();first.props.ref.current={};coverHooks.effects();await settle();const loaded=renderCover();assert.match(loaded.props.src,/^blob:/);assert.equal(fetches,1);assert.ok(requestHeaders[0].includes('authorization'));assert.ok(requestHeaders[0].includes('x-device-id'));
  // 11-14 964f0af 起复刻弹窗多了清晰度选择：CloneStart 引入 ./CloneResolution（只是控件，这里给空壳）和 ./clone-range（纯计算，用真的）。
- const cloneDeps={'./CloneResolution':{CloneResolution:()=>null,RollingEstimate:()=>null},'./clone-range':load('src/web/clone-range.ts',{})};
+ const cloneDeps={'./CloneResolution':{CloneResolution:()=>null,RollingEstimate:()=>null},'./utils/clone-range':load('src/web/utils/clone-range.ts',{})};
  const startHooks=hooks(),start=load('src/web/CloneStart.tsx',{'react':startHooks.react,'react/jsx-runtime':{jsx,jsxs:jsx},'./CoverImage':cover,...cloneDeps});
  let prepares=0;const c={sourceData:{img:'/api/media/cover'},product:'',productReady:true,info:{accounts:[],products:[]},images:[],mode:'remake',count:1,prepare(){prepares++;}};
  const tree=startHooks.render(()=>start.CloneStart({c,close(){}}));

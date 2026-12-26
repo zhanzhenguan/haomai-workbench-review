@@ -3,7 +3,7 @@ import type {MouseEvent, ReactNode} from 'react';
 import {manageMoney, type ManageAccount, type ManageGroup, type ManageTalent, type ManageTotals} from '../../../shared/core/manage';
 import {CoverImage} from '../../CoverImage';
 import {companyPaths} from '../../utils/company-navigation';
-import {goPage} from '../../video-read';
+import {goPage} from '../../utils/video-read';
 import {hasManageIssues, ManageIssueMarks} from '../../ManageIssues';
 import '../../company-gemini-3.css';
 import '../../company-gemini-4.css';

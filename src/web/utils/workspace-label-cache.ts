@@ -1,5 +1,5 @@
-import {workspaceVideoLabels,folderFileStem} from '../shared/workspace/folder-label';
-import {videoListNames,shortVideoId,type VideoNameInput} from '../shared/video-name';
+import {workspaceVideoLabels,folderFileStem} from '../../shared/workspace/folder-label';
+import {videoListNames,shortVideoId,type VideoNameInput} from '../../shared/video-name';
 
 type Item={id:string;sourceVideoId?:string;st:string;taskId?:string;file:string;product:string;script?:string;namingInput?:VideoNameInput;fromFolder?:boolean;traffic?:boolean;line?:string;fileKey?:string};
 // Only naming inputs belong in this key. Selection, clock ticks, preview state,
