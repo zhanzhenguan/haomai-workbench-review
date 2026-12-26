@@ -6,7 +6,7 @@ import type {CurrentUser} from '../../../shared/schema';
 import {api} from '../../utils/api';
 import {FestivalPanel} from '../data/BenchmarkUI';
 import {CompanyPageHead} from '../company/CompanyPageHead';
-import '../../company-gemini-2.css';
+import '../../styles/company-gemini-2.css';
 
 const today = () => new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai'}).format(Date.now());
 const weekdayLabels = ['周一','周二','周三','周四','周五','周六','周日'];

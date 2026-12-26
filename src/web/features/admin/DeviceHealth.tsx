@@ -8,10 +8,10 @@ import {logPullVersion,type DeviceLogPull} from '../../../shared/core/device-log
 import {api,downloadPrivateFile} from '../../utils/api';
 import {RightDrawer} from '../overview/RightDrawer';
 import {useCompanySnapshots} from '../motion/company-header-context';
-import '../../manage.css';
-import '../../manage-issues.css';
-import '../../device-health.css';
-import '../../company-gemini-4.css';
+import '../../styles/manage.css';
+import '../../styles/manage-issues.css';
+import '../../styles/device-health.css';
+import '../../styles/company-gemini-4.css';
 
 const kinds={receipt:'收件与交剪辑',a2e:'A2E',hifly:'飞影',publish:'发布',update:'更新'} as const;
 const outcomes={failure:'失败',timeout:'超时',problem:'异常',retry:'重试',success:'完成',summary:'当日汇总'};

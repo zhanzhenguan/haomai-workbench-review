@@ -8,7 +8,7 @@ import {ManagedVideo} from '../make/ManagedVideo';
 import {companyPaths} from '../../utils/company-navigation';
 import {useBuildNavigation} from '../../utils/build-refresh';
 import {goPage} from '../../utils/video-read';
-import '../../company-gemini-3.css';
+import '../../styles/company-gemini-3.css';
 
 const uncategorized='未分类';
 const num=(n:number)=>n.toLocaleString('en-US');

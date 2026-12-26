@@ -1,7 +1,7 @@
 import {useEffect,useRef,useState} from 'react';
 import {CoverImage} from '../publish/CoverImage';
 import {isClearedVideoReturn,missingVideoDeliveryReason,oldHostClearedVideoMessage} from '../../../shared/queue-reason';
-import '../../returned-look.css';
+import '../../styles/returned-look.css';
 
 export function ReturnedReason({text}:{text:string}){
  const terms=[...text.matchAll(/(?:视频(?:里)?讲的是|附的文案是)([^，。；]+)/g)].map(m=>m[1]);

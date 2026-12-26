@@ -1,5 +1,5 @@
 import {dedupPacks, dedupPackForDecoration, type DedupPack} from "../../../shared/editing/make";
-import "../../dedup-packs.css";
+import "../../styles/dedup-packs.css";
 
 const cards = {
   oct7: {short: "1～9", name: "1～9 去重", caption: "10月7日那套", count: "9 种", fan: ["1", "4", "8"]},

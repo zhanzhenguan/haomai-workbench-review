@@ -14,8 +14,8 @@ import {EditingDialog,type EditingConfirmation} from './EditingDialog';
 import {EditingDeliverySettings} from './EditingDeliverySettings';
 import {EditingAgentPanel} from './EditingAgentPanel';
 import {shanghaiDate,shanghaiTime} from '../../utils/editing-dist-health';
-import '../../editing-dist.css';
-import '../../manage.css';
+import '../../styles/editing-dist.css';
+import '../../styles/manage.css';
 
 type PageProps={user:CurrentUser;initialGroup:string|null};
 export function EditingManagePage({user,theme,path,initialGroup}:PageProps & {theme:string;path:CutPath}){

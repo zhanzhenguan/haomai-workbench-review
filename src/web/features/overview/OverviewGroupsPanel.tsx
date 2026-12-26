@@ -9,7 +9,7 @@ import {goPage} from '../../utils/navigation';
 import {companyPaths} from '../../utils/company-navigation';
 import {PageLineChart} from '../motion/PageMotion';
 import {values} from '../../utils/overview-data';
-import '../../company-gemini-2.css';
+import '../../styles/company-gemini-2.css';
 
 const refreshMs=5*60_000;
 const noSubscribe=()=>()=>{};

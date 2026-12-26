@@ -14,7 +14,7 @@ import {Sheet} from '../motion/ui';
 import {memberNav} from '../../utils/navigation';
 import {TopNav} from '../staff/TopNav';
 import {useCompanyHeader,useCompanySnapshots} from '../motion/company-header-context';
-import '../../manage.css';
+import '../../styles/manage.css';
 import {hasManageIssues,ManageIssueDrawer,ManageIssueMarks,ManageIssueSummary,managePeriodSearch,type ManageIssueSelection} from './ManageIssues';
 import {LoginArrivalContext,PrefetchedReadContext} from '../../auth/LoginDoor';
 import {LauncherProvider,LauncherBar,LauncherCap} from './LauncherBrake';

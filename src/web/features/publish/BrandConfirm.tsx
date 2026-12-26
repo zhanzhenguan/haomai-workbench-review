@@ -2,7 +2,7 @@
 // 只在真对不上时弹；一次交多篇合成一个弹窗；同一篇（同产品、同正文）确认过就不再问。
 import {Sheet} from '../motion/ui';
 import {markBrandConfirmed,type BrandConfirm} from '../../utils/brand-confirm';
-import '../../brand-confirm.css';
+import '../../styles/brand-confirm.css';
 
 export function BrandConfirmSheet({value,busy,onBack}:{value:BrandConfirm;busy?:boolean;onBack:()=>void}){
   const one=value.rows.length===1;

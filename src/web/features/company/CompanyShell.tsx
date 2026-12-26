@@ -14,7 +14,7 @@ import {goPage} from '../../utils/video-read';
 import {useBuildNavigation} from '../../utils/build-refresh';
 import {editingPagePath} from '../../utils/navigation';
 import {Sheet} from '../motion/ui';
-import '../../company-shell.css';
+import '../../styles/company-shell.css';
 
 const icons:Record<CompanyIcon|'side'|'menu'|'more'|'x'|'moon'|'sun'|'search',ReactNode>={
   chart: <> <path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/> </>,

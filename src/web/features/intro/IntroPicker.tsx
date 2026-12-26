@@ -4,7 +4,7 @@ import type {Intro,IntroTalent} from '../../../shared/intro';
 import {introDuration} from '../../utils/intro-api';
 import {IntroThumb} from '../qihao/IntroLibrary';
 import {IntroTalentAvatar} from './IntroTalentAvatar';
-import '../../intro-library.css';
+import '../../styles/intro-library.css';
 
 type PickerProps={product:string;choices:Intro[];groups:{id:string;name:string}[];groupId:string;talent:IntroTalent|null;mixed:boolean;fixed:boolean;fixedUnknown?:boolean;count:number;ready:boolean;selected?:string|null;theme:string;anchor?:DOMRect;readError?:string;onRetry?:()=>void;onPick:(intro:Intro|null)=>Promise<void>;onClose:()=>void};
 export function IntroPicker({product,choices,groups,groupId,talent,mixed,fixed,fixedUnknown,count,ready,selected,theme,anchor,readError,onRetry,onPick,onClose}:PickerProps){

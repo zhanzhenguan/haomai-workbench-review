@@ -1,4 +1,4 @@
-import '../../overview-slot.css';
+import '../../styles/overview-slot.css';
 import {Experience,BackupAlert} from '../data/Experience';
 import {CompanyHeaderSummary,useCompanyHeader,useCompanyDashboardSnapshot} from '../motion/company-header-context';
 import {CompanyPageHead} from '../company/CompanyPageHead';

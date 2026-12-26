@@ -3,7 +3,7 @@ import type {Dashboard} from '../../../shared/core/dashboard';
 import type {ReactNode} from 'react';
 import {CompanyPageHead} from '../company/CompanyPageHead';
 import {useOverviewRead} from '../overview/OverviewGroupsPanel';
-import '../../company-gemini-2.css';
+import '../../styles/company-gemini-2.css';
 
 type RosterPerson={
   id:string;name:string;phone:string;group:string;role:string;status:'active'|'disabled';leadTxt:string;

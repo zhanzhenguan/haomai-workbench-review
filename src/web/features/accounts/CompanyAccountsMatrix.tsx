@@ -5,8 +5,8 @@ import {CoverImage} from '../publish/CoverImage';
 import {companyPaths} from '../../utils/company-navigation';
 import {goPage} from '../../utils/video-read';
 import {hasManageIssues, ManageIssueMarks} from '../admin/ManageIssues';
-import '../../company-gemini-3.css';
-import '../../company-gemini-4.css';
+import '../../styles/company-gemini-3.css';
+import '../../styles/company-gemini-4.css';
 
 const periods = [['today','今天'],['day','昨天'],['week','近 7 天'],['month','本月']];
 const sorts = [['sales','按今日成交排'],['roi','按投流投产排'],['count','按发片排']];

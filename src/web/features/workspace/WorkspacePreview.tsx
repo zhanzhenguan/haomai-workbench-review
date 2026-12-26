@@ -5,7 +5,7 @@ import {IntroPreviewVideo} from '../intro/IntroPreviewVideo';
 import type {Intro} from '../../../shared/intro';
 import {copyText} from '../../utils/api';
 import {introDuration} from '../../utils/intro-api';
-import '../../intro-library.css';
+import '../../styles/intro-library.css';
 
 export function WorkspacePreviewTitle({title,canCopy}:{title:string;canCopy:boolean}){
   const [feedback,setFeedback]=useState('');

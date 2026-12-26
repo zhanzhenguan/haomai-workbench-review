@@ -1,6 +1,6 @@
 import {CompanyPageHead} from '../company/CompanyPageHead';
 import {useCompanyHeader} from '../motion/company-header-context';
-import '../../company-gemini-4.css';
+import '../../styles/company-gemini-4.css';
 import {useCallback,useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {createPortal} from 'react-dom';
 import type {CurrentUser} from '../../../shared/schema';
@@ -9,7 +9,7 @@ import {getIntros,getIntroTalents,introWrite,introDuration,uploadIntro} from '..
 import {IntroTalentAvatar} from '../intro/IntroTalentAvatar';
 import {IntroPreviewVideo} from '../intro/IntroPreviewVideo';
 import {CompanyLibraryNav,LibraryHomeButton,stageLight} from '../library/CompanyLibrary';
-import '../../intro-library.css';
+import '../../styles/intro-library.css';
 
 const reducedMotion='(prefers-reduced-motion: reduce)';
 let stopActiveIntroThumb:(()=>void)|undefined;

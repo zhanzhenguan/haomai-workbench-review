@@ -24,7 +24,7 @@ import {
   demoClips,
   products as demoProducts,
 } from "../../utils/mobile-publish-sheet-mock";
-import "../../mobile-publish-sheet.css";
+import "../../styles/mobile-publish-sheet.css";
 
 type Draft = { created: number; rows: Entry[]; step: number; number: string };
 const fresh = (): Draft => ({

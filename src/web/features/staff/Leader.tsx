@@ -1,4 +1,4 @@
-import '../../overview-slot.css';
+import '../../styles/overview-slot.css';
 import {OverviewData} from '../company/CompanyBoard';
 import {CompanyHeaderSummary,useCompanyHeader,useCompanyDashboardSnapshot} from '../motion/company-header-context';
 import {companyPaths as p} from '../../utils/company-navigation';

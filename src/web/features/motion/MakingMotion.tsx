@@ -1,6 +1,6 @@
 import {memo,useEffect,useLayoutEffect,useRef,useState} from "react";
 import {elapsedProduction,type RowBinding,type MakingStep} from "../../utils/digital-making";
-import "../../making-motion.css";
+import "../../styles/making-motion.css";
 
 // One IntersectionObserver for every row/card; hidden documents stop clocks too.
 const observed=new Map<Element,(visible:boolean)=>void>();

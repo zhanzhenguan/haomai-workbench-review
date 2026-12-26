@@ -3,7 +3,7 @@ import type {CurrentUser} from '../../../shared/schema';
 import type {LauncherControl,LauncherStatus,LauncherTalent} from '../../../shared/core/launcher';
 import {manageMoney as money} from '../../../shared/core/manage';
 import {api,HttpError} from '../../utils/api';
-import '../../launcher-brake.css';
+import '../../styles/launcher-brake.css';
 
 type StatusPatch=(status:LauncherStatus)=>LauncherStatus;
 type Brake={data?:LauncherStatus;canEdit:boolean;busy:boolean;saveLimit:(talentId:string,limitFen:number)=>Promise<boolean>;open:()=>void;confirm:(kind:'stop'|'resume'|'revoke',id?:string)=>void;error:string};

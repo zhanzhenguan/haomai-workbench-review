@@ -1,7 +1,7 @@
 import {timedBridge} from '../../utils/perf';
 import {useEffect,useRef,useSyncExternalStore} from 'react';
 import {useSegmentSliders} from '../overview/SegmentSlider';
-import '../../appearance.css';
+import '../../styles/appearance.css';
 
 export type Appearance = 'system' | 'light' | 'dark';
 const options=[['system','跟着电脑'],['light','浅色'],['dark','深色']] as const;

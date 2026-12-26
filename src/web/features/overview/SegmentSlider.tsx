@@ -1,5 +1,5 @@
 import {useLayoutEffect,useRef} from 'react';
-import '../../segment-slider.css';
+import '../../styles/segment-slider.css';
 
 export function useSegmentSliders(root: {current: HTMLElement|null}, selector: string) {
   const positions=useRef(new WeakMap<HTMLElement,{x:number;width:number;motion?:Animation}>());

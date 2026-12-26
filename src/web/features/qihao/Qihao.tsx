@@ -13,7 +13,7 @@ import {RightDrawer} from '../overview/RightDrawer';
 import {animateQihao} from '../../utils/qihao-motion';
 import {QihaoBattery,QihaoLibrary,qihaoProgressStore,qihaoTimeLabel} from './QihaoLibrary';
 import {CompanyQihao} from '../accounts/CompanyQihao';
-import '../../qihao.css';
+import '../../styles/qihao.css';
 
 const fmt=(n:number|null)=>n===null?'—':n.toLocaleString('en-US');
 const compact=(n:number)=>n<10000?String(n):Math.round(n/1000)/10+'万';

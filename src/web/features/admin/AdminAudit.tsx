@@ -2,8 +2,8 @@ import {useEffect,useState} from 'react';
 import {useCompanyHeader} from '../motion/company-header-context';
 import {AdminAuditList,readAdminAudit,type AuditLog} from './AdminAuditList';
 import {CompanyPageHead} from '../company/CompanyPageHead';
-import '../../admin-audit.css';
-import '../../company-gemini-4.css';
+import '../../styles/admin-audit.css';
+import '../../styles/company-gemini-4.css';
 
 const names:Record<string,string>={
   create_user:'建号',edit_user:'编辑人员',reset_password:'重置密码',revoke_token:'作废好麦登录',

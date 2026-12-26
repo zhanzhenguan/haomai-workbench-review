@@ -5,7 +5,7 @@ import {LibraryImage} from './CompanyLibrary';
 import {approvedImage,isLibraryManager,type LibraryProduct,type LibraryTalent} from '../../utils/company-library-api';
 import {companyPaths} from '../../utils/company-navigation';
 import {goPage} from '../../utils/video-read';
-import '../../company-gemini-4.css';
+import '../../styles/company-gemini-4.css';
 
 type Category={name:string;products:string[]};
 type Assignment={talentId:string|null;groupName:string|null;ownerName:string};

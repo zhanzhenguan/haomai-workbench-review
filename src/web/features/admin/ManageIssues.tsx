@@ -7,7 +7,7 @@ import {isThrottled,type ManageAccountIssues,type ManageIssue,type ManageThrottl
 import {api} from '../../utils/api';
 import {DataWatch,type ManagePeriod} from '../data/DataWatch';
 import {CoverImage} from '../publish/CoverImage';
-import '../../manage-issues.css';
+import '../../styles/manage-issues.css';
 
 // 好麦里 <img> 直连 /api 不带登录凭证会 401，头像和片子封面都走 CoverImage 用接口取图（11-29）。
 function PrivateImage({src,fallback=null}:{src:string;fallback?:ReactNode}){

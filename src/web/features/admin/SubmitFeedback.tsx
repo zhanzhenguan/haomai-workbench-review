@@ -1,5 +1,5 @@
 import {PageCheck,PageWait,PageProgress} from '../motion/PageMotion';
-import '../../submit-feedback.css';
+import '../../styles/submit-feedback.css';
 
 type Progress={stage:string;videoIndex:number;completedVideos:number;totalVideos:number;completedBytes:number;totalBytes:number};
 export function SubmitFeedback({feedback,warning,dismiss,retry}:{feedback?:{phase:string;text:string;progress?:Progress};warning?:string;dismiss?:()=>void;retry?:()=>void}) {

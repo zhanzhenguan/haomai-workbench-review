@@ -3,7 +3,7 @@ import {createPortal} from 'react-dom';
 import {CoverImage} from './CoverImage';
 import type {PublishReviewStore} from '../../utils/publish-review';
 import type {ReviewMarks} from '../../utils/review-marks';
-import '../../publish-review.css';
+import '../../styles/publish-review.css';
 
 type Cover = {id: string; img?: string; account?: string; accountId?: string};
 type Add = (ids: string[], source?: HTMLElement | null) => void;

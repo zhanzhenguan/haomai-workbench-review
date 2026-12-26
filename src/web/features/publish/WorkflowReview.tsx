@@ -7,7 +7,7 @@ import {CompanyPageHead} from '../company/CompanyPageHead';
 import {useCompanyHeader} from '../motion/company-header-context';
 import {goPage,memberNav} from '../../utils/navigation';
 import {TopNav} from '../staff/TopNav';
-import '../../workflow-review.css';
+import '../../styles/workflow-review.css';
 
 type Query={status:WorkflowReviewStatus;talent:string;userId:string;groupId:string};
 type Decision={changed:boolean;workspaceReturned:boolean;item:WorkflowReviewItem};

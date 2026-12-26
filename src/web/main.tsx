@@ -23,7 +23,7 @@ import {OldHostBar} from './features/admin/OldHostBar';
 import {BuildNavigationPreload,installBuildRefresh} from './utils/build-refresh';
 import {SwarmOpening,swarmOpeningEnabled} from './swarm-opening/SwarmOpening';
 import {initializeMotion,useMotionPreference} from './features/motion/motion-preference';
-import './motion-low.css';
+import './styles/motion-low.css';
 installPerf();
 installBuildRefresh();
 // 11-09: each role's page is its own file, fetched when needed (lazy-page.tsx).

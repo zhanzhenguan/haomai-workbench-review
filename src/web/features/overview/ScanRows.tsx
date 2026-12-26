@@ -1,6 +1,6 @@
 import {useEffect,useRef,useState} from 'react';
 import type {VideoReadProblem,VideoReadState} from '../../utils/video-read';
-import '../../scan-look.css';
+import '../../styles/scan-look.css';
 
 type ScanGroup={key:string;id:string;names:string;first:string;count:number};
 export function scanGroups(problems:VideoReadProblem[]){

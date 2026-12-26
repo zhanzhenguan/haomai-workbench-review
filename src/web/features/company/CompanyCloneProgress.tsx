@@ -2,7 +2,7 @@ import {useEffect,useState} from 'react';
 import {api} from '../../utils/api';
 import {cloneStatus,canRetry,useClone} from '../clone/CloneEntry';
 import {blockedNote,cloneBlocked} from '../../utils/clone-blocked';
-import '../../company-gemini-3.css';
+import '../../styles/company-gemini-3.css';
 
 type Status={settings:{concurrency:number;confirmLines:boolean};queue:{status:string;count:number}[];
   needsAttention:{key:string;title:string;sub:string}[];workers:{id:string;name:string;revoked_at:number|null;online:boolean;activeJobs:number}[]};

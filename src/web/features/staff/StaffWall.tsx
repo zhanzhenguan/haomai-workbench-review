@@ -8,8 +8,8 @@ import {useCompanyDashboardSnapshot} from '../motion/company-header-context';
 import {companyPaths} from '../../utils/company-navigation';
 import {StaffDrawer, StaffNumbers, StaffTimeline, type StaffActivity} from './StaffDrawer';
 import {dashboardPath, isToday, needsNudge, online, StaffAvatar, staffRole, staffText, timeOf, useStaffNudge, useStaffRead} from './StaffWorkspace';
-import '../../staff-wall.css';
-import '../../company-gemini-2.css';
+import '../../styles/staff-wall.css';
+import '../../styles/company-gemini-2.css';
 
 type Activities = {items: {userId: string; recent: StaffActivity[]}[]};
 type Version = {clientVersion: string | null; old: boolean};

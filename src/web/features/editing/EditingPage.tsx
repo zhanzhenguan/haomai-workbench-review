@@ -12,7 +12,7 @@ import {checkCopy,checkFailedDetails,checkedWhen,checkLabels,checkStatus,gigabyt
 import {EditingDialog,type EditingConfirmation} from './EditingDialog';
 import {EditingSetupPanel,loadSetup} from './EditingSetup';
 import type {EditingSetup,EditingSetupSaved} from '../../../shared/editing/editing-setup';
-import '../../editing-dist.css';
+import '../../styles/editing-dist.css';
 
 const base='/editing/dist';
 const oldHost='这台好麦版本太老，先更新好麦';

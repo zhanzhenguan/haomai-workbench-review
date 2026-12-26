@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import type { CurrentUser } from "../../../shared/schema";
 import { api, privateMedia } from "../../utils/api";
 import {webStyleNonce} from "../../utils/web-style-nonce";
-import css from "../../Avatar.css?inline";
+import css from "../../styles/Avatar.css?inline";
 
 type AvatarUser = Pick<CurrentUser, "id" | "name"> & { avatarAt?: number };
 const palette = ["#825442", "#3E6C65", "#53658B", "#775A83", "#866224", "#426B86", "#87606C", "#606B43"];

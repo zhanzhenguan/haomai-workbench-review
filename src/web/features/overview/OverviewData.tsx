@@ -9,7 +9,7 @@ import {CompanyHomeAlerts} from '../accounts/CompanyStatus';
 import type {useDashboard} from '../admin/dashboard';
 import {MakeSourceCounts} from '../make/MakeSourceCounts';
 import {accountAlerts,amount,OverviewGroupBars,OverviewGroupPicker,OverviewGroupTable,overviewPeriodFor,OverviewReadTags,OverviewTrend,selectedManage,useOverviewManage} from './OverviewGroupsPanel';
-import '../../company-board.css';
+import '../../styles/company-board.css';
 
 type Board=ReturnType<typeof useDashboard>;
 type Reminder={key:string;title:string;products:string;open:()=>void};

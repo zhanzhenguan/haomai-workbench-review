@@ -1,5 +1,5 @@
 import {useLayoutEffect,useRef,useState} from 'react';
-import '../../workspace-motion.css';
+import '../../styles/workspace-motion.css';
 import {canMove,PageNumber,play} from './PageMotion';
 
 export function WorkbenchReadNumber({value,playing}:{value:string;playing:boolean}){

@@ -2,7 +2,7 @@ import {AnimatePresence,motion,useReducedMotion} from 'framer-motion';
 import {useEffect,useState} from 'react';
 import {dateLabel} from '../../utils/draft-dates';
 import {activeDiscards,deliveryDay,groupDiscardedVideos,nextDiscardChange,selectedDiscardEvents,type DiscardEvent,type DiscardedVideo} from '../../utils/discarded-videos';
-import '../../discarded-videos.css';
+import '../../styles/discarded-videos.css';
 
 export function DiscardedVideos({items,clock,disabled,refresh,restore}: {
   items: DiscardedVideo[]; clock: () => number; disabled: boolean; refresh: () => void; restore: (items: DiscardEvent[]) => void;

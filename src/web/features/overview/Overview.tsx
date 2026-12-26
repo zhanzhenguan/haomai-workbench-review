@@ -4,7 +4,7 @@ import {beijingDay} from '../../../server/util/video-data-time';
 import {adTime} from '../../utils/ad-freshness';
 import {CoverImage} from '../publish/CoverImage';
 import {adUnavailable,metrics,overviewData,overviewMoney,overviewPeriod,periods,values,type Metric} from '../../utils/overview-data';
-import boardStyles from '../../overview.css?inline';
+import boardStyles from '../../styles/overview.css?inline';
 import {webStyleNonce} from '../../utils/web-style-nonce';
 import {useCompanySnapshots} from '../motion/company-header-context';
 import {accountAlerts,amount,OverviewGroupPicker,OverviewGroupTable,OverviewReadRetry,OverviewReadTags,roi,useOverviewBoard,useOverviewSnapshots} from './OverviewGroupsPanel';
