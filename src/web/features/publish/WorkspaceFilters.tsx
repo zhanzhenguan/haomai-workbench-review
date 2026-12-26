@@ -1,10 +1,10 @@
 import {Fragment, useEffect, useId, useRef, useState, type KeyboardEvent} from 'react';
-import {CoverImage} from './CoverImage';
+import {CoverImage} from '../../CoverImage';
 import {
   emptyWorkspaceFilter, isWorkspaceFilterActive, unassignedTalentId, workspaceSources,
   type WorkspaceFilter, type WorkspaceSuggestion,
-} from './workspace-filter';
-import './workspace-filter.css';
+} from '../../workspace-filter';
+import '../../workspace-filter.css';
 
 type Option = {id: string; name: string; count: number; avatar?: string};
 export type WorkspaceFilterModel = {

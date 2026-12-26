@@ -1,7 +1,7 @@
 
 import type {CurrentUser} from '../shared/schema';
 import {CompanyPageHead} from './features/company/CompanyPageHead';
-import {OverviewGroupTable,OverviewTrend,useOverviewBoard,useOverviewManage} from './OverviewGroupsPanel';
+import {OverviewGroupTable,OverviewTrend,useOverviewBoard,useOverviewManage} from './features/overview/OverviewGroupsPanel';
 
 export function OverviewGroupsPage({user,theme}:{user:CurrentUser;theme:string}){
   const dashboard=useOverviewBoard('day'),manage=useOverviewManage('today');

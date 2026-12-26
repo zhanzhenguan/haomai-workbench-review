@@ -2,7 +2,7 @@
 import type {Dashboard} from '../shared/core/dashboard';
 import type {ReactNode} from 'react';
 import {CompanyPageHead} from './features/company/CompanyPageHead';
-import {useOverviewRead} from './OverviewGroupsPanel';
+import {useOverviewRead} from './features/overview/OverviewGroupsPanel';
 import './company-gemini-2.css';
 
 type RosterPerson={

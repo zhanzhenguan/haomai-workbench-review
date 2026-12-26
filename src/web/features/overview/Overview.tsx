@@ -1,12 +1,12 @@
 import {lazy,Suspense,useEffect,useId,useLayoutEffect,useRef,useState,type ReactNode} from 'react';
-import {manageMoney,managePlays,manageTotals,type ManageData,type ManageGroup,type ManagePeriod,type ManageTalent,type ManageTotals,type OverviewSecondary} from '../shared/core/manage';
-import {beijingDay} from '../server/video-data-time';
-import {adTime} from './ad-freshness';
-import {CoverImage} from './CoverImage';
-import {adUnavailable,metrics,overviewData,overviewMoney,overviewPeriod,periods,values,type Metric} from './overview-data';
-import boardStyles from './overview.css?inline';
-import {webStyleNonce} from './web-style-nonce';
-import {useCompanySnapshots} from './company-header-context';
+import {manageMoney,managePlays,manageTotals,type ManageData,type ManageGroup,type ManagePeriod,type ManageTalent,type ManageTotals,type OverviewSecondary} from '../../../shared/core/manage';
+import {beijingDay} from '../../../server/video-data-time';
+import {adTime} from '../../ad-freshness';
+import {CoverImage} from '../../CoverImage';
+import {adUnavailable,metrics,overviewData,overviewMoney,overviewPeriod,periods,values,type Metric} from '../../overview-data';
+import boardStyles from '../../overview.css?inline';
+import {webStyleNonce} from '../../web-style-nonce';
+import {useCompanySnapshots} from '../../company-header-context';
 import {accountAlerts,amount,OverviewGroupPicker,OverviewGroupTable,OverviewReadRetry,OverviewReadTags,roi,useOverviewBoard,useOverviewSnapshots} from './OverviewGroupsPanel';
 
 const Chart=lazy(()=>import('./OverviewChart'));

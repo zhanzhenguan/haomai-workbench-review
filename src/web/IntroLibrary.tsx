@@ -6,8 +6,8 @@ import {createPortal} from 'react-dom';
 import type {CurrentUser} from '../shared/schema';
 import type {Intro,IntroLibraryData,IntroTalent} from '../shared/intro';
 import {getIntros,getIntroTalents,introWrite,introDuration,uploadIntro} from './intro-api';
-import {IntroTalentAvatar} from './IntroTalentAvatar';
-import {IntroPreviewVideo} from './IntroPreviewVideo';
+import {IntroTalentAvatar} from './features/intro/IntroTalentAvatar';
+import {IntroPreviewVideo} from './features/intro/IntroPreviewVideo';
 import {CompanyLibraryNav,LibraryHomeButton,stageLight} from './features/library/CompanyLibrary';
 import './intro-library.css';
 

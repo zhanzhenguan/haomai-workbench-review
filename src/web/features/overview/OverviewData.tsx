@@ -1,15 +1,15 @@
 
 import {useContext,useEffect,useRef,useState,type RefCallback} from 'react';
-import type {Dashboard, Metrics} from '../shared/core/dashboard';
-import type {CurrentUser} from '../shared/schema';
-import {AliveTicker,TodayBattle} from './AliveMotion';
-import {CompanyPageHead} from './features/company/CompanyPageHead';
-import {CompanyHeaderContext} from './company-header-context';
-import {CompanyHomeAlerts} from './features/accounts/CompanyStatus';
-import type {useDashboard} from './dashboard';
-import {MakeSourceCounts} from './MakeSourceCounts';
+import type {Dashboard, Metrics} from '../../../shared/core/dashboard';
+import type {CurrentUser} from '../../../shared/schema';
+import {AliveTicker,TodayBattle} from '../../AliveMotion';
+import {CompanyPageHead} from '../company/CompanyPageHead';
+import {CompanyHeaderContext} from '../../company-header-context';
+import {CompanyHomeAlerts} from '../accounts/CompanyStatus';
+import type {useDashboard} from '../../dashboard';
+import {MakeSourceCounts} from '../../MakeSourceCounts';
 import {accountAlerts,amount,OverviewGroupBars,OverviewGroupPicker,OverviewGroupTable,overviewPeriodFor,OverviewReadTags,OverviewTrend,selectedManage,useOverviewManage} from './OverviewGroupsPanel';
-import './company-board.css';
+import '../../company-board.css';
 
 type Board=ReturnType<typeof useDashboard>;
 type Reminder={key:string;title:string;products:string;open:()=>void};

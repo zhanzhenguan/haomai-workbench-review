@@ -1,7 +1,7 @@
 import {useEffect,useLayoutEffect,useRef,useState,type SyntheticEvent} from 'react';
 import {CoverImage,useCover} from './CoverImage';
 import {ManagedVideo} from './ManagedVideo';
-import {IntroPreviewVideo} from './IntroPreviewVideo';
+import {IntroPreviewVideo} from './features/intro/IntroPreviewVideo';
 import type {Intro} from '../shared/intro';
 import {copyText} from './api';
 import {introDuration} from './intro-api';

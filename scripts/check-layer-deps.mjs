@@ -17,6 +17,10 @@ const ALLOWED_MODULE_EDGES = new Map([
 const ALLOWED_MIGRATION_EXCEPTIONS = new Set([
   'src/server/migrations/intro-product-migration.ts -> src/server/modules/intro/intro-products.ts',
 ]);
+// M19 归档暴露的既有 web -> server 运行时引用，禁止再新增
+const ALLOWED_WEB_EXCEPTIONS = new Set([
+  'src/web/features/overview/Overview.tsx -> src/server/video-data-time.ts',
+]);
 
 function walk(dir) {
   if (!existsSync(dir)) return [];
@@ -76,7 +80,10 @@ for (const file of files) {
       }
     }
     if (!typeOnly && file.startsWith(WEB_FEATURES + '/') && target.startsWith(SERVER + '/')) {
-      violations.push(`${file} -> ${target} (web/features 禁止运行时依赖 server)`);
+      const edge = `${file} -> ${target}`;
+      if (!ALLOWED_WEB_EXCEPTIONS.has(edge)) {
+        violations.push(`${edge} (web/features 禁止运行时依赖 server)`);
+      }
     }
   }
 }

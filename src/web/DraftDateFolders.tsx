@@ -2,7 +2,7 @@ import {CoverImage} from './CoverImage';
 import {AnimatePresence, motion, useIsPresent} from 'framer-motion';
 import {startTransition, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent,type ReactNode} from 'react';
 import './generated/DraftDates.css';
-import {FolderCelebration} from './PublishDateControls';
+import {FolderCelebration} from './features/publish/PublishDateControls';
 import {canMove, PageNumber} from './PageMotion';
 import type {DraftDate} from './draft-dates';
 

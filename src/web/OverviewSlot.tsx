@@ -2,7 +2,7 @@ import {lazy,Suspense} from 'react';
 import type {CurrentUser} from '../shared/schema';
 import './overview-slot.css';
 
-const Overview=lazy(()=>import('./Overview'));
+const Overview=lazy(()=>import('./features/overview/Overview'));
 
 function BoardFrame(){
   return <section className="ov-board-frame" aria-busy="true">

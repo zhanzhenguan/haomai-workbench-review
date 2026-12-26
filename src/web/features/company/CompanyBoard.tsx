@@ -1,1 +1,1 @@
-export {OverviewData} from '../../OverviewData';
+export {OverviewData} from '../overview/OverviewData';

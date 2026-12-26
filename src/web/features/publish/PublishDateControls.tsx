@@ -1,7 +1,7 @@
 import {useLayoutEffect,useRef,useState,type ReactNode} from 'react';
-import {logoFolderSprite} from './logo-pet-art';
-import type {WorkspaceDownloadResult} from './workspace-downloads';
-import './publish-dates.css';
+import {logoFolderSprite} from '../../logo-pet-art';
+import type {WorkspaceDownloadResult} from '../../workspace-downloads';
+import '../../publish-dates.css';
 
 export type DownloadModel={supported:boolean;canOpen:boolean;folderPath?:string;running:boolean;stopping:boolean;phase:string;done:number;total:number;count:number;folder0?:string;split?:number;
   results:WorkspaceDownloadResult[];download:()=>void;changeFolder:()=>void;stop?:()=>void;resume:()=>void;open:()=>void;jump:()=>void;
