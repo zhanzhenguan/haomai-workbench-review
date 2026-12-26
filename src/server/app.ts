@@ -22,7 +22,7 @@ import ExcelJS from "exceljs";
 import { parse } from "csv-parse/sync";
 import { openDatabase, type LedgerDatabase } from "./db.js";
 import { primeVideoHistory } from './video-data-history.js';
-import { type RelayFetch } from "./ai-client.js";
+import { type RelayFetch } from "./modules/ai/ai-client.js";
 import { renameEditingGroupConfig } from './modules/editing/editing-dist-config.js';
 import { type Config } from "./config.js";
 import { signStableImage } from "./video-preview-storage.js";

@@ -1,9 +1,9 @@
 import {z} from 'zod';
 import {ApiError} from './auth.js';
-import type {RelayClient} from './ai-client.js';
-import {SYSTEM} from './editorial-prompts.js';
+import type {RelayClient} from './modules/ai/ai-client.js';
+import {SYSTEM} from './modules/ai/editorial-prompts.js';
 import {applyClonePrice,unpricedCloneQuoteWarning,unsupportedClaims,validateCloneFacts} from './clone-facts.js';
-import {AiRetryHint} from './native-ai.js';
+import {AiRetryHint} from './modules/ai/native-ai.js';
 
 export const sourceLines=z.array(z.object({sourceLine:z.number().int().positive(),text:z.string().trim().min(1).max(2000),start:z.number().nonnegative(),end:z.number().positive()}).strict().refine(v=>v.end>v.start)).min(1).max(300).refine(v=>v.every((line,i)=>!i||line.sourceLine>v[i-1].sourceLine&&line.start>=v[i-1].start&&line.end>=v[i-1].end),'原片句号必须递增，时间不能倒退');
 const modelLines=z.object({lines:z.array(z.object({sourceLine:z.number().int().positive(),text:z.string().trim().min(1).max(2000)})).max(300)});

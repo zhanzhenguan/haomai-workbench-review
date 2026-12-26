@@ -11,7 +11,7 @@ import { buildApp } from "../../src/server/app";
 import { readConfig } from "../../src/server/config";
 import { hashPassword, getUser } from "../../src/server/auth";
 import { appendWorkspaceEvent } from "../../src/server/modules/workspace/workspace";
-import { checkDraft } from "../../src/server/editorial";
+import { checkDraft } from "../../src/server/modules/ai/editorial";
 import {setPerfEnabled} from '../../src/server/perf';
 import {workspacePreviewMigration} from '../../src/server/migrations/workspace-preview-migration';
 const stamp = Date.parse("2026-10-24T14:30:12+08:00"),

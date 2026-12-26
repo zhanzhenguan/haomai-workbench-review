@@ -12,7 +12,7 @@ import {openDatabase,migrations} from '../../src/server/db';
 import {buildApp} from '../../src/server/app';
 import {readConfig} from '../../src/server/config';
 import {createSession,DAY} from '../../src/server/auth';
-import {AiSettingsStore} from '../../src/server/ai-settings';
+import {AiSettingsStore} from '../../src/server/modules/ai/ai-settings';
 import {copyDice,festivalDate,festivalList,reconcileBenchmarkVideos,readSetting,writeSetting} from '../../src/server/benchmark-domain';
 import {referencedMedia} from '../../src/server/maintenance';
 import {videoName} from '../../src/shared/video-name';

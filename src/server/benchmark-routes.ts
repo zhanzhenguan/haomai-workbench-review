@@ -10,9 +10,9 @@ import type {FastifyInstance,FastifyRequest} from 'fastify';
 import type {LedgerDatabase} from './db.js';
 import type {Config} from './config.js';
 import {ApiError,DAY,audit} from './auth.js';
-import {beijingDay} from './ai-settings.js';
-import type {RelayClient} from './ai-client.js';
-import {requireAiBridge,requireNativeAiRequest,runNativeAiAction} from './native-ai.js';
+import {beijingDay} from './modules/ai/ai-settings.js';
+import type {RelayClient} from './modules/ai/ai-client.js';
+import {requireAiBridge,requireNativeAiRequest,runNativeAiAction} from './modules/ai/native-ai.js';
 import {modelResultAction} from '../shared/workspace/workspace.js';
 import {benchmarkDto,benchmarkRow,benchmarkWorkspace,categories,festivalDate,festivalList,findDuplicate,fingerprint,mayEdit,productCatalog,readSetting,reconcileBenchmarkVideos,writeSetting} from './benchmark-domain.js';
 

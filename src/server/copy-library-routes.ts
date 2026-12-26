@@ -2,12 +2,12 @@ import {z} from 'zod';
 import type {FastifyInstance,FastifyRequest} from 'fastify';
 import type {LedgerDatabase} from './db.js';
 import type {Config} from './config.js';
-import type {RelayClient} from './ai-client.js';
+import type {RelayClient} from './modules/ai/ai-client.js';
 import {ApiError} from './auth.js';
 import {CopyLibrary} from './copy-library.js';
 import {fingerprint} from './benchmark-domain.js';
-import {NativeModelRequired,requireAiBridge,type NativeAiOperation} from './native-ai.js';
-import {RelayEditorialProvider} from './relay-editorial.js';
+import {NativeModelRequired,requireAiBridge,type NativeAiOperation} from './modules/ai/native-ai.js';
+import {RelayEditorialProvider} from './modules/ai/relay-editorial.js';
 import {modelResultAction} from '../shared/workspace/workspace.js';
 import {signStableImage} from './video-preview-storage.js';
 

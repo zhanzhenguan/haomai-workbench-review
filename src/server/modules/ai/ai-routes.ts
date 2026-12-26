@@ -3,12 +3,12 @@ import {randomUUID} from 'node:crypto';
 import {z} from 'zod';
 import sharp from 'sharp';
 import {Converter} from 'opencc-js/t2cn';
-import {ApiError} from './auth.js';
+import {ApiError} from '../../auth.js';
 import {AiSettingsStore,RELAY_BASE} from './ai-settings.js';
 import {RelayClient,memberAiFailure} from './ai-client.js';
 import {shotsOutput,withImages} from './relay-editorial.js';
 import {NativeModelRequired,requireAiBridge,requireNativeAiRequest} from './native-ai.js';
-import {uuid,modelResultAction} from '../shared/workspace/workspace.js';
+import {uuid,modelResultAction} from '../../../shared/workspace/workspace.js';
 import * as P from './editorial-prompts.js';
 
 type Guard=(req:FastifyRequest)=>Promise<void>;

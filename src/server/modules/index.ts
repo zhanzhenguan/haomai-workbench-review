@@ -1,11 +1,11 @@
 // 领域模块集中装配清单：调用顺序、依赖创建时机、传参与重构前 app.ts 注册区逐项等价。
 import { resolve } from "node:path";
 import type { ServerModule } from "../context.js";
-import type { RelayFetch } from "../ai-client.js";
+import type { RelayFetch } from "./ai/ai-client.js";
 import { videoPreviewEnabled } from "../config.js";
 import { DeviceDiagnosticQueue } from "./ops/device-diagnostic-queue.js";
-import { AiSettingsStore } from "../ai-settings.js";
-import { RelayClient } from "../ai-client.js";
+import { AiSettingsStore } from "./ai/ai-settings.js";
+import { RelayClient } from "./ai/ai-client.js";
 import { registerAvatars } from "../avatars.js";
 import { registerIngest } from "../ingest.js";
 import { registerDashboard } from "../dashboard.js";
@@ -17,7 +17,7 @@ import { registerDeviceDiagnostics } from "./ops/device-diagnostics.js";
 import { registerDeviceLogPulls } from "./ops/device-log-pulls.js";
 import { registerManage } from "../manage.js";
 import { registerLauncher } from "../launcher.js";
-import { registerAiRoutes } from "../ai-routes.js";
+import { registerAiRoutes } from "./ai/ai-routes.js";
 import { registerCoverRoutes } from "../cover-routes.js";
 import { registerMobilePublish } from "../mobile-publish.js";
 import { registerWorkspace } from "../modules/workspace/workspace.js";

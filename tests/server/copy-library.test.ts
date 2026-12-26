@@ -9,7 +9,7 @@ import {writeSetting} from '../../src/server/benchmark-domain';
 import {buildApp} from '../../src/server/app';
 import {readConfig} from '../../src/server/config';
 import {createSession} from '../../src/server/auth';
-import {AiSettingsStore} from '../../src/server/ai-settings';
+import {AiSettingsStore} from '../../src/server/modules/ai/ai-settings';
 import {createCopyProductMatcher} from '../../src/shared/workspace/copy-product-mismatch';
 
 test('前40字按NFKC归组，去标点空白、按Unicode字，保留40字以后不同的全文',()=>{

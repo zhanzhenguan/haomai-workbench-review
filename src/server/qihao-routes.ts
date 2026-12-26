@@ -2,7 +2,7 @@ import type {FastifyInstance,FastifyRequest} from 'fastify';
 import {z} from 'zod';
 import type {LedgerDatabase} from './db.js';
 import {ApiError} from './auth.js';
-import {requireNativeAiRequest} from './native-ai.js';
+import {requireNativeAiRequest} from './modules/ai/native-ai.js';
 import {registerQihaoSources} from './qihao-sources.js';
 import type {VideoStorage} from './config.js';
 import {signCos} from './video-preview-storage.js';

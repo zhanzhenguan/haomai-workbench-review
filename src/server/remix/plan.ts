@@ -1,4 +1,4 @@
-import type {EditorialProvider} from '../editorial.js';
+import type {EditorialProvider} from '../modules/ai/editorial.js';
 import type {RemixPlanRequest, RemixPlanReply} from '../../shared/publish/remix.js';
 import {buildSpliceCatalog} from './spliceCatalog.js';
 import {buildSpliceSegmentationMessages, compileSemanticSpliceCatalogs} from './spliceSemanticCatalog.js';

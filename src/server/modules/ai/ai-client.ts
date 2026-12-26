@@ -1,7 +1,7 @@
-import {ApiError} from './auth.js';
+import {ApiError} from '../../auth.js';
 import {AiSettingsStore} from './ai-settings.js';
 import {NativeAiJobs,NativeModelRequired,type NativeAiOperation} from './native-ai.js';
-import {nativeAiMessages} from '../shared/native-ai.js';
+import {nativeAiMessages} from '../../../shared/native-ai.js';
 
 // Source-compatible test option only. The management server never invokes an
 // outbound transport; Electron performs model and Worker requests.

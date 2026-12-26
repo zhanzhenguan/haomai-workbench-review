@@ -2,8 +2,8 @@ import { z } from "zod";
 import { checkDraft, draftLengthRange, type EditorialProvider } from "./editorial.js";
 import { RelayClient } from "./ai-client.js";
 import * as P from "./editorial-prompts.js";
-import { ApiError } from "./auth.js";
-import {editorialProduct} from '../shared/editorial-product.js';
+import { ApiError } from "../../auth.js";
+import {editorialProduct} from '../../../shared/editorial-product.js';
 
 export type EditorialContext = {source:string;facts:string[];rewriteProduct?:string;talent?:string;supplement?:string;images?:string[];msgs?:{role:string;text:string}[];cards?:{versions:string[];v:number}[]};
 const text=z.string().trim().min(1).max(12000);

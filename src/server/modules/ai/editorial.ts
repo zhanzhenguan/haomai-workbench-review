@@ -1,5 +1,5 @@
-import { MockTextExamples } from "./generated/mock-text-examples.js";
-import {editorialProduct} from '../shared/editorial-product.js';
+import { MockTextExamples } from "../../generated/mock-text-examples.js";
+import {editorialProduct} from '../../../shared/editorial-product.js';
 export const editorialRules =
   "跟原文结构写口播；只用产品截图和补充文字里的事实，不编参数；改写不添产品信息；不说治病或是药；产品只往好的说；三篇开头不同；正文不带内部编号或达人标签。";
 export type Mode = "imitate" | "rewrite";

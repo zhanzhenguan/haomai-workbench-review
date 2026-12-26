@@ -1,8 +1,8 @@
 import {createHash,randomUUID} from 'node:crypto';
 import type {FastifyRequest} from 'fastify';
-import {ApiError} from './auth.js';
+import {ApiError} from '../../auth.js';
 import {AiSettingsStore} from './ai-settings.js';
-import {canonicalAiValue,NATIVE_AI_HEADER,NATIVE_AI_HEADER_VALUE,nativeAiMessages,type AiModelRequest,type NeedModel} from '../shared/native-ai.js';
+import {canonicalAiValue,NATIVE_AI_HEADER,NATIVE_AI_HEADER_VALUE,nativeAiMessages,type AiModelRequest,type NeedModel} from '../../../shared/native-ai.js';
 import {TRANSCRIBE} from './editorial-prompts.js';
 
 const TTL=10*60*1000;

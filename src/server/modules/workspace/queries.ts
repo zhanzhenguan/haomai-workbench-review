@@ -44,14 +44,14 @@ import {
   modelResultAction,
   publishingPlan,
 } from "../../../shared/workspace/workspace.js";
-import { MockEditorialProvider, checkDraft, type Draft } from "../../editorial.js";
-import { RelayClient,memberAiFailure } from "../../ai-client.js";
-import { AiSettingsStore, beijingDay } from "../../ai-settings.js";
-import { RelayEditorialProvider, productOutput, withImages } from "../../relay-editorial.js";
-import { PRODUCT } from "../../editorial-prompts.js";
+import { MockEditorialProvider, checkDraft, type Draft } from "../ai/editorial.js";
+import { RelayClient,memberAiFailure } from "../ai/ai-client.js";
+import { AiSettingsStore, beijingDay } from "../ai/ai-settings.js";
+import { RelayEditorialProvider, productOutput, withImages } from "../ai/relay-editorial.js";
+import { PRODUCT } from "../ai/editorial-prompts.js";
 import {editorialProduct,submitProduct} from '../../../shared/editorial-product.js';
 import {assertQihaoRegistration,checkQihaoPublish,registerQihaoMade} from '../../qihao.js';
-import {NativeModelRequired,requireAiBridge,requireNativeAiRequest,type NativeAiOperation} from '../../native-ai.js';
+import {NativeModelRequired,requireAiBridge,requireNativeAiRequest,type NativeAiOperation} from '../ai/native-ai.js';
 
 import { eventBatch } from "../../../shared/workspace/ingest.js";
 import { productLink } from "../../../shared/publish/publication.js";
