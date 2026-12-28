@@ -11,6 +11,10 @@ const WEB_FEATURES = 'src/web/features';
 // 统一固化为基线快照。护栏只报「新增边 / 新增例外」，禁止扩张此表。
 const BASELINE = JSON.parse(readFileSync(new URL('./layer-deps-baseline.json', import.meta.url), 'utf8'));
 const ALLOWED_MODULE_EDGES = new Map(Object.entries(BASELINE.moduleEdges).map(([k, v]) => [k, new Set(v)]));
+// M32：web features 之间禁止运行时横向 import，既有跨域调用固化为基线快照，只报新增边。
+const ALLOWED_WEB_FEATURE_EDGES = new Map(
+  Object.entries(BASELINE.webFeatureEdges || {}).map(([k, v]) => [k, new Set(v)]),
+);
 const ALLOWED_INFRA_MODULE_EXCEPTIONS = new Set(BASELINE.infraModuleExceptions);
 const ALLOWED_MIGRATION_EXCEPTIONS = new Set([
   'src/server/migrations/intro-product-migration.ts -> src/server/modules/intro/intro-products.ts',
@@ -20,7 +24,8 @@ const ALLOWED_MIGRATION_EXCEPTIONS = new Set([
 // 已存在且经确认的合法例外，禁止再新增。
 const ROLE_LAYERS = ['auth', 'utils'];
 // M29：web/auth 已并入 src/web/features/auth/，由 WEB_FEATURES 覆盖，不再单列。
-const WEB_ROLE_DIRS = ['utils'];
+// M32：web/lib（通用请求等基础能力）与 web/hooks（跨域 React hook）同为下层，不得运行时依赖 server。
+const WEB_ROLE_DIRS = ['utils', 'lib', 'hooks'];
 const ALLOWED_ROLE_MODULE_EXCEPTIONS = new Set([
   'src/server/auth/auth.ts -> src/server/modules/media/avatar-store.ts',
 ]);
@@ -106,6 +111,17 @@ for (const file of files) {
       const edge = `${file} -> ${target}`;
       if (!ALLOWED_WEB_EXCEPTIONS.has(edge)) {
         violations.push(`${edge} (web 分层目录禁止运行时依赖 server)`);
+      }
+    }
+    // features/<a> 之间禁止运行时横向依赖，既有边见基线 webFeatureEdges，禁止新增。
+    if (!typeOnly && file.startsWith(WEB_FEATURES + '/') && target.startsWith(WEB_FEATURES + '/')) {
+      const from = file.split('/')[3];
+      const to = target.split('/')[3];
+      if (from !== to) {
+        const allowed = ALLOWED_WEB_FEATURE_EDGES.get(from);
+        if (!allowed || !allowed.has(to)) {
+          violations.push(`${file} -> ${target} (禁止 features/${from} 横向依赖 features/${to})`);
+        }
       }
     }
   }

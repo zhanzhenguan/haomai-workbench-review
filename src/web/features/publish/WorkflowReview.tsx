@@ -3,10 +3,10 @@ import type {CurrentUser} from '../../../shared/schema';
 import {clipTime,workflowRejectReasons,workflowReviewStatuses,workflowReviewStatusLabel,WORKFLOW_NOTE_LIMIT,
   type WorkflowRejectReason,type WorkflowReviewItem,type WorkflowReviewPage as ReviewPage,type WorkflowReviewStatus} from '../../../shared/editing/workflow-review';
 import {api,HttpError} from '../../utils/api';
-import {CompanyPageHead} from '../company/CompanyPageHead';
-import {useCompanyHeader} from '../motion/company-header-context';
+import {CompanyPageHead} from '../../components/CompanyPageHead';
+import {useCompanyHeader} from '../../hooks/company-header-context';
 import {goPage,memberNav} from '../../utils/navigation';
-import {TopNav} from '../staff/TopNav';
+import {TopNav} from '../../components/TopNav';
 import '../../styles/publish/workflow-review.css';
 
 type Query={status:WorkflowReviewStatus;talent:string;userId:string;groupId:string};

@@ -3,7 +3,7 @@ import {useClone,cloneUI} from '../clone/CloneEntry';
 import {useEffect,useReducer,useRef,useState} from 'react';
 import {api,copyText} from '../../utils/api';
 import {nativeAuthBridge} from '../../utils/bridge';
-import {Sheet} from '../motion/ui';
+import {Sheet} from '../../components/ui';
 import type {CurrentUser} from '../../../shared/schema';
 import type {BenchmarkSource,BenchmarkPrepare} from '../../../shared/workspace/benchmark';
 

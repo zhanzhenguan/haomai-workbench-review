@@ -1,6 +1,6 @@
 import {useEffect,useRef,useState} from 'react';
 import type {CloneController} from './CloneEntry';
-import {CoverImage} from '../publish/CoverImage';
+import {CoverImage} from '../../components/CoverImage';
 import {CloneResolution,RollingEstimate} from './CloneResolution';
 import {cloneDurationSeconds,cloneEstimateNote,estimateClone} from '../../utils/clone-range';
 

@@ -3,7 +3,7 @@ import {z} from 'zod';
 import type {LedgerDatabase} from '../../db.js';
 import {ApiError} from '../../auth/auth.js';
 import {requireNativeAiRequest} from '../ai/native-ai.js';
-import {registerQihaoSources} from './qihao-sources.js';
+import {registerQihaoSources} from './qihao-sources-routes.js';
 import type {VideoStorage} from '../../infra/config.js';
 import {signCos} from '../video/video-preview-storage.js';
 import {uuid} from '../../../shared/workspace/workspace.js';

@@ -2,7 +2,7 @@ import {useRef,useSyncExternalStore,type ReactNode,type RefObject} from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import {companyPaths as p,cutGroupPath} from '../../utils/company-navigation';
 import {useBuildNavigation} from '../../utils/build-refresh';
-import {goPage} from '../../utils/video-read';
+import {goPage} from '../../hooks/video-read';
 import {adDayFormat,adTime} from '../../utils/ad-freshness';
 import {cutTotals,snapshotDay,sources,type CompanySnapshots,type ShellReadings,type Source} from '../../utils/company-snapshots';
 import {CloseStaleEditingHelp} from '../workspace/CloseStaleEditingHelp';

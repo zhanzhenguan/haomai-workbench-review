@@ -20,7 +20,7 @@
 | POST | `(动态) `${base}/${path}/:uploadId/finish`` | `modules/editing/editing-dist-routes.ts:292` |
 | GET | `(动态) management?'/api/manage/stats-covers/:accountId':'/api/stats-covers/:accountId'` | `modules/video/video-data-covers.ts:38` |
 | GET | `/` | `app.ts:1037` |
-| GET | `/api/account-avatars/:accountId` | `modules/account/account-ingest.ts:68` |
+| GET | `/api/account-avatars/:accountId` | `modules/account/account-ingest-routes.ts:68` |
 | GET | `/api/accounts` | `app.ts:993` |
 | POST | `/api/ad/analyze` | `modules/ads/ad-plan-routes.ts:90` |
 | GET | `/api/ad/change-log` | `modules/ads/ad-plan-routes.ts:113` |
@@ -54,9 +54,9 @@
 | PUT | `/api/admin/benchmarks/:id/preview-source` | `benchmark-previews.ts:34` |
 | GET | `/api/admin/channel-notifications` | `modules/producer/make.ts:44` |
 | GET | `/api/admin/editing-queue/making` | `backlog.ts:87` |
-| GET | `/api/admin/editing-queue/readers` | `queue-readers.ts:34` |
-| POST | `/api/admin/editing-queue/readers` | `queue-readers.ts:19` |
-| DELETE | `/api/admin/editing-queue/readers/:id` | `queue-readers.ts:35` |
+| GET | `/api/admin/editing-queue/readers` | `queue-readers-routes.ts:34` |
+| POST | `/api/admin/editing-queue/readers` | `queue-readers-routes.ts:19` |
+| DELETE | `/api/admin/editing-queue/readers/:id` | `queue-readers-routes.ts:35` |
 | POST | `/api/admin/editing-queue/snapshot` | `backlog.ts:100` |
 | GET | `/api/admin/festivals` | `benchmark-routes.ts:147` |
 | POST | `/api/admin/festivals` | `benchmark-routes.ts:151` |
@@ -173,9 +173,9 @@
 | PATCH | `/api/groups/:id/library` | `app.ts:594` |
 | GET | `/api/health` | `app.ts:401` |
 | GET | `/api/hot-source-covers/:id` | `cover-routes.ts:27` |
-| POST | `/api/ingest/account-avatar` | `modules/account/account-ingest.ts:42` |
+| POST | `/api/ingest/account-avatar` | `modules/account/account-ingest-routes.ts:42` |
 | POST | `/api/ingest/account-reads` | `modules/ingest/ingest.ts:795` |
-| POST | `/api/ingest/account-sales` | `modules/account/account-ingest.ts:19` |
+| POST | `/api/ingest/account-sales` | `modules/account/account-ingest-routes.ts:19` |
 | POST | `/api/ingest/account-stats` | `modules/ingest/ingest.ts:765` |
 | POST | `/api/ingest/channel-notifications` | `modules/ingest/ingest.ts:812` |
 | POST | `/api/ingest/events` | `modules/ingest/ingest.ts:462` |
@@ -186,7 +186,7 @@
 | POST | `/api/ingest/video-preview/status` | `modules/video/video-preview.ts:93` |
 | POST | `/api/ingest/video-preview/targets` | `modules/video/video-preview.ts:56` |
 | POST | `/api/ingest/video-preview/wanted` | `modules/video/video-preview.ts:64` |
-| POST | `/api/ingest/video-share` | `modules/video/video-share.ts:34` |
+| POST | `/api/ingest/video-share` | `modules/video/video-share-routes.ts:34` |
 | PUT | `/api/launcher/control` | `modules/launcher/launcher.ts:130` |
 | POST | `/api/launcher/heartbeat` | `modules/launcher/launcher.ts:80` |
 | POST | `/api/launcher/lease` | `modules/launcher/launcher.ts:84` |
@@ -272,8 +272,8 @@
 | POST | `/api/manage/preview` | `modules/video/video-preview.ts:187` |
 | GET | `/api/manage/publish-calendar` | `modules/publish/publish-calendar.ts:168` |
 | GET | `/api/manage/publish-calendar/day` | `modules/publish/publish-calendar.ts:175` |
-| DELETE | `/api/me/avatar` | `avatars.ts:50` |
-| PUT | `/api/me/avatar` | `avatars.ts:15` |
+| DELETE | `/api/me/avatar` | `avatar-routes.ts:50` |
+| PUT | `/api/me/avatar` | `avatar-routes.ts:15` |
 | GET | `/api/media/:id` | `modules/ingest/ingest.ts:925` |
 | GET | `/api/mobile-publish` | `modules/publish/mobile-publish.ts:262` |
 | POST | `/api/mobile-publish/cancel` | `modules/publish/mobile-publish.ts:474` |
@@ -344,13 +344,13 @@
 | POST | `/api/workspace/files` | `modules/workspace/routes-part2.ts:322` |
 | GET | `/api/workspace/hot` | `modules/workspace/routes-part1.ts:86` |
 | POST | `/api/workspace/hot-preview` | `modules/workspace/routes-part3.ts:126` |
-| GET | `/api/workspace/hot-removed` | `modules/hot/hot-removals.ts:13` |
+| GET | `/api/workspace/hot-removed` | `modules/hot/hot-removals-routes.ts:13` |
 | POST | `/api/workspace/hot-source/cover` | `cover-routes.ts:12` |
 | POST | `/api/workspace/hot-source/model-result` | `ai-routes.ts:83` |
 | POST | `/api/workspace/hot-source/read-shots` | `ai-routes.ts:69` |
 | POST | `/api/workspace/hot-source/transcribe` | `ai-routes.ts:56` |
-| DELETE | `/api/workspace/hot/:id` | `modules/hot/hot-removals.ts:17` |
-| POST | `/api/workspace/hot/:id/restore` | `modules/hot/hot-removals.ts:28` |
+| DELETE | `/api/workspace/hot/:id` | `modules/hot/hot-removals-routes.ts:17` |
+| POST | `/api/workspace/hot/:id/restore` | `modules/hot/hot-removals-routes.ts:28` |
 | POST | `/api/workspace/imported` | `modules/workspace/routes-part2.ts:597` |
 | POST | `/api/workspace/intros/context` | `modules/workspace/routes-part1.ts:97` |
 | PATCH | `/api/workspace/intros/selection` | `modules/workspace/routes-part1.ts:165` |
@@ -429,9 +429,9 @@
 | `modules/workspace/routes-part1.ts` | 4 |
 | `account-ingest.ts` | 3 |
 | `device-diagnostics.ts` | 3 |
-| `hot-removals.ts` | 3 |
-| `queue-readers.ts` | 3 |
-| `avatars.ts` | 2 |
+| `hot-removals-routes.ts` | 3 |
+| `queue-readers-routes.ts` | 3 |
+| `avatar-routes.ts` | 2 |
 | `cover-routes.ts` | 2 |
 | `hot-ranking.ts` | 2 |
 | `publish-calendar.ts` | 2 |
@@ -440,6 +440,6 @@
 | `lite-sso.ts` | 1 |
 | `search.ts` | 1 |
 | `staff.ts` | 1 |
-| `video-share.ts` | 1 |
+| `video-share-routes.ts` | 1 |
 
 合计：**376** 条路由注册，分布在 **47** 个文件中（其中 6 条为循环/条件动态拼接，需查看表达式）。

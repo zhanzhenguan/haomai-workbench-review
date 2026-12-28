@@ -6,7 +6,7 @@ import {AdFilms,AdReceipt,useAdLedger} from '../talent/AdLedger';
 import {adFreshnessTime} from '../../utils/ad-freshness';
 import {api} from '../../utils/api';
 import {DataLayout} from '../library/CompanyDataPages';
-import {CompanyPageHead} from '../company/CompanyPageHead';
+import {CompanyPageHead} from '../../components/CompanyPageHead';
 import {LauncherBar,LauncherCap,LauncherContext,LauncherProvider} from '../admin/LauncherBrake';
 import '../../styles/company/company-gemini-4.css';
 

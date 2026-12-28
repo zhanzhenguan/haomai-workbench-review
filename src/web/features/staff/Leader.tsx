@@ -1,22 +1,22 @@
 import '../../styles/data/overview-slot.css';
 import {OverviewData} from '../company/CompanyBoard';
-import {CompanyHeaderSummary,useCompanyHeader,useCompanyDashboardSnapshot} from '../motion/company-header-context';
+import {CompanyHeaderSummary,useCompanyHeader,useCompanyDashboardSnapshot} from '../../hooks/company-header-context';
 import {companyPaths as p} from '../../utils/company-navigation';
-import {useCompanyHot} from '../../utils/company-hot';
+import {useCompanyHot} from '../../hooks/company-hot';
 import {CompanyHotWall} from '../company/CompanyHotWall';
 import {CompanyCloneProgress} from '../company/CompanyCloneProgress';
 import { useRef, useState, useEffect } from "react";
-import { AvatarEditor } from "../publish/Avatar";
+import { AvatarEditor } from "../../components/Avatar";
 import { LeaderView } from "../../generated/LeaderView";
-import { useDashboard } from "../admin/dashboard";
-import { Sheet } from "../motion/ui";
+import { useDashboard } from "../../hooks/dashboard";
+import { Sheet } from "../../components/ui";
 import { api } from "../../utils/api";
 import { buttonFeedback } from "../motion/motion-feedback";
 import type { CurrentUser } from "../../../shared/schema";
 import {MakeSourceCounts} from '../make/MakeSourceCounts';
 import {GroupAccountTalents} from '../talent/AccountTalent';
 import {BenchmarkLayer} from '../data/BenchmarkUI';
-import {useLeaderWaveCounts} from '../../utils/leader-wave-counts';
+import {useLeaderWaveCounts} from './leader-wave-counts';
 export function LeaderPage({
   user,
   theme,

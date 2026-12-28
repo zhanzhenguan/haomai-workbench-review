@@ -1,5 +1,5 @@
 import {useEffect,useRef,useState} from 'react';
-import {CoverImage} from '../publish/CoverImage';
+import {CoverImage} from '../../components/CoverImage';
 import {isClearedVideoReturn,missingVideoDeliveryReason,oldHostClearedVideoMessage} from '../../../shared/queue-reason';
 import '../../styles/motion/returned-look.css';
 

@@ -5,11 +5,11 @@ import type {EditingGroupAlert} from '../../../server/modules/editing/editing-di
 import {cutTotals,type EditingOverview as Overview} from '../../utils/company-snapshots';
 import {CloseEditingHelpButton,CloseStaleEditingHelp} from '../workspace/CloseStaleEditingHelp';
 import {api} from '../../utils/api';
-import {useCompanySnapshots} from '../motion/company-header-context';
+import {useCompanySnapshots} from '../../hooks/company-header-context';
 import {editingNavigation,goEditing,goPage} from '../../utils/navigation';
 import {companyPaths as p,cutGroupPath,type CutPath} from '../../utils/company-navigation';
 import {useBuildNavigation} from '../../utils/build-refresh';
-import {CompanyPageHead} from '../company/CompanyPageHead';
+import {CompanyPageHead} from '../../components/CompanyPageHead';
 import {EditingDialog,type EditingConfirmation} from './EditingDialog';
 import {EditingDeliverySettings} from './EditingDeliverySettings';
 import {EditingAgentPanel} from './EditingAgentPanel';

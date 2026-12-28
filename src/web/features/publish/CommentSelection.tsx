@@ -1,4 +1,4 @@
-import {CoverImage} from './CoverImage';
+import {CoverImage} from '../../components/CoverImage';
 import {useCallback,useEffect,useLayoutEffect,useRef,useState,type ReactNode} from 'react';
 import {commentSelectionMessage,type CommentSelectionRow} from '../../../shared/publish/comment-selection';
 import {bridge} from '../../utils/bridge';

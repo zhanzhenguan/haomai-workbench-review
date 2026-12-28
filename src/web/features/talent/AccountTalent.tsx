@@ -2,11 +2,11 @@ import type {Dashboard, Member} from '../../../shared/core/dashboard';
 import '../../styles/company/company-gemini-2.css';
 import {useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {createPortal} from 'react-dom';
-import {useCompanyHeader} from '../motion/company-header-context';
-import {CompanyPageHead} from '../company/CompanyPageHead';
+import {useCompanyHeader} from '../../hooks/company-header-context';
+import {CompanyPageHead} from '../../components/CompanyPageHead';
 import type {CurrentUser} from '../../../shared/schema';
 import {api} from '../../utils/api';
-import {CoverImage} from '../publish/CoverImage';
+import {CoverImage} from '../../components/CoverImage';
 import {getTalents,libraryWrite,type LibraryTalent} from '../../utils/company-library-api';
 import '../../styles/talent/account-talent.css';
 

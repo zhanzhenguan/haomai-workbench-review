@@ -1,7 +1,7 @@
 import {useEffect,useRef,useState} from 'react';
 import {api} from '../../utils/api';
 import {LibraryImage} from '../library/CompanyLibrary';
-import {PrototypeModal} from '../clone/LibraryModal';
+import {PrototypeModal} from '../../components/LibraryModal';
 import {stylesRead,styleWrite,uploadStyleIntro,type StyleOverview,type TalentStyle,type StyleSample} from '../../utils/talent-style-api';
 import {withWebUpload} from '../../utils/build-refresh';
 import {styleRows,styleValue,styleLabel,styleTag,styleSteps,ownCover,coverForChoice,sameStyle,type StyleRowKey} from '../../../shared/workspace/talent-style';

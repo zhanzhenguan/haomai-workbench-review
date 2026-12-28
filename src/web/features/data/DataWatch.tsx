@@ -3,8 +3,8 @@ import {useEffect,useRef,useState} from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import type {VideoData} from '../../../server/modules/video/video-data';
 import {api,copyText} from '../../utils/api';
-import {useCover} from '../publish/CoverImage';
-import {videoNumber as num} from '../../utils/video-read';
+import {useCover} from '../../components/CoverImage';
+import {videoNumber as num} from '../../hooks/video-read';
 import '../../styles/data/data-watch.css';
 import {AdWatchNumbers,useAdConnected} from '../talent/AdLedger';
 

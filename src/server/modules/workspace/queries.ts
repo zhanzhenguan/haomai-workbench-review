@@ -34,8 +34,7 @@ import {digitalHumanEnabled,videoPreviewEnabled,type Config} from "../../infra/c
 import {signStableImage,signVideoPlay,videoPreviewLookup} from '../video/video-preview-storage.js';
 import { dayStart } from "../dashboard/dashboard.js";
 import {groupHotRanking, hotRanking, hotThreshold, hotPreviewLookup, requestHotPreviews, visibleHot} from '../hot/hot-ranking.js';
-import {registerHotRemovals} from '../hot/hot-removals.js';
-import { projectVideo, invalidateChangedPreview } from "../ingest/ingest.js";
+import { projectVideo, invalidateChangedPreview } from "../ingest/projection.js";
 import {
   fileReference,
   type FolderRegistrationSkip,

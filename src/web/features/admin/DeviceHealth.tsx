@@ -1,4 +1,4 @@
-import {CompanyPageHead} from '../company/CompanyPageHead';
+import {CompanyPageHead} from '../../components/CompanyPageHead';
 import * as Dialog from '@radix-ui/react-dialog';
 import {useEffect,useRef,useState,type CSSProperties} from 'react';
 import type {CurrentUser} from '../../../shared/schema';
@@ -6,8 +6,8 @@ import {reasons,type Diagnostic,type DeviceHealth} from '../../../shared/core/de
 import type {HealthList,HealthRow,HealthTimeline} from '../../../shared/workspace/device-health-view';
 import {logPullVersion,type DeviceLogPull} from '../../../shared/core/device-log-pull';
 import {api,downloadPrivateFile} from '../../utils/api';
-import {RightDrawer} from '../overview/RightDrawer';
-import {useCompanySnapshots} from '../motion/company-header-context';
+import {RightDrawer} from '../../components/RightDrawer';
+import {useCompanySnapshots} from '../../hooks/company-header-context';
 import '../../styles/admin/manage.css';
 import '../../styles/admin/manage-issues.css';
 import '../../styles/admin/device-health.css';

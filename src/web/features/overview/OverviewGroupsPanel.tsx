@@ -4,7 +4,7 @@ import type {Dashboard, Group, Period} from '../../../shared/core/dashboard';
 import {manageMoney, type ManageData, type ManagePeriod, type ManageTotals} from '../../../shared/core/manage';
 import {api} from '../../utils/api';
 import {adTime} from '../../utils/ad-freshness';
-import {useCompanySnapshots} from '../motion/company-header-context';
+import {useCompanySnapshots} from '../../hooks/company-header-context';
 import {goPage} from '../../utils/navigation';
 import {companyPaths} from '../../utils/company-navigation';
 import {PageLineChart} from '../motion/PageMotion';

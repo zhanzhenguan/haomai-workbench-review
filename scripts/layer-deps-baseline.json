@@ -1,5 +1,5 @@
 {
-  "_comment": "M25 目录归属归档时既有调用关系基线快照。moduleEdges 为 modules/<A> -> modules/<B> 既有域对；护栏只报新增边/新增例外，禁止扩张本表。",
+  "_comment": "M25 目录归属归档时既有调用关系基线快照。moduleEdges 为 modules/<A> -> modules/<B> 既有域对；M32 追加 webFeatureEdges 为 src/web/features/<A> -> features/<B> 既有运行时导入域对；护栏只报新增边/新增例外，禁止扩张本表。",
   "moduleEdges": {
     "account": [
       "ads",
@@ -146,6 +146,128 @@
       "qihao",
       "review",
       "video"
+    ]
+  },
+  "webFeatureEdges": {
+    "accounts": [
+      "admin",
+      "data",
+      "library",
+      "qihao",
+      "talent",
+      "workspace"
+    ],
+    "admin": [
+      "accounts",
+      "auth",
+      "company",
+      "data",
+      "make",
+      "motion",
+      "staff",
+      "talent"
+    ],
+    "auth": [
+      "motion",
+      "publish"
+    ],
+    "clone": [
+      "library",
+      "make",
+      "overview"
+    ],
+    "company": [
+      "accounts",
+      "admin",
+      "clone",
+      "hot",
+      "make",
+      "motion",
+      "overview"
+    ],
+    "data": [
+      "accounts",
+      "auth",
+      "clone",
+      "library",
+      "make",
+      "motion",
+      "overview",
+      "publish",
+      "talent"
+    ],
+    "digital": [
+      "data",
+      "motion",
+      "publish"
+    ],
+    "editing": [
+      "workspace"
+    ],
+    "hot": [
+      "clone",
+      "data",
+      "motion"
+    ],
+    "intro": [
+      "qihao"
+    ],
+    "library": [
+      "accounts",
+      "overview",
+      "talent"
+    ],
+    "make": [
+      "clone",
+      "motion",
+      "publish",
+      "workspace"
+    ],
+    "motion": [
+      "auth",
+      "data",
+      "overview"
+    ],
+    "overview": [
+      "accounts",
+      "data",
+      "make",
+      "motion"
+    ],
+    "publish": [
+      "data"
+    ],
+    "qihao": [
+      "accounts",
+      "intro",
+      "library"
+    ],
+    "staff": [
+      "auth",
+      "clone",
+      "company",
+      "data",
+      "digital",
+      "hot",
+      "make",
+      "motion",
+      "overview",
+      "publish",
+      "talent",
+      "workspace"
+    ],
+    "talent": [
+      "data",
+      "library"
+    ],
+    "workspace": [
+      "data",
+      "editing",
+      "intro",
+      "make",
+      "motion",
+      "overview",
+      "publish"
     ]
   },
   "infraModuleExceptions": [

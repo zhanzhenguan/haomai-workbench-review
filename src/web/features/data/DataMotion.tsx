@@ -1,5 +1,5 @@
 import {useContext,useEffect,useLayoutEffect,useRef,useState,type KeyboardEventHandler} from 'react';
-import {useCover} from '../publish/CoverImage';
+import {useCover} from '../../components/CoverImage';
 import {canMove,PageNumber,play,swapPageText} from '../motion/PageMotion';
 import '../../styles/motion/data-motion.css';
 import {LoginArrivalContext} from '../auth/LoginDoor';

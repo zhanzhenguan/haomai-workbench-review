@@ -1,7 +1,7 @@
 import {useLayoutEffect,useRef,type RefObject} from 'react';
 import {canPlayLoginDoor} from '../features/auth/LoginDoor';
 import {createOpening} from './engine';
-import {currentMotion} from '../features/motion/motion-preference';
+import {currentMotion} from '../hooks/motion-preference';
 import './opening.css';
 
 export function swarmOpeningEnabled() {

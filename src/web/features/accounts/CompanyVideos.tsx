@@ -2,9 +2,9 @@ import * as Dialog from '@radix-ui/react-dialog';
 import type {ReactNode} from 'react';
 import type {VideoData} from '../../../server/modules/video/video-data';
 import {AdWatchNumbers} from '../talent/AdLedger';
-import {CompanyPageHead} from '../company/CompanyPageHead';
-import {CoverImage} from '../publish/CoverImage';
-import {videoNumber as number, videoTime} from '../../utils/video-read';
+import {CompanyPageHead} from '../../components/CompanyPageHead';
+import {CoverImage} from '../../components/CoverImage';
+import {videoNumber as number, videoTime} from '../../hooks/video-read';
 import '../../styles/company/company-gemini-3.css';
 
 type Film = VideoData['films'][number];

@@ -1,12 +1,12 @@
 import * as Dialog from '@radix-ui/react-dialog';
-import {RightDrawer} from '../overview/RightDrawer';
+import {RightDrawer} from '../../components/RightDrawer';
 import {useCallback,useEffect,useId,useLayoutEffect,useRef,useState,type CSSProperties,type MouseEvent,type ReactNode,type RefObject} from 'react';
 import type {VideoData} from '../../../server/modules/video/video-data';
 import type {ManageAccount} from '../../../shared/core/manage';
 import {isThrottled,type ManageAccountIssues,type ManageIssue,type ManageThrottle} from '../../../shared/core/manage-issues';
 import {api} from '../../utils/api';
 import {DataWatch,type ManagePeriod} from '../data/DataWatch';
-import {CoverImage} from '../publish/CoverImage';
+import {CoverImage} from '../../components/CoverImage';
 import '../../styles/admin/manage-issues.css';
 
 // 好麦里 <img> 直连 /api 不带登录凭证会 401，头像和片子封面都走 CoverImage 用接口取图（11-29）。

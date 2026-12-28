@@ -1,13 +1,13 @@
 import * as Dialog from '@radix-ui/react-dialog';
 import {useEffect,useState,type MouseEvent,type ReactNode} from 'react';
-import type {useDashboard} from '../admin/dashboard';
+import type {useDashboard} from '../../hooks/dashboard';
 import type {BenchmarkUI} from '../data/BenchmarkUI';
-import {CoverImage} from '../publish/CoverImage';
+import {CoverImage} from '../../components/CoverImage';
 import {HotRemoveButton, HotRemoved} from '../hot/HotRemoval';
 import {ManagedVideo} from '../make/ManagedVideo';
 import {companyPaths} from '../../utils/company-navigation';
 import {useBuildNavigation} from '../../utils/build-refresh';
-import {goPage} from '../../utils/video-read';
+import {goPage} from '../../hooks/video-read';
 import '../../styles/company/company-gemini-3.css';
 
 const uncategorized='未分类';

@@ -1,6 +1,6 @@
 import {permissionFlags,isolatedSql,isolatedParams} from '../../auth/permission-flags.js';
 import {coverCache,missingCover} from '../media/cover-cache.js';
-import {registerBenchmarkPreviews} from './benchmark-previews.js';
+import {registerBenchmarkPreviews} from './benchmark-previews-routes.js';
 import {randomUUID} from 'node:crypto';
 import {createReadStream,existsSync,lstatSync,mkdirSync,unlinkSync,writeFileSync} from 'node:fs';
 import {resolve} from 'node:path';

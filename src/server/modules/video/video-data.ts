@@ -4,8 +4,6 @@ import {isTalentBoardVideo,talentBoardFilmLookup} from '../../auth/talent-board-
 import {latestStatsFrom} from '../../utils/latest-stats.js';
 import {selectCurrentAccountStatReadHeads} from '../../utils/account-stat-read-heads.js';
 import {latestAccountStats} from '../account/account-stats-cache.js';
-import {videoPreviewLookup} from './video-preview-storage.js';
-import type {FastifyInstance, FastifyRequest} from 'fastify';
 import {z} from 'zod';
 import {ApiError, audit, DAY, getUser, type UserRow} from '../../auth/auth.js';
 import {hotRanking,groupHotRanking} from '../hot/hot-ranking.js';
@@ -20,7 +18,6 @@ import {companyAccountDetails,companyRead,companyTalentPartition} from '../hot/c
 import {videoDataTransport} from './video-data-transport.js';
 import {personalStatsAccounts} from '../publish/publish-accounts.js';
 import {rankVideoRows,compareVideoPlays} from '../../../shared/video-data-ranking.js';
-import {adFilmLookup,filmAd} from '../ads/ad-data.js';
 import {canonicalExternalWork,type AdMetrics,type AdToday} from '../../../shared/ad.js';
 export {beijingDay} from '../../utils/video-data-time.js';
 
@@ -33,14 +30,11 @@ export function riseSettings(db:LedgerDatabase):RiseSettings {
   try{if(row){const parsed=riseSchema.safeParse(JSON.parse(row.value_json));if(parsed.success)return parsed.data;}}catch{}
   return {plays:500,times:3};
 }
-export function registerRiseSettings(app:FastifyInstance,db:LedgerDatabase,now:()=>number,admin:(req:FastifyRequest)=>Promise<void>){
-  app.get('/api/admin/rise-settings',{preHandler:admin},async()=>riseSettings(db));
-  app.put('/api/admin/rise-settings',{preHandler:admin},async req=>{
-    if(req.auth!.user.role!=='admin')throw new ApiError(403,'FORBIDDEN','只有管理员可以改起量标准');
-    const value=riseSchema.parse(req.body);
-    db.transaction(()=>{db.prepare('INSERT INTO settings(key,value_json,updated_at) VALUES(?,?,?) ON CONFLICT(key) DO UPDATE SET value_json=excluded.value_json,updated_at=excluded.updated_at').run(RISE_KEY,JSON.stringify(value),now());audit(db,req.auth!.user,'rise_settings',RISE_KEY,value,now());})();
-    return value;
-  });
+/** 起量标准的写入：解析、落库与审计都由领域层承担。 */
+export function saveRiseSettings(db:LedgerDatabase,now:()=>number,actor:UserRow,body:unknown):RiseSettings {
+  const value=riseSchema.parse(body);
+  db.transaction(()=>{db.prepare('INSERT INTO settings(key,value_json,updated_at) VALUES(?,?,?) ON CONFLICT(key) DO UPDATE SET value_json=excluded.value_json,updated_at=excluded.updated_at').run(RISE_KEY,JSON.stringify(value),now());audit(db,actor,'rise_settings',RISE_KEY,value,now());})();
+  return value;
 }
 
 // Read visibility is deliberately separate from publication / mutation scope.
@@ -387,7 +381,7 @@ export function videoMemberMetrics(data:CalculatedVideoData,id:string){const p=d
 
 const talentRow=(db:LedgerDatabase,id:string,demo:number)=>db.prepare('SELECT t.id,t.name,o.thumb_key,o.avatar_key FROM library_talents t LEFT JOIN library_outfits o ON o.id=t.default_outfit_id AND o.deleted_at IS NULL WHERE t.id=? AND t.demo=? AND t.deleted_at IS NULL').get(id,demo) as {id:string;name:string;thumb_key:string|null;avatar_key:string|null}|undefined;
 type VideoDataQuery={scope?:VideoScope;groupId?:string;userId?:string;talentId?:string;period?:'day'|'week'|'month'};
-function readVideoData(db:LedgerDatabase,actor:UserRow,now:number,input:VideoDataQuery,photo:(key:string|null)=>string|null){
+export function readVideoData(db:LedgerDatabase,actor:UserRow,now:number,input:VideoDataQuery,photo:(key:string|null)=>string|null){
   // 11-10 达人 drill-down: one 达人's accounts company-wide, open to every role like the 达人跑量 list.
   const talent=input.talentId?talentRow(db,input.talentId,actor.demo):undefined;
   if(input.talentId&&!talent)throw new ApiError(404,'NOT_FOUND','这个达人没找到');
@@ -485,7 +479,7 @@ export function getVideoData(db:LedgerDatabase,actor:UserRow,now:number,input:Vi
 type VideoDataResult=ReturnType<typeof readVideoData>;
 export type FullVideoData=Omit<VideoDataResult,'films'>&{films:(VideoDataResult['films'][number]&{previewAvailable?:boolean;shareUrl?:string|null;ad?:AdMetrics;adToday?:AdToday})[]};
 export type VideoData=ReturnType<typeof videoDataTransport>;
-function workbenchReadSummary(db:LedgerDatabase,actor:UserRow,now:number) {
+export function workbenchReadSummary(db:LedgerDatabase,actor:UserRow,now:number) {
   const {users}=videoDataUsers(db,actor,{scope:'me'});
   const personal=actor.role==='member'?personalStatsAccounts(db,actor,true):undefined;
   const {summary:{yesterdayPlays,riseCount,readAt,readCount}}=calculateVideoData(db,users,now,true,undefined,personal,false,false,undefined,true);
@@ -522,27 +516,4 @@ export function talentRanking(db:LedgerDatabase,demo:number,now:number,photo:(ke
   return {talents:named.map(r=>({row:r,talent:known.get(r.talentId!)!,stats:stats(r)})),unassignedAccounts:looseAccounts};
   });
   return {now,talents:result.talents.map(({talent:t,stats})=>({id:t.id,name:t.name,avatarUrl:photo(t.avatar_key||t.thumb_key),avatarCropped:!!t.avatar_key,...structuredClone(stats)})),unassignedAccounts:result.unassignedAccounts};
-}
-export function registerVideoData(app:FastifyInstance,db:LedgerDatabase,now:()=>number,auth:(req:FastifyRequest)=>Promise<void>,previews:(actor:UserRow)=>boolean=()=>false,talentPhoto:(key:string|null)=>string|null=()=>null){
-  app.get('/api/video-data/read-summary',{preHandler:auth},async req=>workbenchReadSummary(db,req.auth!.user,now()));
-  app.get('/api/video-data/talents',{preHandler:auth},async req=>{
-    // Revision triggers and exact source/window boundaries govern shared results.
-    return talentRanking(db,req.auth!.user.demo,now(),talentPhoto);
-  });
-  app.get('/api/video-data',{preHandler:auth},async req=>{
-    const {talent,...input}=z.object({scope:z.enum(['me','team','group','all']).optional(),groupId:z.string().min(1).max(100).optional(),userId:z.string().uuid().optional(),talent:z.string().uuid().optional(),period:z.enum(['day','week','month']).default('day')}).strict().parse(req.query);
-    const at=now(),data=readVideoData(db,req.auth!.user,at,{...input,talentId:talent},talentPhoto);
-    const actor=req.auth!.user,ads=adFilmLookup(db,actor,at,input.period),preview=previews(actor)?videoPreviewLookup(db):undefined;
-    const boardFilm=talent?talentBoardFilmLookup(db,actor,at,data.films):undefined;
-    if(!ads&&!preview&&!talent)return videoDataTransport(data);
-    const shareLink=preview||talent?db.prepare('SELECT share_url FROM video_share_links WHERE account_id=? AND external_id=?').pluck():undefined;
-    return videoDataTransport({...data,films:data.films.map(film=>{
-      if(!talent){const share=shareLink?.get(film.accountId,film.externalId) as string|undefined;
-        return {...film,...filmAd(ads,film,actor),...(preview?{previewAvailable:!!preview(film.videoId,film.accountId,film.externalId),shareUrl:share??null}:{})};}
-      let readable=boardFilm!(film.accountId,film.externalId);
-      if(!readable)try{assertVideoAccountRead(db,actor,film.accountId);readable=true;}catch(error){if(!(error instanceof ApiError)||error.status!==403)throw error;}
-      const share=readable?shareLink?.get(film.accountId,film.externalId) as string|undefined:undefined;
-      return {...film,...filmAd(ads,film,actor),...(talent?{shareUrl:share??null}:{}),...(preview?{previewAvailable:readable&&!!preview(film.videoId,film.accountId,film.externalId)}:{})};
-    })});
-  });
 }

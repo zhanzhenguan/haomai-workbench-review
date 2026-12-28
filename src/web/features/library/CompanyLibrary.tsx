@@ -1,10 +1,10 @@
-import {CompanyPageHead} from '../company/CompanyPageHead';
-import {useCompanyHeader} from '../motion/company-header-context';
+import {CompanyPageHead} from '../../components/CompanyPageHead';
+import {useCompanyHeader} from '../../hooks/company-header-context';
 import {CompanyAssetRows} from './CompanyAssetLibrary';
 import {useEffect,useReducer,useRef,useState,type ReactNode,type PointerEvent} from 'react';
 import {ProductPrice} from '../overview/ProductPrice';
-import {CoverImage} from '../publish/CoverImage';
-import {PrototypeModal} from '../clone/LibraryModal';
+import {CoverImage} from '../../components/CoverImage';
+import {PrototypeModal} from '../../components/LibraryModal';
 import type {CurrentUser} from '../../../shared/schema';
 import {approvedImage,getProducts,getTalents,imageLabels,imageMetadata,isLibraryManager,libraryWrite,requiredImages,uploadLibraryFile,uploadProductImage,visibleImage,voiceMetadata,type ImageKind,type LibraryAccount,type LibraryProduct,type LibraryTalent,type LibraryOutfit,type UploadState} from '../../utils/company-library-api';
 import '../../styles/company/company-library.css';
@@ -12,7 +12,7 @@ import {ACCOUNT_TALENTS_CHANGED,TalentAccountCount} from '../talent/AccountTalen
 import {nativeAuthBridge} from '../../utils/bridge';
 import {supportsIntro} from '../../../shared/intro';
 import {companyPaths} from '../../utils/company-navigation';
-import {currentMotion} from '../motion/motion-preference';
+import {currentMotion} from '../../hooks/motion-preference';
 import {useBuildNavigation} from '../../utils/build-refresh';
 import {goPage} from '../../utils/navigation';
 

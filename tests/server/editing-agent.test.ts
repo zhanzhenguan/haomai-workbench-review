@@ -127,7 +127,7 @@ test('迁移 107：从 106 平滑升级且幂等，建表索引和约束完整',
 
   const upgraded=openDatabase(file);
   try{
-    assert.equal(upgraded.prepare('SELECT MAX(version) FROM schema_migrations').pluck().get(),107);
+    assert.equal(upgraded.prepare('SELECT MAX(version) FROM schema_migrations').pluck().get(),migrations.at(-1)!.version);
     assert.deepEqual(upgraded.pragma('foreign_key_check'),[]);
     const tables=(upgraded.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name LIKE 'editing_agent_%' ORDER BY name").all() as {name:string}[]).map(r=>r.name);
     assert.deepEqual(tables,['editing_agent_commands','editing_agent_keys','editing_agent_machines']);
@@ -141,7 +141,7 @@ test('迁移 107：从 106 平滑升级且幂等，建表索引和约束完整',
   // 二次打开保持幂等
   const again=openDatabase(file);
   try{
-    assert.equal(again.prepare('SELECT MAX(version) FROM schema_migrations').pluck().get(),107);
+    assert.equal(again.prepare('SELECT MAX(version) FROM schema_migrations').pluck().get(),migrations.at(-1)!.version);
   }finally{again.close();}
 });
 

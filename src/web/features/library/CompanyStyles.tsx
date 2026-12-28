@@ -1,4 +1,4 @@
-import {CompanyPageHead} from '../company/CompanyPageHead';
+import {CompanyPageHead} from '../../components/CompanyPageHead';
 import {TalentStylePage} from '../talent/TalentStyle';
 import '../../styles/company/company-library.css';
 

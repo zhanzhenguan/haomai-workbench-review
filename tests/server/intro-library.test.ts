@@ -16,7 +16,7 @@ import {introList,suggestIntro,cleanupIntros,introProduct} from '../../src/serve
 import {INTRO_ERRORS,WORKSPACE_INTRO_BATCH_SIZE,supportsIntro} from '../../src/shared/intro';
 import {IntroSha256} from '../../src/web/utils/intro-hash.worker';
 import {appendWorkspaceEvent} from '../../src/server/modules/workspace/workspace';
-import {projectVideo} from '../../src/server/modules/ingest/ingest';
+import {projectVideo} from '../../src/server/modules/ingest/projection';
 import {accountReferences} from '../../src/server/modules/account/account-merge';
 
 let db:ReturnType<typeof openDatabase>,app:Awaited<ReturnType<typeof buildApp>>,config:ReturnType<typeof readConfig>,clock:number;

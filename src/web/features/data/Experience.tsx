@@ -1,10 +1,10 @@
-import {CompanyPageHead} from '../company/CompanyPageHead';
-import {useCompanyHeader} from '../motion/company-header-context';
+import {CompanyPageHead} from '../../components/CompanyPageHead';
+import {useCompanyHeader} from '../../hooks/company-header-context';
 import {PollTimeoutNotice} from '../../utils/poll-timeout';
 import { useEffect, useState } from 'react';
 import { api } from '../../utils/api';
 import {companyPaths} from '../../utils/company-navigation';
-import {goPage} from '../../utils/video-read';
+import {goPage} from '../../hooks/video-read';
 import { configurePerf, perfReady } from '../../utils/perf';
 import { PERF_LABELS } from '../../../shared/core/perf';
 import { bridgeLabel } from '../../../shared/core/perf-labels';

@@ -4,7 +4,7 @@ import {editingQueueBadge,type EditingQueueState} from '../../../shared/editing/
 import {managePlays} from '../../../shared/core/manage';
 import type {CaptureAccountRead} from '../../../server/modules/publish/publication-review';
 import {api, copyText, HttpError} from '../../utils/api';
-import {CoverImage} from '../publish/CoverImage';
+import {CoverImage} from '../../components/CoverImage';
 
 export const dashboardPath = '/dashboard?period=day';
 const hour = 3_600_000;

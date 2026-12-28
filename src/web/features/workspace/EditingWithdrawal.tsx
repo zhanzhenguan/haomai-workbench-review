@@ -1,4 +1,4 @@
-import {Sheet} from '../motion/ui';
+import {Sheet} from '../../components/ui';
 import type {WorkspaceController} from './WorkspaceController';
 import '../../styles/workspace/editing-withdrawal.css';
 export function WithdrawAction({card}:{card:any}){return card.canWithdraw?<button className="bs sm editing-withdraw" type="button" onClick={card.withdraw} aria-label="撤回这条剪辑">撤回</button>:null;}

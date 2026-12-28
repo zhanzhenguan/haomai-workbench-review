@@ -1,0 +1,4 @@
+{
+  "_comment": "以下业务文件仍在各自文件里注册 HTTP 路由，属历史遗留，只减不增。新增路由请写到 routes.ts / *-routes.ts / routes/。",
+  "routeInDomainFiles": []
+}

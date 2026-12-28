@@ -1,6 +1,6 @@
 import {useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type MouseEvent, type ReactNode} from 'react';
 import {createPortal} from 'react-dom';
-import {CoverImage} from './CoverImage';
+import {CoverImage} from '../../components/CoverImage';
 import type {PublishReviewStore} from '../../utils/publish-review';
 import type {ReviewMarks} from '../../utils/review-marks';
 import '../../styles/publish/publish-review.css';

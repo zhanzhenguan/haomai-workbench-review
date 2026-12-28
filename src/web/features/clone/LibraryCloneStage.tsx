@@ -1,7 +1,7 @@
 import {ManagedVideo} from '../make/ManagedVideo';
 import {useEffect,useRef,useState,type CSSProperties,type RefObject} from 'react';
 import {motion,useReducedMotion} from 'framer-motion';
-import {PrototypeModal} from './LibraryModal';
+import {PrototypeModal} from '../../components/LibraryModal';
 import {LibraryImage,UploadSlot,stageLight,goPage} from '../library/CompanyLibrary';
 import {getProducts,getTalents,imageLabels,requiredImages,visibleImage,isLibraryManager} from '../../utils/company-library-api';
 import {cloneWaitText,estimateClone,mayConfirmClone,moveCloneRange,rangeLength,rangeTime,type SourceRange} from '../../utils/clone-range';

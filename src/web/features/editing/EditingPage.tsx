@@ -1,9 +1,9 @@
-import {useCompanyHeader} from '../motion/company-header-context';
+import {useCompanyHeader} from '../../hooks/company-header-context';
 import {useEffect,useRef,useState} from 'react';
 import {api,copyText} from '../../utils/api';
-import {goPage} from '../../utils/video-read';
+import {goPage} from '../../hooks/video-read';
 import {memberNav} from '../../utils/navigation';
-import {TopNav} from '../staff/TopNav';
+import {TopNav} from '../../components/TopNav';
 import type {CurrentUser} from '../../../shared/schema';
 import {editingChecks,editingHealthSchema,editingPacks,type EditingHealth,type EditingRelease} from '../../../shared/editing/editing-dist-ui';
 import {editingBridge,supportsEditingPage,type EditingState,type EditingInstall,type EditingPack,type EditingPrompts} from '../../utils/editing-dist-bridge';

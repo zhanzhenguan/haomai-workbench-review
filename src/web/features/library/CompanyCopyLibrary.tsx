@@ -1,8 +1,8 @@
 import * as Dialog from '@radix-ui/react-dialog';
 import {useEffect,useState,type ReactNode} from 'react';
 import {COPY_LIBRARY_FREQUENT_USES,type CopyCard,type CopyDetail,type CopyLibraryView,type CopySort,type CopyTier} from '../../../shared/workspace/copy-library';
-import {Avatar} from '../publish/Avatar';
-import {CompanyPageHead} from '../company/CompanyPageHead';
+import {Avatar} from '../../components/Avatar';
+import {CompanyPageHead} from '../../components/CompanyPageHead';
 import '../../styles/company/company-gemini-3.css';
 
 const tiers=['own','company','benchmark'] as const;

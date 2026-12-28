@@ -1,7 +1,6 @@
 import {permissionFlags} from '../../auth/permission-flags.js';
-import type {FastifyInstance, FastifyRequest} from 'fastify';
 import {z} from 'zod';
-import {ApiError, audit, DAY, type UserRow} from '../../auth/auth.js';
+import {audit, DAY, type UserRow} from '../../auth/auth.js';
 import type {LedgerDatabase} from '../../db.js';
 import type {Hot} from '../../../shared/core/dashboard.js';
 import {namedVideos} from '../video/video-names.js';
@@ -10,12 +9,12 @@ import {videoPreviewEnabled,type Config} from '../../infra/config.js';
 import {beijingDay} from '../../utils/video-data-time.js';
 import {workspaceRevisionReader} from '../workspace/workspace-revisions.js';
 
-const KEY = 'hot-ranking-v1';
-const input = z.object({sharesThreshold: z.number().int().min(0).max(100000)}).strict();
+export const hotSettingsKey = 'hot-ranking-v1';
+export const hotSettingsInput = z.object({sharesThreshold: z.number().int().min(0).max(100000)}).strict();
 export function hotThreshold(db: LedgerDatabase): number {
-  const row = db.prepare('SELECT value_json FROM settings WHERE key=?').get(KEY) as {value_json:string}|undefined;
+  const row = db.prepare('SELECT value_json FROM settings WHERE key=?').get(hotSettingsKey) as {value_json:string}|undefined;
   if (row) {
-    try { const parsed = input.safeParse(JSON.parse(row.value_json)); if (parsed.success) return parsed.data.sharesThreshold; } catch {}
+    try { const parsed = hotSettingsInput.safeParse(JSON.parse(row.value_json)); if (parsed.success) return parsed.data.sharesThreshold; } catch {}
   }
   return 5;
 }
@@ -160,16 +159,4 @@ export function requestHotPreviews(db:LedgerDatabase,items:readonly Hot[],now:nu
       if(changed.changes && actor.role==='admin') audit(db,actor,'request_preview',v.id,{},now);
     }
   })();
-}
-export function registerHotSettings(app:FastifyInstance,db:LedgerDatabase,now:()=>number,admin:(req:FastifyRequest)=>Promise<void>) {
-  app.get('/api/admin/hot-settings',{preHandler:admin},async()=>({sharesThreshold:hotThreshold(db)}));
-  app.put('/api/admin/hot-settings',{preHandler:admin},async req=>{
-    const value=input.parse(req.body);
-    if(req.auth!.user.role!=='admin') throw new ApiError(403,'FORBIDDEN','只有管理员可以改爆款门槛');
-    db.transaction(()=>{
-      db.prepare('INSERT INTO settings(key,value_json,updated_at) VALUES(?,?,?) ON CONFLICT(key) DO UPDATE SET value_json=excluded.value_json,updated_at=excluded.updated_at').run(KEY,JSON.stringify(value),now());
-      audit(db,req.auth!.user,'hot_settings',KEY,value,now());
-    })();
-    return value;
-  });
 }

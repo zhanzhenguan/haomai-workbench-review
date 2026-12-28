@@ -1,5 +1,5 @@
 import {useState} from 'react';
-import {Sheet} from '../motion/ui';
+import {Sheet} from '../../components/ui';
 import type {WorkspaceController} from './WorkspaceController';
 import type {DraftStorageSnapshot,DraftCleanupResult} from '../../../shared/publish/draft-storage';
 import '../../styles/workspace/DraftStorage.css';

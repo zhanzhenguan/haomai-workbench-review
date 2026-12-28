@@ -1,5 +1,5 @@
 import {Fragment, useEffect, useId, useRef, useState, type KeyboardEvent} from 'react';
-import {CoverImage} from './CoverImage';
+import {CoverImage} from '../../components/CoverImage';
 import {
   emptyWorkspaceFilter, isWorkspaceFilterActive, unassignedTalentId, workspaceSources,
   type WorkspaceFilter, type WorkspaceSuggestion,

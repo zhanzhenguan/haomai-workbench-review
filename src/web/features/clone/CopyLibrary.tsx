@@ -1,12 +1,12 @@
 import {CompanyCopyLibrary} from '../library/CompanyCopyLibrary';
-import {CompanyPageHead} from '../company/CompanyPageHead';
-import {useCompanyHeader} from '../motion/company-header-context';
+import {CompanyPageHead} from '../../components/CompanyPageHead';
+import {useCompanyHeader} from '../../hooks/company-header-context';
 import {useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {api,copyText} from '../../utils/api';
-import {Avatar} from '../publish/Avatar';
-import {TopNav} from '../staff/TopNav';
+import {Avatar} from '../../components/Avatar';
+import {TopNav} from '../../components/TopNav';
 import {memberNav,type MemberRoute} from '../../utils/navigation';
-import {goPage} from '../../utils/video-read';
+import {goPage} from '../../hooks/video-read';
 import type {CurrentUser} from '../../../shared/schema';
 import {shareLinks,type ExtractJob} from '../../../shared/extract';
 import {COPY_LIBRARY_FREQUENT_USES,type CopyCard,type CopyDetail,type CopyLibraryView,type CopyPage,type CopyRewrite,type CopySort,type CopyTalent,type CopyTier} from '../../../shared/workspace/copy-library';

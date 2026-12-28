@@ -4,10 +4,10 @@ import type {CurrentUser} from '../../../shared/schema';
 import {compareVideoPlays} from '../../../shared/video-data-ranking';
 import {UnassignedTalents, useAccountTalents} from '../talent/AccountTalent';
 import {api, copyText} from '../../utils/api';
-import {Avatar} from '../publish/Avatar';
+import {Avatar} from '../../components/Avatar';
 import {DataWatch, requestVideoPreview} from '../data/DataWatch';
-import {CoverImage} from '../publish/CoverImage';
-import {videoNumber as num} from '../../utils/video-read';
+import {CoverImage} from '../../components/CoverImage';
+import {videoNumber as num} from '../../hooks/video-read';
 import '../../styles/company/company-gemini-3.css';
 
 type Ranking=ReturnType<typeof talentRanking>;

@@ -1,8 +1,8 @@
 // GENERATED from the approved Login.dc.html. Edit the controller or generator, not this mirror.
 import { Fragment } from "react";
-import { PrototypeModal } from "../features/motion/ui";
-import { Avatar } from "../features/publish/Avatar";
-import {CoverImage} from "../features/publish/CoverImage";
+import { PrototypeModal } from "../components/ui";
+import { Avatar } from "../components/Avatar";
+import {CoverImage} from "../components/CoverImage";
 import {webStyleNonce} from "../utils/web-style-nonce";
 import css from "./Login.css?inline";
 import {LogoPet} from "../features/motion/LogoPet";

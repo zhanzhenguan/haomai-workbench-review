@@ -1,4 +1,4 @@
-import {CoverImage} from '../publish/CoverImage';
+import {CoverImage} from '../../components/CoverImage';
 import {AnimatePresence, motion, useIsPresent} from 'framer-motion';
 import {startTransition, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent,type ReactNode} from 'react';
 import '../../generated/DraftDates.css';

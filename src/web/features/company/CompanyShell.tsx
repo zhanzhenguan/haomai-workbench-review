@@ -2,18 +2,18 @@ import {useLayoutEffect,useRef,useState,useSyncExternalStore,type MouseEvent,typ
 import type {CurrentUser} from '../../../shared/schema';
 import type {ManageData} from '../../../shared/core/manage';
 import {roleLabels} from '../../../shared/core/role-labels';
-import {Avatar,AvatarEditor} from '../publish/Avatar';
-import {AppearanceSetting} from '../motion/appearance';
+import {Avatar,AvatarEditor} from '../../components/Avatar';
+import {AppearanceSetting} from '../../hooks/appearance';
 import {api,logoutRequest} from '../../utils/api';
 import {accountSearchPath,companyNavigation,companyPaths,companySearchSections,type CompanyIcon,type CompanyLink,type CompanySection} from '../../utils/company-navigation';
-import {CompanyHeaderContext} from '../motion/company-header-context';
+import {CompanyHeaderContext} from '../../hooks/company-header-context';
 import {CompanySearch} from './CompanySearch';
 import {CompanyAlerts,CompanyWater} from '../accounts/CompanyStatus';
 import {cutTotals,CompanySnapshots} from '../../utils/company-snapshots';
-import {goPage} from '../../utils/video-read';
+import {goPage} from '../../hooks/video-read';
 import {useBuildNavigation} from '../../utils/build-refresh';
 import {editingPagePath} from '../../utils/navigation';
-import {Sheet} from '../motion/ui';
+import {Sheet} from '../../components/ui';
 import '../../styles/company/company-shell.css';
 
 const icons:Record<CompanyIcon|'side'|'menu'|'more'|'x'|'moon'|'sun'|'search',ReactNode>={

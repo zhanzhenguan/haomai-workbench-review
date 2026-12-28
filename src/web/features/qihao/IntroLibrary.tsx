@@ -1,5 +1,5 @@
-import {CompanyPageHead} from '../company/CompanyPageHead';
-import {useCompanyHeader} from '../motion/company-header-context';
+import {CompanyPageHead} from '../../components/CompanyPageHead';
+import {useCompanyHeader} from '../../hooks/company-header-context';
 import '../../styles/company/company-gemini-4.css';
 import {useCallback,useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {createPortal} from 'react-dom';

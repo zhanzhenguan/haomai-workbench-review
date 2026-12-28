@@ -3,12 +3,12 @@ import {useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react';
 import type {VideoData,talentRanking} from '../../../server/modules/video/video-data';
 import {api,copyText,privateMedia} from '../../utils/api';
 import {DataWatch,requestVideoPreview} from '../data/DataWatch';
-import {goPage} from '../../utils/video-read';
+import {goPage} from '../../hooks/video-read';
 import {talentMarkup,type BoardAccount} from '../../utils/talent-board-markup';
 import {mountTalentEffects} from '../../utils/talent-board-effects';
 import type {CurrentUser} from '../../../shared/schema';
 import {useAccountTalents,UnassignedTalents} from './AccountTalent';
-import {useMotionPreference} from '../motion/motion-preference';
+import {useMotionPreference} from '../../hooks/motion-preference';
 import '../../styles/talent/talent-board.css';
 
 type Ranking=ReturnType<typeof talentRanking>;

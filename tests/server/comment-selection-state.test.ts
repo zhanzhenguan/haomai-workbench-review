@@ -65,7 +65,7 @@ test('server flags: 2144 false, 2148 true, latest account/work snapshot wins, ab
     result=calculateVideoData(db,[owner],now).films;
     assert.equal(result.find(f=>f.id===first.id)?.commentSelectionOpen,true);
     assert.equal(result.find(f=>f.id===second.id)?.commentSelectionOpen,false);
-    assert.equal(migrations.at(-1)!.version,107);
+    assert.ok(migrations.at(-1)!.version >= 107);
     assert.equal(db.prepare('SELECT MAX(version) FROM schema_migrations').pluck().get(),migrations.at(-1)!.version);
   }finally{db.close();}
 });

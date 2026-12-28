@@ -1,7 +1,7 @@
 
 import type {Dashboard} from '../../../shared/core/dashboard';
 import type {ReactNode} from 'react';
-import {CompanyPageHead} from '../company/CompanyPageHead';
+import {CompanyPageHead} from '../../components/CompanyPageHead';
 import {useOverviewRead} from '../overview/OverviewGroupsPanel';
 import '../../styles/company/company-gemini-2.css';
 

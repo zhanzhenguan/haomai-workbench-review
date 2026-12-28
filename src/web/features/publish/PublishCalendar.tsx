@@ -5,7 +5,7 @@ import type {CalendarCounts, PublishCalendarDay, PublishCalendarMonth} from '../
 import type {CurrentUser} from '../../../shared/schema';
 import {api} from '../../utils/api';
 import {FestivalPanel} from '../data/BenchmarkUI';
-import {CompanyPageHead} from '../company/CompanyPageHead';
+import {CompanyPageHead} from '../../components/CompanyPageHead';
 import '../../styles/company/company-gemini-2.css';
 
 const today = () => new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai'}).format(Date.now());

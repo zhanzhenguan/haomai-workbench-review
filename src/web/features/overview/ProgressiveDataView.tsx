@@ -1,5 +1,5 @@
 import {DataView} from '../../generated/DataView';
-import {useProgressiveRows} from '../../utils/progressive-rows';
+import {useProgressiveRows} from './progressive-rows';
 
 // Keep the generated view unchanged: this patch does not need action-row classes.
 // Finish the small, visible board's layout before mounting the remaining films.

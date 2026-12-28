@@ -1,14 +1,14 @@
 // GENERATED from the approved Extract.dc.html. Edit the controller or generator, not this mirror.
 import { Fragment } from "react";
-import { PrototypeModal } from "../features/motion/ui";
-import { Avatar } from "../features/publish/Avatar";
-import {CoverImage} from "../features/publish/CoverImage";
+import { PrototypeModal } from "../components/ui";
+import { Avatar } from "../components/Avatar";
+import {CoverImage} from "../components/CoverImage";
 import {webStyleNonce} from "../utils/web-style-nonce";
 import {ManagedVideo} from "../features/make/ManagedVideo";
 import css from "./Extract.css?inline";
 import {LogoPet} from "../features/motion/LogoPet";
 import {CompanyLibraryNav} from "../features/library/CompanyLibrary";
-import {TopNav} from "../features/staff/TopNav";
+import {TopNav} from "../components/TopNav";
 import {PageMotionFrame,PageNumber,PageNumericText,PageClock,PageBars,PageWait,PageProgress,PageCheck,PageSkeleton,PageImport,PageLineChart,PageSettingResult,PageCollapse} from "../features/motion/PageMotion";
 import {TodayBattle,Heat,AliveCountdown,AliveNumber,HotEmbers,ExtractWater} from "../features/data/AliveMotion";
 import {WorkspacePreview} from "../features/workspace/WorkspacePreview";

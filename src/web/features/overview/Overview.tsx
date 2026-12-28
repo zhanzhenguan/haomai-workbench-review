@@ -2,11 +2,11 @@ import {lazy,Suspense,useEffect,useId,useLayoutEffect,useRef,useState,type React
 import {manageMoney,managePlays,manageTotals,type ManageData,type ManageGroup,type ManagePeriod,type ManageTalent,type ManageTotals,type OverviewSecondary} from '../../../shared/core/manage';
 import {beijingDay} from '../../../server/utils/video-data-time';
 import {adTime} from '../../utils/ad-freshness';
-import {CoverImage} from '../publish/CoverImage';
+import {CoverImage} from '../../components/CoverImage';
 import {adUnavailable,metrics,overviewData,overviewMoney,overviewPeriod,periods,values,type Metric} from '../../utils/overview-data';
 import boardStyles from '../../styles/data/overview.css?inline';
 import {webStyleNonce} from '../../utils/web-style-nonce';
-import {useCompanySnapshots} from '../motion/company-header-context';
+import {useCompanySnapshots} from '../../hooks/company-header-context';
 import {accountAlerts,amount,OverviewGroupPicker,OverviewGroupTable,OverviewReadRetry,OverviewReadTags,roi,useOverviewBoard,useOverviewSnapshots} from './OverviewGroupsPanel';
 
 const Chart=lazy(()=>import('./OverviewChart'));

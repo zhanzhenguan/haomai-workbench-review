@@ -3,10 +3,10 @@ import {perfPageBegin,perfReady} from '../../utils/perf';
 import {useEffect,useLayoutEffect,useRef} from "react";
 import {DigitalHumanView} from "../../generated/DigitalHumanView";
 import {AliveGridFrame,useVisibleClock} from "../data/AliveMotion";
-import {Sheet} from "../motion/ui";
+import {Sheet} from "../../components/ui";
 import {BrandConfirmSheet} from "../publish/BrandConfirm";
 import {prepareMakingView} from "../../utils/digital-making";
-import {useDigitalItemFocus} from '../../utils/digital-item-focus';
+import {useDigitalItemFocus} from './digital-item-focus';
 function DigitalClock({source}:{source:string}){
   const now=useVisibleClock(1000),base=useRef({source,at:Date.now()});
   if(base.current.source!==source)base.current={source,at:Date.now()};

@@ -1,5 +1,5 @@
 import {useEffect,useLayoutEffect,useRef,useState,type SyntheticEvent} from 'react';
-import {CoverImage,useCover} from '../publish/CoverImage';
+import {CoverImage,useCover} from '../../components/CoverImage';
 import {ManagedVideo} from '../make/ManagedVideo';
 import {IntroPreviewVideo} from '../intro/IntroPreviewVideo';
 import type {Intro} from '../../../shared/intro';

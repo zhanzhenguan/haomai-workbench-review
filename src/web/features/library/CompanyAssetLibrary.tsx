@@ -4,7 +4,7 @@ import {api} from '../../utils/api';
 import {LibraryImage} from './CompanyLibrary';
 import {approvedImage,isLibraryManager,type LibraryProduct,type LibraryTalent} from '../../utils/company-library-api';
 import {companyPaths} from '../../utils/company-navigation';
-import {goPage} from '../../utils/video-read';
+import {goPage} from '../../hooks/video-read';
 import '../../styles/company/company-gemini-4.css';
 
 type Category={name:string;products:string[]};

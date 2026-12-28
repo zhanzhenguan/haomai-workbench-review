@@ -1,4 +1,3 @@
-import type {FastifyInstance,FastifyRequest} from 'fastify';
 import {z} from 'zod';
 import type {LedgerDatabase} from '../../db.js';
 import {ApiError,DAY,type UserRow} from '../../auth/auth.js';
@@ -23,8 +22,8 @@ import {isolatedParams,isolatedSql,permissionFlags} from '../../auth/permission-
 
 /** The page's selected period. Account sub-requests (cover, preview, issues) carry it so the same rows are authorized. */
 export const managePeriodFields={period:z.enum(['day','week','month','today']).default('day'),day:z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional()};
-const query=z.object(managePeriodFields).strict();
-type Input=z.infer<typeof query>;
+export const manageQuery=z.object(managePeriodFields).strict();
+type Input=z.infer<typeof manageQuery>;
 export const managePeriod=(input:{period?:Input['period'];day?:string})=>({period:input.period??'day',...(input.day?{day:input.day}:{})}) as Input;
 const periodSearch=(input:Input)=>'period='+input.period+(input.day?'&day='+input.day:'');
 // 只有读数封面要换到管理页的地址、带上页面时段去核权限；好麦片子的封面 /api/media/<编号> 有自己的权限检查，原样返回。
@@ -246,53 +245,47 @@ export function getManage(db:LedgerDatabase,actor:UserRow,now:number,input:Input
   }).sort((a,b)=>compareManageSales(a,b)||a.id.localeCompare(b.id))};
  })};
 }
-export function registerManage(app:FastifyInstance,db:LedgerDatabase,now:()=>number,auth:(req:FastifyRequest)=>Promise<void>,photo:(key:string|null)=>string|null){
- app.get('/api/manage',{preHandler:auth},async req=>getManage(db,req.auth!.user,now(),query.parse(req.query),photo));
- app.get('/api/manage/overview',{preHandler:auth},async req=>{
-  const {group,...input}=query.extend({group:z.string().max(128).optional()}).parse(req.query);
-  return overviewSecondary(db,req.auth!.user,now(),input,group);
- });
- app.get('/api/manage/accounts/:accountId/issues',{preHandler:auth},async req=>{
-  const at=now(),actor=req.auth!.user,id=z.string().uuid().parse((req.params as {accountId:string}).accountId),input=query.parse(req.query);
-  assertManageAccount(db,actor,at,id,input);
-  const all=company(db,actor.demo,at,input),issues=manageIssues(db,actor.demo,all.rows.map(a=>a.id),at).byAccount.get(id)!;
-  return {items:matchIssueFilms(db,actor.demo,id,issues.items,at),throttle:issues.throttle};
- });
- app.get('/api/manage/accounts/:accountId',{preHandler:auth},async req=>{
-  const input=query.parse(req.query),at=now(),actor=req.auth!.user,id=z.string().uuid().parse((req.params as {accountId:string}).accountId);
-  const account=assertManageAccount(db,actor,at,id,input),all=company(db,actor.demo,at,input),a=db.prepare('SELECT * FROM accounts WHERE id=?').get(id) as Account;
-  const range=all.range;
-  const ads=adWorkDays(db,range.first,range.last,actor.demo).filter(r=>{
-   const day=dayStart(r.day);
-   return r.day>=range.first&&r.day<=range.last&&(input.period!=='today'||r.read_at<=at)&&accountOverlaps(a,day,day+DAY);
-  });
-  const matches=adMatches(db,[...new Set(ads.map(r=>r.export_key))],at,actor.demo);
-  const byWork=new Map<string,{cost_fen:number;amount_fen:number;orders:number}>();
-  for(const ad of ads){
-   const match=matches.get(ad.export_key);
-   if(match?.account_id!==id)continue;
-   const external=canonicalExternalWork(match.external_id),value=byWork.get(external)??{cost_fen:0,amount_fen:0,orders:0};
-   value.cost_fen+=ad.cost_fen;value.amount_fen+=ad.amount_fen;value.orders+=ad.orders;
-   byWork.set(external,value);
-  }
-  const plays=periodVideoPlays(db,[a],at,range,true).get(id)?.works??new Map<string,number>();
-  const qualifying=new Set([...byWork.keys(),...plays.keys()]);
-  const data=calculateVideoData(db,all.users,at,true,undefined,[a],false,false,qualifying);
-  const ranking:ManageFilmRanking=byWork.size?'ad':'plays';
-  const score=(f:{externalId:string;periodPlays:number|null})=>ranking==='ad'?byWork.get(canonicalExternalWork(f.externalId))?.amount_fen??0:f.periodPlays??0;
-  const films=data.films.map(f=>{
-   const external=canonicalExternalWork(f.externalId),ad=byWork.get(external);
-   return {...f,canRewrite:false,coverUrl:manageCoverUrl(f.coverUrl,input),ad:ad?adMetrics(ad):undefined,periodPlays:plays.get(external)??null,gold:false};
-  })
-   .sort((a,b)=>score(b)-score(a)||b.publishedAt-a.publishedAt||a.externalId.localeCompare(b.externalId));
-  if(films.length&&score(films[0])>0)films[0].gold=true;
-  // The existing account endpoint keeps its previous response fields.
-  const {commissionFen,orders,salesReadAt,...plainAccount}=account;
-  return {account:plainAccount,ranking,films,today:range.today};
- });
+/** The account drawer's issue list, scoped the same way as the account itself. */
+export function manageAccountIssues(db:LedgerDatabase,actor:UserRow,now:number,id:string,input:Input){
+ assertManageAccount(db,actor,now,id,input);
+ const all=company(db,actor.demo,now,input),issues=manageIssues(db,actor.demo,all.rows.map(a=>a.id),now).byAccount.get(id)!;
+ return {items:matchIssueFilms(db,actor.demo,id,issues.items,now),throttle:issues.throttle};
 }
 
-function overviewSecondary(db:LedgerDatabase,actor:UserRow,now:number,input:Input,group?:string):OverviewSecondary{
+/** One account's films; ads rank the list when the account has any, plays otherwise. */
+export function manageAccountDetail(db:LedgerDatabase,actor:UserRow,now:number,id:string,input:Input){
+ const account=assertManageAccount(db,actor,now,id,input),all=company(db,actor.demo,now,input),a=db.prepare('SELECT * FROM accounts WHERE id=?').get(id) as Account;
+ const range=all.range;
+ const ads=adWorkDays(db,range.first,range.last,actor.demo).filter(r=>{
+  const day=dayStart(r.day);
+  return r.day>=range.first&&r.day<=range.last&&(input.period!=='today'||r.read_at<=now)&&accountOverlaps(a,day,day+DAY);
+ });
+ const matches=adMatches(db,[...new Set(ads.map(r=>r.export_key))],now,actor.demo);
+ const byWork=new Map<string,{cost_fen:number;amount_fen:number;orders:number}>();
+ for(const ad of ads){
+  const match=matches.get(ad.export_key);
+  if(match?.account_id!==id)continue;
+  const external=canonicalExternalWork(match.external_id),value=byWork.get(external)??{cost_fen:0,amount_fen:0,orders:0};
+  value.cost_fen+=ad.cost_fen;value.amount_fen+=ad.amount_fen;value.orders+=ad.orders;
+  byWork.set(external,value);
+ }
+ const plays=periodVideoPlays(db,[a],now,range,true).get(id)?.works??new Map<string,number>();
+ const qualifying=new Set([...byWork.keys(),...plays.keys()]);
+ const data=calculateVideoData(db,all.users,now,true,undefined,[a],false,false,qualifying);
+ const ranking:ManageFilmRanking=byWork.size?'ad':'plays';
+ const score=(f:{externalId:string;periodPlays:number|null})=>ranking==='ad'?byWork.get(canonicalExternalWork(f.externalId))?.amount_fen??0:f.periodPlays??0;
+ const films=data.films.map(f=>{
+  const external=canonicalExternalWork(f.externalId),ad=byWork.get(external);
+  return {...f,canRewrite:false,coverUrl:manageCoverUrl(f.coverUrl,input),ad:ad?adMetrics(ad):undefined,periodPlays:plays.get(external)??null,gold:false};
+ })
+  .sort((a,b)=>score(b)-score(a)||b.publishedAt-a.publishedAt||a.externalId.localeCompare(b.externalId));
+ if(films.length&&score(films[0])>0)films[0].gold=true;
+ // The existing account endpoint keeps its previous response fields.
+ const {commissionFen,orders,salesReadAt,...plainAccount}=account;
+ return {account:plainAccount,ranking,films,today:range.today};
+}
+
+export function overviewSecondary(db:LedgerDatabase,actor:UserRow,now:number,input:Input,group?:string):OverviewSecondary{
  assertManageViewer(actor);
  assertAdViewer(actor);
  const data=company(db,actor.demo,now,input);

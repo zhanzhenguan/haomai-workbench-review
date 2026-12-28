@@ -2,8 +2,8 @@ import {useCallback,useEffect,useLayoutEffect,useRef,useState,type CSSProperties
 import {createPortal} from 'react-dom';
 import {canMove,PageNumber} from '../motion/PageMotion';
 import '../../styles/motion/alive-motion.css';
-import {useOffscreenPaint} from '../../utils/offscreen-paint';
-import {currentMotion,useMotionPreference} from '../motion/motion-preference';
+import {useOffscreenPaint} from '../../hooks/offscreen-paint';
+import {currentMotion,useMotionPreference} from '../../hooks/motion-preference';
 
 type Point = {x:number;y:number};
 type Effect = {node:Element;animation:Animation};

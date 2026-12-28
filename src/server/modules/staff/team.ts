@@ -1,18 +1,15 @@
 import {accountUsedBy} from '../../auth/account-identity.js';
-import type { FastifyInstance, FastifyRequest } from 'fastify';
-import { createHash, randomUUID } from 'node:crypto';
-import { z } from 'zod';
-import { ApiError, DAY, getUser, type UserRow } from '../../auth/auth.js';
+import { createHash } from 'node:crypto';
+import { ApiError, DAY, type UserRow } from '../../auth/auth.js';
 import type { Config } from '../../infra/config.js';
 import type { LedgerDatabase } from '../../db.js';
 import type { Issue, Member, Period, TeamDashboard } from '../../../shared/core/dashboard.js';
 import { dayStart, periodStart, shiftPeriod } from '../dashboard/dashboard.js';
 import { dashboardMetrics } from '../dashboard/dashboard-metrics.js';
-import { isTeamLead, isTeamMember } from '../../auth/team-access.js';
+import { isTeamLead } from '../../auth/team-access.js';
 import {calculateVideoData,videoMemberMetrics} from '../video/video-data.js';
-import {readDashboardInWorker,type DashboardWorkers} from '../dashboard/dashboard-workers.js';
 
-const requireLead = (actor: UserRow) => {
+export const requireLead = (actor: UserRow) => {
   if (!isTeamLead(actor)) throw new ApiError(403, 'FORBIDDEN', '只有小组长能看');
 };
 const emptyCover = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='640'%3E%3C/svg%3E";
@@ -65,30 +62,3 @@ export function getTeam(db: LedgerDatabase, config: Pick<Config,'stuckHours'|'re
     remindIds:members.slice(1).filter(m=>m.ready>0 && metric(new Set([m.id]),today,today+DAY).pub===0).map(m=>m.id),people:members.length};
 }
 
-export function registerTeam(app:FastifyInstance, db:LedgerDatabase, config:Config, now:()=>number, auth:(req:FastifyRequest)=>Promise<void>,workers?:DashboardWorkers) {
-  app.get('/api/team',{preHandler:auth},async (req,reply)=>{
-    requireLead(req.auth!.user);
-    const {period} = z.object({period:z.enum(['day','week','month']).default('day')}).parse(req.query);
-    if(workers?.available&&!db.inTransaction){
-      const data=await readDashboardInWorker(workers,db,req,reply,now,'team',period,now());
-      if(reply.raw.destroyed)return reply;
-      if(data)return data;
-      await auth(req);
-      requireLead(req.auth!.user);
-    }
-    return getTeam(db,config,req.auth!.user,now(),period);
-  });
-  app.post('/api/team/nudges',{preHandler:auth},async req=>{
-    const actor = req.auth!.user;
-    requireLead(actor);
-    const input = z.object({messages:z.array(z.object({targetId:z.string().uuid(),text:z.string().min(1).max(5000)}).strict()).min(1).max(100)}).strict().parse(req.body);
-    db.transaction(()=>{
-      for (const m of input.messages) {
-        const target = getUser(db,m.targetId);
-        if (!isTeamMember(actor,target)) throw new ApiError(403,'FORBIDDEN','只能催自己带的人');
-        db.prepare('INSERT INTO nudges VALUES (?,?,?,?,?,?)').run(randomUUID(),actor.id,target!.id,m.text,now(),target!.demo);
-      }
-    })();
-    return {ok:true};
-  });
-}

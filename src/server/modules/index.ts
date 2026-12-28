@@ -6,26 +6,26 @@ import { videoPreviewEnabled } from "../infra/config.js";
 import { DeviceDiagnosticQueue } from "./ops/device-diagnostic-queue.js";
 import { AiSettingsStore } from "./ai/ai-settings.js";
 import { RelayClient } from "./ai/ai-client.js";
-import { registerAvatars } from "./media/avatars.js";
-import { registerIngest } from "./ingest/ingest.js";
-import { registerDashboard } from "./dashboard/dashboard.js";
-import { registerBacklog } from "./review/backlog.js";
-import { registerTeam } from "./staff/team.js";
-import { registerHotSettings } from "./hot/hot-ranking.js";
-import { registerVideoData, registerRiseSettings } from "./video/video-data.js";
-import { registerDeviceDiagnostics } from "./ops/device-diagnostics.js";
-import { registerDeviceLogPulls } from "./ops/device-log-pulls.js";
-import { registerManage } from "./library/manage.js";
-import { registerLauncher } from "./launcher/launcher.js";
+import { registerAvatars } from "./media/avatar-routes.js";
+import { registerIngest } from "./ingest/routes.js";
+import { registerDashboard } from "./dashboard/dashboard-routes.js";
+import { registerBacklog } from "./review/backlog-routes.js";
+import { registerTeam } from "./staff/team-routes.js";
+import { registerHotSettings } from "./hot/hot-settings-routes.js";
+import { registerVideoData, registerRiseSettings } from "./video/video-data-routes.js";
+import { registerDeviceDiagnostics } from "./ops/device-diagnostics-routes.js";
+import { registerDeviceLogPulls } from "./ops/device-log-pulls-routes.js";
+import { registerManage } from "./library/manage-routes.js";
+import { registerLauncher } from "./launcher/launcher-routes.js";
 import { registerAiRoutes } from "./ai/ai-routes.js";
 import { registerCoverRoutes } from "./media/cover-routes.js";
-import { registerMobilePublish } from "./publish/mobile-publish.js";
+import { registerMobilePublish } from "./publish/mobile-publish-routes.js";
 import { registerWorkspace } from "../modules/workspace/workspace.js";
-import { registerMake } from "./producer/make.js";
-import { registerProducerJobs } from "./producer/producer-jobs.js";
+import { registerMake } from "./producer/make-routes.js";
+import { registerProducerJobs } from "./producer/producer-jobs-routes.js";
 import { registerAd } from "./ads/ad-routes.js";
 import { registerLibrary } from "./library/library-routes.js";
-import { registerIntros } from "./intro/intros.js";
+import { registerIntros } from "./intro/intro-routes.js";
 import { registerBenchmarks } from "./benchmark/benchmark-routes.js";
 import { registerCopyLibrary } from "./library/copy-library-routes.js";
 import { registerQihao } from "./qihao/qihao-routes.js";
@@ -102,13 +102,13 @@ export function createServerModules(options: {
     } },
     // ── 检索 / 人员 / 发布日历 / 单点登录 ──
     { name: "search", async register(app, ctx) {
-      await app.register(import("./search/search.js"), { db: ctx.db, auth: ctx.auth });
+      await app.register(import("./search/routes.js"), { db: ctx.db, auth: ctx.auth });
     } },
     { name: "staff", async register(app, ctx) {
-      await app.register(import("./staff/staff.js"), { db: ctx.db, config: ctx.config, now: ctx.now, auth: ctx.systemAuth });
+      await app.register(import("./staff/staff-routes.js"), { db: ctx.db, config: ctx.config, now: ctx.now, auth: ctx.systemAuth });
     } },
     { name: "publish-calendar", async register(app, ctx) {
-      await app.register(import("./publish/publish-calendar.js"), { db: ctx.db, now: ctx.now, auth: ctx.systemAuth });
+      await app.register(import("./publish/publish-calendar-routes.js"), { db: ctx.db, now: ctx.now, auth: ctx.systemAuth });
     } },
     { name: "sso", async register(app, ctx) {
       await app.register(import("../auth/lite-sso.js"), { db: ctx.db, config: ctx.config, now: ctx.now, auth: ctx.admin });

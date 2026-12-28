@@ -1,5 +1,5 @@
 import {useState} from 'react';
-import {CoverImage} from '../publish/CoverImage';
+import {CoverImage} from '../../components/CoverImage';
 
 /** Ranking cards never replace a protected cover with an unready hover video. */
 export function HotCover({src,alt}:{src:string;alt:string}){
