@@ -2,7 +2,7 @@ import {ManagedVideo} from '../make/ManagedVideo';
 import {useEffect,useRef,useState} from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import type {VideoData} from '../../../server/modules/video/video-data';
-import {api,copyText} from '../../utils/api';
+import {api,copyText} from '../../lib/api';
 import {useCover} from '../../components/CoverImage';
 import {videoNumber as num} from '../../hooks/video-read';
 import '../../styles/data/data-watch.css';

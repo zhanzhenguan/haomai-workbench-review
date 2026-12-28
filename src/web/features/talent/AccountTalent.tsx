@@ -5,9 +5,9 @@ import {createPortal} from 'react-dom';
 import {useCompanyHeader} from '../../hooks/company-header-context';
 import {CompanyPageHead} from '../../components/CompanyPageHead';
 import type {CurrentUser} from '../../../shared/schema';
-import {api} from '../../utils/api';
+import {api} from '../../lib/api';
 import {CoverImage} from '../../components/CoverImage';
-import {getTalents,libraryWrite,type LibraryTalent} from '../../utils/company-library-api';
+import {getTalents,libraryWrite,type LibraryTalent} from '../../lib/company-library-api';
 import '../../styles/talent/account-talent.css';
 
 export const ACCOUNT_TALENTS_CHANGED='haomai-account-talents-changed';

@@ -1,13 +1,13 @@
 import {compareVideoPlays} from '../../shared/video-data-ranking';
-import {editingNavigation,goEditing,goManage} from '../utils/navigation';
-import {companyPaths} from '../utils/company-navigation';
-import {PollTimeoutNotice} from '../utils/poll-timeout';
+import {editingNavigation,goEditing,goManage} from '../app/navigation';
+import {companyPaths} from '../app/company-navigation';
+import {PollTimeoutNotice} from '../lib/poll-timeout';
 import {NeedsYouLook,visibleNeedsIssues} from '../features/overview/NeedsYouLook';
 import {actionableIssue,queueNotice} from '../../shared/core/dashboard';
 import { useCallback, useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
 import {LoginArrivalContext,PrefetchedReadContext} from '../features/auth/LoginDoor';
 import { beginButtonFeedback } from "../features/motion/motion-feedback";
-import {PollSignal} from '../utils/page-motion-state';
+import {PollSignal} from '../app/page-motion-state';
 import {goPage,videoNumber,videoTime} from './video-read';
 import {
   api,
@@ -15,7 +15,7 @@ import {
   copyText,
   dateText,
   HttpError,
-} from "../utils/api";
+} from "../lib/api";
 import { Sheet, useClock } from "../components/ui";
 import type { CurrentUser } from "../../shared/schema";
 import {hotItemTitle} from "../../shared/video-name";

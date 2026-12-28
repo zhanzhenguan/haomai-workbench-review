@@ -3,17 +3,17 @@ import {useEffect,useRef,useState,type CSSProperties,type RefObject} from 'react
 import {motion,useReducedMotion} from 'framer-motion';
 import {PrototypeModal} from '../../components/LibraryModal';
 import {LibraryImage,UploadSlot,stageLight,goPage} from '../library/CompanyLibrary';
-import {getProducts,getTalents,imageLabels,requiredImages,visibleImage,isLibraryManager} from '../../utils/company-library-api';
-import {cloneWaitText,estimateClone,mayConfirmClone,moveCloneRange,rangeLength,rangeTime,type SourceRange} from '../../utils/clone-range';
+import {getProducts,getTalents,imageLabels,requiredImages,visibleImage,isLibraryManager} from '../../lib/company-library-api';
+import {cloneWaitText,estimateClone,mayConfirmClone,moveCloneRange,rangeLength,rangeTime,type SourceRange} from './clone-range';
 import type {CloneController} from './CloneEntry';
 import {CloneDraftChoice} from './CloneStart';
 import {CloneResolution,RollingEstimate} from './CloneResolution';
-import {cloneEstimateNote} from '../../utils/clone-range';
-import {previewBounds,previewSeek,stripFrameStyle} from '../../utils/clone-preview';
+import {cloneEstimateNote} from './clone-range';
+import {previewBounds,previewSeek,stripFrameStyle} from './clone-preview';
 import {ProductPrice} from '../overview/ProductPrice';
 import {firstQuoteLine} from '../../../shared/publish/quote-line';
-import {lineChanges} from '../../utils/clone-line-diff';
-import {cloneBlocked,blockedLine,BLOCKED_LABEL} from '../../utils/clone-blocked';
+import {lineChanges} from './clone-line-diff';
+import {cloneBlocked,blockedLine,BLOCKED_LABEL} from './clone-blocked';
 
 export function LibraryCloneStart({c,close}:{c:CloneController;close:()=>void}){
  const [priceSaving,setPriceSaving]=useState(false),[pick,setPick]=useState(''),[q,setQ]=useState(''),[hovered,setHovered]=useState(false),video=useRef<HTMLVideoElement>(null),playhead=useRef<HTMLElement>(null),animation=useRef(0),reduced=useReducedMotion();

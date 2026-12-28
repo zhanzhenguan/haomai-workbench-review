@@ -1,11 +1,11 @@
 import {useEffect,useReducer,useRef,useState} from "react";
 import {AvatarEditor} from "../../components/Avatar";
 import {Sheet} from "../../components/ui";
-import {logoutRequest} from "../../utils/api";
+import {logoutRequest} from "../../lib/api";
 import {BenchmarkLayer} from '../data/BenchmarkUI';
 import {ExtractController} from "./ExtractController";
 import {ExtractView} from "../../generated/ExtractView";
-import type {MemberRoute} from "../../utils/navigation";
+import type {MemberRoute} from "../../app/navigation";
 export function ExtractPage({user,theme,onLogout,navigate}:{user:any;theme:string;onLogout:()=>void;navigate:(r:MemberRoute)=>void}){
   const [me,setMe]=useState(false);
   const [,render]=useReducer(n=>n+1,0),controller=useRef<ExtractController>();controller.current ||=new ExtractController(user,theme,onLogout,navigate);const c=controller.current;c.props.theme=theme;c.onChange=render;

@@ -33,13 +33,13 @@ before(async()=>{
     banner:{js:'import {createRequire} from "node:module";const require=createRequire(import.meta.url);const document={hidden:true};const matchMedia=()=>({matches:true});'},
     define:{'process.env.NODE_ENV':'"production"','import.meta.env.MODE':'"test"'},loader:{'.css':'empty'},
     plugins:[{name:'delivery-no-host',setup(b){
-      b.onResolve({filter:/^\.\.\/\.\.\/utils\/api$/},args=>args.importer.endsWith('WorkspaceController.ts')?
+      b.onResolve({filter:/^\.\.\/\.\.\/lib\/api$/},args=>args.importer.endsWith('WorkspaceController.ts')?
         {path:'controller-api',namespace:'fixture'}:undefined);
       b.onLoad({filter:/^controller-api$/,namespace:'fixture'},()=>({contents:
-        'export * from "./src/web/utils/api.ts";export const api=(...args)=>globalThis.__workspaceDeliveryApi(...args);export const invalidateSession=()=>globalThis.__workspaceDeliveryInvalidate();',resolveDir:process.cwd()}));
+        'export * from "./src/web/lib/api.ts";export const api=(...args)=>globalThis.__workspaceDeliveryApi(...args);export const invalidateSession=()=>globalThis.__workspaceDeliveryInvalidate();',resolveDir:process.cwd()}));
       b.onResolve({filter:/\.css\?inline$/},()=>({path:'inline-style',namespace:'fixture'}));
       b.onLoad({filter:/^inline-style$/,namespace:'fixture'},()=>({contents:'export default "";'}));
-      b.onResolve({filter:/^\.\.\/\.\.\/utils\/bridge$/},()=>({path:'bridge',namespace:'fixture'}));
+      b.onResolve({filter:/^\.\.\/\.\.\/lib\/bridge$/},()=>({path:'bridge',namespace:'fixture'}));
       b.onLoad({filter:/^bridge$/,namespace:'fixture'},()=>({contents:
         'export const bridge=()=>globalThis.__workspaceDeliveryHost;'+
         'export const nativeAuthBridge=()=>null;'+

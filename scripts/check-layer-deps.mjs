@@ -25,7 +25,7 @@ const ALLOWED_MIGRATION_EXCEPTIONS = new Set([
 const ROLE_LAYERS = ['auth', 'utils'];
 // M29：web/auth 已并入 src/web/features/auth/，由 WEB_FEATURES 覆盖，不再单列。
 // M32：web/lib（通用请求等基础能力）与 web/hooks（跨域 React hook）同为下层，不得运行时依赖 server。
-const WEB_ROLE_DIRS = ['utils', 'lib', 'hooks'];
+const WEB_ROLE_DIRS = ['lib', 'hooks'];
 const ALLOWED_ROLE_MODULE_EXCEPTIONS = new Set([
   'src/server/auth/auth.ts -> src/server/modules/media/avatar-store.ts',
 ]);

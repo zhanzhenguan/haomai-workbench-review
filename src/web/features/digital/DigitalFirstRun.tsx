@@ -1,7 +1,7 @@
 import {useEffect, useLayoutEffect, useRef, useState, type ReactNode} from "react";
 import {useReducedMotion} from "framer-motion";
 import {useVisibleClock} from "../data/AliveMotion";
-import {gateKeys, gateDoing, LOGIN, STUCK, WAIT_FALLBACK, PAGE_WAIT_TIMEOUT_MS, isPageOpenFailure, pageOpenFailureCopy, type ActionCopy, type FirstRunModel, type GateKey, type GuideAction, type VoicePickerModel} from "../../utils/digital-first-run";
+import {gateKeys, gateDoing, LOGIN, STUCK, WAIT_FALLBACK, PAGE_WAIT_TIMEOUT_MS, isPageOpenFailure, pageOpenFailureCopy, type ActionCopy, type FirstRunModel, type GateKey, type GuideAction, type VoicePickerModel} from "./digital-first-run";
 
 const glyph = {
   plugin: <svg className="gl" aria-hidden="true" viewBox="0 0 32 32"><circle className="g-a" cx="7" cy="16" r="3.2"/><circle className="g-b" cx="25" cy="16" r="3.2"/><path className="g-line" d="M10.5 16h11"/></svg>,

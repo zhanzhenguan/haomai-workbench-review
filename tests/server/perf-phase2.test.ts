@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
-import {PerfBuffer} from '../../src/web/utils/perf';
+import {PerfBuffer} from '../../src/web/lib/perf';
 import {PerfStore,perfBatchSchema} from '../../src/server/modules/perf/perf';
 import {openDatabase} from '../../src/server/db';
 import {addHistogram,type PerfRow,type PerfBatch} from '../../src/shared/core/perf';

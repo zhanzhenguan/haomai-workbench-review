@@ -16,7 +16,7 @@ import {maintainVideoData,referencedMedia} from '../../src/server/maintenance';
 import {primeVideoHistory,videoWorkKey} from '../../src/server/modules/video/video-data-history';
 import {addDelegatedMember,videoFixture,videoFixtureNow as now} from '../helpers/video-data-fixture.js';
 import {visibleHot} from '../../src/server/modules/hot/hot-ranking';
-import {currentVideoData,currentReadState,videoScanLabel} from '../../src/web/utils/video-data-roster';
+import {currentVideoData,currentReadState,videoScanLabel} from '../../src/web/lib/video-data-roster';
 import type {VideoReadProblem} from '../../src/web/hooks/video-read';
 const dir=mkdtempSync(join(tmpdir(),'video-data-')),db=openDatabase(':memory:');
 let app:Awaited<ReturnType<typeof buildApp>>,fixture:ReturnType<typeof videoFixture>;

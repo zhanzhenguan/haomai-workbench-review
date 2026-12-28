@@ -3,15 +3,15 @@ import {test} from 'node:test';
 import {readFileSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
 import ts from 'typescript';
-import * as capture from '../../src/web/utils/publish-capture';
+import * as capture from '../../src/web/features/publish/publish-capture';
 import * as paste from '../../src/shared/publish-sheet-paste';
 import * as failure from '../../src/shared/publish-failure';
 import * as products from '../../src/shared/product-names';
-import * as workspaceFilter from '../../src/web/utils/workspace-filter';
-import * as workspaceLabels from '../../src/web/utils/workspace-label-cache';
-import * as publishDates from '../../src/web/utils/publish-dates';
-import * as publishReview from '../../src/web/utils/publish-review';
-import * as reviewMarks from '../../src/web/utils/review-marks';
+import * as workspaceFilter from '../../src/web/features/publish/workspace-filter';
+import * as workspaceLabels from '../../src/web/features/publish/workspace-label-cache';
+import * as publishDates from '../../src/web/lib/publish-dates';
+import * as publishReview from '../../src/web/features/publish/publish-review';
+import * as reviewMarks from '../../src/web/features/publish/review-marks';
 import * as schedule from '../../src/shared/publish-schedule';
 import * as queueReason from '../../src/shared/queue-reason';
 import * as intro from '../../src/shared/intro';
@@ -35,30 +35,30 @@ function fixture(request?:(route:string,options:any)=>Promise<unknown>) {
     exports, Intl, Date, console,
     require: (name: string) => {
       if (name === '../../generated/MainUiController') return {MainUiController: Ui};
-      if (name === '../../utils/poll-timeout') return {PollTimeoutNotice: class {}};
-      if (name === '../../utils/page-motion-state') return {PollSignal: class {}};
-      if (name === '../../utils/bridge') return {
+      if (name === '../../lib/poll-timeout') return {PollTimeoutNotice: class {}};
+      if (name === '../../app/page-motion-state') return {PollSignal: class {}};
+      if (name === '../../lib/bridge') return {
         bridge: () => host,
         qihaoPreparationBridge: (bridgeHost = host) => {
           const qihao = bridgeHost?.qihao;
           return typeof qihao?.list === 'function' && typeof qihao?.prepare === 'function' ? qihao : undefined;
         },
       };
-      if (name === '../../utils/api') return {api: request??(async () => controller.activeJob)};
+      if (name === '../../lib/api') return {api: request??(async () => controller.activeJob)};
       if (name === '../../../shared/publish-sheet-paste') return paste;
-      if (name === '../../utils/publish-capture') return capture;
+      if (name === '../publish/publish-capture') return capture;
       if (name === '../../../shared/publish-failure') return failure;
       if (name === '../../../shared/product-names') return products;
-      if (name === '../../utils/workspace-filter') return workspaceFilter;
-      if (name === '../../utils/workspace-label-cache') return workspaceLabels;
-      if (name === '../../utils/publish-dates') return publishDates;
-      if (name === '../../utils/publish-review') return publishReview;
-      if (name === '../../utils/review-marks') return reviewMarks;
+      if (name === '../publish/workspace-filter') return workspaceFilter;
+      if (name === '../publish/workspace-label-cache') return workspaceLabels;
+      if (name === '../../lib/publish-dates') return publishDates;
+      if (name === '../publish/publish-review') return publishReview;
+      if (name === '../publish/review-marks') return reviewMarks;
       if (name === '../../../shared/publish-schedule') return schedule;
       if (name === '../../../shared/queue-reason') return queueReason;
       if (name === '../../../shared/intro') return intro;
       if (name === './workspace-intros') return {loadWorkspaceIntros: async () => {}};
-      if (name === '../../utils/workspace-media') return {rememberLocalCover: () => {}, localCover: () => ''};
+      if (name === './workspace-media') return {rememberLocalCover: () => {}, localCover: () => ''};
       return {};
     },
   });

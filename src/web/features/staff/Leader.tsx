@@ -1,7 +1,7 @@
 import '../../styles/data/overview-slot.css';
 import {OverviewData} from '../company/CompanyBoard';
 import {CompanyHeaderSummary,useCompanyHeader,useCompanyDashboardSnapshot} from '../../hooks/company-header-context';
-import {companyPaths as p} from '../../utils/company-navigation';
+import {companyPaths as p} from '../../app/company-navigation';
 import {useCompanyHot} from '../../hooks/company-hot';
 import {CompanyHotWall} from '../company/CompanyHotWall';
 import {CompanyCloneProgress} from '../company/CompanyCloneProgress';
@@ -10,7 +10,7 @@ import { AvatarEditor } from "../../components/Avatar";
 import { LeaderView } from "../../generated/LeaderView";
 import { useDashboard } from "../../hooks/dashboard";
 import { Sheet } from "../../components/ui";
-import { api } from "../../utils/api";
+import { api } from "../../lib/api";
 import { buttonFeedback } from "../motion/motion-feedback";
 import type { CurrentUser } from "../../../shared/schema";
 import {MakeSourceCounts} from '../make/MakeSourceCounts';

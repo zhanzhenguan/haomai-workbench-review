@@ -2,10 +2,10 @@
 import {useCallback, useEffect, useMemo, useState} from 'react';
 import type {Dashboard, Member} from '../../../shared/core/dashboard';
 import type {CurrentUser} from '../../../shared/schema';
-import {api} from '../../utils/api';
+import {api} from '../../lib/api';
 import {CompanyPageHead} from '../../components/CompanyPageHead';
 import {useCompanyDashboardSnapshot} from '../../hooks/company-header-context';
-import {companyPaths} from '../../utils/company-navigation';
+import {companyPaths} from '../../app/company-navigation';
 import {StaffDrawer, StaffNumbers, StaffTimeline, type StaffActivity} from './StaffDrawer';
 import {dashboardPath, isToday, needsNudge, online, StaffAvatar, staffRole, staffText, timeOf, useStaffNudge, useStaffRead} from './StaffWorkspace';
 import '../../styles/shell/staff-wall.css';

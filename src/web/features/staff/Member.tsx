@@ -1,21 +1,21 @@
 import {useClone,cloneWorkspaceValues} from '../clone/CloneEntry';
-import {perfPageBegin} from '../../utils/perf';
+import {perfPageBegin} from '../../lib/perf';
 import { useContext, useEffect, useRef, useReducer, useState,useCallback } from "react";
 import { MainView } from "../../generated/MainView";
 import { WorkspaceController } from "../workspace/WorkspaceController";
 import { AvatarEditor, useAvatarMedia } from "../../components/Avatar";
 import { Sheet } from "../../components/ui";
 import {BrandConfirmSheet} from '../publish/BrandConfirm';
-import { logoutRequest } from "../../utils/api";
+import { logoutRequest } from "../../lib/api";
 import type { CurrentUser } from "../../../shared/schema";
 import {DigitalController} from "../digital/DigitalController";
-import {memberNav,memberRoute,setDigitalCount,hasDigitalHuman,type MemberRoute} from "../../utils/navigation";
+import {memberNav,memberRoute,setDigitalCount,hasDigitalHuman,type MemberRoute} from "../../app/navigation";
 import {AliveGridFrame} from "../data/AliveMotion";
 import {useWorkbenchVideoRead,videoNumber,videoReadProblemMessage,videoTime} from '../../hooks/video-read';
 import {PublishSegments} from '../motion/WorkspaceMotion';
 import {SelectionPublishRows} from '../publish/CommentSelection';
 import {LoginArrivalContext} from '../auth/LoginDoor';
-import {lazyPage,preloadQuietly,PageWait} from '../../lazy-page';
+import {lazyPage,preloadQuietly,PageWait} from '../../app/lazy-page';
 import {MemberStuckStrip} from './MemberStuckStrip';
 // 11-09: the other member pages load on first use (or quietly after the workbench is up).
 const TeamPage=lazyPage(()=>import('./Team'),m=>m.TeamPage);

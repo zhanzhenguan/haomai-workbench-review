@@ -9,7 +9,7 @@ import {
   loginRequest,
   acceptNativeSession,
   logoutRequest,
-} from "../../utils/api";
+} from "../../lib/api";
 import { useClock } from "../../components/ui";
 import { buttonFeedback } from "../motion/motion-feedback";
 import { LoginBars } from "./LoginDoor";

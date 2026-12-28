@@ -4,7 +4,7 @@ import { Fragment } from "react";
 import { PrototypeModal } from "../components/ui";
 import { Avatar } from "../components/Avatar";
 import {CoverImage} from "../components/CoverImage";
-import {webStyleNonce} from "../utils/web-style-nonce";
+import {webStyleNonce} from "../lib/web-style-nonce";
 import {ManagedVideo} from "../features/make/ManagedVideo";
 import css from "./Main.css?inline";
 import {LogoPet} from "../features/motion/LogoPet";

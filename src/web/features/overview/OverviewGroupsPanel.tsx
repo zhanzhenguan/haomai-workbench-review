@@ -2,13 +2,13 @@
 import {useEffect,useRef,useState,useSyncExternalStore} from 'react';
 import type {Dashboard, Group, Period} from '../../../shared/core/dashboard';
 import {manageMoney, type ManageData, type ManagePeriod, type ManageTotals} from '../../../shared/core/manage';
-import {api} from '../../utils/api';
-import {adTime} from '../../utils/ad-freshness';
+import {api} from '../../lib/api';
+import {adTime} from '../../lib/ad-freshness';
 import {useCompanySnapshots} from '../../hooks/company-header-context';
-import {goPage} from '../../utils/navigation';
-import {companyPaths} from '../../utils/company-navigation';
+import {goPage} from '../../app/navigation';
+import {companyPaths} from '../../app/company-navigation';
 import {PageLineChart} from '../motion/PageMotion';
-import {values} from '../../utils/overview-data';
+import {values} from './overview-data';
 import '../../styles/company/company-gemini-2.css';
 
 const refreshMs=5*60_000;

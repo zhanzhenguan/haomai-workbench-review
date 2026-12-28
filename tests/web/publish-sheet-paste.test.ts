@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {planPublishSheetPaste, publishPasteMessages} from '../../src/shared/publish-sheet-paste';
-import {publishPastePreview} from '../../src/web/utils/publish-sheet-preview';
+import {publishPastePreview} from '../../src/web/features/publish/publish-sheet-preview';
 import {publishColumnsFixture, liuHongmeiPublishFixture} from '../helpers/publish-sheet-paste-fixture.js';
 
 const header = ['日期', '达人', '产品', '链接', 'ai名', '名字', '状态', '视频名称', '发布标题', '账号', '日期', '备注'];

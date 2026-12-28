@@ -2,9 +2,9 @@ import {useLayoutEffect,type MouseEvent} from 'react';
 import type {CurrentUser} from '../../shared/schema';
 import {useBenchmarks} from '../features/data/BenchmarkUI';
 import {CloneAdmin,CloneJobs,CloneTodoNotice,useClone} from '../features/clone/CloneEntry';
-import {companyPaths as p} from '../utils/company-navigation';
+import {companyPaths as p} from '../app/company-navigation';
 import {goPage} from './video-read';
-import {useBuildNavigation} from '../utils/build-refresh';
+import {useBuildNavigation} from '../app/build-refresh';
 
 export function useCompanyHot(role:'Admin'|'Leader',user:CurrentUser,path:string,say:(message:string)=>void){
   const overview=path===p.overview;

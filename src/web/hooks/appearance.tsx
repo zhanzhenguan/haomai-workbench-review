@@ -1,4 +1,4 @@
-import {timedBridge} from '../utils/perf';
+import {timedBridge} from '../lib/perf';
 import {useEffect,useRef,useSyncExternalStore} from 'react';
 import {useSegmentSliders} from '../features/overview/SegmentSlider';
 import '../styles/motion/appearance.css';

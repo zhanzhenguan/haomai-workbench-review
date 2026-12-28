@@ -2,11 +2,11 @@ import {useClone,cloneHotValues} from '../clone/CloneEntry';
 import {useEffect,useReducer,useRef,useState} from "react";
 import {AvatarEditor} from "../../components/Avatar";
 import {Sheet} from "../../components/ui";
-import {logoutRequest} from "../../utils/api";
+import {logoutRequest} from "../../lib/api";
 import {BenchmarkLayer} from '../data/BenchmarkUI';
 import {HotController} from "./HotController";
 import {HotView} from "../../generated/HotView";
-import type {MemberRoute} from "../../utils/navigation";
+import type {MemberRoute} from "../../app/navigation";
 export function HotPage({user,theme,onLogout,navigate,onSubmit}:{user:any;theme:string;onLogout:()=>void;navigate:(route:MemberRoute)=>void;onSubmit:(doc:any)=>void}){
   useClone();
   const [me,setMe]=useState(false);

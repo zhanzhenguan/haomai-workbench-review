@@ -1,6 +1,6 @@
 import {useEffect,useRef,useState,type ImgHTMLAttributes} from 'react';
-import {privateMedia,peekPrivateMedia} from '../utils/api';
-import {observeCover,coverPriority,releaseCover} from '../utils/cover-queue';
+import {privateMedia,peekPrivateMedia} from '../lib/api';
+import {observeCover,coverPriority,releaseCover} from '../features/publish/cover-queue';
 const blank='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 // A placeholder far off screen holds its loading wash (cover-breathe) until it nears the view.
 // Chromium cannot run the animation of an unpainted element on the compositor, so each such

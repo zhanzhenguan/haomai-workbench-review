@@ -1,10 +1,10 @@
 import type {CurrentUser} from '../../shared/schema';
-import {lazyPage} from '../lazy-page';
-import {installPerf} from '../utils/perf';
-import {installBuildRefresh} from '../utils/build-refresh';
-import {editingPagePath,memberRoute,type MemberRoute} from '../utils/navigation';
-import {companyLocation,companyPaths as cp,companyRoutePath,isCutPath,memberCompanyLocation,memberManagePath,memberQihaoPath,memberReviewsPath} from '../utils/company-navigation';
-import {loginVideoDataPath} from '../utils/data-path';
+import {lazyPage} from './lazy-page';
+import {installPerf} from '../lib/perf';
+import {installBuildRefresh} from './build-refresh';
+import {editingPagePath,memberRoute,type MemberRoute} from './navigation';
+import {companyLocation,companyPaths as cp,companyRoutePath,isCutPath,memberCompanyLocation,memberManagePath,memberQihaoPath,memberReviewsPath} from './company-navigation';
+import {loginVideoDataPath} from './data-path';
 import {goPage} from '../hooks/video-read';
 installPerf();
 installBuildRefresh();

@@ -1,5 +1,5 @@
 import {useRef,useSyncExternalStore} from 'react';
-import {timedBridge} from '../utils/perf';
+import {timedBridge} from '../lib/perf';
 import {useSegmentSliders} from '../features/overview/SegmentSlider';
 
 export type MotionPreference = 'full' | 'low';

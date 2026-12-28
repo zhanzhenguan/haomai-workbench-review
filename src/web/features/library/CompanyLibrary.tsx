@@ -6,15 +6,15 @@ import {ProductPrice} from '../overview/ProductPrice';
 import {CoverImage} from '../../components/CoverImage';
 import {PrototypeModal} from '../../components/LibraryModal';
 import type {CurrentUser} from '../../../shared/schema';
-import {approvedImage,getProducts,getTalents,imageLabels,imageMetadata,isLibraryManager,libraryWrite,requiredImages,uploadLibraryFile,uploadProductImage,visibleImage,voiceMetadata,type ImageKind,type LibraryAccount,type LibraryProduct,type LibraryTalent,type LibraryOutfit,type UploadState} from '../../utils/company-library-api';
+import {approvedImage,getProducts,getTalents,imageLabels,imageMetadata,isLibraryManager,libraryWrite,requiredImages,uploadLibraryFile,uploadProductImage,visibleImage,voiceMetadata,type ImageKind,type LibraryAccount,type LibraryProduct,type LibraryTalent,type LibraryOutfit,type UploadState} from '../../lib/company-library-api';
 import '../../styles/company/company-library.css';
 import {ACCOUNT_TALENTS_CHANGED,TalentAccountCount} from '../talent/AccountTalent';
-import {nativeAuthBridge} from '../../utils/bridge';
+import {nativeAuthBridge} from '../../lib/bridge';
 import {supportsIntro} from '../../../shared/intro';
-import {companyPaths} from '../../utils/company-navigation';
+import {companyPaths} from '../../app/company-navigation';
 import {currentMotion} from '../../hooks/motion-preference';
-import {useBuildNavigation} from '../../utils/build-refresh';
-import {goPage} from '../../utils/navigation';
+import {useBuildNavigation} from '../../app/build-refresh';
+import {goPage} from '../../app/navigation';
 
 function useIntroNav(){const host=typeof window==='undefined'?undefined:nativeAuthBridge(),[available,setAvailable]=useState(!host);useEffect(()=>{let alive=true;if(host)void Promise.resolve(host.getDevice?.()).then(d=>{if(alive)setAvailable(supportsIntro(d?.clientVersion));}).catch(()=>{});return()=>{alive=false;};},[]);return available;}
 /** 素材库三个入口（开头库要好麦版本够新）；顶栏里收成一个“素材库”下拉。 */

@@ -2,18 +2,18 @@ import {useCallback,useEffect,useRef,useState,useSyncExternalStore,type CSSPrope
 import type {CurrentUser} from '../../../shared/schema';
 import {editingHelpReasonLimit,editingPatrolAlertAfterMs,editingSteps,stepForStage,type EditingHelpRequest} from '../../../shared/editing/editing-dist-ui';
 import type {EditingGroupAlert} from '../../../server/modules/editing/editing-dist-alerts';
-import {cutTotals,type EditingOverview as Overview} from '../../utils/company-snapshots';
+import {cutTotals,type EditingOverview as Overview} from '../../lib/company-snapshots';
 import {CloseEditingHelpButton,CloseStaleEditingHelp} from '../workspace/CloseStaleEditingHelp';
-import {api} from '../../utils/api';
+import {api} from '../../lib/api';
 import {useCompanySnapshots} from '../../hooks/company-header-context';
-import {editingNavigation,goEditing,goPage} from '../../utils/navigation';
-import {companyPaths as p,cutGroupPath,type CutPath} from '../../utils/company-navigation';
-import {useBuildNavigation} from '../../utils/build-refresh';
+import {editingNavigation,goEditing,goPage} from '../../app/navigation';
+import {companyPaths as p,cutGroupPath,type CutPath} from '../../app/company-navigation';
+import {useBuildNavigation} from '../../app/build-refresh';
 import {CompanyPageHead} from '../../components/CompanyPageHead';
 import {EditingDialog,type EditingConfirmation} from './EditingDialog';
 import {EditingDeliverySettings} from './EditingDeliverySettings';
 import {EditingAgentPanel} from './EditingAgentPanel';
-import {shanghaiDate,shanghaiTime} from '../../utils/editing-dist-health';
+import {shanghaiDate,shanghaiTime} from './editing-dist-health';
 import '../../styles/workspace/editing-dist.css';
 import '../../styles/admin/manage.css';
 

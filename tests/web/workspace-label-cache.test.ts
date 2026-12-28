@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {WorkspaceLabelCache} from '../../src/web/utils/workspace-label-cache';
+import {WorkspaceLabelCache} from '../../src/web/features/publish/workspace-label-cache';
 import {workspaceVideoLabels,folderFileStem} from '../../src/shared/workspace/folder-label';
 import {shortVideoId,videoListNames} from '../../src/shared/video-name';
 function uncached(items:any[]){

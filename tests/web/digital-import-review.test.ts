@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import {digitalImportIssues, digitalImportJoints, digitalImportNotes} from "../../src/web/utils/digital-import-review";
+import {digitalImportIssues, digitalImportJoints, digitalImportNotes} from "../../src/web/features/digital/digital-import-review";
 
 const bowl = "圆圆的小碗，弯弯的勺柄，晃一晃又静下来。";
 const kite = "The red kite is stuck in a tree. Can you see its tail?";

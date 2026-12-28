@@ -3,7 +3,7 @@ import type {talentRanking, VideoData} from '../../../server/modules/video/video
 import type {CurrentUser} from '../../../shared/schema';
 import {compareVideoPlays} from '../../../shared/video-data-ranking';
 import {UnassignedTalents, useAccountTalents} from '../talent/AccountTalent';
-import {api, copyText} from '../../utils/api';
+import {api, copyText} from '../../lib/api';
 import {Avatar} from '../../components/Avatar';
 import {DataWatch, requestVideoPreview} from '../data/DataWatch';
 import {CoverImage} from '../../components/CoverImage';

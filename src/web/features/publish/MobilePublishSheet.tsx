@@ -11,9 +11,9 @@ import {
   timestamp,
   type Entry,
 } from "../../../shared/publish/mobile-publish-sheet";
-import { api, HttpError } from "../../utils/api";
+import { api, HttpError } from "../../lib/api";
 import type { CurrentUser } from "../../../shared/schema";
-import { companyPaths, memberReviewsPath } from "../../utils/company-navigation";
+import { companyPaths, memberReviewsPath } from "../../app/company-navigation";
 import type {
   MobileData,
   MobilePlan,
@@ -23,7 +23,7 @@ import {
   accounts as demoAccounts,
   demoClips,
   products as demoProducts,
-} from "../../utils/mobile-publish-sheet-mock";
+} from "./mobile-publish-sheet-mock";
 import "../../styles/publish/mobile-publish-sheet.css";
 
 type Draft = { created: number; rows: Entry[]; step: number; number: string };

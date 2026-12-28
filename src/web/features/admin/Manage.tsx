@@ -5,13 +5,13 @@ import {compareManageSales,manageTotals,manageMoney as money,managePlays as num,
 import type {VideoData} from '../../../server/modules/video/video-data';
 import {beijingDay} from '../../../server/utils/video-data-time';
 import type {ManageAccountIssues} from '../../../shared/core/manage-issues';
-import {api,logoutRequest} from '../../utils/api';
+import {api,logoutRequest} from '../../lib/api';
 import {goPage} from '../../hooks/video-read';
 import {DataWatch} from '../data/DataWatch';
-import {adTentative,isAdCoverageStale} from '../../utils/ad-freshness';
+import {adTentative,isAdCoverageStale} from '../../lib/ad-freshness';
 import {Avatar,AvatarEditor} from '../../components/Avatar';
 import {Sheet} from '../../components/ui';
-import {memberNav} from '../../utils/navigation';
+import {memberNav} from '../../app/navigation';
 import {TopNav} from '../../components/TopNav';
 import {useCompanyHeader,useCompanySnapshots} from '../../hooks/company-header-context';
 import '../../styles/admin/manage.css';

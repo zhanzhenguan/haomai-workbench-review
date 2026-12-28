@@ -1,7 +1,7 @@
 import {useRef,useState} from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import type {Intro,IntroTalent} from '../../../shared/intro';
-import {introDuration} from '../../utils/intro-api';
+import {introDuration} from '../../lib/intro-api';
 import {IntroThumb} from '../qihao/IntroLibrary';
 import {IntroTalentAvatar} from './IntroTalentAvatar';
 import '../../styles/workspace/intro-library.css';

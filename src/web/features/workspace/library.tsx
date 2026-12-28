@@ -1,8 +1,8 @@
-import {timedBridge} from '../../utils/perf';
+import {timedBridge} from '../../lib/perf';
 import {useEffect,useRef,useState} from 'react';
-import {api} from '../../utils/api';
+import {api} from '../../lib/api';
 import {beginButtonFeedback} from '../motion/motion-feedback';
-import type {LibraryState} from '../../utils/bridge';
+import type {LibraryState} from '../../lib/bridge';
 import {checkLibraryRoot,LIBRARY_ROOT_HINT,LIBRARY_ROOT_MAX} from '../../../shared/workspace/library-root';
 import '../../styles/workspace/library.css';
 

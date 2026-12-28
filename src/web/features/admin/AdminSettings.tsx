@@ -1,20 +1,20 @@
-import {editingNavigation,goEditing,goManage} from '../../utils/navigation';
+import {editingNavigation,goEditing,goManage} from '../../app/navigation';
 import {CompanyPageHead} from '../../components/CompanyPageHead';
 import {useCompanyHeader} from '../../hooks/company-header-context';
-import {PollTimeoutNotice} from '../../utils/poll-timeout';
+import {PollTimeoutNotice} from '../../lib/poll-timeout';
 import {ExperienceSettings} from '../data/Experience';
 import {CompanySystemSettings} from '../company/CompanySystemSettings';
 import {useEffect,useReducer,useRef,useState} from "react";
 import {AvatarEditor} from "../../components/Avatar";
 import {AdminSettingsUiController} from "../../generated/AdminSettingsUiController";
 import {AdminSettingsView} from "../../generated/AdminSettingsView";
-import {api,invalidateSession,type HttpError} from "../../utils/api";
-import {startClock,stopClock,clockValues,uiAction} from "../../utils/page-runtime";
+import {api,invalidateSession,type HttpError} from "../../lib/api";
+import {startClock,stopClock,clockValues,uiAction} from "../../app/page-runtime";
 import {beginButtonFeedback} from "../motion/motion-feedback";
 import {checkLibraryRoot} from "../../../shared/workspace/library-root";
 type LibraryGroup={id:string;name:string;libraryRoot:string};
 import {Sheet} from "../../components/ui";
-import {nativeAuthBridge} from '../../utils/bridge';
+import {nativeAuthBridge} from '../../lib/bridge';
 import {MakeAdminCard} from './MakeAdmin';
 import {BenchmarkUI,BenchmarkLayer} from '../data/BenchmarkUI';
 

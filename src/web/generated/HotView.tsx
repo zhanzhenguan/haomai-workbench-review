@@ -3,7 +3,7 @@ import { Fragment } from "react";
 import { PrototypeModal } from "../components/ui";
 import { Avatar } from "../components/Avatar";
 import {CoverImage} from "../components/CoverImage";
-import {webStyleNonce} from "../utils/web-style-nonce";
+import {webStyleNonce} from "../lib/web-style-nonce";
 import css from "./Hot.css?inline";
 import {HotCover} from "../features/hot/HotCover";
 import {HotRemoveButton,HotRemoved} from "../features/hot/HotRemoval";

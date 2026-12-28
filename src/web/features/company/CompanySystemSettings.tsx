@@ -2,7 +2,7 @@ import {useEffect,type ReactNode} from 'react';
 import {CompanyPageHead} from '../../components/CompanyPageHead';
 import {MakeAdminCard} from '../admin/MakeAdmin';
 import {PageSettingResult} from '../motion/PageMotion';
-import {perfReady} from '../../utils/perf';
+import {perfReady} from '../../lib/perf';
 import '../../styles/company/company-gemini-4.css';
 
 function Panel({title,children,className=''}:{title:string;children:ReactNode;className?:string}){

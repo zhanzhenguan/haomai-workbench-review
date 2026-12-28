@@ -1,7 +1,7 @@
 import {useEffect,useState} from 'react';
-import {api} from '../../utils/api';
+import {api} from '../../lib/api';
 import {cloneStatus,canRetry,useClone} from '../clone/CloneEntry';
-import {blockedNote,cloneBlocked} from '../../utils/clone-blocked';
+import {blockedNote,cloneBlocked} from '../clone/clone-blocked';
 import '../../styles/company/company-gemini-3.css';
 
 type Status={settings:{concurrency:number;confirmLines:boolean};queue:{status:string;count:number}[];

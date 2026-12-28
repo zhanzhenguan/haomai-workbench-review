@@ -5,8 +5,8 @@ import type {BenchmarkUI} from '../data/BenchmarkUI';
 import {CoverImage} from '../../components/CoverImage';
 import {HotRemoveButton, HotRemoved} from '../hot/HotRemoval';
 import {ManagedVideo} from '../make/ManagedVideo';
-import {companyPaths} from '../../utils/company-navigation';
-import {useBuildNavigation} from '../../utils/build-refresh';
+import {companyPaths} from '../../app/company-navigation';
+import {useBuildNavigation} from '../../app/build-refresh';
 import {goPage} from '../../hooks/video-read';
 import '../../styles/company/company-gemini-3.css';
 

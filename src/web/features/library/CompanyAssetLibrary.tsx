@@ -1,9 +1,9 @@
 import {useEffect,useState} from 'react';
 import type {CurrentUser} from '../../../shared/schema';
-import {api} from '../../utils/api';
+import {api} from '../../lib/api';
 import {LibraryImage} from './CompanyLibrary';
-import {approvedImage,isLibraryManager,type LibraryProduct,type LibraryTalent} from '../../utils/company-library-api';
-import {companyPaths} from '../../utils/company-navigation';
+import {approvedImage,isLibraryManager,type LibraryProduct,type LibraryTalent} from '../../lib/company-library-api';
+import {companyPaths} from '../../app/company-navigation';
 import {goPage} from '../../hooks/video-read';
 import '../../styles/company/company-gemini-4.css';
 

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import type {EditingCheckItem} from '../../src/shared/editing/editing-dist-ui';
-import {checkCopy} from '../../src/web/utils/editing-dist-health';
+import {checkCopy} from '../../src/web/features/editing/editing-dist-health';
 
 const share=(value:EditingCheckItem['value'],status:EditingCheckItem['status']='bad',group='四组')=>
   checkCopy({key:'share',status,value},null,null,false,group);

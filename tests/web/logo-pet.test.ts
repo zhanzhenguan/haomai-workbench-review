@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {advanceLogoGoal,extractLogoState,hotLogoState,loginLogoState,makeLogoState,workbenchLogoState,logoCaption,logoPeriod,logoTier,type LogoContext,type LogoData,type LogoPage,type LogoState} from '../../src/web/utils/logo-pet-state';
+import {advanceLogoGoal,extractLogoState,hotLogoState,loginLogoState,makeLogoState,workbenchLogoState,logoCaption,logoPeriod,logoTier,type LogoContext,type LogoData,type LogoPage,type LogoState} from '../../src/web/lib/logo-pet-state';
 const now=Date.parse('2026-11-13T14:00:00+08:00');
 const day:LogoContext={online:true,hour:14,justHitGoal:false,now};
 const all:LogoData={connection:'offline',extra:'publish-error',failureAt:now,submitFeedback:{phase:'failed'},run:{phase:'scan',st:{a:'held'}},items:[{st:'make'},{st:'pub'}],count:10};

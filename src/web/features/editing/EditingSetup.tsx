@@ -1,5 +1,5 @@
 import {useId,useRef,useState,type CSSProperties,type KeyboardEvent,type MouseEvent,type ReactNode} from 'react';
-import {api} from '../../utils/api';
+import {api} from '../../lib/api';
 import {SETUP_WINDOWS_DEFAULT,SETUP_WINDOWS_MAX,cleanSetupPath,setupPathProblem,type EditingSetup,type EditingSetupSaved} from '../../../shared/editing/editing-setup';
 
 const names='甲乙丙丁戊己庚辛'.split('');

@@ -1,5 +1,5 @@
 import {useState} from 'react';
-import {api} from '../../utils/api';
+import {api} from '../../lib/api';
 import {Sheet} from '../../components/ui';
 const changed=()=>window.dispatchEvent(new Event('haomai:hot-list-changed'));
 export function HotRemoveButton({id,scope}:{id:string;scope:'mine'|'company'}){

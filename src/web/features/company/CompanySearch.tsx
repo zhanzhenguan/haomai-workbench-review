@@ -1,10 +1,10 @@
 import * as Dialog from '@radix-ui/react-dialog';
 import {useEffect,useId,useLayoutEffect,useRef,useState,type ComponentType,type KeyboardEvent,type RefObject} from 'react';
 import {roleLabels} from '../../../shared/core/role-labels';
-import {api} from '../../utils/api';
-import {editingFieldFocused,useBuildNavigation} from '../../utils/build-refresh';
-import {companyPaths,type CompanyIcon,type CompanySection} from '../../utils/company-navigation';
-import {goPage} from '../../utils/navigation';
+import {api} from '../../lib/api';
+import {editingFieldFocused,useBuildNavigation} from '../../app/build-refresh';
+import {companyPaths,type CompanyIcon,type CompanySection} from '../../app/company-navigation';
+import {goPage} from '../../app/navigation';
 import '../../styles/company/company-search.css';
 
 type NamedItem={id:string;name:string};

@@ -1,6 +1,6 @@
 import {useEffect,useState} from 'react';
 import type {EditingDeliveryMode,EditingDeliverySettings as Settings} from '../../../shared/editing/editing-dist-ui';
-import {api} from '../../utils/api';
+import {api} from '../../lib/api';
 
 type Change={default:EditingDeliveryMode}|{senderId:string;mode:EditingDeliveryMode|null};
 const errorMessage=(err:unknown)=>err instanceof Error?err.message:'读取或保存交付设置失败';

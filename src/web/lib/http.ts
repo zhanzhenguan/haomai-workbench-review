@@ -1,10 +1,10 @@
 // 通用 HTTP 请求封装：fetch 包装、超时与重试、错误归一、CSRF/请求头、ETag 复用。
-// 对外仍由 utils/api.ts 统一 re-export，调用点无需改动。
-import {configurePerf,measuredFetch,perfMetadata} from '../utils/perf';
-import { nativeAuthBridge, type NativeSession } from '../utils/bridge';
+// 对外仍由 lib/api.ts 统一 re-export，调用点无需改动。
+import {configurePerf,measuredFetch,perfMetadata} from './perf';
+import { nativeAuthBridge, type NativeSession } from './bridge';
 import {isAiResultPath,nativeAiMessages,type NeedModelResponse} from '../../shared/native-ai';
 import {WEB_BUILD_HEADER} from '../../shared/web-build';
-import {noteServerBuild,withWebUpload} from '../utils/build-refresh';
+import {noteServerBuild,withWebUpload} from '../app/build-refresh';
 import {MEDIA_RENEW_MARGIN,responseMediaExpiry} from '../../shared/media-expiry';
 export class HttpError extends Error {
   constructor(

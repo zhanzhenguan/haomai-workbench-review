@@ -4,7 +4,7 @@ import {startTransition, useEffect, useLayoutEffect, useRef, useState, type Keyb
 import '../../generated/DraftDates.css';
 import {FolderCelebration} from '../publish/PublishDateControls';
 import {canMove, PageNumber} from '../motion/PageMotion';
-import type {DraftDate} from '../../utils/draft-dates';
+import type {DraftDate} from '../publish/draft-dates';
 
 type Arrival = {id: string; img?: string};
 type Model = {

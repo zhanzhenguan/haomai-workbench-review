@@ -1,9 +1,9 @@
-import {PollTimeoutNotice} from '../utils/poll-timeout';
-import {currentReadState} from '../utils/video-data-roster';
-import {timedBridge} from '../utils/perf';
+import {PollTimeoutNotice} from '../lib/poll-timeout';
+import {currentReadState} from '../lib/video-data-roster';
+import {timedBridge} from '../lib/perf';
 import {useCallback,useEffect,useLayoutEffect,useRef,useState} from 'react';
-import {api} from '../utils/api';
-import {bridge} from '../utils/bridge';
+import {api} from '../lib/api';
+import {bridge} from '../lib/bridge';
 import type {WorkbenchReadSummary} from '../../server/modules/video/video-data';
 
 export type VideoReadProblem={accountId:string;accountName:string;result:'scan_required'|'not_logged_here'|'failed'|'quota_reached'|'upload_pending'|'upload_failed';message:string;scan?:{reason:'unselected'|'expired';accounts:string}};
@@ -33,7 +33,7 @@ export class MockVideoReadBridge implements VideoReadBridge {
   async openLogin(){await this.read();}
   subscribe(h:(s:VideoReadState)=>void){this.handlers.add(h);return()=>{this.handlers.delete(h);};}
 }
-export {goPage} from '../utils/navigation';
+export {goPage} from '../app/navigation';
 export const videoNumber=(n:number|null|undefined)=>n===null||n===undefined?'—':n.toLocaleString('en-US');
 const clockTime=new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',hour:'2-digit',minute:'2-digit',hour12:false});
 export const videoTime=(at:number|null|undefined)=>at?clockTime.format(at):'—';

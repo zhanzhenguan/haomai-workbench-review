@@ -1,4 +1,4 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {importMotionRows} from '../../src/web/utils/page-motion-import';
+import test from 'node:test';import assert from 'node:assert/strict';import {importMotionRows} from '../../src/web/app/page-motion-import';
 const items=[{id:'one',product:'离线草稿 1'},{id:'two',product:'离线草稿 2'}],rows=(p:any)=>importMotionRows(['one','two'],items,p);
 test('missing progress has no invented bytes, elapsed, ETA or percent',()=>{assert.deepEqual(rows({})[0],{id:'one',name:'离线草稿 1',label:'准备导入',state:'waiting',progress:undefined,detail:''});});
 test('copy uses actual bytes and elapsed but no ETA when absent',()=>{const r=rows({one:{stage:'copy',completedBytes:5242880,totalBytes:10485760,elapsedMs:2350}})[0];assert.equal(r.progress,50);assert.equal(r.detail,'5.0 MB / 10.0 MB · 已用 2 秒');assert.ok(!r.detail.includes('剩'));});

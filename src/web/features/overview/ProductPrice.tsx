@@ -1,5 +1,5 @@
 import {useEffect,useRef,useState} from 'react';
-import {libraryWrite,type LibraryProduct} from '../../utils/company-library-api';
+import {libraryWrite,type LibraryProduct} from '../../lib/company-library-api';
 
 export function ProductPrice({product:p,manager,inline=false,autoFocus=false,onSaved,onSaving}:{product:LibraryProduct;manager:boolean;inline?:boolean;autoFocus?:boolean;onSaved:(price:number|null)=>void;onSaving?:(saving:boolean)=>void}){
  const [value,setValue]=useState(p.price==null?'':String(p.price)),[editing,setEditing]=useState(false),[saving,setSaving]=useState(false),[saved,setSaved]=useState(false),[error,setError]=useState('');

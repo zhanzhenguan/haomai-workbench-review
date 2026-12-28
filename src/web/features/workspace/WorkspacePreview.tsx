@@ -3,8 +3,8 @@ import {CoverImage,useCover} from '../../components/CoverImage';
 import {ManagedVideo} from '../make/ManagedVideo';
 import {IntroPreviewVideo} from '../intro/IntroPreviewVideo';
 import type {Intro} from '../../../shared/intro';
-import {copyText} from '../../utils/api';
-import {introDuration} from '../../utils/intro-api';
+import {copyText} from '../../lib/api';
+import {introDuration} from '../../lib/intro-api';
 import '../../styles/workspace/intro-library.css';
 
 export function WorkspacePreviewTitle({title,canCopy}:{title:string;canCopy:boolean}){

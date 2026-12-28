@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {makingState,batchMaking,prepareMakingView,type EditingStage} from '../../src/web/utils/digital-making';
+import {makingState,batchMaking,prepareMakingView,type EditingStage} from '../../src/web/features/motion/digital-making';
 
 const words={submitted:['正在剪辑','剪好后到工作台“剪映里”导入'],ready:['剪好了','去工作台“剪映里”导入'],imported:['去剪映','在剪映里导出后会自动回到“可以发”'],exported:['可以发','到工作台“可以发”安排发布'],published:['已发','已经发出去了']};
 const item=(stage:EditingStage)=>({id:stage,batchId:'batch',status:'handed',audioId:'audio',hasVideo:true,editing:{stage,updatedAt:123456}});

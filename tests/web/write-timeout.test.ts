@@ -12,9 +12,9 @@ function fixture(fetcher:(url:string,options:any)=>Promise<any>){
   runInNewContext(compiled,{
     exports,AbortController,DOMException,FormData,URL,Date,JSON,Headers,
     setTimeout:(fn:()=>void,ms:number)=>{deadlines.push(ms);return setTimeout(fn,5);},clearTimeout,
-    require:(name:string)=>name==='../utils/perf'?{measuredFetch:fetcher,configurePerf:()=>{}}:
-      name==='../utils/bridge'?{nativeAuthBridge:()=>null}:name==='../../shared/media-expiry'?{MEDIA_RENEW_MARGIN:0,responseMediaExpiry:()=>Infinity}:
-      name==='../utils/build-refresh'?{noteServerBuild:()=>{},withWebUpload:(upload:()=>Promise<unknown>)=>upload()}:
+    require:(name:string)=>name==='./perf'?{measuredFetch:fetcher,configurePerf:()=>{}}:
+      name==='./bridge'?{nativeAuthBridge:()=>null}:name==='../../shared/media-expiry'?{MEDIA_RENEW_MARGIN:0,responseMediaExpiry:()=>Infinity}:
+      name==='../app/build-refresh'?{noteServerBuild:()=>{},withWebUpload:(upload:()=>Promise<unknown>)=>upload()}:
       name==='../../shared/web-build'?{WEB_BUILD_HEADER:'x-haomai-build'}: {},
   });
   return {api:exports.api,deadlines};

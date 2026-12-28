@@ -3,8 +3,8 @@ import {MotionSetting} from '../hooks/motion-preference';
 import {GroupLibrarySetting,LibrarySetting} from '../features/workspace/library';
 import { useEffect, useRef, useState } from "react";
 import type { CurrentUser } from "../../shared/schema";
-import { api, privateMedia } from "../utils/api";
-import {webStyleNonce} from "../utils/web-style-nonce";
+import { api, privateMedia } from "../lib/api";
+import {webStyleNonce} from "../lib/web-style-nonce";
 import css from "../styles/publish/Avatar.css?inline";
 
 type AvatarUser = Pick<CurrentUser, "id" | "name"> & { avatarAt?: number };

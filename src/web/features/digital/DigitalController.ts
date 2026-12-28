@@ -1,15 +1,15 @@
 // @ts-nocheck
 import {DigitalHumanUiController} from "../../generated/DigitalHumanUiController";
-import {bridge} from "../../utils/bridge";
-import {memberNav} from "../../utils/navigation";
-import {api,copyText,clockParts,dateText} from "../../utils/api";
+import {bridge} from "../../lib/bridge";
+import {memberNav} from "../../app/navigation";
+import {api,copyText,clockParts,dateText} from "../../lib/api";
 import {createCopyProductMatcher} from "../../../shared/workspace/copy-product-mismatch";
 import {copyBrandMismatch,copyBrandWarning} from "../../../shared/workspace/copy-brand-mismatch";
-import {brandConfirmRows,brandConfirmed,markBrandConfirmed} from "../../utils/brand-confirm";
+import {brandConfirmRows,brandConfirmed,markBrandConfirmed} from "../publish/brand-confirm";
 import {beginButtonFeedback} from "../motion/motion-feedback";
-import {sameDigitalSnapshot,captureDigitalSnapshot} from '../../utils/digital-snapshot';
-import {firstRunProgress, missingVoiceHint, type FirstRunProgress, type GuideAction} from "../../utils/digital-first-run";
-import {digitalImportIssues, digitalImportJoints, digitalImportNotes} from "../../utils/digital-import-review";
+import {sameDigitalSnapshot,captureDigitalSnapshot} from './digital-snapshot';
+import {firstRunProgress, missingVoiceHint, type FirstRunProgress, type GuideAction} from "./digital-first-run";
+import {digitalImportIssues, digitalImportJoints, digitalImportNotes} from "./digital-import-review";
 const timeFormat=new Intl.DateTimeFormat("zh-CN",{hour:"2-digit",minute:"2-digit",hour12:false});
 const batchDay=new Intl.DateTimeFormat("zh-CN",{timeZone:"Asia/Shanghai",month:"numeric",day:"numeric"});
 const time=(at)=>timeFormat.format(new Date(at));

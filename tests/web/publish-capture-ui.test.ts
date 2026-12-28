@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {readPublicationBatches, refreshPublicationRun, publicationNeedsCheck, publishedTimeText,publicationLoginReason,publicationBridgeRecord,canRetryPublication,publicationFailureSubtitle} from '../../src/web/utils/publish-capture';
+import {readPublicationBatches, refreshPublicationRun, publicationNeedsCheck, publishedTimeText,publicationLoginReason,publicationBridgeRecord,canRetryPublication,publicationFailureSubtitle} from '../../src/web/features/publish/publish-capture';
 
 const now = 1_794_000_000_000;
 

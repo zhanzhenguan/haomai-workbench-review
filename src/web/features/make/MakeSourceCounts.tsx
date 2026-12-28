@@ -1,5 +1,5 @@
 import {useState} from 'react';
-import {api} from '../../utils/api';
+import {api} from '../../lib/api';
 import type {Dashboard} from '../../../shared/core/dashboard';
 export function MakeSourceCounts({data,onRestored}:{data:Dashboard;onRestored?:()=>Promise<void>}){
   const [showExpired,setShowExpired]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState('');

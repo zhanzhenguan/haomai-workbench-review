@@ -4,7 +4,7 @@ import {useCallback,useEffect,useId,useLayoutEffect,useRef,useState,type CSSProp
 import type {VideoData} from '../../../server/modules/video/video-data';
 import type {ManageAccount} from '../../../shared/core/manage';
 import {isThrottled,type ManageAccountIssues,type ManageIssue,type ManageThrottle} from '../../../shared/core/manage-issues';
-import {api} from '../../utils/api';
+import {api} from '../../lib/api';
 import {DataWatch,type ManagePeriod} from '../data/DataWatch';
 import {CoverImage} from '../../components/CoverImage';
 import '../../styles/admin/manage-issues.css';

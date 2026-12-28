@@ -4,7 +4,7 @@ import {CompanyHeaderSummary,useCompanyHeader,useCompanyDashboardSnapshot} from 
 import {CompanyPageHead} from '../../components/CompanyPageHead';
 import {OverviewData} from '../company/CompanyBoard';
 import {Roster} from '../staff/Roster';
-import {companyPaths as p} from '../../utils/company-navigation';
+import {companyPaths as p} from '../../app/company-navigation';
 import {useCompanyHot} from '../../hooks/company-hot';
 import {CompanyHotWall} from '../company/CompanyHotWall';
 import {CompanyCloneProgress} from '../company/CompanyCloneProgress';
@@ -13,7 +13,7 @@ import { useEffect, useRef, useState } from "react";
 import { AvatarEditor } from "../../components/Avatar";
 import { beginButtonFeedback, buttonFeedback } from "../motion/motion-feedback";
 import { AdminView } from "../../generated/AdminView";
-import { api, clockParts, copyText, HttpError } from "../../utils/api";
+import { api, clockParts, copyText, HttpError } from "../../lib/api";
 import { Sheet, useClock } from "../../components/ui";
 import { useDashboard } from "../../hooks/dashboard";
 import {AdminAuditList,readAdminAudit,type AuditLog} from './AdminAuditList';

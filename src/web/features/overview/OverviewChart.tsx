@@ -2,7 +2,7 @@ import {useEffect,useRef,useState,type MouseEvent} from 'react';
 import type {AdHour} from '../../../shared/ad';
 import type {ManagePeriod} from '../../../shared/core/manage';
 import {MetricValue} from './Overview';
-import {overviewYuan} from '../../utils/overview-data';
+import {overviewYuan} from './overview-data';
 
 const lines=[
  ['cost','消耗','#5a86d6','costFen'],

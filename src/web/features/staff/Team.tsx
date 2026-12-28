@@ -3,10 +3,10 @@ import {useEffect, useRef, useState} from 'react';
 import type {CurrentUser} from '../../../shared/schema';
 import {TeamView} from '../../generated/TeamView';
 import {useDashboard} from '../../hooks/dashboard';
-import {memberNav, type MemberRoute} from '../../utils/navigation';
+import {memberNav, type MemberRoute} from '../../app/navigation';
 import {AvatarEditor} from '../../components/Avatar';
 import {Sheet} from '../../components/ui';
-import {logoutRequest} from '../../utils/api';
+import {logoutRequest} from '../../lib/api';
 
 export function TeamPage({tab='team',user,theme,onLogout,navigate,digitalEnabled}:{tab?:'team'|'clone';user:CurrentUser;theme:string;onLogout:()=>void;navigate:(route:MemberRoute)=>void;digitalEnabled:boolean}) {
   const [me,setMe]=useState(false),[toast,setToast]=useState('');

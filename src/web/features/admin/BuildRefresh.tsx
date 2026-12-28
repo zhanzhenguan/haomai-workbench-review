@@ -1,6 +1,6 @@
 import React, { useSyncExternalStore } from "react";
 import "../../styles/admin/build-refresh.css";
-import { buildRefreshView, refreshNow, subscribeBuildRefresh } from "../../utils/build-refresh";
+import { buildRefreshView, refreshNow, subscribeBuildRefresh } from "../../app/build-refresh";
 
 /** 1.2.21: thin bar at the top when a newer page is live. It never covers the header's buttons. */
 export function BuildRefreshBar({ theme }: { theme: string }) {

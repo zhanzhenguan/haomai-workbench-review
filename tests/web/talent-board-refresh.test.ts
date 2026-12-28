@@ -27,17 +27,17 @@ function boardHarness(component='TalentBoard',extra:Record<string,unknown>={}){
  const require=(name:string):any=>{
   if(name==='react')return react;
   if(name==='react/jsx-runtime')return {jsx,jsxs:jsx,Fragment:'fragment'};
-  if(name==='../../utils/api')return {api:(path:string)=>{requests.push(path);return new Promise((resolve,reject)=>pending.push({path,resolve,reject}));}};
-  if(name==='../../utils/talent-board-markup')return actualRequire('../../src/web/utils/talent-board-markup.ts');
+  if(name==='../../lib/api')return {api:(path:string)=>{requests.push(path);return new Promise((resolve,reject)=>pending.push({path,resolve,reject}));}};
+  if(name==='./talent-board-markup')return actualRequire('../../src/web/features/talent/talent-board-markup.ts');
   if(name==='../data/DataWatch')return {DataWatch:()=>null};
   if(name==='../../components/CoverImage')return {privateMedia:async(s:string)=>s};
-  if(name==='../../utils/talent-board-effects')return {mountTalentEffects:()=>undefined};
+  if(name==='./talent-board-effects')return {mountTalentEffects:()=>undefined};
   if(name==='../../hooks/motion-preference')return {useMotionPreference:()=>'full'};
   if(name==='./AccountTalent')return {useAccountTalents:()=>({allowed:false,accounts:[],talents:[]}),UnassignedTalents:()=>null};
   if(name==='../../hooks/video-read')return {goPage:()=>undefined};
   if(name==='../../../shared/video-data-ranking')return actualRequire('../../src/shared/video-data-ranking.ts');
   if(name==='../../../shared/ad')return actualRequire('../../src/shared/ad.ts');
-  if(name==='../../utils/ad-freshness')return actualRequire('../../src/web/utils/ad-freshness.ts');
+  if(name==='../../lib/ad-freshness')return actualRequire('../../src/web/lib/ad-freshness.ts');
   if(name==='../data/DataMotion')return {DataCover:()=>null};
   if(name.endsWith('.css'))return {};
   throw Error('Unexpected component dependency: '+name);

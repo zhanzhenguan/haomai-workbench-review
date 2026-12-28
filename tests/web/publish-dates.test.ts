@@ -1,9 +1,9 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {groupPublishDates,advanceDateCompletions} from '../../src/web/utils/publish-dates';
-import {downloadWorkspaceVideos,downloadFailure} from '../../src/web/utils/workspace-downloads';
-import type {HaomaiBridge} from '../../src/web/utils/bridge';
-import {CHEER} from '../../src/web/utils/logo-pet-art';
+import {groupPublishDates,advanceDateCompletions} from '../../src/web/lib/publish-dates';
+import {downloadWorkspaceVideos,downloadFailure} from '../../src/web/features/workspace/workspace-downloads';
+import type {HaomaiBridge} from '../../src/web/lib/bridge';
+import {CHEER} from '../../src/web/lib/logo-pet-art';
 
 const now=Date.parse('2026-11-17T12:00:00+08:00');
 const row=(id:string,day=17,st='pub')=>({id,st,submittedAt:Date.parse('2026-11-'+day+'T10:00:00+08:00'),img:id+'.jpg'});
