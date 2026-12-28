@@ -1,18 +1,18 @@
 import {isolatedSql,isolatedParams} from '../../auth/permission-flags.js';
 import {randomUUID} from 'node:crypto';
 import sharp from 'sharp';
-import {makeOutfitAvatar} from '../media/outfit-avatar.js';
+import {makeOutfitAvatar} from '../media/media-outfit-avatar.js';
 import {z} from 'zod';
 import type {FastifyInstance,FastifyRequest} from 'fastify';
 import {ApiError,audit,type UserRow} from '../../auth/auth.js';
 import type {LedgerDatabase} from '../../db.js';
 import type {Config} from '../../infra/config.js';
 import {signCos,signStableImage,signVideoPlay} from '../video/video-preview-storage.js';
-import {coverCache} from '../media/cover-cache.js';
-import {styleLayer,ensureStyleNames,bumpStyleVersion,cancelStyleSamples} from '../review/talent-style-domain.js';
+import {coverCache} from '../media/media-cover-cache.js';
+import {styleLayer,ensureStyleNames,bumpStyleVersion,cancelStyleSamples} from '../review/review-talent-style-domain.js';
 import {imageKinds,libraryManager,libraryAdmin,libraryTalent,libraryOutfit,requireLibraryProduct,type LibraryRow as Row} from './library-domain.js';
 import {startClonePriceReview} from '../clone/clone-price-review.js';
-import {planQihao} from '../qihao/qihao.js';
+import {planQihao} from '../qihao/qihao-qihao.js';
 import {copyProductCatalog} from '../product/product-names.js';
 
 type Guard=(req:FastifyRequest)=>Promise<void>;

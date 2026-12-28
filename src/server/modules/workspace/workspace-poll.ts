@@ -2,10 +2,10 @@ import {createHash} from 'node:crypto';
 import type {FastifyInstance,FastifyReply,FastifyRequest} from 'fastify';
 import type {LedgerDatabase} from '../../db.js';
 import type {Config} from '../../infra/config.js';
-import {QUEUE_MAX_AGE} from '../review/backlog.js';
+import {QUEUE_MAX_AGE} from '../review/review-backlog.js';
 import {DAY} from '../../auth/auth.js';
-import {dayStart} from '../dashboard/service.js';
-import {recoverNeverPrepared} from '../publish/service.js';
+import {dayStart} from '../dashboard/dashboard-service.js';
+import {recoverNeverPrepared} from '../publish/publish-service.js';
 import {workspaceDependencies,workspaceIntroKeys,workspaceQihaoSlotRef,workspaceRevisionReader} from './workspace-revisions.js';
 
 // Predicate boundaries, not a refresh interval. At an inclusive endpoint we

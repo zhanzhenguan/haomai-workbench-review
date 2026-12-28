@@ -9,7 +9,7 @@ import {openDatabase,migrations} from '../../src/server/db';
 import {buildApp} from '../../src/server/app';
 import {readConfig} from '../../src/server/infra/config';
 import {createSession,DAY,getUser} from '../../src/server/auth/auth';
-import {getTeam} from '../../src/server/modules/staff/team';
+import {getTeam} from '../../src/server/modules/staff/staff-team';
 const now=Date.parse('2026-11-01T14:30:00+08:00');
 let db:ReturnType<typeof openDatabase>,app:Awaited<ReturnType<typeof buildApp>>,dir:string;
 let ids:Record<string,string>,headers:Record<string,Record<string,string>>,accs:Record<string,string>;

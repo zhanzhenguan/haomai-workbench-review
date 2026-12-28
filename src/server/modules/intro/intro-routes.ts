@@ -4,8 +4,8 @@ import type {LedgerDatabase} from '../../db.js';
 import type {Config} from '../../infra/config.js';
 import {readIntroObject} from './intro-object.js';
 import {registerIntroUploads} from './intro-uploads-routes.js';
-import {beginIntroUpload,confirmIntroReady,deleteIntro,introLibrary,introPreviewTarget,patchIntro,requireIntroStorage,restoreIntro} from './service.js';
-import {introListQuery,introPatchInput,introPreviewQuery,introUploadInput,introUuid} from './schema.js';
+import {beginIntroUpload,confirmIntroReady,deleteIntro,introLibrary,introPreviewTarget,patchIntro,requireIntroStorage,restoreIntro} from './intro-service.js';
+import {introListQuery,introPatchInput,introPreviewQuery,introUploadInput,introUuid} from './intro-schema.js';
 
 export function registerIntros(app:FastifyInstance,db:LedgerDatabase,config:Config,now:()=>number,auth:(req:FastifyRequest)=>Promise<void>){
   registerIntroUploads(app,db,()=>requireIntroStorage(config),now,auth);

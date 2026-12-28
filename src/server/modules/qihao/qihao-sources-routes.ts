@@ -1,10 +1,10 @@
 import type {FastifyInstance,FastifyRequest} from 'fastify';
 import type {VideoStorage} from '../../infra/config.js';
 import type {LedgerDatabase} from '../../db.js';
-import {coverCache} from '../media/cover-cache.js';
+import {coverCache} from '../media/media-cover-cache.js';
 import {qihaoCoverReader} from './qihao-covers.js';
-import {createQihaoSources,failQihaoSource,finishQihaoSource,prepareQihaoSourceUpload,qihaoSourceCover} from './service.js';
-import {entries,proof,sourceFailureInput,sourceIdParams} from './schema.js';
+import {createQihaoSources,failQihaoSource,finishQihaoSource,prepareQihaoSourceUpload,qihaoSourceCover} from './qihao-service.js';
+import {entries,proof,sourceFailureInput,sourceIdParams} from './qihao-schema.js';
 
 export function registerQihaoSources(app:FastifyInstance,db:LedgerDatabase,now:()=>number,
   auth:(req:FastifyRequest)=>Promise<void>,native:(req:FastifyRequest)=>Promise<void>,

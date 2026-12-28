@@ -6,11 +6,11 @@ import {join} from 'node:path';
 import {test} from 'node:test';
 import Fastify from 'fastify';
 import {ApiError, DAY, getUser, type UserRow} from '../../src/server/auth/auth';
-import {dayStart} from '../../src/server/modules/dashboard/service';
+import {dayStart} from '../../src/server/modules/dashboard/dashboard-service';
 import {openDatabase, type LedgerDatabase} from '../../src/server/db';
-import {dashboardPublishDay, readCalendarDay, readCalendarMonth} from '../../src/server/modules/publish/service';
+import {dashboardPublishDay, readCalendarDay, readCalendarMonth} from '../../src/server/modules/publish/publish-service';
 import register from '../../src/server/modules/publish/publish-calendar-routes';
-import {openStaffReader} from '../../src/server/modules/staff/staff';
+import {openStaffReader} from '../../src/server/modules/staff/staff-staff';
 
 const midnight = Date.parse('2026-12-01T00:00:00+08:00');
 const now = midnight + 3600_000;

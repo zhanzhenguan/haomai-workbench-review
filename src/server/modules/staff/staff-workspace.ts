@@ -1,12 +1,12 @@
 import { DAY, type UserRow } from '../../auth/auth.js';
 import type { LedgerDatabase } from '../../db.js';
-import { dayStart } from '../dashboard/service.js';
+import { dayStart } from '../dashboard/dashboard-service.js';
 import { accountUserSql, resolveAccountId } from '../../auth/account-identity.js';
 import { latestAccountStats } from '../account/account-stats-cache.js';
-import { captureAccountRead, currentStatsAccountIds, publishingAccounts, repeatPublishLock, workspacePublishDay, workspaceRepeats } from '../publish/service.js';
+import { captureAccountRead, currentStatsAccountIds, publishingAccounts, repeatPublishLock, workspacePublishDay, workspaceRepeats } from '../publish/publish-service.js';
 import { readReviewMarks } from '../review/review-marks.js';
 import { groupHotRanking } from '../hot/hot-ranking.js';
-import { videoDataRewriteSource } from '../video/service.js';
+import { videoDataRewriteSource } from '../video/video-service.js';
 import { titledVideos } from '../video/video-names.js';
 import { workspaceDeliveries } from '../workspace/workspace-delivery.js';
 import { attachWorkspaceFilterData, type WorkspaceFilterItemSource } from '../workspace/workspace-filter-data.js';

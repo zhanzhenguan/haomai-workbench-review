@@ -11,8 +11,8 @@ import {
   resolveDashboardIssue,
   sendDashboardNudges,
   shareDashboardHot,
-} from "./service.js";
-import { assignmentInput, nudgesInput, periodQuery, resolutionInput, shareInput } from './schema.js';
+} from "./dashboard-service.js";
+import { assignmentInput, nudgesInput, periodQuery, resolutionInput, shareInput } from './dashboard-schema.js';
 import { readDashboardInWorker, type DashboardWorkers } from './dashboard-workers.js';
 
 export function registerDashboard(

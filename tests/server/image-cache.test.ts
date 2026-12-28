@@ -6,7 +6,7 @@ import {join} from 'node:path';
 import {randomUUID} from 'node:crypto';
 import {imageCacheFixture} from '../helpers/image-cache-fixture.js';
 import {getUser} from '../../src/server/auth/auth';
-import {getVideoData} from '../../src/server/modules/video/service';
+import {getVideoData} from '../../src/server/modules/video/video-service';
 let f:Awaited<ReturnType<typeof imageCacheFixture>>;
 const headers:Record<string,Record<string,string>>={};
 before(async()=>{

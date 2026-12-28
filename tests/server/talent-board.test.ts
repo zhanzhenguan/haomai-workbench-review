@@ -1,4 +1,4 @@
-import {adTables} from '../../src/server/modules/ads/ad-tables';
+import {adTables} from '../../src/server/modules/ads/ads-ad-tables';
 import {permissionFlags} from '../../src/server/auth/permission-flags';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
@@ -10,15 +10,15 @@ import {buildApp} from '../../src/server/app';
 import {openDatabase} from '../../src/server/db';
 import {readConfig} from '../../src/server/infra/config';
 import {createSession,COOKIE,DAY,getUser} from '../../src/server/auth/auth';
-import {assertVideoAccountRead,canReadVideoAccount,videoDataRewriteSource,calculateVideoData,getVideoData,talentRanking} from '../../src/server/modules/video/service';
+import {assertVideoAccountRead,canReadVideoAccount,videoDataRewriteSource,calculateVideoData,getVideoData,talentRanking} from '../../src/server/modules/video/video-service';
 import {isTalentBoardFilm,isTalentBoardVideo} from '../../src/server/auth/talent-board-access';
 import {videoFixture,videoFixtureNow as now} from '../helpers/video-data-fixture.js';
 import {fakeVideoCos} from '../helpers/video-preview-fake-cos.js';
 import {newVideoPreviewKey} from '../../src/server/modules/video/video-preview-storage';
-import {adDate} from '../../src/server/modules/ads/ad-data';
+import {adDate} from '../../src/server/modules/ads/ads-ad-data';
 import sharp from 'sharp';
-import {makeOutfitAvatar} from '../../src/server/modules/media/outfit-avatar';
-import {backfillOutfitAvatars} from '../../src/server/modules/media/outfit-avatar-backfill';
+import {makeOutfitAvatar} from '../../src/server/modules/media/media-outfit-avatar';
+import {backfillOutfitAvatars} from '../../src/server/modules/media/media-outfit-avatar-backfill';
 
 async function panels(width:number,height:number,ends:number[]){
  const data=Buffer.alloc(width*height*3,255);let start=0;

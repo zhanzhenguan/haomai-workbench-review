@@ -8,11 +8,11 @@ import {accountSalesBatch,accountAvatarInput} from '../../../shared/core/account
 import type {LedgerDatabase} from '../../db.js';
 import type {Config} from '../../infra/config.js';
 import {ApiError,DAY,audit} from '../../auth/auth.js';
-import {requireSalesSource,requireStatsAccount} from '../publish/service.js';
+import {requireSalesSource,requireStatsAccount} from '../publish/publish-service.js';
 import {resolveAccountId,recordAccountFinder} from '../../auth/account-identity.js';
-import {adDate} from '../ads/ad-data.js';
+import {adDate} from '../ads/ads-ad-data.js';
 import {beijingDay} from '../../utils/video-data-time.js';
-import {assertManageAccount} from '../library/manage.js';
+import {assertManageAccount} from '../library/library-manage.js';
 type Guard=(req:FastifyRequest)=>Promise<void>;
 const future=(at:number,now:number)=>{if(at>now+300000)throw new ApiError(400,'FUTURE_TIME','报数时间不能超过服务器五分钟');};
 export function registerAccountIngest(app:FastifyInstance,db:LedgerDatabase,config:Config,now:()=>number,auth:Guard,tokenOnly:Guard){

@@ -3,10 +3,10 @@ import {createReadStream} from 'node:fs';
 import type {LedgerDatabase} from '../../db.js';
 import type {Config} from '../../infra/config.js';
 import type {UserRow} from '../../auth/auth.js';
-import {coverCache,missingCover} from '../media/cover-cache.js';
-import {managePeriodFields} from '../library/manage.js';
-import {statsCoverQuery,statsCoverReadQuery,statsCoverVersion} from './schema.js';
-import {saveStatsCover,statsCoverFile,statsCoverUploadStart} from './service.js';
+import {coverCache,missingCover} from '../media/media-cover-cache.js';
+import {managePeriodFields} from '../library/library-manage.js';
+import {statsCoverQuery,statsCoverReadQuery,statsCoverVersion} from './video-schema.js';
+import {saveStatsCover,statsCoverFile,statsCoverUploadStart} from './video-service.js';
 
 type Guard=(req:FastifyRequest)=>Promise<void>;
 

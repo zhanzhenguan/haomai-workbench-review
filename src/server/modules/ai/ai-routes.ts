@@ -6,10 +6,10 @@ import {Converter} from 'opencc-js/t2cn';
 import {ApiError} from '../../auth/auth.js';
 import {AiSettingsStore,RELAY_BASE} from './ai-settings.js';
 import {RelayClient,memberAiFailure} from './ai-client.js';
-import {shotsOutput,withImages} from './relay-editorial.js';
-import {NativeModelRequired,requireAiBridge,requireNativeAiRequest} from './native-ai.js';
+import {shotsOutput,withImages} from './ai-relay-editorial.js';
+import {NativeModelRequired,requireAiBridge,requireNativeAiRequest} from './ai-native-ai.js';
 import {uuid,modelResultAction} from '../../../shared/workspace/workspace.js';
-import * as P from './editorial-prompts.js';
+import * as P from './ai-editorial-prompts.js';
 
 type Guard=(req:FastifyRequest)=>Promise<void>;
 const simplify=Converter({from:'t',to:'cn'});

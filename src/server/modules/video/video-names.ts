@@ -1,7 +1,7 @@
 import type { VideoNameInput } from '../../../shared/video-name.js';
 import { videoName, videoListNames } from '../../../shared/video-name.js';
 import type { LedgerDatabase } from '../../db.js';
-import { videoRepository } from './repository.js';
+import { videoRepository } from './video-repository.js';
 
 export function videoNamingInput(row: any, source = row.source_json ? JSON.parse(row.source_json) : {}): VideoNameInput {
   return { product: row.product_confirmed === 0 ? '' : row.product || '', filename: row.filename || '', copy: row.copy || '', ...(source.talent ? {talent: source.talent} : {}) };

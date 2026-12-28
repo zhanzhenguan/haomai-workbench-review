@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import type { FastifyInstance, FastifyRequest } from 'fastify';
 import type { PerfStore } from './perf-store.js';
-import { perfBatchSchema, perfEnabled, readBackupStatus, setPerfEnabled } from './perf.js';
+import { perfBatchSchema, perfEnabled, readBackupStatus, setPerfEnabled } from './perf-perf.js';
 
 type Guard = (req: FastifyRequest) => Promise<void>;
 

@@ -1,8 +1,8 @@
 import type {FastifyInstance,FastifyRequest} from 'fastify';
 import {ApiError,type UserRow} from '../../auth/auth.js';
 import type {LedgerDatabase} from '../../db.js';
-import {videoDataQuery} from './schema.js';
-import {riseSettings,saveRiseSettings,talentRanking,videoDataResponse,workbenchReadSummary} from './service.js';
+import {videoDataQuery} from './video-schema.js';
+import {riseSettings,saveRiseSettings,talentRanking,videoDataResponse,workbenchReadSummary} from './video-service.js';
 
 export function registerRiseSettings(app:FastifyInstance,db:LedgerDatabase,now:()=>number,admin:(req:FastifyRequest)=>Promise<void>){
   app.get('/api/admin/rise-settings',{preHandler:admin},async()=>riseSettings(db));

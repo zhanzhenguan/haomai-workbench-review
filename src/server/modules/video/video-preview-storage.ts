@@ -1,7 +1,7 @@
 import {createHash,createHmac,randomUUID,timingSafeEqual} from 'node:crypto';
 import type {VideoStorage} from '../../infra/config.js';
 import type {LedgerDatabase} from '../../db.js';
-import {videoRepository} from './repository.js';
+import {videoRepository} from './video-repository.js';
 
 export const VIDEO_PREVIEW_LIMIT=20*1024*1024;
 const mp4='video/mp4';

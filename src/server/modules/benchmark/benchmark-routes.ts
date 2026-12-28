@@ -1,24 +1,24 @@
 import {createReadStream} from 'node:fs';
-import {coverCache,missingCover} from '../media/cover-cache.js';
+import {coverCache,missingCover} from '../media/media-cover-cache.js';
 import {registerBenchmarkPreviews} from './benchmark-previews-routes.js';
 import type {FastifyInstance,FastifyRequest} from 'fastify';
 import type {LedgerDatabase} from '../../db.js';
 import type {Config} from '../../infra/config.js';
 import {ApiError} from '../../auth/auth.js';
 import type {RelayClient} from '../ai/ai-client.js';
-import {requireAiBridge,requireNativeAiRequest} from '../ai/native-ai.js';
+import {requireAiBridge,requireNativeAiRequest} from '../ai/ai-native-ai.js';
 import {modelResultAction} from '../../../shared/workspace/workspace.js';
 import {
   assignBenchmark,backgroundTask,benchmarkRanking,benchmarkWorkspace,checkBenchmarks,claimBenchmarkRefresh,collectBenchmark,
   createFestival,deleteBenchmark,getBenchmark,identifyBenchmark,listBenchmarks,listFestivals,patchFestival,reconcileBenchmarkVideos,
   rematchFestivals,removeFestival,runBenchmarkBackground,saveBenchmarkCapabilities,saveBenchmarkCover,saveBenchmarkRefreshResult,
   updateBenchmark,benchmarkCoverFile,
-} from './service.js';
+} from './benchmark-service.js';
 import {
   benchmarkAssignInput,benchmarkCapabilitiesInput,benchmarkCheckInput,benchmarkCollectInput,benchmarkIdentifyInput,
   benchmarkListQuery,benchmarkPatchInput,benchmarkRankingQuery,benchmarkRefreshClaimInput,benchmarkRefreshResultInput,benchmarkUuid,
   festivalId,festivalInput,festivalPatchInput,
-} from './schema.js';
+} from './benchmark-schema.js';
 
 type Guard=(req:FastifyRequest)=>Promise<void>;
 declare module 'fastify' {
@@ -28,7 +28,7 @@ declare module 'fastify' {
     reconcileWorkspaceBenchmarks?:(at:number)=>void;
   }
 }
-export {backgroundTask} from './service.js';
+export {backgroundTask} from './benchmark-service.js';
 
 export function registerBenchmarks(app:FastifyInstance,db:LedgerDatabase,config:Config,now:()=>number,auth:Guard,admin:Guard,ai:RelayClient){
   reconcileBenchmarkVideos(db,now());

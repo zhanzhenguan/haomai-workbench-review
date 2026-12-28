@@ -2,8 +2,8 @@ import type {FastifyInstance,FastifyRequest} from 'fastify';
 import {videoPreviewEnabled,type Config} from '../../infra/config.js';
 import type {UserRow} from '../../auth/auth.js';
 import type {LedgerDatabase} from '../../db.js';
-import {managePeriodFields} from '../library/manage.js';
-import {previewDisabled,previewFinishBody,previewPrepareBody,previewStatusBody,previewTargetsBody,previewWantedBody,previewWork} from './schema.js';
+import {managePeriodFields} from '../library/library-manage.js';
+import {previewDisabled,previewFinishBody,previewPrepareBody,previewStatusBody,previewTargetsBody,previewWantedBody,previewWork} from './video-schema.js';
 import {
   assertManagedPreview,
   createVideoPreviews,
@@ -13,7 +13,7 @@ import {
   previewStatusView,
   previewTargetsView,
   previewWantedView,
-} from './service.js';
+} from './video-service.js';
 
 type Guard=(req:FastifyRequest)=>Promise<void>;
 

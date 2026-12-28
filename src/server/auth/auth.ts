@@ -10,7 +10,7 @@ import argon2 from "argon2";
 import type { LedgerDatabase } from "../db.js";
 import type { Config } from "../infra/config.js";
 import type { CurrentUser, Role } from "../../shared/schema.js";
-import { avatarAt } from "../modules/media/avatar-store.js";
+import { avatarAt } from "../modules/media/media-avatar-store.js";
 
 export interface UserRow {
   id: string;

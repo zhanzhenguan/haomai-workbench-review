@@ -9,10 +9,10 @@ import {buildApp} from '../../src/server/app';
 import {readConfig} from '../../src/server/infra/config';
 import {createSession,COOKIE,DAY,getUser} from '../../src/server/auth/auth';
 import {beijingDay} from '../../src/server/utils/video-data-time';
-import {getVideoData,talentRanking} from '../../src/server/modules/video/service';
-import {getManage} from '../../src/server/modules/library/manage';
+import {getVideoData,talentRanking} from '../../src/server/modules/video/video-service';
+import {getManage} from '../../src/server/modules/library/library-manage';
 import {latestAccountStats} from '../../src/server/modules/account/account-stats-cache';
-import {adMatches,adDate} from '../../src/server/modules/ads/ad-data';
+import {adMatches,adDate} from '../../src/server/modules/ads/ads-ad-data';
 import {yesterdayCarryMigration} from '../../src/server/migrations/yesterday-carry-migration';
 import {earlierStatsSql,laterYesterdaySql,fillLaterYesterdaySql} from '../../src/server/modules/account/account-stats-carry';
 

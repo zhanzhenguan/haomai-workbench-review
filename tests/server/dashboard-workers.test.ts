@@ -7,12 +7,12 @@ import test from 'node:test';
 import Fastify from 'fastify';
 import {createSession,getUser} from '../../src/server/auth/auth';
 import {readConfig} from '../../src/server/infra/config';
-import {getDashboard} from '../../src/server/modules/dashboard/service';
+import {getDashboard} from '../../src/server/modules/dashboard/dashboard-service';
 import {registerDashboard} from '../../src/server/modules/dashboard/dashboard-routes';
 import {DashboardWorkers} from '../../src/server/modules/dashboard/dashboard-workers';
 import {openDatabase} from '../../src/server/db';
-import {getTeam} from '../../src/server/modules/staff/team';
-import {registerTeam} from '../../src/server/modules/staff/team-routes';
+import {getTeam} from '../../src/server/modules/staff/staff-team';
+import {registerTeam} from '../../src/server/modules/staff/staff-team-routes';
 import {videoFixture,videoFixtureNow as at} from '../helpers/video-data-fixture.js';
 
 async function fixture(workerUrl?:URL){

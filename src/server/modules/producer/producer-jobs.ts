@@ -1,6 +1,6 @@
 import {permissionFlags,isolatedSql,isolatedParams} from '../../auth/permission-flags.js';
 import {fixedIntroEvidence} from '../../../shared/intro.js';
-import {categories} from '../benchmark/service.js';
+import {categories} from '../benchmark/benchmark-service.js';
 import {createHash,randomBytes,randomUUID} from 'node:crypto';
 import type {FastifyInstance,FastifyRequest} from 'fastify';
 import {z} from 'zod';
@@ -10,7 +10,7 @@ import type {LedgerDatabase} from '../../db.js';
 import type {Config} from '../../infra/config.js';
 import {isAccountUser,resolveAccountId} from '../../auth/account-identity.js';
 import {producerInput,producerProgress,producerSettings,wordSubtitles} from '../../../shared/editing/producer.js';
-import {putVerified,stagingKey,uploadedBytes,freezeUpload} from '../media/verified-upload.js';
+import {putVerified,stagingKey,uploadedBytes,freezeUpload} from '../media/media-verified-upload.js';
 import {signCos,signVideoPlay} from '../video/video-preview-storage.js';
 import {applyClonePrice,unpricedCloneQuoteWarning,validateCloneFacts,validateClonePrice,verifiedProductFacts} from '../clone/clone-facts.js';
 import {readClonePriceReview,verifyClonePriceReview} from '../clone/clone-price-review.js';
@@ -18,7 +18,7 @@ import {producerCard} from '../../utils/producer-card.js';
 import {producerVideoDuration} from '../../utils/producer-video-duration.js';
 import {libraryProduct,libraryTalent,libraryOutfit,librarySnapshot,taskLibrary,approvedImages} from '../library/library-domain.js';
 import {visibleHot} from '../hot/hot-ranking.js';
-import {videoDataRewriteSource} from '../video/service.js';
+import {videoDataRewriteSource} from '../video/video-service.js';
 
 export type Row=Record<string,any>;
 type Guard=(req:FastifyRequest)=>Promise<void>;

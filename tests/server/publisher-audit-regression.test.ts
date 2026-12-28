@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { test, type TestContext } from 'node:test';
 import { openDatabase } from '../../src/server/db';
 import { getUser } from '../../src/server/auth/auth';
-import { beginPublishAttempt, canConfirmAbsent, confirmAbsent, failUnstarted, preparePublish, publicationAutoCheck, recoverNeverPrepared, recoverPublishAttempt, reviewWindow } from '../../src/server/modules/publish/service';
+import { beginPublishAttempt, canConfirmAbsent, confirmAbsent, failUnstarted, preparePublish, publicationAutoCheck, recoverNeverPrepared, recoverPublishAttempt, reviewWindow } from '../../src/server/modules/publish/publish-service';
 import {publishScheduleProblem,publishScheduleRange} from '../../src/shared/publish-schedule';
 
 const stamp = Date.parse('2026-11-19T10:00:00+08:00'), minute = 60_000;

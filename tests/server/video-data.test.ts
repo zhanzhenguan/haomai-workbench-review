@@ -11,7 +11,7 @@ import {buildApp} from '../../src/server/app';
 import {readConfig} from '../../src/server/infra/config';
 import {DAY,getUser,hashPassword} from '../../src/server/auth/auth';
 import {videoName} from '../../src/shared/video-name';
-import {getVideoData,videoDataRewriteSource,videoLabel,beijingDay,calculateVideoData} from '../../src/server/modules/video/service';
+import {getVideoData,videoDataRewriteSource,videoLabel,beijingDay,calculateVideoData} from '../../src/server/modules/video/video-service';
 import {maintainVideoData,referencedMedia} from '../../src/server/maintenance';
 import {primeVideoHistory,videoWorkKey} from '../../src/server/modules/video/video-data-history';
 import {addDelegatedMember,videoFixture,videoFixtureNow as now} from '../helpers/video-data-fixture.js';
@@ -433,7 +433,7 @@ test('动效第三轮：七天播放汇总含 30 天以前发布的片子',()=>{
 // 11-10: a leader asked which 达人 runs volume; members see it too. An account's 达人 is its 角色库 binding.
 test('达人跑量 sums the accounts bound to each 达人 company-wide; unbound or deleted ones count apart; every role reads the same list',async()=>{
  const local=openDatabase(':memory:');try{
-  const f=videoFixture(local,'hash',now),{talentRanking}=await import('../../src/server/modules/video/service');
+  const f=videoFixture(local,'hash',now),{talentRanking}=await import('../../src/server/modules/video/video-service');
   const talent=(name:string,thumb:string|null)=>{const t=randomUUID(),o=randomUUID();local.prepare('INSERT INTO library_talents(id,name,created_at,updated_at) VALUES(?,?,?,?)').run(t,name,now,now);
    local.prepare('INSERT INTO library_outfits(id,talent_id,name,thumb_key,created_at) VALUES(?,?,?,?,?)').run(o,t,'常服',thumb,now);local.prepare('UPDATE library_talents SET default_outfit_id=? WHERE id=?').run(o,t);return t;};
   const jin=talent('安然','talents/jin.jpg'),mi=talent('山野日记',null),gone=talent('走了的人',null);
@@ -479,7 +479,7 @@ test('a 达人 view lists his accounts in every group and their films; rewrite b
   assert.ok(l.films.some((f:any)=>f.accountId!==far&&f.canRewrite),'but can in the own group');
   assert.equal(m.summary.accountCount,3);assert.equal(m.todos.length,1);
   assert.equal((await app.inject({url:'/api/video-data?talent='+randomUUID(),headers:tokens.member})).statusCode,404);
-  const {talentRanking}=await import('../../src/server/modules/video/service');
+  const {talentRanking}=await import('../../src/server/modules/video/video-service');
   const row=talentRanking(db,0,now).talents.find(x=>x.id===t)!;
   const top=[...m.accounts].sort((a:any,b:any)=>(b.yesterdayPlays??0)-(a.yesterdayPlays??0))[0];
   assert.equal(row.best?.account,m.films.find((f:any)=>f.id===row.best?.filmId)?.account);assert.ok(row.best?.film&&row.best.filmPlays! > 0);

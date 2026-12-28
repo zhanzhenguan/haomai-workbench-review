@@ -13,7 +13,7 @@
 
 | 方法 | 路径 | 定位（文件:行） |
 |---|---|---|
-| POST | `(动态) '/api/ad/suggestions/:id/'+action` | `modules/ads/ad-plan-routes.ts:108` |
+| POST | `(动态) '/api/ad/suggestions/:id/'+action` | `modules/ads/ads-ad-plan-routes.ts:108` |
 | POST | `(动态) '/api/library/styles/talents/:id/'+action` | `talent-style-routes.ts:350` |
 | POST | `(动态) '/api/make/jobs/:id/'+action` | `modules/producer/producer-jobs.ts:400` |
 | POST | `(动态) (demoRoute ? "/api/workspace/mock-" : "/api/ingest/") + kind` | `modules/ingest/ingest.ts:821` |
@@ -22,37 +22,37 @@
 | GET | `/` | `app.ts:1037` |
 | GET | `/api/account-avatars/:accountId` | `modules/account/account-ingest-routes.ts:68` |
 | GET | `/api/accounts` | `app.ts:993` |
-| POST | `/api/ad/analyze` | `modules/ads/ad-plan-routes.ts:90` |
-| GET | `/api/ad/change-log` | `modules/ads/ad-plan-routes.ts:113` |
-| GET | `/api/ad/film` | `modules/ads/ad-routes.ts:75` |
-| GET | `/api/ad/overview` | `modules/ads/ad-routes.ts:74` |
-| GET | `/api/ad/params` | `modules/ads/ad-plan-routes.ts:70` |
-| PUT | `/api/ad/params/:id` | `modules/ads/ad-plan-routes.ts:74` |
-| GET | `/api/ad/plan-settings` | `modules/ads/ad-plan-routes.ts:78` |
-| PUT | `/api/ad/plan-settings` | `modules/ads/ad-plan-routes.ts:79` |
-| GET | `/api/ad/read-requests` | `modules/ads/ad-plan-routes.ts:59` |
-| POST | `/api/ad/read-requests` | `modules/ads/ad-plan-routes.ts:55` |
-| POST | `/api/ad/reader/accounts` | `modules/ads/ad-routes.ts:60` |
-| POST | `/api/ad/reader/heartbeat` | `modules/ads/ad-routes.ts:36` |
-| POST | `/api/ad/reader/plan-packages` | `modules/ads/ad-plan-routes.ts:53` |
-| POST | `/api/ad/reader/read-requests/:id/finish` | `modules/ads/ad-plan-routes.ts:67` |
-| POST | `/api/ad/reader/read-requests/lease` | `modules/ads/ad-plan-routes.ts:63` |
-| POST | `/api/ad/reader/status` | `modules/ads/ad-routes.ts:68` |
-| POST | `/api/ad/reader/video-days` | `modules/ads/ad-routes.ts:41` |
-| GET | `/api/ad/suggestions` | `modules/ads/ad-plan-routes.ts:96` |
-| POST | `/api/admin/ad/readers` | `modules/ads/ad-routes.ts:24` |
-| DELETE | `/api/admin/ad/readers/:id` | `modules/ads/ad-routes.ts:29` |
-| PUT | `/api/admin/ad/settings` | `modules/ads/ad-routes.ts:76` |
-| GET | `/api/admin/ad/status` | `modules/ads/ad-routes.ts:32` |
+| POST | `/api/ad/analyze` | `modules/ads/ads-ad-plan-routes.ts:90` |
+| GET | `/api/ad/change-log` | `modules/ads/ads-ad-plan-routes.ts:113` |
+| GET | `/api/ad/film` | `modules/ads/ads-ad-routes.ts:75` |
+| GET | `/api/ad/overview` | `modules/ads/ads-ad-routes.ts:74` |
+| GET | `/api/ad/params` | `modules/ads/ads-ad-plan-routes.ts:70` |
+| PUT | `/api/ad/params/:id` | `modules/ads/ads-ad-plan-routes.ts:74` |
+| GET | `/api/ad/plan-settings` | `modules/ads/ads-ad-plan-routes.ts:78` |
+| PUT | `/api/ad/plan-settings` | `modules/ads/ads-ad-plan-routes.ts:79` |
+| GET | `/api/ad/read-requests` | `modules/ads/ads-ad-plan-routes.ts:59` |
+| POST | `/api/ad/read-requests` | `modules/ads/ads-ad-plan-routes.ts:55` |
+| POST | `/api/ad/reader/accounts` | `modules/ads/ads-ad-routes.ts:60` |
+| POST | `/api/ad/reader/heartbeat` | `modules/ads/ads-ad-routes.ts:36` |
+| POST | `/api/ad/reader/plan-packages` | `modules/ads/ads-ad-plan-routes.ts:53` |
+| POST | `/api/ad/reader/read-requests/:id/finish` | `modules/ads/ads-ad-plan-routes.ts:67` |
+| POST | `/api/ad/reader/read-requests/lease` | `modules/ads/ads-ad-plan-routes.ts:63` |
+| POST | `/api/ad/reader/status` | `modules/ads/ads-ad-routes.ts:68` |
+| POST | `/api/ad/reader/video-days` | `modules/ads/ads-ad-routes.ts:41` |
+| GET | `/api/ad/suggestions` | `modules/ads/ads-ad-plan-routes.ts:96` |
+| POST | `/api/admin/ad/readers` | `modules/ads/ads-ad-routes.ts:24` |
+| DELETE | `/api/admin/ad/readers/:id` | `modules/ads/ads-ad-routes.ts:29` |
+| PUT | `/api/admin/ad/settings` | `modules/ads/ads-ad-routes.ts:76` |
+| GET | `/api/admin/ad/status` | `modules/ads/ads-ad-routes.ts:32` |
 | GET | `/api/admin/ai-settings` | `ai-routes.ts:43` |
 | PUT | `/api/admin/ai-settings` | `ai-routes.ts:44` |
 | GET | `/api/admin/ai-settings/models` | `ai-routes.ts:45` |
 | POST | `/api/admin/ai-settings/test` | `ai-routes.ts:46` |
 | POST | `/api/admin/ai-settings/test-result` | `ai-routes.ts:51` |
 | GET | `/api/admin/audit` | `app.ts:830` |
-| GET | `/api/admin/backup-status` | `modules/perf/perf.ts:99` |
+| GET | `/api/admin/backup-status` | `modules/perf/perf-perf.ts:99` |
 | PUT | `/api/admin/benchmarks/:id/preview-source` | `benchmark-previews.ts:34` |
-| GET | `/api/admin/channel-notifications` | `modules/producer/make.ts:44` |
+| GET | `/api/admin/channel-notifications` | `modules/producer/producer-make.ts:44` |
 | GET | `/api/admin/editing-queue/making` | `backlog.ts:87` |
 | GET | `/api/admin/editing-queue/readers` | `queue-readers-routes.ts:34` |
 | POST | `/api/admin/editing-queue/readers` | `queue-readers-routes.ts:19` |
@@ -66,11 +66,11 @@
 | PATCH | `/api/admin/groups/:id` | `app.ts:634` |
 | GET | `/api/admin/hot-settings` | `modules/hot/hot-ranking.ts:165` |
 | PUT | `/api/admin/hot-settings` | `modules/hot/hot-ranking.ts:166` |
-| GET | `/api/admin/make-settings` | `modules/producer/make.ts:42` |
-| PUT | `/api/admin/make-settings` | `modules/producer/make.ts:43` |
-| GET | `/api/admin/perf` | `modules/perf/perf.ts:95` |
-| GET | `/api/admin/perf-settings` | `modules/perf/perf.ts:96` |
-| PUT | `/api/admin/perf-settings` | `modules/perf/perf.ts:97` |
+| GET | `/api/admin/make-settings` | `modules/producer/producer-make.ts:42` |
+| PUT | `/api/admin/make-settings` | `modules/producer/producer-make.ts:43` |
+| GET | `/api/admin/perf` | `modules/perf/perf-perf.ts:95` |
+| GET | `/api/admin/perf-settings` | `modules/perf/perf-perf.ts:96` |
+| PUT | `/api/admin/perf-settings` | `modules/perf/perf-perf.ts:97` |
 | POST | `/api/admin/producer/jobs/:id/unblock` | `modules/producer/producer-jobs.ts:679` |
 | GET | `/api/admin/producer/monthly` | `modules/producer/producer-jobs.ts:680` |
 | GET | `/api/admin/producer/settings` | `modules/producer/producer-jobs.ts:675` |
@@ -187,17 +187,17 @@
 | POST | `/api/ingest/video-preview/targets` | `modules/video/video-preview.ts:56` |
 | POST | `/api/ingest/video-preview/wanted` | `modules/video/video-preview.ts:64` |
 | POST | `/api/ingest/video-share` | `modules/video/video-share-routes.ts:34` |
-| PUT | `/api/launcher/control` | `modules/launcher/launcher.ts:130` |
-| POST | `/api/launcher/heartbeat` | `modules/launcher/launcher.ts:80` |
-| POST | `/api/launcher/lease` | `modules/launcher/launcher.ts:84` |
-| POST | `/api/launcher/machines` | `modules/launcher/launcher.ts:132` |
-| DELETE | `/api/launcher/machines/:id` | `modules/launcher/launcher.ts:137` |
-| POST | `/api/launcher/pair` | `modules/launcher/launcher.ts:69` |
-| POST | `/api/launcher/precheck` | `modules/launcher/launcher.ts:103` |
-| POST | `/api/launcher/reserve` | `modules/launcher/launcher.ts:112` |
-| POST | `/api/launcher/result` | `modules/launcher/launcher.ts:128` |
-| GET | `/api/launcher/status` | `modules/launcher/launcher.ts:129` |
-| PUT | `/api/launcher/talents/:talentId/limit` | `modules/launcher/launcher.ts:131` |
+| PUT | `/api/launcher/control` | `modules/launcher/launcher-launcher.ts:130` |
+| POST | `/api/launcher/heartbeat` | `modules/launcher/launcher-launcher.ts:80` |
+| POST | `/api/launcher/lease` | `modules/launcher/launcher-launcher.ts:84` |
+| POST | `/api/launcher/machines` | `modules/launcher/launcher-launcher.ts:132` |
+| DELETE | `/api/launcher/machines/:id` | `modules/launcher/launcher-launcher.ts:137` |
+| POST | `/api/launcher/pair` | `modules/launcher/launcher-launcher.ts:69` |
+| POST | `/api/launcher/precheck` | `modules/launcher/launcher-launcher.ts:103` |
+| POST | `/api/launcher/reserve` | `modules/launcher/launcher-launcher.ts:112` |
+| POST | `/api/launcher/result` | `modules/launcher/launcher-launcher.ts:128` |
+| GET | `/api/launcher/status` | `modules/launcher/launcher-launcher.ts:129` |
+| PUT | `/api/launcher/talents/:talentId/limit` | `modules/launcher/launcher-launcher.ts:131` |
 | GET | `/api/library/account-talents` | `modules/library/library-routes.ts:227` |
 | POST | `/api/library/account-talents` | `modules/library/library-routes.ts:237` |
 | POST | `/api/library/images/:id/ready` | `modules/library/library-routes.ts:196` |
@@ -259,16 +259,16 @@
 | GET | `/api/make/submissions/:id` | `modules/producer/producer-jobs.ts:338` |
 | POST | `/api/make/submissions/:id/replace` | `modules/producer/producer-jobs.ts:342` |
 | POST | `/api/make/submissions/:id/reserve` | `modules/producer/producer-jobs.ts:297` |
-| GET | `/api/manage` | `modules/library/manage.ts:250` |
-| GET | `/api/manage/accounts/:accountId` | `modules/library/manage.ts:261` |
-| GET | `/api/manage/accounts/:accountId/issues` | `modules/library/manage.ts:255` |
+| GET | `/api/manage` | `modules/library/library-manage.ts:250` |
+| GET | `/api/manage/accounts/:accountId` | `modules/library/library-manage.ts:261` |
+| GET | `/api/manage/accounts/:accountId/issues` | `modules/library/library-manage.ts:255` |
 | GET | `/api/manage/device-health` | `device-diagnostics.ts:115` |
 | GET | `/api/manage/device-health/:id` | `device-diagnostics.ts:120` |
 | POST | `/api/manage/device-health/:id/log-pull` | `device-log-pulls.ts:148` |
 | GET | `/api/manage/device-health/:id/log-pull/:requestId/download` | `device-log-pulls.ts:187` |
 | POST | `/api/manage/device-health/:id/log-pull/:requestId/download-ticket` | `device-log-pulls.ts:175` |
 | GET | `/api/manage/device-health/log-pulls` | `device-log-pulls.ts:141` |
-| GET | `/api/manage/overview` | `modules/library/manage.ts:251` |
+| GET | `/api/manage/overview` | `modules/library/library-manage.ts:251` |
 | POST | `/api/manage/preview` | `modules/video/video-preview.ts:187` |
 | GET | `/api/manage/publish-calendar` | `modules/publish/publish-calendar.ts:168` |
 | GET | `/api/manage/publish-calendar/day` | `modules/publish/publish-calendar.ts:175` |
@@ -279,7 +279,7 @@
 | POST | `/api/mobile-publish/cancel` | `modules/publish/mobile-publish.ts:474` |
 | POST | `/api/mobile-publish/confirm` | `modules/publish/mobile-publish.ts:403` |
 | POST | `/api/mobile-publish/draft` | `modules/publish/mobile-publish.ts:347` |
-| POST | `/api/perf` | `modules/perf/perf.ts:92` |
+| POST | `/api/perf` | `modules/perf/perf-perf.ts:92` |
 | POST | `/api/producer/claim` | `modules/producer/producer-jobs.ts:540` |
 | POST | `/api/producer/heartbeat` | `modules/producer/producer-jobs.ts:530` |
 | POST | `/api/producer/jobs/:id/blocked` | `modules/producer/producer-jobs.ts:605` |
@@ -309,9 +309,9 @@
 | PATCH | `/api/qihao/talent` | `qihao-routes.ts:20` |
 | GET | `/api/search` | `modules/search/search.ts:52` |
 | POST | `/api/sso/lite` | `lite-sso.ts:37` |
-| GET | `/api/staff/activity` | `modules/staff/staff.ts:64` |
-| GET | `/api/team` | `modules/staff/team.ts:69` |
-| POST | `/api/team/nudges` | `modules/staff/team.ts:81` |
+| GET | `/api/staff/activity` | `modules/staff/staff-staff.ts:64` |
+| GET | `/api/team` | `modules/staff/staff-team.ts:69` |
+| POST | `/api/team/nudges` | `modules/staff/staff-team.ts:81` |
 | GET | `/api/video-data` | `modules/video/video-data.ts:532` |
 | POST | `/api/video-data/preview` | `modules/video/video-preview.ts:186` |
 | GET | `/api/video-data/read-summary` | `modules/video/video-data.ts:527` |
@@ -334,10 +334,10 @@
 | DELETE | `/api/workspace/chats/:id` | `modules/workspace/routes-part3.ts:412` |
 | POST | `/api/workspace/chats/:id/action` | `modules/workspace/routes-part4.ts:85` |
 | POST | `/api/workspace/chats/open` | `modules/workspace/routes-part3.ts:322` |
-| GET | `/api/workspace/copy-library` | `modules/library/copy-library-routes.ts:19` |
-| GET | `/api/workspace/copy-library/detail` | `modules/library/copy-library-routes.ts:28` |
-| GET | `/api/workspace/copy-library/page` | `modules/library/copy-library-routes.ts:24` |
-| POST | `/api/workspace/copy-library/rewrite` | `modules/library/copy-library-routes.ts:48` |
+| GET | `/api/workspace/copy-library` | `modules/library/library-copy-library-routes.ts:19` |
+| GET | `/api/workspace/copy-library/detail` | `modules/library/library-copy-library-routes.ts:28` |
+| GET | `/api/workspace/copy-library/page` | `modules/library/library-copy-library-routes.ts:24` |
+| POST | `/api/workspace/copy-library/rewrite` | `modules/library/library-copy-library-routes.ts:48` |
 | GET | `/api/workspace/discarded` | `modules/workspace/routes-part2.ts:215` |
 | POST | `/api/workspace/discarded` | `modules/workspace/routes-part2.ts:218` |
 | POST | `/api/workspace/discarded/restore` | `modules/workspace/routes-part2.ts:246` |
@@ -354,9 +354,9 @@
 | POST | `/api/workspace/imported` | `modules/workspace/routes-part2.ts:597` |
 | POST | `/api/workspace/intros/context` | `modules/workspace/routes-part1.ts:97` |
 | PATCH | `/api/workspace/intros/selection` | `modules/workspace/routes-part1.ts:165` |
-| GET | `/api/workspace/make-policy` | `modules/producer/make.ts:22` |
-| GET | `/api/workspace/make-prefs` | `modules/producer/make.ts:93` |
-| PUT | `/api/workspace/make-prefs` | `modules/producer/make.ts:94` |
+| GET | `/api/workspace/make-policy` | `modules/producer/producer-make.ts:22` |
+| GET | `/api/workspace/make-prefs` | `modules/producer/producer-make.ts:93` |
+| PUT | `/api/workspace/make-prefs` | `modules/producer/producer-make.ts:94` |
 | POST | `/api/workspace/mock-events` | `modules/workspace/routes-part2.ts:287` |
 | POST | `/api/workspace/preview` | `modules/workspace/routes-part3.ts:114` |
 | POST | `/api/workspace/product-links` | `modules/workspace/routes-part3.ts:163` |
@@ -380,7 +380,7 @@
 | DELETE | `/api/workspace/publish-repeats/:id` | `modules/workspace/routes-part2.ts:154` |
 | PATCH | `/api/workspace/publish-repeats/:id` | `modules/workspace/routes-part2.ts:152` |
 | GET | `/api/workspace/publish-repeats/sources` | `modules/workspace/routes-part2.ts:105` |
-| POST | `/api/workspace/remix/plan` | `modules/producer/make.ts:52` |
+| POST | `/api/workspace/remix/plan` | `modules/producer/producer-make.ts:52` |
 | POST | `/api/workspace/report` | `modules/workspace/routes-part2.ts:635` |
 | POST | `/api/workspace/review-marks` | `modules/workspace/routes-part2.ts:103` |
 | POST | `/api/workspace/sph-resolve` | `ai-routes.ts:88` |
@@ -401,11 +401,11 @@
 | `benchmark-routes.ts` | 20 |
 | `modules/workspace/routes-part2.ts` | 19 |
 | `talent-style-routes.ts` | 19 |
-| `modules/ads/ad-plan-routes.ts` | 13 |
+| `modules/ads/ads-ad-plan-routes.ts` | 13 |
 | `ai-routes.ts` | 12 |
 | `launcher.ts` | 11 |
 | `qihao-routes.ts` | 11 |
-| `modules/ads/ad-routes.ts` | 10 |
+| `modules/ads/ads-ad-routes.ts` | 10 |
 | `modules/workspace/routes-part3.ts` | 10 |
 | `modules/editing/editing-agent-routes.ts` | 9 |
 | `video-preview.ts` | 8 |

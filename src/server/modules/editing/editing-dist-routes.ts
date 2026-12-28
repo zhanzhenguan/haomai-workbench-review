@@ -10,7 +10,7 @@ import {closeEditingHelp,editingAlertGroups,editingBatchLimit,editingEventLimit,
 import {reconcileEditingTaskIssues} from './editing-dist-outcomes.js';
 import {downloadLifetime,finishEditingUpload,prepareEditingUpload,prepareLogInput,preparePackInput,prepareRulesInput,
   editingReleases,readLog,signedEditingDownload,statePacks,stateRules,type UploadActor} from './editing-dist-storage.js';
-import {editingStyles} from '../review/talent-style-routes.js';
+import {editingStyles} from '../review/review-talent-style-routes.js';
 import {changeEditingRollback,saveEditingMachine} from './editing-dist-machines.js';
 import {editingHealthSchema,editingHelpReasonLimit} from '../../../shared/editing/editing-dist-ui.js';
 import {versionName} from './editing-dist-config.js';

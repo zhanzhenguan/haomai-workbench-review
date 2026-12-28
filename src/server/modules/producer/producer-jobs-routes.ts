@@ -1,6 +1,6 @@
 import {permissionFlags,isolatedSql,isolatedParams} from '../../auth/permission-flags.js';
 import {fixedIntroEvidence} from '../../../shared/intro.js';
-import {categories} from '../benchmark/service.js';
+import {categories} from '../benchmark/benchmark-service.js';
 import {randomBytes,randomUUID,createHash} from 'node:crypto';
 import type {FastifyInstance,FastifyRequest} from 'fastify';
 import {z} from 'zod';

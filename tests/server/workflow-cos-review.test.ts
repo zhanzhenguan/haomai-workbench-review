@@ -11,7 +11,7 @@ import {readConfig,type Config,type WorkflowStorage} from '../../src/server/infr
 import {COOKIE,createSession,digest} from '../../src/server/auth/auth';
 import {createEditingAgentKey} from '../../src/server/modules/editing/editing-agent';
 import {signCos} from '../../src/server/modules/video/video-preview-storage';
-import {headWorkflowObject,newWorkflowKey,signWorkflowCos,signWorkflowPlay,signWorkflowUpload,workflowKeyKind,workflowReviewEnabled} from '../../src/server/modules/review/workflow-cos';
+import {headWorkflowObject,newWorkflowKey,signWorkflowCos,signWorkflowPlay,signWorkflowUpload,workflowKeyKind,workflowReviewEnabled} from '../../src/server/modules/review/review-workflow-cos';
 import {clipTime} from '../../src/shared/editing/workflow-review';
 import {fakeVideoCos,fixtureMp4} from '../helpers/video-preview-fake-cos.js';
 

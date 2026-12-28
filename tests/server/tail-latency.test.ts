@@ -11,7 +11,7 @@ import {tmpdir} from 'node:os';
 import {rmSync} from 'node:fs';
 import {randomUUID} from 'node:crypto';
 import {dashboardMetrics,dashboardNamedVideos} from '../../src/server/modules/dashboard/dashboard-metrics';
-import {companyRead} from '../../src/server/modules/hot/company-read-cache';
+import {companyRead} from '../../src/server/modules/hot/hot-company-read-cache';
 import Fastify from 'fastify';
 import {installCooperativeReads} from '../../src/server/utils/cooperative-reads';
 import {Readable} from 'node:stream';

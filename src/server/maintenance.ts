@@ -1,5 +1,5 @@
-import {adTables} from './modules/ads/ad-tables.js';
-import {cleanupIntros} from './modules/intro/service.js';
+import {adTables} from './modules/ads/ads-ad-tables.js';
+import {cleanupIntros} from './modules/intro/intro-service.js';
 import {pruneReviewMarks} from './modules/review/review-marks.js';
 import {pruneEditingEvents} from './modules/editing/editing-dist-retention.js';
 import {pruneEditingUploads} from './modules/editing/editing-dist-storage.js';
@@ -32,7 +32,7 @@ import {
   referencedMedia,
   regular,
   verifyBackup,
-} from "./modules/ops/backup-files.js";
+} from "./modules/ops/ops-backup-files.js";
 export { referencedMedia, verifyBackup };
 const DAY = 86400000;
 function directory(path: string) {
@@ -83,7 +83,7 @@ export function appLock(dataDir: string) {
 // 复制媒体、算校验、查库完整性放到子线程：主线程这段时间照常接请求（11-29 前每晚卡 6 分 40 秒）。
 // 编译出的运维命令（ops/）不带子线程文件，那本来就是单独的进程，就地做。
 function fillStagingOffThread(dataDir: string, staging: string, createdAt: string): Promise<number> {
-  const url = new URL(import.meta.url.endsWith(".ts") ? "./modules/ops/backup-worker.ts" : "./modules/ops/backup-worker.js", import.meta.url);
+  const url = new URL(import.meta.url.endsWith(".ts") ? "./modules/ops/ops-backup-worker.ts" : "./modules/ops/ops-backup-worker.js", import.meta.url);
   if (!existsSync(fileURLToPath(url)))
     return Promise.resolve().then(() => fillBackupStaging(dataDir, staging, createdAt));
   const options = { workerData: { dataDir, staging, createdAt }, execArgv: [] };

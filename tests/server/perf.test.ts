@@ -9,7 +9,7 @@ import { PERF_BOUNDS, addHistogram, percentile, unionMs, splitTime, serverTiming
 import { PERF_ROUTES, perfRoute } from '../../src/shared/core/perf-routes';
 import { PerfBuffer, timedBridge, perfBuffer, perfPageBegin, perfReady, configurePerf, stopPerf } from '../../src/web/lib/perf';
 import { openDatabase } from '../../src/server/db';
-import { PerfStore, perfBatchSchema, readBackupStatus, perfEnabled, setPerfEnabled } from '../../src/server/modules/perf/perf';
+import { PerfStore, perfBatchSchema, readBackupStatus, perfEnabled, setPerfEnabled } from '../../src/server/modules/perf/perf-perf';
 import { unpackPerfStats, compareClientVersions, latestReleaseVersion } from '../../src/server/modules/perf/perf-store';
 import { PERF_PENDING_KEY, restoreBatch } from '../../src/web/lib/perf-pending';
 import { PERF_BRIDGE_LABELS, bridgeLabel } from '../../src/shared/core/perf-labels';

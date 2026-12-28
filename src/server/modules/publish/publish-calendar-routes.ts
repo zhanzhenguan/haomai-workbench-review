@@ -1,9 +1,9 @@
 import type {FastifyPluginAsync, FastifyRequest} from 'fastify';
 import {ApiError, getUser, type UserRow} from '../../auth/auth.js';
 import type {LedgerDatabase} from '../../db.js';
-import {openStaffReader} from '../staff/staff.js';
-import {calendarDayQuery, calendarMonthQuery} from './schema.js';
-import {readCalendarDay, readCalendarMonth} from './service.js';
+import {openStaffReader} from '../staff/staff-staff.js';
+import {calendarDayQuery, calendarMonthQuery} from './publish-schema.js';
+import {readCalendarDay, readCalendarMonth} from './publish-service.js';
 
 const registerPublishCalendar: FastifyPluginAsync<{
   db: LedgerDatabase; now: () => number; auth: (request: FastifyRequest) => Promise<void>;

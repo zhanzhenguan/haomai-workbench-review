@@ -18,8 +18,8 @@ import { isolatedParams, isolatedSql } from "../auth/permission-flags.js";
 import type { Authenticate } from "../auth/session-guard.js";
 import type { LedgerDatabase } from "../db.js";
 import type { Config } from "../infra/config.js";
-import { perfEnabled } from "../modules/perf/perf.js";
-import { workflowReviewEnabled } from "../modules/review/workflow-cos.js";
+import { perfEnabled } from "../modules/perf/perf-perf.js";
+import { workflowReviewEnabled } from "../modules/review/review-workflow-cos.js";
 
 /** 登录、登出、当前会话与改密。 */
 export function registerAuthRoutes(

@@ -9,7 +9,7 @@ import {readConfig} from '../../src/server/infra/config';
 import {buildApp} from '../../src/server/app';
 import {hashPassword} from '../../src/server/auth/auth';
 import {AiSettingsStore} from '../../src/server/modules/ai/ai-settings';
-import {NativeAiJobs,NativeModelRequired,runNativeAiAction} from '../../src/server/modules/ai/native-ai';
+import {NativeAiJobs,NativeModelRequired,runNativeAiAction} from '../../src/server/modules/ai/ai-native-ai';
 import {rewriteCloneLines} from '../../src/server/modules/clone/clone-lines';
 import {noPriceCallToAction} from '../../src/server/modules/clone/clone-facts';
 import {RelayClient} from '../../src/server/modules/ai/ai-client';

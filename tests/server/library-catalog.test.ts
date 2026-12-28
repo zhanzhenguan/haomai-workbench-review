@@ -9,7 +9,7 @@ import {openDatabase,migrations,type LedgerDatabase} from '../../src/server/db';
 import {buildApp} from '../../src/server/app';
 import {readConfig} from '../../src/server/infra/config';
 import {createSession,DAY} from '../../src/server/auth/auth';
-import {productCatalog,fingerprint} from '../../src/server/modules/benchmark/service';
+import {productCatalog,fingerprint} from '../../src/server/modules/benchmark/benchmark-service';
 import {backgroundTask} from '../../src/server/modules/benchmark/benchmark-routes';
 
 const at=Date.parse('2026-11-08T12:00:00+08:00');

@@ -2,8 +2,8 @@ import {permissionFlags} from '../../auth/permission-flags.js';
 import type {FastifyInstance,FastifyRequest} from 'fastify';
 import type {LedgerDatabase} from '../../db.js';
 import type {Config} from '../../infra/config.js';
-import {benchmarkPreviewState,finishBenchmarkPreview,prepareBenchmarkPreview,verifyBenchmarkPreviewSource} from './service.js';
-import {benchmarkUuid,previewFinishInput,previewPrepareInput,previewSourceInput} from './schema.js';
+import {benchmarkPreviewState,finishBenchmarkPreview,prepareBenchmarkPreview,verifyBenchmarkPreviewSource} from './benchmark-service.js';
+import {benchmarkUuid,previewFinishInput,previewPrepareInput,previewSourceInput} from './benchmark-schema.js';
 
 type Guard=(r:FastifyRequest)=>Promise<void>;
 

@@ -1,8 +1,8 @@
 import type {LedgerDatabase} from '../../db.js';
 import {beijingDay} from '../../utils/video-data-time.js';
 import {workspaceScopeVersions} from '../workspace/workspace-revisions.js';
-import {videoRepository} from './repository.js';
-import type {VideoReadRow} from './repository.js';
+import {videoRepository} from './video-repository.js';
+import type {VideoReadRow} from './video-repository.js';
 const DAY=86400000;
 export type VideoDaily=[capturedAt:number,plays:number,shares:number,yesterdayPlays:number|null,publishedAt:number,reportedAt:number|null];
 export type VideoObservation={value:number;capturedAt:number;estimated:boolean;reportedAt:number|null};

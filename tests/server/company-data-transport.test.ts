@@ -5,7 +5,7 @@ import {join} from 'node:path';
 import ts from 'typescript';
 import {openDatabase} from '../../src/server/db';
 import {getUser} from '../../src/server/auth/auth';
-import {getVideoData} from '../../src/server/modules/video/service';
+import {getVideoData} from '../../src/server/modules/video/video-service';
 import {videoDataTransport} from '../../src/server/modules/video/video-data-transport';
 import {selectionProblems,selectionForFilm} from '../../src/web/features/publish/comment-selection-state';
 import {videoFixture,videoFixtureNow as now} from '../helpers/video-data-fixture.js';

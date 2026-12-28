@@ -2,7 +2,7 @@ import type {LedgerDatabase} from '../../db.js';
 import type {UserRow} from '../../auth/auth.js';
 import {normalizedProductName,type ProductAlias} from '../../../shared/product-names.js';
 import type {CopyProductEntry} from '../../../shared/workspace/copy-product-mismatch.js';
-import {categories} from '../benchmark/service.js';
+import {categories} from '../benchmark/benchmark-service.js';
 
 export function copyProductCatalog(db:LedgerDatabase,demo:number):CopyProductEntry[]{
   const rows=db.prepare(`SELECT p.name,a.alias FROM library_products p

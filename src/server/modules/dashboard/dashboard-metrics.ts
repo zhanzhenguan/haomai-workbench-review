@@ -4,7 +4,7 @@ import type { LedgerDatabase } from '../../db.js';
 import type { Metrics } from '../../../shared/core/dashboard.js';
 import {dashboardInputs} from './dashboard-inputs.js';
 import {namedVideos} from '../video/video-names.js';
-import {publishPair} from '../publish/service.js';
+import {publishPair} from '../publish/publish-service.js';
 
 /** Copy is only needed for the few displayed names, never the numeric cohorts. */
 export function dashboardNamedVideos(db:LedgerDatabase,videos:any[]){

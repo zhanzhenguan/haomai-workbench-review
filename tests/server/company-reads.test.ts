@@ -6,7 +6,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {openDatabase} from '../../src/server/db';
 import {getUser,DAY} from '../../src/server/auth/auth';
-import {talentRanking,getVideoData} from '../../src/server/modules/video/service';
+import {talentRanking,getVideoData} from '../../src/server/modules/video/video-service';
 import {videoFixture,videoFixtureNow as now} from '../helpers/video-data-fixture.js';
 import {latestAccountStats} from '../../src/server/modules/account/account-stats-cache';
 import {latestStatsFrom} from '../../src/server/utils/latest-stats';

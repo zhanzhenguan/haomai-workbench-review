@@ -9,7 +9,7 @@ import {openDatabase,migrations} from '../../src/server/db';
 import {buildApp} from '../../src/server/app';
 import {readConfig} from '../../src/server/infra/config';
 import {createSession,COOKIE,DAY,digest,getUser} from '../../src/server/auth/auth';
-import {getDashboard} from '../../src/server/modules/dashboard/service';
+import {getDashboard} from '../../src/server/modules/dashboard/dashboard-service';
 import {workspaceEditingQueue} from '../../src/server/modules/workspace/workspace-editing-queue';
 import {saveQueueSnapshot,type QueueSnapshot} from '../../src/server/modules/editing/editing-dist-snapshots';
 import {editingQueueBadge} from '../../src/shared/editing/editing-queue';

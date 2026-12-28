@@ -1,4 +1,4 @@
-import {appendWorkspaceEvent} from '../../src/server/modules/workspace/workspace';
+import {appendWorkspaceEvent} from '../../src/server/modules/workspace/workspace-workspace';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
@@ -7,12 +7,12 @@ import {buildApp} from '../../src/server/app';
 import {readConfig} from '../../src/server/infra/config';
 import {createSession,getUser,DAY} from '../../src/server/auth/auth';
 import {addAccountUser,removeAccountUser,syncUserAccounts,recordAccountFinder,accountDisplay,userAccounts,isAccountUser,resolveAccountId,mergedAccountIds} from '../../src/server/auth/account-identity';
-import {publishingAccounts,publishingAccount,personalStatsAccounts,currentStatsAccountIds} from '../../src/server/modules/publish/service';
-import {calculateVideoData,getVideoData,beijingDay,talentRanking} from '../../src/server/modules/video/service';
+import {publishingAccounts,publishingAccount,personalStatsAccounts,currentStatsAccountIds} from '../../src/server/modules/publish/publish-service';
+import {calculateVideoData,getVideoData,beijingDay,talentRanking} from '../../src/server/modules/video/video-service';
 import {dashboardMetrics} from '../../src/server/modules/dashboard/dashboard-metrics';
 import {videoFixture} from '../helpers/video-data-fixture.js';
 import {publishTalent} from '../../src/shared/publish/publish-sheet-choices';
-import {matchPublication} from '../../src/server/modules/publish/service';
+import {matchPublication} from '../../src/server/modules/publish/publish-service';
 import {mergeFixture,mergeNow as now} from '../helpers/account-merge-fixture.js';
 import {planAccountMerge,planJson,planMarkdown,sha256,applyAccountMerge,databaseFingerprint,decisionSha256,decisionJson} from '../../src/server/modules/account/account-merge';
 function small(){

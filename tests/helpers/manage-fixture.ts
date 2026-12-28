@@ -2,7 +2,7 @@ import {randomUUID} from 'node:crypto';
 import type {LedgerDatabase} from '../../src/server/db';
 import {DAY} from '../../src/server/auth/auth';
 import {beijingDay} from '../../src/server/utils/video-data-time';
-import {adDate} from '../../src/server/modules/ads/ad-data';
+import {adDate} from '../../src/server/modules/ads/ads-ad-data';
 export const manageNow=Date.parse('2026-11-15T10:00:00+08:00');
 // Synthetic amounts, actual supplied organization/names. Never a production seed.
 const definitions=[

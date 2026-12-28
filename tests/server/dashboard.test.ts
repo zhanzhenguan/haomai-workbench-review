@@ -11,7 +11,7 @@ import {
   shiftPeriod,
   getDashboard,
   elapsedWork,
-} from "../../src/server/modules/dashboard/service";
+} from "../../src/server/modules/dashboard/dashboard-service";
 import { getUser } from "../../src/server/auth/auth";
 import { hotRanking } from "../../src/server/modules/hot/hot-ranking";
 import type { Dashboard } from "../../src/shared/core/dashboard";

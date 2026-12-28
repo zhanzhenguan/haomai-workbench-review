@@ -27,7 +27,7 @@ const ROLE_LAYERS = ['auth', 'utils'];
 // M32：web/lib（通用请求等基础能力）与 web/hooks（跨域 React hook）同为下层，不得运行时依赖 server。
 const WEB_ROLE_DIRS = ['lib', 'hooks'];
 const ALLOWED_ROLE_MODULE_EXCEPTIONS = new Set([
-  'src/server/auth/auth.ts -> src/server/modules/media/avatar-store.ts',
+  'src/server/auth/auth.ts -> src/server/modules/media/media-avatar-store.ts',
 ]);
 // M19 归档暴露的既有 web -> server 运行时引用，禁止再新增
 const ALLOWED_WEB_EXCEPTIONS = new Set([
