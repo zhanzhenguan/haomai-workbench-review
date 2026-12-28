@@ -1,7 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { z } from "zod";
 import { ApiError } from "../../../auth/auth.js";
 import { editorialProduct, submitProduct } from "../../../../shared/editorial-product.js";
 import { chatAction, modelResultAction, uuid } from "../../../../shared/workspace/workspace.js";
@@ -10,36 +9,21 @@ import { PRODUCT } from "../../ai/editorial-prompts.js";
 import { beijingDay } from "../../ai/ai-settings.js";
 import { NativeModelRequired, requireAiBridge, type NativeAiOperation } from "../../ai/native-ai.js";
 import { productOutput, RelayEditorialProvider, withImages } from "../../ai/relay-editorial.js";
-import { benchmarkRow } from "../../benchmark/benchmark-domain.js";
+import { benchmarkRow } from "../../benchmark/service.js";
 import { readClonePriceReview } from "../../clone/clone-price-review.js";
 import { rewriteCloneLines, sourceLines as cloneSourceLines } from "../../clone/clone-lines.js";
 import { visibleHot } from "../../hot/hot-ranking.js";
 import { libraryProduct } from "../../library/library-domain.js";
-import { videoDataRewriteSource } from "../../video/video-data.js";
-import { activeChat, chatContext, chatDto, chatSource, chatVisibleSql, emptyImage, hash, photos, productFacts } from "../domain.js";
+import { videoDataRewriteSource } from "../../video/service.js";
+import { activeChat, chatContext, chatDto, chatSource, emptyImage, hash, photos, productFacts, workspaceRepository } from "../service.js";
+import { chatOpenBody } from "../schema.js";
 import type { WorkspaceContext } from "./context.js";
 
 export function registerChatRoutes(ctx: WorkspaceContext) {
   const { app, db, config, now, auth, ai, log } = ctx;
+  const repository = workspaceRepository(db);
   app.post("/api/workspace/chats/open", { preHandler: auth }, async (req) => {
-    const i = z
-        .object({
-          benchmarkId:uuid.optional(),
-          videoId: uuid.optional(),
-          videoData: z.boolean().optional(),
-          sourceKey: z.string().max(200).optional(),
-          text: z.string().trim().max(12000).optional(),
-          sourceProduct: z.string().max(200).optional(),
-          product: z.string().max(200).optional(),
-          from: z.enum(["link","video","shots","text"]).optional(),
-          platform:z.enum(["douyin","wechat"]).optional(),
-          author:z.string().max(200).optional(),
-          title:z.string().max(2000).optional(),
-          coverUrl:z.string().max(4096).refine(s=>!s || /^https:\/\//.test(s)).optional(),
-          coverId:uuid.optional(),
-        })
-        .strict()
-        .parse(req.body),
+    const i = chatOpenBody.parse(req.body),
       u = req.auth!.user;
     if(i.benchmarkId&&i.videoId)throw new ApiError(400,'SOURCE_CONFLICT','一次只能打开一条来源');
     const benchmark=i.benchmarkId?benchmarkRow(db,i.benchmarkId,u):null;
@@ -52,7 +36,7 @@ export function registerChatRoutes(ctx: WorkspaceContext) {
     // A ranked video can have no copy at all; without text there is nothing to write from (and source_text must not be undefined).
     if (hot && !String(hot.text || "").trim() && !i.text)
       throw new ApiError(400, "SOURCE_TEXT_MISSING", "这条爆款没登记文案，没法照着写");
-    if(i.coverId&&(hot||!db.prepare('SELECT 1 FROM hot_source_covers WHERE id=? AND user_id=?').get(i.coverId,u.id)))throw new ApiError(403,'COVER_SCOPE','只能使用自己上传的外来爆款封面');
+    if(i.coverId&&(hot||!repository.hotCoverOwned(i.coverId,u.id)))throw new ApiError(403,'COVER_SCOPE','只能使用自己上传的外来爆款封面');
     if (!hot && !i.text)
       throw new ApiError(
         400,
@@ -84,13 +68,9 @@ export function registerChatRoutes(ctx: WorkspaceContext) {
         },
       ],
     };
-    const recent = db
-        .prepare("SELECT MAX(updated_at) t FROM conversations WHERE user_id=?")
-        .get(u.id) as any,
+    const recent = repository.lastConversationAt(u.id),
       at = Math.max(now(), (recent.t || 0) + 1);
-    db.prepare(
-      "INSERT INTO conversations(id,user_id,source_key,source_video_id,source_product,source_text,source_img,product,state_json,version,created_at,updated_at,demo) VALUES (?,?,?,?,?,?,?,?,?,0,?,?,?)",
-    ).run(
+    repository.insertConversation([
       id,
       u.id,
       key+'#'+id,
@@ -103,20 +83,17 @@ export function registerChatRoutes(ctx: WorkspaceContext) {
       at,
       at,
       u.demo,
-    );
-    if(benchmark)db.prepare('UPDATE conversations SET benchmark_id=? WHERE id=?').run(benchmark.id,id);
+    ]);
+    if(benchmark)repository.setConversationBenchmark(benchmark.id,id);
     log(u, "open_editorial", id);
-    return chatDto(
-      db,
-      db.prepare("SELECT * FROM conversations WHERE id=?").get(id),
-    );
+    return chatDto(db, repository.conversationById(id));
   });
   app.delete("/api/workspace/chats/:id", {preHandler:auth}, async(req)=>{
     const u=req.auth!.user,id=uuid.parse((req.params as any).id);
-    const row=db.prepare("SELECT state_json FROM conversations WHERE id=? AND user_id=?").get(id,u.id) as any;
+    const row=repository.conversationByUser(id,u.id);
     if(!row)throw new ApiError(404,"NOT_FOUND","对话没找到");
     if(JSON.parse(row.state_json).hiddenAt==null){
-      db.prepare("UPDATE conversations SET state_json=json_set(state_json,'$.hiddenAt',?),version=version+1 WHERE id=? AND user_id=?").run(now(),id,u.id);
+      repository.hideConversation(now(),id,u.id);
       log(u,"hide_editorial",id);
     }
     return {ok:true};
@@ -127,7 +104,7 @@ export function registerChatRoutes(ctx: WorkspaceContext) {
     async (req) => {
       const u = req.auth!.user,
         id = uuid.parse((req.params as any).id);
-      let row = db.prepare('SELECT * FROM conversations WHERE id=? AND user_id=?').get(id,u.id) as any;
+      let row = repository.conversationByUser(id,u.id);
       if(!row)throw new ApiError(404,"NOT_FOUND","对话没找到");
       const hidden=JSON.parse(row.state_json).hiddenAt!=null;
       const sourceKey=chatSource(row),originId=row.id,originVersion=row.version;
@@ -159,7 +136,7 @@ export function registerChatRoutes(ctx: WorkspaceContext) {
           const result=await rewriteCloneLines(actionAi,u.id,{...input,facts,price:cents==null?null:cents/100,sourceLines:cloneSourceLines.parse(input.sourceLines)});
           // Native results replay the complete operation. Persisting earlier skips
           // recognition on replay and changes the request occupying its first slot.
-          if(detected!==undefined)db.prepare('INSERT INTO product_facts VALUES(?,?,?,?,?) ON CONFLICT(user_id,product) DO UPDATE SET detected=excluded.detected,facts_json=excluded.facts_json,updated_at=excluded.updated_at').run(u.id,product,detected,JSON.stringify(facts),now());
+          if(detected!==undefined)repository.saveProductFacts(u.id,product,detected,JSON.stringify(facts),now());
           return ai.jobs.complete(flow,{...result,facts});
         }
         catch(e){if(e instanceof NativeModelRequired)return {needModel:e.needModel};ai.jobs.discard(flow);throw e;}
@@ -169,7 +146,7 @@ export function registerChatRoutes(ctx: WorkspaceContext) {
       const known=productFacts(db,u.id,input.action==="product"?row.product:input.product||row.product);
       if(known){state.facts=JSON.parse(known.facts_json);state.detected=known.detected;}
       const images=()=>photos(db,u.id,input.product||row.product).map((p:any)=>{
-        const shot=db.prepare("SELECT filename,mime FROM product_shots WHERE id=? AND user_id=?").get(p.id,u.id) as any;
+        const shot=repository.shotFile(p.id,u.id);
         return /^[-a-f0-9]{36}\.(?:jpg|png)$/.test(shot.filename)?`data:${shot.mime};base64,${readFileSync(resolve(config.dataDir,"media",shot.filename)).toString("base64")}`:"";
       }).filter(Boolean);
       const makeProvider=()=>ai.settings.ready()?new RelayEditorialProvider(actionAi,u.id,{source:row.source_text,facts:(input.mode||state.mode)==='rewrite'?[]:state.facts||[],rewriteProduct:row.source_video_id?editorialProduct(row.source_product):editorialProduct(state.sourceProductOverride),supplement:input.supplement||state.supplement,images:input.action==="generate"&&!state.realGeneratedOnce?images():[],msgs:state.msgs,cards:state.cards,talent:state.talent}):new MockEditorialProvider();
@@ -219,7 +196,7 @@ export function registerChatRoutes(ctx: WorkspaceContext) {
         const recognized=productFacts(db,u.id,product);
         if(recognized?.detected){state.facts=JSON.parse(recognized.facts_json);state.detected=recognized.detected;}
         if(mode==="imitate"&&ai.settings.ready()&&!recognized?.detected&&!state.realGeneratedOnce){
-          const result=await actionAi.chat(u.id,"认产品",[{role:"user",content:withImages(PRODUCT,images())}],v=>productOutput.parse(v));
+          const result=await actionAi.chat(u.id,"认产品",[{role:'user',content:withImages(PRODUCT,images())}],v=>productOutput.parse(v));
           state.facts=result.facts;state.detected=result.product;
           recognizedToSave={product,detected:result.product,facts:result.facts};
         }
@@ -347,23 +324,17 @@ export function registerChatRoutes(ctx: WorkspaceContext) {
         failed=true;
         state.msgs.push({role:"me",text:input.instruction||(input.action==="generate"?"出 3 篇":"改稿")},{role:"ai",text:e instanceof ApiError&&['AI_NETWORK','AI_TIMEOUT','AI_CANCELED','AI_FORMAT'].includes(e.code)?e.message:"这次没写出来，再点一次"});
       }
-      const recent = db
-        .prepare("SELECT MAX(updated_at) t FROM conversations WHERE user_id=?")
-        .get(u.id) as any;
+      const recent = repository.lastConversationAt(u.id);
       let nativeResponse:unknown;
       const saved = db.transaction(()=>{
-        if(!db.prepare(`SELECT 1 FROM conversations WHERE id=? AND user_id=? AND version=? AND ${chatVisibleSql}`).get(originId,u.id,originVersion))throw new ApiError(409,'CHAT_CHANGED','这篇刚在别处改过，请重新打开');
+        if(!repository.visibleConversationVersion(originId,u.id,originVersion))throw new ApiError(409,'CHAT_CHANGED','这篇刚在别处改过，请重新打开');
         if(flow&&flow.contextHash!==chatContext(db,u.id,sourceKey))throw new ApiError(409,'CHAT_CHANGED','这篇刚在别处改过，请重新打开');
-        if(newConversation){db.prepare('INSERT INTO conversations(id,user_id,source_key,source_video_id,source_product,source_text,source_img,product,state_json,version,created_at,updated_at,demo) VALUES (?,?,?,?,?,?,?,?,?,0,?,?,?)').run(...newConversation);if(row.benchmark_id)db.prepare('UPDATE conversations SET benchmark_id=? WHERE id=?').run(row.benchmark_id,row.id);}
-        if(db.prepare('SELECT 1 FROM conversations WHERE user_id=? AND source_key=? AND product=? AND id<>?').get(u.id,row.source_key,row.product,row.id)){
+        if(newConversation){repository.insertConversation(newConversation);if(row.benchmark_id)repository.setConversationBenchmark(row.benchmark_id,row.id);}
+        if(repository.conversationKeyConflict(u.id,row.source_key,row.product,row.id)){
           row.source_key=sourceKey+'#'+row.id;state.sourceKey=sourceKey;
         }
-        if(recognizedToSave)db.prepare('INSERT INTO product_facts VALUES(?,?,?,?,?) ON CONFLICT(user_id,product) DO UPDATE SET detected=excluded.detected,facts_json=excluded.facts_json,updated_at=excluded.updated_at').run(u.id,recognizedToSave.product,recognizedToSave.detected,JSON.stringify(recognizedToSave.facts),now());
-        const result = db
-        .prepare(
-          `UPDATE conversations SET state_json=?,source_key=?,source_text=?,product=?,source_product=?,version=version+1,updated_at=? WHERE id=? AND user_id=? AND version=? AND ${chatVisibleSql}`,
-        )
-        .run(
+        if(recognizedToSave)repository.saveProductFacts(u.id,recognizedToSave.product,recognizedToSave.detected,JSON.stringify(recognizedToSave.facts),now());
+        const result = repository.updateConversation([
           JSON.stringify(state),
           row.source_key,
           row.source_text,
@@ -373,14 +344,14 @@ export function registerChatRoutes(ctx: WorkspaceContext) {
           row.id,
           u.id,
           row.version,
-        );
+        ]);
         if(!result.changes)throw new ApiError(409,"CHAT_CHANGED","这篇刚在别处改过，请重新打开");
-        if(row.benchmark_id&&state.cards?.length){db.prepare('UPDATE conversations SET benchmark_first_generated_at=COALESCE(benchmark_first_generated_at,?) WHERE id=?').run(now(),row.id);db.prepare('UPDATE benchmark_assignments SET removed_at=? WHERE benchmark_id=? AND assignee_id=? AND removed_at IS NULL').run(now(),row.benchmark_id,u.id);}
+        if(row.benchmark_id&&state.cards?.length){repository.markFirstGenerated(now(),row.id);repository.removeBenchmarkAssignment(now(),row.benchmark_id,u.id);}
         if(renamedFrom && known){
-          db.prepare("UPDATE product_facts SET detected=?,updated_at=? WHERE user_id=? AND (product=? OR detected=?)").run(row.product,now(),u.id,renamedFrom,renamedFrom);
-          db.prepare("INSERT INTO product_facts VALUES(?,?,?,?,?) ON CONFLICT(user_id,product) DO UPDATE SET detected=excluded.detected,facts_json=excluded.facts_json,updated_at=excluded.updated_at").run(u.id,row.product,row.product,known.facts_json,now());
+          repository.renameProductFacts(row.product,now(),u.id,renamedFrom);
+          repository.saveProductFacts(u.id,row.product,row.product,known.facts_json,now());
         }
-        if(flow)nativeResponse=ai.jobs.complete(flow,{...chatDto(db,db.prepare('SELECT * FROM conversations WHERE id=?').get(row.id)),provider:ai.settings.ready()?'auto':'mock',failed});
+        if(flow)nativeResponse=ai.jobs.complete(flow,{...chatDto(db,repository.conversationById(row.id)),provider:ai.settings.ready()?'auto':'mock',failed});
         return result;
       })();
       if (!saved.changes)
@@ -388,10 +359,7 @@ export function registerChatRoutes(ctx: WorkspaceContext) {
       log(u, "edit_editorial", row.id, { action: input.action });
       if(nativeResponse!==undefined)return nativeResponse;
       return {
-        ...chatDto(
-          db,
-          db.prepare("SELECT * FROM conversations WHERE id=?").get(row.id),
-        ),
+        ...chatDto(db, repository.conversationById(row.id)),
         provider: ai.settings.ready()?"auto":"mock", failed,
       };
     },

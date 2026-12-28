@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
 import {openDatabase} from '../../src/server/db';
 import {DAY} from '../../src/server/auth/auth';
-import {reconcileBenchmarkVideos} from '../../src/server/modules/benchmark/benchmark-domain';
+import {reconcileBenchmarkVideos} from '../../src/server/modules/benchmark/service';
 
 test('爆款归因按转发阈值搜索覆盖索引，保留首个合格快照、未来边界和历史功劳',()=>{
  const db=openDatabase(':memory:'),at=Date.parse('2026-11-12T17:00:00+08:00'),user=randomUUID(),account=randomUUID();

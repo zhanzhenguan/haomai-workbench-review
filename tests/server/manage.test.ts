@@ -10,7 +10,7 @@ import {buildApp} from '../../src/server/app';
 import {readConfig} from '../../src/server/infra/config';
 import {createSession,COOKIE,getUser,DAY} from '../../src/server/auth/auth';
 import {getManage,inferredTalent} from '../../src/server/modules/library/manage';
-import {calculateVideoData} from '../../src/server/modules/video/video-data';
+import {calculateVideoData} from '../../src/server/modules/video/service';
 import {beijingDay} from '../../src/server/utils/video-data-time';
 import {adDate,adOverview} from '../../src/server/modules/ads/ad-data';
 import {referencedMedia} from '../../src/server/maintenance';

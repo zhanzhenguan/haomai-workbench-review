@@ -1,6 +1,6 @@
 import type {LedgerDatabase} from '../../db.js';
 import type {WorkspaceFilterData} from '../../../shared/workspace/workspace.js';
-import {categories} from '../benchmark/benchmark-domain.js';
+import {categories} from '../benchmark/service.js';
 import {folderFileStem} from '../../../shared/workspace/folder-label.js';
 
 type LibraryTalentRow = {

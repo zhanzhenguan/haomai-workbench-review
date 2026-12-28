@@ -5,7 +5,7 @@ import type {Config} from '../../infra/config.js';
 import type {RelayClient} from '../ai/ai-client.js';
 import {ApiError} from '../../auth/auth.js';
 import {CopyLibrary} from './copy-library.js';
-import {fingerprint} from '../benchmark/benchmark-domain.js';
+import {fingerprint} from '../benchmark/service.js';
 import {NativeModelRequired,requireAiBridge,type NativeAiOperation} from '../ai/native-ai.js';
 import {RelayEditorialProvider} from '../ai/relay-editorial.js';
 import {modelResultAction} from '../../../shared/workspace/workspace.js';

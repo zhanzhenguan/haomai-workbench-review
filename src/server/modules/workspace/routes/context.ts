@@ -4,13 +4,10 @@ import type { LedgerDatabase } from "../../../db.js";
 import type { Config } from "../../../infra/config.js";
 import { RelayClient } from "../../ai/ai-client.js";
 import { AiSettingsStore } from "../../ai/ai-settings.js";
-import { introEnabled, introPayload } from "../../intro/intros.js";
+import { introEnabled, introPayload } from "../../intro/service.js";
 import { introTalentResolver } from "../../intro/intro-talent.js";
-import { publishingAccount } from "../../publish/publish-accounts.js";
-import { canConfirmAbsent, legacyCaptureDevice, publicationAutoCheck } from "../../publish/publication-review.js";
-import { introDeviceSupports, publishIntroMismatch } from "../../publish/publish-start.js";
-import type { Guard } from "../domain.js";
-import { getWorkspace } from "../queries.js";
+import { canConfirmAbsent, introDeviceSupports, legacyCaptureDevice, publicationAutoCheck, publishIntroMismatch, publishingAccount } from "../../publish/service.js";
+import { createWorkspaceService, workspaceRepository, type Guard } from "../service.js";
 import { workspacePoll } from "../workspace-poll.js";
 import { workspaceIntroKeys, workspaceRevisionReader } from "../workspace-revisions.js";
 
@@ -30,6 +27,7 @@ export type WorkspaceContext = {
   log: (u: UserRow, action: string, target: string | null, detail?: unknown) => void;
   workspaceFor: (req: FastifyRequest, at: number, enabled?: boolean) => any;
   serveCached: ReturnType<typeof workspacePoll>;
+  service: ReturnType<typeof createWorkspaceService>;
   // checkAccounts=false only for reporting results: work already sent must come back even if
   // another row's account was retired or moved meanwhile (the job owner check above still applies).
   jobDto: (id: string, userId: string, deviceId?: string | null, checkAccounts?: boolean) => WorkspaceJobDto;
@@ -44,6 +42,7 @@ export function createWorkspaceContext(
   relayClient?: RelayClient,
 ): WorkspaceContext {
   const ai = relayClient || new RelayClient(new AiSettingsStore(db,config,now));
+  const repository = workspaceRepository(db);
   const log = (
     u: UserRow,
     action: string,
@@ -52,19 +51,18 @@ export function createWorkspaceContext(
   ) => {
     if (u.role === "admin") audit(db, u, action, target, detail, now());
   };
+  const service = createWorkspaceService({db, config, now, log, ai, jobDto, workspaceFor});
   function workspaceFor(req:FastifyRequest,at:number,enabled=introEnabled(db,req)){
-    const user=req.auth!.user,dto={...getWorkspace(db,config,user,at),publishDrafts:1,publishRepeat:1};
+    const user=req.auth!.user,dto={...service.getWorkspace(user,at),publishDrafts:1,publishRepeat:1};
     if(!enabled)return dto;
     const introVersion=workspaceRevisionReader(db)(JSON.stringify(workspaceIntroKeys(user)));
     return {...dto,introVersion:JSON.stringify([introVersion,Math.floor((at+8*3600000)/86400000)])};
   }
   const serveCached=workspacePoll(app,db,config);
   function jobDto(id: string, userId: string,deviceId:string|null=null,checkAccounts=true) {
-    const j = db
-      .prepare("SELECT * FROM publish_jobs WHERE id=? AND user_id=?")
-      .get(id, userId) as any;
+    const j = repository.jobById(id, userId);
     if (!j) throw new ApiError(404, "NOT_FOUND", "发布单没找到");
-    const items=db.prepare('SELECT p.*,a.name account,v.product,s.filename,s.folder_ref,s.file_key,q.day qihao_day FROM publish_items p JOIN accounts a ON a.id=p.account_id JOIN videos v ON v.id=p.video_id LEFT JOIN source_files s ON s.video_id=p.video_id LEFT JOIN qihao_slots q ON q.id=p.qihao_slot_id WHERE p.job_id=? ORDER BY p.rowid').all(id) as any[];
+    const items=repository.jobItems(id);
     const actor=getUser(db,userId)!;
     if(checkAccounts)for(const item of items)if(item.result==='pending')publishingAccount(db,actor,item.account_id);
     const withIntros=!!deviceId&&introDeviceSupports(db,userId,deviceId);
@@ -87,5 +85,5 @@ export function createWorkspaceContext(
       }),
     };
   }
-  return { app, db, config, now, auth, ai, log, workspaceFor, serveCached, jobDto };
+  return { app, db, config, now, auth, ai, log, workspaceFor, serveCached, service, jobDto };
 }

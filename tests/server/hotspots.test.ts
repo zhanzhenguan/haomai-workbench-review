@@ -6,8 +6,8 @@ import {DAY} from '../../src/server/auth/auth';
 import {hotRanking} from '../../src/server/modules/hot/hot-ranking';
 import {latestStatsFrom} from '../../src/server/utils/latest-stats';
 import {nextWorkspaceBoundary} from '../../src/server/modules/workspace/workspace-poll';
-import {copyDice,reconcileBenchmarkVideos} from '../../src/server/modules/benchmark/benchmark-domain';
-import {captureCandidates} from '../../src/server/modules/publish/publication-capture';
+import {copyDice,reconcileBenchmarkVideos} from '../../src/server/modules/benchmark/service';
+import {captureCandidates} from '../../src/server/modules/publish/service';
 import {referenceCaptureCandidates} from '../helpers/capture-before';
 
 test('发布回查批量化逐字节等同旧版：合并账号、同文歧义、历史冲突、证据优先级和定时窗口',()=>{

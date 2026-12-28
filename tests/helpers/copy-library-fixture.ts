@@ -1,6 +1,6 @@
 import {randomUUID} from 'node:crypto';
 import type {LedgerDatabase} from '../../src/server/db';
-import {writeSetting} from '../../src/server/modules/benchmark/benchmark-domain';
+import {writeSetting} from '../../src/server/modules/benchmark/service';
 export const copyNow=Date.parse('2026-11-17T12:00:00+08:00');
 // Eight names verified in the 11-12 local production snapshot; the last four exercise edge cases.
 export const qiuliProducts=['药知堂枇杷秋梨膏','药知堂枇杷膏','药治堂枇杷秋梨膏1','药知堂枇杷秋梨膏1','药知堂秋梨膏','修正秋梨膏','枇杷秋梨膏','枇杷秋梨膏古法手工熬制新鲜雪梨滋润爽口泡水喝','药知堂枇杷秋梨膏 1','11.12秋梨膏','青禾-秋梨膏','待识别秋梨膏'];

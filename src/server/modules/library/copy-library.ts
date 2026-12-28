@@ -2,7 +2,7 @@ import {createHash} from 'node:crypto';
 import {setImmediate as yieldTurn} from 'node:timers/promises';
 import type {LedgerDatabase} from '../../db.js';
 import {ApiError} from '../../auth/auth.js';
-import {categories,fingerprint} from '../benchmark/benchmark-domain.js';
+import {categories,fingerprint} from '../benchmark/service.js';
 import {filenameTalent} from '../../../shared/video-name.js';
 import {normalizedProductName} from '../../../shared/product-names.js';
 import {createCopyProductMatcher,splitCopyProductScript} from '../../../shared/workspace/copy-product-mismatch.js';

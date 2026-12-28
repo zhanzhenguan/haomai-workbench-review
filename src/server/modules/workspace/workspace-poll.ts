@@ -4,8 +4,8 @@ import type {LedgerDatabase} from '../../db.js';
 import type {Config} from '../../infra/config.js';
 import {QUEUE_MAX_AGE} from '../review/backlog.js';
 import {DAY} from '../../auth/auth.js';
-import {dayStart} from '../dashboard/dashboard.js';
-import {recoverNeverPrepared} from '../publish/publish-start.js';
+import {dayStart} from '../dashboard/service.js';
+import {recoverNeverPrepared} from '../publish/service.js';
 import {workspaceDependencies,workspaceIntroKeys,workspaceQihaoSlotRef,workspaceRevisionReader} from './workspace-revisions.js';
 
 // Predicate boundaries, not a refresh interval. At an inclusive endpoint we
@@ -132,7 +132,7 @@ export function workspacePoll(app:FastifyInstance,db:LedgerDatabase,config:Confi
     const old=entries.get(key);
     if(old&&old.profile===profile&&at>=old.at&&at<old.next){
       const matched=req.headers['if-none-match']===old.tag;
-      app.reconcileWorkspaceBenchmarks?.(at);
+      (app as typeof app & {reconcileWorkspaceBenchmarks?:(at:number)=>void}).reconcileWorkspaceBenchmarks?.(at);
       if((matched||old.fields)&&old.fingerprint===fingerprintFor(old,user.id,at)){
         entries.delete(key);
         entries.set(key,old);

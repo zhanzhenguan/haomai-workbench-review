@@ -1,33 +1,31 @@
 import { randomUUID } from "node:crypto";
-import { z } from "zod";
 import { ApiError, audit, type UserRow } from "../../../auth/auth.js";
-import { accountUserSql, resolveAccountId } from "../../../auth/account-identity.js";
+import { resolveAccountId } from "../../../auth/account-identity.js";
 import { publishingPlan, uuid } from "../../../../shared/workspace/workspace.js";
 import { dedupFileProduct } from "../../../../shared/workspace/product-guess.js";
 import { sameProduct } from "../../../../shared/product-names.js";
 import { publishScheduleProblem } from "../../../../shared/publish-schedule.js";
 import { INTRO_ERRORS } from "../../../../shared/intro.js";
 import { requireNativeAiRequest } from "../../ai/native-ai.js";
-import { findIntro, introClientVersion, introEnabled, recordIntroUse } from "../../intro/intros.js";
+import { findIntro, introClientVersion, introEnabled, recordIntroUse } from "../../intro/service.js";
 import { introTalentError, introTalentResolver } from "../../intro/intro-talent.js";
 import { refreshCommentSelectionHabit } from "../../../utils/comment-selection.js";
-import { publishingAccount } from "../../publish/publish-accounts.js";
-import { failedNeedsReview, platformIdentityAvailable } from "../../publish/publication-capture.js";
-import { editableRepeat, ownedRepeat } from "../../publish/publish-repeats.js";
-import { beginPublishAttempt, failPublishIntro, failPublishPreflight, failUnstarted, hasQihaoPublishSession, hasRemotePrepare, introUnavailable, missingPublishIntroObject, preparePublish, recheckPublishIntro, recoverPublishAttempt } from "../../publish/publish-start.js";
+import { beginPublishAttempt, editableRepeat, failPublishIntro, failPublishPreflight, failUnstarted, failedNeedsReview, hasQihaoPublishSession, hasRemotePrepare, introUnavailable, missingPublishIntroObject, ownedRepeat, platformIdentityAvailable, preparePublish, publishingAccount, recheckPublishIntro, recoverPublishAttempt } from "../../publish/service.js";
 import { checkQihaoPublish } from "../../qihao/qihao.js";
-import { appendWorkspaceEvent, dedupOutput, hash, ownVideo, productCatalog, productChoice, type Catalog } from "../domain.js";
+import { appendWorkspaceEvent, dedupOutput, hash, ownVideo, productCatalog, productChoice, workspaceRepository, type Catalog } from "../service.js";
+import { attemptBody, introCheckBody, prepareBody, publishResultsBody, recoverUnstartedBody } from "../schema.js";
 import type { WorkspaceContext } from "./context.js";
 
 export function registerPublishJobRoutes(ctx: WorkspaceContext) {
   const { app, db, config, now, auth, jobDto, log } = ctx;
+  const repository = workspaceRepository(db);
   app.post('/api/workspace/publish-jobs/recover-unstarted',{preHandler:auth},async req=>{
-    const input=z.object({publicationIds:z.array(uuid).max(200),message:z.string().min(1).max(200),notStarted:z.boolean().optional()}).strict().parse(req.body);
+    const input=recoverUnstartedBody.parse(req.body);
     if(req.auth!.session.kind!=='token'&&!req.auth!.user.demo)throw new ApiError(403,'TOKEN_REQUIRED','请在好麦里打开');
     return failUnstarted(db,req.auth!.user,input.publicationIds,input.message,now(),input.notStarted);
   });
   app.post('/api/workspace/publish-jobs/:id/prepare',{preHandler:auth},async req=>{
-    const input=z.object({itemId:uuid}).strict().parse(req.body);
+    const input=prepareBody.parse(req.body);
     if(req.auth!.session.kind!=='token'&&!req.auth!.user.demo)throw new ApiError(403,'TOKEN_REQUIRED','请在好麦里打开');
     const {user,session}=req.auth!,jobId=uuid.parse((req.params as any).id),deviceId=session.device_id||'demo';
     const missing=await missingPublishIntroObject(db,config.videoStorage,user,jobId,input.itemId,deviceId,now());
@@ -36,7 +34,7 @@ export function registerPublishJobRoutes(ctx: WorkspaceContext) {
   app.post('/api/workspace/publish-jobs/:id/intro-check',{preHandler:auth},async req=>{
     const {session,user}=req.auth!;
     if(session.kind!=='token'&&!user.demo)throw new ApiError(403,'TOKEN_REQUIRED','请在好麦里打开');
-    const input=z.object({itemId:uuid,introId:uuid}).strict().parse(req.body);
+    const input=introCheckBody.parse(req.body);
     const jobId=uuid.parse((req.params as any).id),deviceId=session.device_id||'demo';
     const missing=await missingPublishIntroObject(db,config.videoStorage,user,jobId,input.itemId,deviceId,now(),input.introId);
     return recheckPublishIntro(db,user,jobId,input.itemId,input.introId,deviceId,now(),missing);
@@ -45,11 +43,7 @@ export function registerPublishJobRoutes(ctx: WorkspaceContext) {
     const {session,user}=req.auth!;
     if(session.kind!=='token'&&!user.demo)throw new ApiError(403,'TOKEN_REQUIRED','请在好麦里打开');
     const jobId=uuid.parse((req.params as any).id),deviceId=session.device_id||'demo',at=now();
-    const input=z.discriminatedUnion('action',[
-      z.object({action:z.literal('begin'),attemptId:uuid}).strict(),
-      z.object({action:z.literal('prepare'),attemptId:uuid,itemId:uuid}).strict(),
-      z.object({action:z.literal('recover'),attemptId:uuid,publicationIds:z.array(uuid).min(1).max(200),message:z.string().min(1).max(200)}).strict(),
-    ]).parse(req.body);
+    const input=attemptBody.parse(req.body);
     const attempt={attemptId:input.attemptId,deviceId};
     if(input.action==='begin')return beginPublishAttempt(db,user,jobId,attempt,at);
     if(input.action==='prepare'){
@@ -69,9 +63,7 @@ export function registerPublishJobRoutes(ctx: WorkspaceContext) {
     }
     const requestedAccounts=plan.items.map(i=>({videoId:i.videoId,accountId:i.accountId,canonical:resolveAccountId(db,i.accountId)}));
     const echo=(job:ReturnType<typeof jobDto>)=>({...job,items:job.items.map((i:any)=>({...i,account_id:requestedAccounts.find(a=>a.videoId===i.video_id&&a.canonical===i.account_id)?.accountId||i.account_id}))});
-    const existing = db
-      .prepare("SELECT * FROM publish_jobs WHERE user_id=? AND request_id=?")
-      .get(u.id, plan.requestId) as any;
+    const existing = repository.jobByRequest(u.id, plan.requestId);
     if (existing) {
       for (const item of plan.items) {
         ownVideo(db, u, item.videoId);
@@ -86,20 +78,16 @@ export function registerPublishJobRoutes(ctx: WorkspaceContext) {
       const pairs = new Set();
       const slots=new Map<string,string>();
       let dedupCatalog:Catalog|undefined,dedupAccounts:string[]|undefined;
-      const scheduledDuplicate=db.prepare(`SELECT 1 FROM publish_items
-        WHERE video_id=? AND account_id=? AND scheduled_at IS ? AND (? OR repeat_id IS NOT NULL) AND
-          (result IN ('pending','scheduled','uncertain') OR
-            (result='published' AND scheduled_at IS NOT NULL) OR (result='failed' AND not_started=0)) LIMIT 1`);
       for (const i of plan.items) {
         const v = ownVideo(db, u, i.videoId);
         if(v.line==='dedup'||v.line==='autoedit'){
-          const file=db.prepare("SELECT file_key,filename,product_confirmed,source_json FROM source_files WHERE video_id=? AND user_id=? AND (?='dedup' OR file_key LIKE 'make:%')").get(v.id,u.id,v.line) as any;
+          const file=repository.dedupSourceFile(v.id,u.id,v.line);
           if(file&&dedupOutput(v.line,file.file_key,file.filename)){
             const source=JSON.parse(file.source_json||'{}');
             const repeat=i.repeatId?JSON.parse(ownedRepeat(db,u,i.repeatId).metadata_json):undefined;
             if(!(repeat?.traffic??source.traffic)){
               if(!dedupCatalog){const group=productCatalog(db,u);dedupCatalog={names:group.names.filter(productChoice),aliases:group.aliases};}
-              dedupAccounts??=db.prepare(`SELECT name FROM accounts a WHERE ${accountUserSql()}`).pluck().all(u.id,u.id) as string[];
+              dedupAccounts??=repository.ownedAccountNames(u.id) as string[];
               const product=file.product_confirmed===0?'':v.product;
               const clue=dedupFileProduct(file.filename,source.folderName||'',product,dedupCatalog,dedupAccounts,v.copy,source.reviewedDedupProduct===product);
               if(!product||clue!==undefined&&clue!==product)
@@ -122,26 +110,18 @@ export function registerPublishJobRoutes(ctx: WorkspaceContext) {
         pairs.add(i.videoId + ":" + i.accountId);
         if (v.status !== "ready" && !(i.repeatId && v.status==='published'))
           throw new ApiError(409, "STATE_CHANGED", "只能发可以发的片子");
-        if(db.prepare('SELECT 1 FROM editing_recuts WHERE old_video_id=? AND replaced_at IS NULL').get(v.id))
+        if(repository.recutActive(v.id))
           throw new ApiError(409,'EDIT_RECUT_ACTIVE','这条正在重剪，请等新版收件');
         const slotId=checkQihaoPublish(db,u,createdAt,i,plan.qihaoAuto===1);
         if(plan.qihaoAuto&&!slotId)throw new ApiError(403,'QIHAO_AUTO','只有起号片可以自动发');
         if(slotId&&!qihaoSessionId)
           throw new ApiError(409,'QIHAO_HOST_OLD','请用支持起号排片的好麦发布这条片子');
         if(slotId)slots.set(i.videoId,slotId);
-        if(scheduledDuplicate.get(i.videoId,i.accountId,Number.isSafeInteger(i.scheduledAt)?i.scheduledAt:null,Number(!!i.repeatId)))
+        if(repository.scheduledDuplicate(i.videoId,i.accountId,Number.isSafeInteger(i.scheduledAt)?i.scheduledAt:null,Number(!!i.repeatId)))
           throw new ApiError(409,"ALREADY_QUEUED","同一个片子已经在这个号排了同一时间");
         if(i.repeatId)continue;
-        const publication=db
-            .prepare(
-              "SELECT result FROM publications p WHERE video_id=? AND account_id=? AND NOT EXISTS (SELECT 1 FROM publish_items i WHERE i.publication_id=p.client_publication_id AND i.repeat_id IS NOT NULL) AND (result IN ('published','uncertain') OR (result='failed' AND NOT EXISTS (SELECT 1 FROM publish_items i WHERE i.publication_id=p.client_publication_id AND i.not_started=1)))",
-            )
-            .get(i.videoId, i.accountId) as any;
-        const queued=db
-            .prepare(
-              "SELECT result FROM publish_items WHERE video_id=? AND account_id=? AND repeat_id IS NULL AND (result IN ('pending','scheduled','published','uncertain') OR (result='failed' AND not_started=0))",
-            )
-            .get(i.videoId, i.accountId) as any;
+        const publication=repository.publicationConflict(i.videoId, i.accountId);
+        const queued=repository.queuedConflict(i.videoId, i.accountId);
         if(publication||queued)
           throw new ApiError(
             409,
@@ -149,7 +129,7 @@ export function registerPublishJobRoutes(ctx: WorkspaceContext) {
             [publication?.result,queued?.result].some(result=>['published','scheduled'].includes(result))?'这条已经在这个号上发过了（或定好时了）':'这条已经开始过，先到视频号看一下有没有发出',
           );
       }
-      db.prepare("INSERT INTO publish_jobs VALUES (?,?,?,?,?,?,?)").run(
+      repository.insertJob([
         id,
         u.id,
         plan.requestId,
@@ -157,8 +137,7 @@ export function registerPublishJobRoutes(ctx: WorkspaceContext) {
         plan.renameAfter ? 1 : 0,
         createdAt,
         u.demo,
-      );
-      const trafficSource = db.prepare("SELECT 1 FROM source_files WHERE video_id=? AND json_extract(CASE WHEN json_valid(source_json) THEN source_json END,'$.traffic')=1");
+      ]);
       let talentResolver:ReturnType<typeof introTalentResolver>|undefined;
       const talentFor=(videoId:string,accountId:string)=>{
         talentResolver??=introTalentResolver(db,u.demo);
@@ -168,11 +147,9 @@ export function registerPublishJobRoutes(ctx: WorkspaceContext) {
         const qihaoSlot=slots.get(i.videoId)??null;
         const repeat=i.repeatId?editableRepeat(db,u,i.repeatId):undefined;
         const repeatTraffic=repeat?JSON.parse(repeat.metadata_json).traffic:undefined;
-        const traffic = !!qihaoSlot||(repeatTraffic??!!trafficSource.get(i.videoId)),itemId=randomUUID();
+        const traffic = !!qihaoSlot||(repeatTraffic??!!repository.trafficSource(i.videoId)),itemId=randomUUID();
         const {introId,mismatch,missing}=withIntros&&!qihaoSlot?resolveIntro(i,u,talentFor):{introId:null,mismatch:null,missing:false};
-        db.prepare(
-          "INSERT INTO publish_items(id,job_id,video_id,account_id,publication_id,scheduled_at,product_link,product_name,is_original,description,short_title,ai_label,updated_at,demo,comment_selection,intro_id,qihao_slot_id,qihao_auto,repeat_id) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-        ).run(
+        repository.insertItem([
           itemId,
           id,
           i.videoId,
@@ -192,7 +169,7 @@ export function registerPublishJobRoutes(ctx: WorkspaceContext) {
           qihaoSlot,
           plan.qihaoAuto??0,
           i.repeatId??null,
-        );
+        ]);
         if(missing)failPublishIntro(db,itemId,INTRO_ERRORS.intro_missing,createdAt,'intro_missing');
         else if(mismatch)failPublishIntro(db,itemId,mismatch,createdAt);
         else {
@@ -208,7 +185,7 @@ export function registerPublishJobRoutes(ctx: WorkspaceContext) {
   });
   function resolveIntro(item:{videoId:string;accountId:string;introId?:string|null},u:UserRow,talentFor:(videoId:string,accountId:string)=>string|null){
     const introId=item.introId===undefined
-      ? (db.prepare('SELECT intro_id FROM video_intros WHERE video_id=?').get(item.videoId) as {intro_id:string|null}|undefined)?.intro_id??null
+      ? repository.videoIntro(item.videoId)?.intro_id??null
       : item.introId;
     const intro=introId?findIntro(db,introId,u.demo):undefined;
     const missing=!!introId&&introUnavailable(intro);
@@ -251,47 +228,17 @@ export function registerPublishJobRoutes(ctx: WorkspaceContext) {
         );
       const id = uuid.parse((req.params as any).id);
       jobDto(id, u.id, null, false);
-      const input = z
-        .object({
-          results: z
-            .array(
-              z
-                .object({
-                  itemId: uuid,
-                  eventId: uuid,
-                  result: z.enum([
-                    "scheduled",
-                    "published",
-                    "failed",
-                    "uncertain",
-                  ]).optional(),
-                  publishedAt: z.number().int().optional(),
-                  externalId: z.string().min(1).max(200).optional(),
-                  notStarted: z.boolean().optional(),
-                  status: z.enum(['scheduled','published','failed','uncertain']).optional(),
-                  code: z.enum(['intro_missing','disk_full','intro_splice_failed']).optional(),
-                  introId: uuid.nullable().optional(),
-                  message: z.string().max(200).default(""),
-                })
-                .strict().refine(r=>!!(r.result||r.status)&&(!r.result||!r.status||r.result===r.status),'发布结果不一致').transform(({status,...r})=>({...r,result:r.result||status!})),
-            )
-            .min(1)
-            .max(200),
-        })
-        .strict()
-        .parse(req.body);
+      const input = publishResultsBody.parse(req.body);
       const submittedResults=new Map(input.results.map(result=>[result.itemId,{...result}]));
       db.transaction(() => {
         for (const r of input.results) {
-          const p = db
-            .prepare("SELECT * FROM publish_items WHERE id=? AND job_id=?")
-            .get(r.itemId, id) as any;
+          const p = repository.itemById(r.itemId, id);
           if (!p) throw new ApiError(403, "ITEM_SCOPE", "这行不属于这个发布单");
           if(p.intro_error_code==='intro_talent_mismatch'&&p.not_started===1&&!r.externalId&&['failed','uncertain'].includes(r.result))continue;
           if(r.introId!==undefined&&r.introId!==p.intro_id)throw new ApiError(409,'INTRO_RESULT_MISMATCH','开头和发布任务不一致');
           if(r.code){if(r.result!=='failed'||!p.intro_id)throw new ApiError(400,'INTRO_RESULT_INVALID','开头失败结果不对');r.notStarted=true;r.message=r.message||INTRO_ERRORS[r.code];}
           if(r.externalId&&!platformIdentityAvailable(db,p.account_id,p.publication_id,r.externalId))throw new ApiError(409,'PLATFORM_WORK_CLAIMED','这个作品编号已经属于另一条发布记录，正在核对');
-          if(p.result==='failed'&&p.not_started===1&&!r.externalId&&['failed','uncertain'].includes(r.result)&&db.prepare("SELECT 1 FROM audit_logs WHERE action='publish_absent_confirmed' AND target_id=?").get(p.publication_id)){
+          if(p.result==='failed'&&p.not_started===1&&!r.externalId&&['failed','uncertain'].includes(r.result)&&repository.absentConfirmed(p.publication_id)){
             audit(db,u,'publish_stale_result_ack',p.publication_id,{eventId:r.eventId,result:r.result,afterAbsenceConfirmation:true},now());continue;
           }
           // A stale outbox entry must be acknowledged without undoing a later
@@ -319,11 +266,7 @@ export function registerPublishJobRoutes(ctx: WorkspaceContext) {
               "只有实际已发才带发出时间",
             );
           if (p.result_event_key === r.eventId) {
-            const event = db
-              .prepare(
-                "SELECT payload_json FROM video_events WHERE client_event_id=?",
-              )
-              .get(r.eventId) as any;
+            const event = repository.eventPayload(r.eventId);
             if (
               p.result !== r.result || p.message !== r.message ||
               (event &&
@@ -376,11 +319,9 @@ export function registerPublishJobRoutes(ctx: WorkspaceContext) {
               now(),
               r.eventId,
             );
-          db.prepare(
-            "UPDATE publish_items SET result=?,result_event_key=?,message=?,updated_at=?,external_id=COALESCE(?,external_id),published_at=?,not_started=? WHERE id=?",
-          ).run(r.result, r.eventId, r.result==='published'?'已发':r.message, now(),r.externalId||null,r.result==='published'?publishedAt:null,r.result==='failed'&&r.notStarted?1:0, p.id);
-          if(r.code)db.prepare('UPDATE publish_items SET intro_error_code=? WHERE id=?').run(r.code,p.id);
-          if(p.intro_id&&r.result==='published'&&!db.prepare('SELECT 1 FROM publications WHERE client_publication_id=? AND result=\'published\'').get(p.publication_id))
+          repository.updateItemResult([r.result, r.eventId, r.result==='published'?'已发':r.message, now(),r.externalId||null,r.result==='published'?publishedAt:null,r.result==='failed'&&r.notStarted?1:0, p.id]);
+          if(r.code)repository.setItemIntroError(r.code,p.id);
+          if(p.intro_id&&r.result==='published'&&!repository.publicationPublished(p.publication_id))
             recordIntroUse(db,p,publishedAt);
           if (r.result === "scheduled") refreshCommentSelectionHabit(db, p.account_id);
         }

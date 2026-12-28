@@ -1,6 +1,7 @@
 import {createHash,createHmac,randomUUID,timingSafeEqual} from 'node:crypto';
 import type {VideoStorage} from '../../infra/config.js';
 import type {LedgerDatabase} from '../../db.js';
+import {videoRepository} from './repository.js';
 
 export const VIDEO_PREVIEW_LIMIT=20*1024*1024;
 const mp4='video/mp4';
@@ -69,16 +70,11 @@ export function validPreviewTicket(secret:string,body:string,signature:string){
   return expected.length===supplied.length&&timingSafeEqual(expected,supplied);
 }
 
+/** 预览对象定位：SQL 在仓储（repository.ts），这里只做键的校验与顺序回退。 */
 export function videoPreviewLookup(db:LedgerDatabase){
-  const byVideo=db.prepare('SELECT object_key FROM video_previews WHERE video_id=?');
-  // Backfill preserves the folder video's immutable history and stored objects.
-  // Follow only active merges so undo immediately restores the former lookup.
-  const byMergedVideo=db.prepare(`SELECT p.object_key FROM folder_original_merges m
-    JOIN video_previews p ON p.video_id=m.folder_video_id
-    WHERE m.original_video_id=? AND m.undone_at IS NULL`);
-  const byWork=db.prepare('SELECT object_key FROM video_previews WHERE account_id=? AND external_id=?');
+  const repository=videoRepository(db);
   return (videoId:string|null,accountId:string,externalId:string)=>{
-    const record=((videoId?byVideo.get(videoId)??byMergedVideo.get(videoId):undefined)??byWork.get(accountId,externalId)) as {object_key:string}|undefined;
+    const record=repository.preview.objectKeyRecord(videoId,accountId,externalId);
     return record&&videoPreviewKey.test(record.object_key)?record.object_key:undefined;
   };
 }

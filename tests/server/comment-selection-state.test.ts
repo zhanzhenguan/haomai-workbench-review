@@ -4,7 +4,7 @@ import {commentSelectionMessage,commentSelectionTime,type CommentSelectionRow} f
 import {localSelection,selectionForFilm,selectionProblems} from '../../src/web/features/publish/comment-selection-state';
 import {migrations,openDatabase} from '../../src/server/db';
 import {getUser} from '../../src/server/auth/auth';
-import {calculateVideoData} from '../../src/server/modules/video/video-data';
+import {calculateVideoData} from '../../src/server/modules/video/service';
 import {videoFixture,videoFixtureNow as now} from '../helpers/video-data-fixture.js';
 
 const row=(extra:Partial<CommentSelectionRow>={}):CommentSelectionRow=>({publicationId:'p',videoId:'v',name:'片子',account:'号',accountId:'a',externalId:'e',status:'waiting',...extra});

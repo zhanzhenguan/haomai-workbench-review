@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
 import {openDatabase,type LedgerDatabase} from '../../src/server/db';
-import {matchPublication} from '../../src/server/modules/publish/publication-match';
+import {matchPublication} from '../../src/server/modules/publish/service';
 import {planAccountMerge,applyAccountMerge,planJson,sha256,decisionSha256,databaseFingerprint} from '../../src/server/modules/account/account-merge';
 import {resolveAccountId} from '../../src/server/auth/account-identity';
 

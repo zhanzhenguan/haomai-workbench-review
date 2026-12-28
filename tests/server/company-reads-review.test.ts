@@ -7,7 +7,7 @@ import {join} from 'node:path';
 import Fastify from 'fastify';
 import {openDatabase} from '../../src/server/db';
 import {getUser,DAY} from '../../src/server/auth/auth';
-import {getVideoData,talentRanking} from '../../src/server/modules/video/video-data';
+import {getVideoData,talentRanking} from '../../src/server/modules/video/service';
 import {registerVideoData} from '../../src/server/modules/video/video-data-routes';
 import {videoFixture,videoFixtureNow as now} from '../helpers/video-data-fixture.js';
 import {maintainVideoData} from '../../src/server/maintenance';

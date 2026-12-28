@@ -9,14 +9,14 @@ import {adDate,adPeriodDays,adMatches,adMetrics,adFreshness,adSourceStatus,adHou
 import {adWorkCoverage,adWorkDays} from '../ads/ad-coverage.js';
 import {canonicalExternalWork,combineAdCoverage,type AdCoverage} from '../../../shared/ad.js';
 import {accountOverlaps,isActiveAccount} from '../../auth/account-identity.js';
-import {calculateVideoData} from '../video/video-data.js';
+import {calculateVideoData} from '../video/service.js';
 import {defaultVideoReadDay,primeVideoHistory,videoDayObservation,preferVideoObservation,videoReads,videoBatchSize,completeVideoBatch,type VideoRead,type VideoObservation} from '../video/video-data-history.js';
 import {videoName} from '../../../shared/video-name.js';
 import {videoNamingInput} from '../video/video-names.js';
 import {compareManageSales,manageTotals,type ManageData,type ManageAccount,type ManageFilmRanking,type OverviewSecondary,type OverviewFilm} from '../../../shared/core/manage.js';
 import {manageIssues,matchIssueFilms} from './manage-issues.js';
 import {manageLogin,unknownManageLogin} from './manage-login.js';
-import {publishedSeatsByAccount,publishSeats} from '../publish/publish-day.js';
+import {publishedSeatsByAccount,publishSeats} from '../publish/service.js';
 import {adTables} from '../ads/ad-tables.js';
 import {isolatedParams,isolatedSql,permissionFlags} from '../../auth/permission-flags.js';
 

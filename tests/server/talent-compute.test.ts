@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
 import {openDatabase} from '../../src/server/db';
 import {getUser} from '../../src/server/auth/auth';
-import {calculateVideoData,talentRanking} from '../../src/server/modules/video/video-data';
+import {calculateVideoData,talentRanking} from '../../src/server/modules/video/service';
 import {videoFixture,videoFixtureNow as now} from '../helpers/video-data-fixture.js';
 import {primeVideoHistory,videoWorkKey} from '../../src/server/modules/video/video-data-history';
 import {beijingDay} from '../../src/server/utils/video-data-time';

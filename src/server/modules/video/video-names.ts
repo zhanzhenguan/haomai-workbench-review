@@ -1,6 +1,7 @@
 import type { VideoNameInput } from '../../../shared/video-name.js';
 import { videoName, videoListNames } from '../../../shared/video-name.js';
 import type { LedgerDatabase } from '../../db.js';
+import { videoRepository } from './repository.js';
 
 export function videoNamingInput(row: any, source = row.source_json ? JSON.parse(row.source_json) : {}): VideoNameInput {
   return { product: row.product_confirmed === 0 ? '' : row.product || '', filename: row.filename || '', copy: row.copy || '', ...(source.talent ? {talent: source.talent} : {}) };
@@ -10,7 +11,7 @@ export function titledVideos(db: LedgerDatabase, videos: any[]) {
   const missing = videos.filter(v => !Object.hasOwn(v, 'filename')).map(v => v.id);
   for (let start = 0; start < missing.length; start += 500) {
     const ids = missing.slice(start, start + 500);
-    const rows = db.prepare(`SELECT video_id,filename,product_confirmed,source_json FROM source_files WHERE video_id IN (${ids.map(() => '?').join(',')})`).all(...ids) as any[];
+    const rows = videoRepository(db).names.sourceFiles(ids);
     for (const source of rows) sources.set(source.video_id, source);
   }
   const parsed = new Map<string, any>(), titles = new Map<string, string>(), baseNames: string[] = [];

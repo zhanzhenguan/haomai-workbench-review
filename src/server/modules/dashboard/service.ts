@@ -1,11 +1,12 @@
+import {createHash,randomUUID} from 'node:crypto';
 import {queueNotice} from '../../../shared/core/dashboard.js';
 import {accountUsedBy} from '../../auth/account-identity.js';
 import {permissionFlags} from '../../auth/permission-flags.js';
 import {producerNotices} from '../producer/producer-jobs.js';
 import { dashboardMetrics, dashboardNamedVideos } from "./dashboard-metrics.js";
-import {calculateVideoData,videoMemberMetrics} from '../video/video-data.js';
-import { createHash } from "node:crypto";
-import { ApiError, DAY, getUser, type UserRow } from "../../auth/auth.js";
+import {calculateVideoData,getVideoData,videoMemberMetrics} from '../video/service.js';
+import { ApiError, DAY, audit, getUser, type UserRow } from "../../auth/auth.js";
+import { assertScope } from "../../auth/access.js";
 import {groupHotRanking, hotRanking, hotThreshold} from '../hot/hot-ranking.js';
 import type { LedgerDatabase } from "../../db.js";
 import type { Config } from "../../infra/config.js";
@@ -18,7 +19,19 @@ import type {
   Period,
   Hot,
 } from "../../../shared/core/dashboard.js";
-import {dashboardPublishDay} from '../publish/publish-day.js';
+import {dashboardPublishDay} from '../publish/service.js';
+import {createDashboardRepository,type DashboardRepository} from './repository.js';
+import type {AssignmentInput,NudgesInput,ResolutionInput} from './schema.js';
+
+export type {DashboardRepository};
+
+const repositories=new WeakMap<LedgerDatabase,DashboardRepository>();
+function repository(db:LedgerDatabase){
+  let repo=repositories.get(db);
+  if(!repo){repo=createDashboardRepository(db);repositories.set(db,repo);}
+  return repo;
+}
+
 const offset = 8 * 3600000;
 export const dayStart = (t: number) =>
   Math.floor((t + offset) / DAY) * DAY - offset;
@@ -78,21 +91,16 @@ export function getDashboard(
 ): Dashboard {
   if (actor.role === "member")
     throw new ApiError(403, "FORBIDDEN", "只有组长和管理员可以看这个看板");
+  const repo=repository(db);
   const start = periodStart(now, period),
     end = shiftPeriod(start, period, 1),
     today = dayStart(now);
   const legacyDemoGroups = !!actor.demo && !permissionFlags.isolateDemo;
-  const users = (
-    db
-      .prepare(
-        `SELECT u.*,g.name AS group_name FROM users u JOIN groups g ON g.id=u.group_id ${legacyDemoGroups?'':'AND g.demo=u.demo'}
-         WHERE u.demo=? ORDER BY u.created_at,u.id`,
-      )
-      .all(actor.demo) as UserRow[]
-  ).filter((u) => actor.role === "admin" || u.group_id === actor.group_id);
+  const users = repo.users(actor.demo, legacyDemoGroups)
+    .filter((u) => actor.role === "admin" || u.group_id === actor.group_id);
   const ids = new Set(users.map((u) => u.id));
   const {videos, videosByOwner, accounts, metric, stats} = dashboardMetrics(db, now, ids, config.stuckHours);
-  const clients = (db.prepare("SELECT c.* FROM clients c JOIN users u ON u.id=c.user_id WHERE u.demo=?").all(actor.demo) as any[]).filter(
+  const clients = repo.clients(actor.demo).filter(
     (c) => actor.role === 'admin' || ids.has(c.user_id),
   );
   const idle = accounts
@@ -120,13 +128,7 @@ export function getDashboard(
   );
   const issues: Issue[] = [];
   const resolved = new Set(
-    (
-      db
-        .prepare(
-          "SELECT issue_key,fingerprint FROM resolutions WHERE actor_id=?",
-        )
-        .all(actor.id) as any[]
-    ).map((r) => r.issue_key + ":" + r.fingerprint),
+    repo.resolutions(actor.id).map((r) => r.issue_key + ":" + r.fingerprint),
   );
   const add = (
     key: string,
@@ -191,7 +193,7 @@ export function getDashboard(
     action:notice.jobId?'producer':'resolve',jobId:notice.jobId,canUnblock:!!notice.jobId,canCancel:!!notice.jobId,
     targetId:notice.targetId,groupId:notice.groupId,act:notice.jobId?'处理任务':'处理过',big:notice.jobId?'处理这条出片任务':'记为处理过',
   });
-  for(const job of db.prepare("SELECT id,group_id,user_id,failure_reason,updated_at FROM make_jobs WHERE status='failed' AND demo=? AND (?='admin' OR group_id=?)").all(actor.demo,actor.role,actor.group_id) as any[])add('make-failed:'+job.id,[job.id,job.updated_at],{
+  for(const job of repo.failedMakeJobs(actor.demo,actor.role,actor.group_id))add('make-failed:'+job.id,[job.id,job.updated_at],{
     kind:'bad',title:'出片中途停了',sub:'这条出片没做成，请核对后重新安排',details:job.failure_reason||'',action:'member',targetId:job.user_id,groupId:job.group_id,act:'看交件',big:'看看这条',
   });
   issues.sort(
@@ -210,9 +212,7 @@ export function getDashboard(
         : ownIssues.length || u.status === "disabled"
           ? "warn"
           : "ok";
-    const last = db
-      .prepare("SELECT MAX(created_at) AS t FROM nudges WHERE target_id=?")
-      .get(u.id) as { t: number | null };
+    const last = repo.lastNudge(u.id);
     const shortTag = m.returned ? '被退回' : m.awaitingImport ? '等导入' : m.queued ? '排队中' : m.awaitingReconcile ? '等对账' : m.expired ? '过期没发' : '正常';
     const message = long.some((v) => v.user_id === u.id)
       ? `你交的 ${mine.filter((v) => v.status === "making").length} 条还在做，我在跟进，先别重交。`
@@ -260,10 +260,8 @@ export function getDashboard(
         })),
     };
   });
-  const gs = (
-    db.prepare(`SELECT * FROM groups WHERE demo=? ${legacyDemoGroups?'OR id IN (SELECT group_id FROM users WHERE demo=1)':''}
-      ORDER BY created_at,id`).all(actor.demo) as any[]
-  ).filter((g) => actor.role === "admin" || g.id === actor.group_id);
+  const gs = repo.groups(actor.demo, legacyDemoGroups)
+    .filter((g) => actor.role === "admin" || g.id === actor.group_id);
   const groups: Group[] = gs.map((g) => {
     const ms = members.filter((m) => m.groupId === g.id),
       is = issues.filter(
@@ -386,5 +384,185 @@ export function getDashboard(
     stuck: long.length,
     online: groups.reduce((t, g) => t + g.online, 0),
     people: members.length,
+  };
+}
+
+/* ---------- 路由用例 ---------- */
+
+export function resolveDashboardIssue(
+  db: LedgerDatabase,
+  config: Pick<Config,'stuckHours'|'idleDays'|'minClientVersion'>,
+  actor: UserRow,
+  now: () => number,
+  input: ResolutionInput,
+) {
+  const issue = getDashboard(db, config, actor, now(), "day").issues.find(
+    (i) => i.key === input.key && i.fingerprint === input.fingerprint,
+  );
+  if (!issue)
+    throw new ApiError(409, "ISSUE_CHANGED", "情况已经变了，请刷新后再看");
+  const repo=repository(db);
+  db.transaction(() => {
+    repo.insertResolution([randomUUID(), actor.id, input.key, input.fingerprint, now(), actor.demo]);
+    if (actor.role === "admin")
+      audit(
+        db,
+        actor,
+        "resolve_issue",
+        input.key,
+        { fingerprint: input.fingerprint },
+        now(),
+      );
+  })();
+  return { ok: true };
+}
+
+export function sendDashboardNudges(
+  db: LedgerDatabase,
+  actor: UserRow,
+  now: () => number,
+  input: NudgesInput,
+) {
+  const repo=repository(db);
+  db.transaction(() => {
+    for (const m of input.messages) {
+      const u = getUser(db, m.targetId);
+      assertScope(actor, u);
+      repo.insertNudge([randomUUID(), actor.id, m.targetId, m.text, now(), u!.demo]);
+    }
+    if (actor.role === "admin")
+      audit(
+        db,
+        actor,
+        "copy_nudge",
+        null,
+        { targetIds: input.messages.map((m) => m.targetId) },
+        now(),
+      );
+  })();
+  return { ok: true };
+}
+
+export function assignDashboardHot(
+  db: LedgerDatabase,
+  config: Pick<Config,'stuckHours'|'idleDays'|'minClientVersion'>,
+  actor: UserRow,
+  now: () => number,
+  input: AssignmentInput,
+) {
+  if(input.videoData&&actor.role!=='leader')throw new ApiError(403,'FORBIDDEN','只有组长可以派本组数据页的片子');
+  const data = getDashboard(db, config, actor, now(), "day"),
+    film=input.videoData?getVideoData(db,actor,now(),{scope:'group'}).films.find(f=>f.videoId===input.videoId&&f.canRewrite):undefined,
+    hot = input.videoData?(film?{id:film.videoId!,ownerId:film.ownerId}:undefined):data.hot.find((v) => v.id === input.videoId),
+    target = getUser(db, input.assigneeId);
+  if (!hot)
+    throw new ApiError(403, "FORBIDDEN", "只能派当前权限内的近7天爆款");
+  assertScope(actor, target);
+  if (
+    !target ||
+    target.status !== "active" ||
+    target.id === hot.ownerId ||
+    !target.group_id ||
+    target.role !== "member"
+  )
+    throw new ApiError(400, "ASSIGNEE_INVALID", "请选择另一位正常同事");
+  const id = randomUUID(),repo=repository(db);
+  db.transaction(() => {
+    repo.insertAssignment([id, hot.id, target.id, actor.id, input.note, now(), target.demo]);
+    if (actor.role === "admin")
+      audit(
+        db,
+        actor,
+        "assign_hot",
+        hot.id,
+        { assigneeId: target.id },
+        now(),
+      );
+  })();
+  return { id };
+}
+
+export function shareDashboardHot(
+  db: LedgerDatabase,
+  config: Pick<Config,'stuckHours'|'idleDays'|'minClientVersion'>,
+  actor: UserRow,
+  now: () => number,
+  videoId: string,
+) {
+  const hot = getDashboard(db, config, actor, now(), "day").hot.find(
+    (h) => h.id === videoId,
+  );
+  if (!hot) throw new ApiError(404, "NOT_FOUND", "这条不在当前榜单里");
+  const repo=repository(db);
+  db.transaction(() => {
+    repo.insertHotShare([randomUUID(), hot.id, actor.id, now(), actor.demo]);
+    audit(db, actor, "copy_hot_share", hot.id, { group: hot.group }, now());
+  })();
+  return { ok: true };
+}
+
+/** 看板导出：与页面同一份读模型，只做 CSV 转义。 */
+export function dashboardCsv(
+  db: LedgerDatabase,
+  config: Pick<Config,'stuckHours'|'idleDays'|'minClientVersion'>,
+  actor: UserRow,
+  now: () => number,
+  period: Period,
+) {
+  const d = getDashboard(db, config, actor, now(), period),
+    admin = actor.role === "admin";
+  const cell = (v: unknown) =>
+    '"' +
+    String(v ?? "")
+      .replace(/^[=+\-@]/, "'$&")
+      .replaceAll('"', '""') +
+    '"';
+  const rows: any[][] = [
+    [
+      "类型",
+      "组",
+      "姓名",
+      "小组",
+      "交了",
+      "正在做",
+      "可以发",
+      "剪映里",
+      "已发",
+      "发布率",
+      "播放",
+    ],
+  ];
+  if (admin)
+    for (const g of d.groups)
+      rows.push([
+        "组",
+        g.name,
+        "",
+        "",
+        g.sub,
+        g.make,
+        g.ready,
+        g.jy,
+        g.pub,
+        g.rate + "%",
+        g.plays,
+      ]);
+  for (const m of d.members)
+    rows.push([
+      "人员",
+      m.groupName,
+      m.name,
+      m.teamLead ? m.name : m.teamLeadName || "",
+      m.sub,
+      m.make,
+      m.ready,
+      m.jy,
+      m.pub,
+      m.rate + "%",
+      m.plays,
+    ]);
+  return {
+    filename: `haomai-${d.period}.csv`,
+    body: "\ufeff" + rows.map((row) => row.map(cell).join(",")).join("\r\n"),
   };
 }

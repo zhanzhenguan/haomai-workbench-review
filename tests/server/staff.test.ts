@@ -8,7 +8,7 @@ import { isDeepStrictEqual } from 'node:util';
 import { buildApp } from '../../src/server/app';
 import { COOKIE, DAY, createSession, getUser } from '../../src/server/auth/auth';
 import { readConfig } from '../../src/server/infra/config';
-import { getDashboard, dayStart } from '../../src/server/modules/dashboard/dashboard';
+import { getDashboard, dayStart } from '../../src/server/modules/dashboard/service';
 import { migrations, openDatabase } from '../../src/server/db';
 import { openStaffReader } from '../../src/server/modules/staff/staff';
 import { manageFixture, manageNow } from '../helpers/manage-fixture.js';

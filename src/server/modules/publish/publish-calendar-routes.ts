@@ -1,12 +1,9 @@
 import type {FastifyPluginAsync, FastifyRequest} from 'fastify';
-import {z} from 'zod';
 import {ApiError, getUser, type UserRow} from '../../auth/auth.js';
 import type {LedgerDatabase} from '../../db.js';
 import {openStaffReader} from '../staff/staff.js';
-import {readCalendarDay, readCalendarMonth} from './publish-calendar.js';
-
-const monthQuery = z.object({month: z.string().regex(/^(?!0000-01|9999-12)\d{4}-(0[1-9]|1[0-2])$/), group: z.string().min(1).max(100).optional()});
-const dayQuery = z.object({day: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), group: monthQuery.shape.group});
+import {calendarDayQuery, calendarMonthQuery} from './schema.js';
+import {readCalendarDay, readCalendarMonth} from './service.js';
 
 const registerPublishCalendar: FastifyPluginAsync<{
   db: LedgerDatabase; now: () => number; auth: (request: FastifyRequest) => Promise<void>;
@@ -33,14 +30,14 @@ const registerPublishCalendar: FastifyPluginAsync<{
   app.get('/api/manage/publish-calendar', options, async (request, reply) => {
     reply.header('Cache-Control', 'private, no-store');
     return read(request, (reader, user) => {
-      const {month, group} = monthQuery.parse(request.query);
+      const {month, group} = calendarMonthQuery.parse(request.query);
       return readCalendarMonth(reader, user, month, group, now());
     });
   });
   app.get('/api/manage/publish-calendar/day', options, async (request, reply) => {
     reply.header('Cache-Control', 'private, no-store');
     return read(request, (reader, user) => {
-      const {day, group} = dayQuery.parse(request.query);
+      const {day, group} = calendarDayQuery.parse(request.query);
       return readCalendarDay(reader, user, day, group, now());
     });
   });

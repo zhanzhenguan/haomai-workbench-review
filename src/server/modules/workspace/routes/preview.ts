@@ -1,41 +1,34 @@
 import { randomUUID } from "node:crypto";
+// ops 构建不含 multipart 插件文件，这里显式引入请求扩展的类型声明。
+import type {} from "@fastify/multipart";
 import { createReadStream, existsSync, mkdirSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import sharp from "sharp";
-import { z } from "zod";
 import { ApiError, type UserRow } from "../../../auth/auth.js";
 import { videoPreviewEnabled } from "../../../infra/config.js";
 import { aliasLooksWrong } from "../../../../shared/workspace/product-word.js";
 import { modelResultAction, uuid } from "../../../../shared/workspace/workspace.js";
-import { productLink } from "../../../../shared/publish/publication.js";
 import { memberAiFailure } from "../../ai/ai-client.js";
 import { PRODUCT } from "../../ai/editorial-prompts.js";
 import { NativeModelRequired, requireAiBridge, type NativeAiOperation } from "../../ai/native-ai.js";
 import { productOutput, withImages } from "../../ai/relay-editorial.js";
 import { hotPreviewLookup, visibleHot } from "../../hot/hot-ranking.js";
 import { signVideoPlay, videoPreviewLookup } from "../../video/video-preview-storage.js";
-import { hash, links, ownVideo, photos } from "../domain.js";
+import { hash, links, ownVideo, photos, workspaceRepository } from "../service.js";
+import { aliasBody, previewBody, productLinkBody, productShotQuery } from "../schema.js";
 import type { WorkspaceContext } from "./context.js";
 
 export function registerPreviewRoutes(ctx: WorkspaceContext) {
   const { app, db, config, now, auth, ai, log } = ctx;
+  const repository = workspaceRepository(db);
   const previewLookup=videoPreviewLookup(db);
-  const generatedPreviewJob=db.prepare(`SELECT j.result_json FROM videos v
-    JOIN source_files s ON s.video_id=v.id AND s.user_id=v.user_id AND s.demo=v.demo
-    JOIN make_jobs j ON j.id=CASE WHEN json_valid(s.source_json) THEN json_extract(s.source_json,'$.makeJobId') END
-      AND j.user_id=v.user_id AND j.demo=v.demo
-    WHERE v.id=? AND j.status='completed' AND j.kind IN ('clone','write')`);
-  const mergedPreviewVideo=db.prepare(`SELECT f.id FROM folder_original_merges m
-    JOIN videos v ON v.id=m.original_video_id
-    JOIN videos f ON f.id=m.folder_video_id AND f.user_id=v.user_id AND f.demo=v.demo
-    WHERE m.original_video_id=? AND m.undone_at IS NULL`);
   const generatedPreview=(videoId:string)=>{
     if(!config.videoStorage)return;
     // Match previewLookup's direct-then-active-merge order. A hot viewer may
     // read another owner's video, but its source and job must belong to that owner.
-    const merged=mergedPreviewVideo.get(videoId) as {id:string}|undefined;
+    const merged=repository.mergedPreviewVideo(videoId);
     for(const id of [videoId,...(merged?[merged.id]:[])]){
-      const job=generatedPreviewJob.get(id) as {result_json:string|null}|undefined;
+      const job=repository.generatedPreviewJob(id);
       if(!job)continue;
       let result;
       try{result=JSON.parse(job.result_json||'{}');}catch{continue;}
@@ -49,51 +42,37 @@ export function registerPreviewRoutes(ctx: WorkspaceContext) {
     if(key)return {url:signVideoPlay(config.videoStorage,key,now()),pending:false};
   };
   app.post("/api/workspace/preview", { preHandler: auth }, async (req) => {
-    const { videoId } = z.object({ videoId: uuid }).strict().parse(req.body),
+    const { videoId } = previewBody.parse(req.body),
       u = req.auth!.user,
       v = ownVideo(db, u, videoId);
     const generated=generatedPreview(videoId);if(generated)return generated;
     const stored=storedPreview(videoId,u);if(stored)return stored;
     if (!v.preview_path)
-      db.prepare(
-        "UPDATE videos SET preview_requested_at=COALESCE(preview_requested_at,?) WHERE id=?",
-      ).run(now(), videoId);
+      repository.requestPreview(now(), videoId);
     return { url: v.preview_path, pending: !v.preview_path };
   });
   app.post("/api/workspace/hot-preview", { preHandler: auth }, async (req) => {
-    const { videoId } = z.object({ videoId: uuid }).strict().parse(req.body),
+    const { videoId } = previewBody.parse(req.body),
       u = req.auth!.user;
     if (!visibleHot(db,u,now(),videoId))
       throw new ApiError(403, "HOT_SCOPE", "只能看本组或全公司近7天榜单里的爆款");
     const generated=generatedPreview(videoId);if(generated)return generated;
     const key=config.videoStorage&&videoPreviewEnabled(config,u.phone)?hotPreviewLookup(db,now())(videoId):undefined;
     const stored=storedPreview(videoId,u,key);if(stored)return stored;
-    const video = db
-      .prepare("SELECT preview_path FROM videos WHERE id=?")
-      .get(videoId) as any;
+    const video = repository.previewPath(videoId);
     if (!video.preview_path)
-      db.prepare(
-        "UPDATE videos SET preview_requested_at=COALESCE(preview_requested_at,?) WHERE id=?",
-      ).run(now(), videoId);
+      repository.requestPreview(now(), videoId);
     return { url: video.preview_path, pending: !video.preview_path };
   });
   app.post("/api/workspace/aliases", { preHandler: auth }, async (req) => {
-    const i = z
-        .object({
-          alias: z.string().trim().min(1).max(200),
-          product: z.string().trim().min(1).max(200),
-        })
-        .strict()
-        .parse(req.body),
+    const i = aliasBody.parse(req.body),
       u = req.auth!.user;
     if (!u.group_id)
       throw new ApiError(403, "GROUP_REQUIRED", "需要归属一个组");
     // 11-03: talent names (contained in a group account name) and dates are not product aliases. Skip quietly so old pages keep working.
-    if (aliasLooksWrong(i.alias, i.product) || db.prepare("SELECT 1 FROM accounts WHERE group_id=? AND instr(name,?)>0").get(u.group_id, i.alias))
+    if (aliasLooksWrong(i.alias, i.product) || repository.accountNameMentions(u.group_id, i.alias))
       return { ok: true, skipped: true };
-    db.prepare(
-      "INSERT INTO product_aliases(group_id,alias,product,actor_id,updated_at,demo) VALUES (?,?,?,?,?,?) ON CONFLICT(group_id,alias) DO UPDATE SET product=excluded.product,actor_id=excluded.actor_id,updated_at=excluded.updated_at",
-    ).run(u.group_id, i.alias, i.product, u.id, now(), u.demo);
+    repository.saveAlias([u.group_id, i.alias, i.product, u.id, now(), u.demo]);
     log(u, "product_alias", i.alias, i);
     return { ok: true };
   });
@@ -101,18 +80,9 @@ export function registerPreviewRoutes(ctx: WorkspaceContext) {
     "/api/workspace/product-links",
     { preHandler: auth },
     async (req) => {
-      const i = z
-          .object({
-            product: z.string().trim().min(1).max(200),
-            name: z.string().trim().min(1).max(200),
-            url: productLink,
-          })
-          .strict()
-          .parse(req.body),
+      const i = productLinkBody.parse(req.body),
         u = req.auth!.user;
-      db.prepare(
-        "INSERT INTO product_links(id,user_id,product,url,product_name,last_success_at,added_at,demo) VALUES (?,?,?,?,?,NULL,?,?) ON CONFLICT(user_id,product,url) DO UPDATE SET product_name=excluded.product_name,added_at=excluded.added_at",
-      ).run(randomUUID(), u.id, i.product, i.url, i.name, now(), u.demo);
+      repository.saveProductLink([randomUUID(), u.id, i.product, i.url, i.name, now(), u.demo]);
       log(u, "paste_product_link", null, { product: i.product });
       return links(db, u);
     },
@@ -126,7 +96,7 @@ export function registerPreviewRoutes(ctx: WorkspaceContext) {
       const response={id:shotId,product,shots,provider:'auto',detected:result.product,facts:result.facts};
       db.transaction(()=>{
         if(operation.contextHash!==hash(photos(db,operation.userId,product).map((s:any)=>s.id)))throw new ApiError(409,'PRODUCT_SHOTS_CHANGED','产品截图刚变过，请重新试一次');
-        db.prepare('INSERT INTO product_facts VALUES(?,?,?,?,?) ON CONFLICT(user_id,product) DO UPDATE SET detected=excluded.detected,facts_json=excluded.facts_json,updated_at=excluded.updated_at').run(operation.userId,product,result.product,JSON.stringify(result.facts),now());
+        repository.saveProductFacts(operation.userId,product,result.product,JSON.stringify(result.facts),now());
         ai.jobs.complete(operation,response);
       })();return response;
     }catch(e){if(e instanceof NativeModelRequired)return {needModel:e.needModel};ai.jobs.discard(operation);return memberAiFailure(e,'这次没认出产品，请再试一次，或者找管理员');}
@@ -140,12 +110,7 @@ export function registerPreviewRoutes(ctx: WorkspaceContext) {
     "/api/workspace/product-shots",
     { preHandler: auth, bodyLimit:4*1024*1024 },
     async (req) => {
-      const product = z
-          .string()
-          .trim()
-          .min(1)
-          .max(200)
-          .parse((req.query as any).product),
+      const product = productShotQuery.parse((req.query as any).product),
         u = req.auth!.user;
       if(ai.settings.ready())requireAiBridge(req);
       if (photos(db, u.id, product).length >= 6)
@@ -186,9 +151,7 @@ export function registerPreviewRoutes(ctx: WorkspaceContext) {
         db.transaction(() => {
           if (photos(db, u.id, product).length >= 6)
             throw new ApiError(400, "SHOT_LIMIT", "每个产品最多6张截图");
-          db.prepare(
-            "INSERT INTO product_shots VALUES (?,?,?,?,?,?,?,?,?)",
-          ).run(
+          repository.insertShot([
             id,
             u.id,
             product,
@@ -198,7 +161,7 @@ export function registerPreviewRoutes(ctx: WorkspaceContext) {
             buffer.length,
             now(),
             u.demo,
-          );
+          ]);
           log(u, "upload_product_shot", id, { product });
         })();
       } catch (e) {
@@ -207,12 +170,12 @@ export function registerPreviewRoutes(ctx: WorkspaceContext) {
       }
       let detected="", facts:string[]=[];
       if(ai.settings.ready()) {
-        const allImages=photos(db,u.id,product).map((p:any)=>{const shot=db.prepare("SELECT filename,mime FROM product_shots WHERE id=? AND user_id=?").get(p.id,u.id) as any;return `data:${shot.mime};base64,${readFileSync(resolve(config.dataDir,"media",shot.filename)).toString("base64")}`;});
+        const allImages=photos(db,u.id,product).map((p:any)=>{const shot=repository.shotFile(p.id,u.id);return `data:${shot.mime};base64,${readFileSync(resolve(config.dataDir,"media",shot.filename)).toString("base64")}`;});
         const messages=[{role:'user',content:withImages(PRODUCT,allImages)}],shots=photos(db,u.id,product);
         const operation=ai.jobs.begin(requireAiBridge(req),'product-shots',u.id,hash(shots.map((s:any)=>s.id)),{product,shotId:id,messages},'/workspace/product-shots/model-result');
         return runProductRead(operation);
       }
-      db.prepare("INSERT INTO product_facts VALUES(?,?,?,?,?) ON CONFLICT(user_id,product) DO UPDATE SET detected=excluded.detected,facts_json=excluded.facts_json,updated_at=excluded.updated_at").run(u.id,product,detected,JSON.stringify(facts),now());
+      repository.saveProductFacts(u.id,product,detected,JSON.stringify(facts),now());
       return {
         id,
         product,
@@ -228,9 +191,7 @@ export function registerPreviewRoutes(ctx: WorkspaceContext) {
     async (req, reply) => {
       const id = uuid.parse((req.params as any).id),
         u = req.auth!.user,
-        p = db
-          .prepare("SELECT * FROM product_shots WHERE id=? AND user_id=?")
-          .get(id, u.id) as any;
+        p = repository.shotById(id, u.id);
       if (!p || !/^[-a-f0-9]{36}\.(jpg|png)$/.test(p.filename))
         throw new ApiError(404, "NOT_FOUND", "截图没找到");
       const file = resolve(config.dataDir, "media", p.filename);
@@ -247,11 +208,9 @@ export function registerPreviewRoutes(ctx: WorkspaceContext) {
     async (req) => {
       const u = req.auth!.user,
         id = uuid.parse((req.params as any).id);
-      const p = db
-        .prepare("SELECT * FROM product_shots WHERE id=? AND user_id=?")
-        .get(id, u.id) as any;
+      const p = repository.shotById(id, u.id);
       if (!p) throw new ApiError(404, "NOT_FOUND", "截图没找到");
-      db.prepare("DELETE FROM product_shots WHERE id=?").run(id);
+      repository.deleteShot(id);
       log(u, "remove_product_shot", id);
       return { ok: true };
     },

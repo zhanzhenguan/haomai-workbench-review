@@ -1,6 +1,6 @@
 import {permissionFlags,isolatedSql,isolatedParams} from '../../auth/permission-flags.js';
 import {fixedIntroEvidence} from '../../../shared/intro.js';
-import {categories} from '../benchmark/benchmark-domain.js';
+import {categories} from '../benchmark/service.js';
 import {createHash,randomBytes,randomUUID} from 'node:crypto';
 import type {FastifyInstance,FastifyRequest} from 'fastify';
 import {z} from 'zod';
@@ -18,7 +18,7 @@ import {producerCard} from '../../utils/producer-card.js';
 import {producerVideoDuration} from '../../utils/producer-video-duration.js';
 import {libraryProduct,libraryTalent,libraryOutfit,librarySnapshot,taskLibrary,approvedImages} from '../library/library-domain.js';
 import {visibleHot} from '../hot/hot-ranking.js';
-import {videoDataRewriteSource} from '../video/video-data.js';
+import {videoDataRewriteSource} from '../video/service.js';
 
 export type Row=Record<string,any>;
 type Guard=(req:FastifyRequest)=>Promise<void>;

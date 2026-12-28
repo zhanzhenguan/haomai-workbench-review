@@ -16,7 +16,7 @@ import {QUEUE_MAX_AGE} from '../../src/server/modules/review/backlog';
 import {editingItemTab} from '../../src/shared/editing/editing-queue';
 import {MainUiController} from '../../src/web/generated/MainUiController';
 import {perfEnabled,setPerfEnabled} from '../../src/server/modules/perf/perf';
-import {reconcileBenchmarkVideos} from '../../src/server/modules/benchmark/benchmark-domain';
+import {reconcileBenchmarkVideos} from '../../src/server/modules/benchmark/service';
 import {createBackup,restoreBackup} from '../../src/server/maintenance';
 import {pruneReviewMarks} from '../../src/server/modules/review/review-marks';
 

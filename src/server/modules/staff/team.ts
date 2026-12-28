@@ -4,10 +4,10 @@ import { ApiError, DAY, type UserRow } from '../../auth/auth.js';
 import type { Config } from '../../infra/config.js';
 import type { LedgerDatabase } from '../../db.js';
 import type { Issue, Member, Period, TeamDashboard } from '../../../shared/core/dashboard.js';
-import { dayStart, periodStart, shiftPeriod } from '../dashboard/dashboard.js';
+import { dayStart, periodStart, shiftPeriod } from '../dashboard/service.js';
 import { dashboardMetrics } from '../dashboard/dashboard-metrics.js';
 import { isTeamLead } from '../../auth/team-access.js';
-import {calculateVideoData,videoMemberMetrics} from '../video/video-data.js';
+import {calculateVideoData,videoMemberMetrics} from '../video/service.js';
 
 export const requireLead = (actor: UserRow) => {
   if (!isTeamLead(actor)) throw new ApiError(403, 'FORBIDDEN', '只有小组长能看');

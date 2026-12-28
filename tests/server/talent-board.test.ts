@@ -10,7 +10,7 @@ import {buildApp} from '../../src/server/app';
 import {openDatabase} from '../../src/server/db';
 import {readConfig} from '../../src/server/infra/config';
 import {createSession,COOKIE,DAY,getUser} from '../../src/server/auth/auth';
-import {assertVideoAccountRead,canReadVideoAccount,videoDataRewriteSource,calculateVideoData,getVideoData,talentRanking} from '../../src/server/modules/video/video-data';
+import {assertVideoAccountRead,canReadVideoAccount,videoDataRewriteSource,calculateVideoData,getVideoData,talentRanking} from '../../src/server/modules/video/service';
 import {isTalentBoardFilm,isTalentBoardVideo} from '../../src/server/auth/talent-board-access';
 import {videoFixture,videoFixtureNow as now} from '../helpers/video-data-fixture.js';
 import {fakeVideoCos} from '../helpers/video-preview-fake-cos.js';

@@ -18,7 +18,7 @@ import { companyLocation, companyPaths as cp, memberManagePath } from '../compan
 import { goPage } from '../../hooks/video-read';
 import { BuildRefreshBar } from '../../features/admin/BuildRefresh';
 import { BuildNavigationPreload } from '../build-refresh';
-import { SwarmOpening, swarmOpeningEnabled } from '../../swarm-opening/SwarmOpening';
+import { SwarmOpening, swarmOpeningEnabled } from '../opening/SwarmOpening';
 import { initializeMotion, useMotionPreference } from '../../hooks/motion-preference';
 import '../../styles/motion/motion-low.css';
 const initialReadMaxAge=15_000;

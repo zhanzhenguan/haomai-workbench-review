@@ -7,7 +7,7 @@ import test from 'node:test';
 import Fastify from 'fastify';
 import {createSession,getUser} from '../../src/server/auth/auth';
 import {readConfig} from '../../src/server/infra/config';
-import {getDashboard} from '../../src/server/modules/dashboard/dashboard';
+import {getDashboard} from '../../src/server/modules/dashboard/service';
 import {registerDashboard} from '../../src/server/modules/dashboard/dashboard-routes';
 import {DashboardWorkers} from '../../src/server/modules/dashboard/dashboard-workers';
 import {openDatabase} from '../../src/server/db';

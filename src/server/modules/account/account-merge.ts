@@ -1,6 +1,6 @@
 import {createHash,randomUUID} from 'node:crypto';
 import type {LedgerDatabase} from '../../db.js';
-import {matchPublication} from '../publish/publication-match.js';
+import {matchPublication} from '../publish/service.js';
 
 const planAccountTables=['ad_plan_packages','ad_read_requests','ad_suggestions'];
 const known=new Set([...planAccountTables,'intro_uses','account_sales','make_jobs','publications','publish_items','videos','account_reads','account_stats','account_work_flags','channel_notifications','stats_covers','video_previews','video_preview_requests','video_share_links','video_media_attempts','account_habits','account_users','account_merges','account_finder_seen','video_read_uploads','qihao_accounts','qihao_auto_login_notices']);

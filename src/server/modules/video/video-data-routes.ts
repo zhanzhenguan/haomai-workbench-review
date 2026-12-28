@@ -1,19 +1,8 @@
-import type {FastifyInstance, FastifyRequest} from 'fastify';
-import {z} from 'zod';
-import {ApiError, type UserRow} from '../../auth/auth.js';
-import {talentBoardFilmLookup} from '../../auth/talent-board-access.js';
+import type {FastifyInstance,FastifyRequest} from 'fastify';
+import {ApiError,type UserRow} from '../../auth/auth.js';
 import type {LedgerDatabase} from '../../db.js';
-import {adFilmLookup,filmAd} from '../ads/ad-data.js';
-import {videoPreviewLookup} from './video-preview-storage.js';
-import {videoDataTransport} from './video-data-transport.js';
-import {
-  assertVideoAccountRead,
-  readVideoData,
-  riseSettings,
-  saveRiseSettings,
-  talentRanking,
-  workbenchReadSummary,
-} from './video-data.js';
+import {videoDataQuery} from './schema.js';
+import {riseSettings,saveRiseSettings,talentRanking,videoDataResponse,workbenchReadSummary} from './service.js';
 
 export function registerRiseSettings(app:FastifyInstance,db:LedgerDatabase,now:()=>number,admin:(req:FastifyRequest)=>Promise<void>){
   app.get('/api/admin/rise-settings',{preHandler:admin},async()=>riseSettings(db));
@@ -30,19 +19,7 @@ export function registerVideoData(app:FastifyInstance,db:LedgerDatabase,now:()=>
     return talentRanking(db,req.auth!.user.demo,now(),talentPhoto);
   });
   app.get('/api/video-data',{preHandler:auth},async req=>{
-    const {talent,...input}=z.object({scope:z.enum(['me','team','group','all']).optional(),groupId:z.string().min(1).max(100).optional(),userId:z.string().uuid().optional(),talent:z.string().uuid().optional(),period:z.enum(['day','week','month']).default('day')}).strict().parse(req.query);
-    const at=now(),data=readVideoData(db,req.auth!.user,at,{...input,talentId:talent},talentPhoto);
-    const actor=req.auth!.user,ads=adFilmLookup(db,actor,at,input.period),preview=previews(actor)?videoPreviewLookup(db):undefined;
-    const boardFilm=talent?talentBoardFilmLookup(db,actor,at,data.films):undefined;
-    if(!ads&&!preview&&!talent)return videoDataTransport(data);
-    const shareLink=preview||talent?db.prepare('SELECT share_url FROM video_share_links WHERE account_id=? AND external_id=?').pluck():undefined;
-    return videoDataTransport({...data,films:data.films.map(film=>{
-      if(!talent){const share=shareLink?.get(film.accountId,film.externalId) as string|undefined;
-        return {...film,...filmAd(ads,film,actor),...(preview?{previewAvailable:!!preview(film.videoId,film.accountId,film.externalId),shareUrl:share??null}:{})};}
-      let readable=boardFilm!(film.accountId,film.externalId);
-      if(!readable)try{assertVideoAccountRead(db,actor,film.accountId);readable=true;}catch(error){if(!(error instanceof ApiError)||error.status!==403)throw error;}
-      const share=readable?shareLink?.get(film.accountId,film.externalId) as string|undefined:undefined;
-      return {...film,...filmAd(ads,film,actor),...(talent?{shareUrl:share??null}:{}),...(preview?{previewAvailable:readable&&!!preview(film.videoId,film.accountId,film.externalId)}:{})};
-    })});
+    const {talent,...input}=videoDataQuery.parse(req.query);
+    return videoDataResponse(db,req.auth!.user,now(),{...input,talentId:talent},{previews,photo:talentPhoto});
   });
 }

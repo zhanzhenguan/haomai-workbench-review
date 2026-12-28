@@ -1,7 +1,7 @@
 import Database from 'better-sqlite3';
 import {parentPort,workerData} from 'node:worker_threads';
 import {getUser} from '../../auth/auth.js';
-import {getDashboard} from './dashboard.js';
+import {getDashboard} from './service.js';
 import {getTeam} from '../staff/team.js';
 import {workspaceScopeVersions} from '../workspace/workspace-revisions.js';
 import type {DashboardReadJob,DashboardReadResult,DashboardWorkerOptions} from './dashboard-workers.js';

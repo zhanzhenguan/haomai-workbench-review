@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
 import {openDatabase} from '../../src/server/db';
 import {getUser} from '../../src/server/auth/auth';
-import {canReadPersonalVideoCover,getVideoData} from '../../src/server/modules/video/video-data';
+import {canReadPersonalVideoCover,getVideoData} from '../../src/server/modules/video/service';
 import {addDelegatedMember,videoFixture,videoFixtureNow} from '../helpers/video-data-fixture.js';
 
 test('多作品共用账号的封面只查一次授权，下一次请求立即跟随小组权限变化',()=>{
