@@ -1,28 +1,44 @@
 import {createHash, randomUUID} from 'node:crypto';
+import {existsSync, mkdirSync, readFileSync, unlinkSync, writeFileSync} from 'node:fs';
+import {resolve} from 'node:path';
 import type {FastifyRequest} from 'fastify';
-import {ApiError, DAY, type UserRow} from '../../auth/auth.js';
+import sharp from 'sharp';
+import {ApiError, DAY, audit, getUser, type UserRow} from '../../auth/auth.js';
 import {isAccountUser, resolveAccountId} from '../../auth/account-identity.js';
 import {permissionFlags} from '../../auth/permission-flags.js';
 import type {LedgerDatabase} from '../../db.js';
-import {digitalHumanEnabled, type Config} from '../../infra/config.js';
+import {digitalHumanEnabled, videoPreviewEnabled, type Config} from '../../infra/config.js';
 import {dedupFileProduct} from '../../../shared/workspace/product-guess.js';
-import {editorialProduct} from '../../../shared/editorial-product.js';
+import {aliasLooksWrong} from '../../../shared/workspace/product-word.js';
+import {editorialProduct, submitProduct} from '../../../shared/editorial-product.js';
 import {eventBatch} from '../../../shared/workspace/ingest.js';
 import type {PublishDraft} from '../../../shared/publish/publish-draft.js';
-import {type FolderRegistrationSkip} from '../../../shared/workspace/workspace.js';
+import {type FolderRegistrationSkip, chatAction, modelResultAction, publishingPlan} from '../../../shared/workspace/workspace.js';
+import {sameProduct} from '../../../shared/product-names.js';
+import {publishScheduleProblem} from '../../../shared/publish-schedule.js';
 import {folderFileStem, workspaceVideoLabels} from '../../../shared/workspace/folder-label.js';
-import {WORKSPACE_INTRO_BATCH_SIZE, introError, type IntroContextResult} from '../../../shared/intro.js';
-import {type RelayClient} from '../ai/ai-client.js';
-import {groupHotRanking, hotRanking, hotThreshold, requestHotPreviews} from '../hot/hot-ranking.js';
+import {INTRO_ERRORS, WORKSPACE_INTRO_BATCH_SIZE, introError, supportsIntro, type IntroContextResult} from '../../../shared/intro.js';
+import {memberAiFailure, type RelayClient} from '../ai/ai-client.js';
+import {beijingDay} from '../ai/ai-settings.js';
+import {checkDraft, MockEditorialProvider, type Draft} from '../ai/editorial.js';
+import {PRODUCT} from '../ai/editorial-prompts.js';
+import {NativeModelRequired, type AiActor, type NativeAiOperation} from '../ai/native-ai.js';
+import {productOutput, RelayEditorialProvider, withImages} from '../ai/relay-editorial.js';
+import {benchmarkRow} from '../benchmark/service.js';
+import {readClonePriceReview} from '../clone/clone-price-review.js';
+import {rewriteCloneLines, sourceLines as cloneSourceLines} from '../clone/clone-lines.js';
+import {groupHotRanking, hotPreviewLookup, hotRanking, hotThreshold, requestHotPreviews, visibleHot} from '../hot/hot-ranking.js';
+import {libraryProduct} from '../library/library-domain.js';
 import {dayStart} from '../dashboard/service.js';
 import {invalidateChangedPreview, projectVideo} from '../ingest/service.js';
 import {latestAccountStats} from '../account/account-stats-cache.js';
 import {perfEnabled} from '../perf/perf.js';
-import {assertQihaoRegistration, registerQihaoMade} from '../qihao/qihao.js';
+import {assertQihaoRegistration, checkQihaoPublish, registerQihaoMade} from '../qihao/qihao.js';
 import {readReviewMarks, saveReviewMarks} from '../review/review-marks.js';
 import {titledVideos} from '../video/video-names.js';
 import {videoDataRewriteSource} from '../video/service.js';
-import {signStableImage} from '../video/video-preview-storage.js';
+import {signStableImage, signVideoPlay, videoPreviewLookup} from '../video/video-preview-storage.js';
+import {refreshCommentSelectionHabit} from '../../utils/comment-selection.js';
 import {attachWorkspaceFilterData, type WorkspaceFilterItemSource} from './workspace-filter-data.js';
 import {workspaceEditingQueue} from './workspace-editing-queue.js';
 import {workspaceDeliveries} from './workspace-delivery.js';
@@ -35,33 +51,50 @@ import {
   type WorkspaceRepository,
 } from './repository.js';
 import {
+  beginPublishAttempt,
   canConfirmAbsent,
   captureAccountRead,
   captureCheckProblem,
   confirmAbsent,
   currentStatsAccountIds,
   editableRepeat,
+  failPublishIntro,
+  failPublishPreflight,
+  failUnstarted,
+  failedNeedsReview,
+  hasQihaoPublishSession,
+  hasRemotePrepare,
+  introDeviceSupports,
+  introUnavailable,
   legacyCaptureDevice,
+  missingPublishIntroObject,
   ownedRepeat,
   platformIdentityAvailable,
+  preparePublish,
   publicationAutoCheck,
+  publishIntroMismatch,
   publishingAccount,
   publishingAccounts,
+  recheckPublishIntro,
   recordCaptureCheck,
   recoverNeverPrepared,
+  recoverPublishAttempt,
   repeatPublishLock,
   workspacePublishDay,
   workspaceRepeats,
 } from '../publish/service.js';
 import {
+  findIntro,
   introList,
+  introPayload,
   introTalentPortrait,
   rankIntroChoices,
+  recordIntroUse,
   requireSelectableIntro,
   suggestIntro,
 } from '../intro/service.js';
 import {introProductCatalog} from '../intro/intro-products.js';
-import {fixedIntroForVideo, introAllowed, introTalentResolver} from '../intro/intro-talent.js';
+import {fixedIntroForVideo, introAllowed, introTalentError, introTalentResolver} from '../intro/intro-talent.js';
 
 export {chatSourceSql, chatVisibleSql, originalMetadataLockSql};
 export type {WorkspaceRepository};
@@ -313,6 +346,11 @@ export function getWorkspace(
   return readWorkspace(db, config, workspaceRepository(db), user, now);
 }
 
+export type WorkspaceJobDto = {
+  id: string; publishAttempt: number; qihaoAuto?: number; introCheck: number;
+  renameAfter: boolean; items: any[];
+};
+
 /** 工作台能力层：业务编排与领域计算，路由只做鉴权、入参校验与响应。 */
 export function createWorkspaceService(deps: {
   db: LedgerDatabase;
@@ -320,11 +358,79 @@ export function createWorkspaceService(deps: {
   now: () => number;
   log: (u: UserRow, action: string, target: string | null, detail?: unknown) => void;
   ai: RelayClient;
-  jobDto: (id: string, userId: string, deviceId?: string | null, checkAccounts?: boolean) => any;
   workspaceFor: (req: FastifyRequest, at: number, enabled?: boolean) => any;
 }) {
-  const {db, config, now, log, ai, jobDto, workspaceFor} = deps;
+  const {db, config, now, log, ai, workspaceFor} = deps;
   const repository = workspaceRepository(db);
+  function jobDto(id: string, userId: string, deviceId: string|null = null, checkAccounts = true): WorkspaceJobDto {
+    const j = repository.jobById(id, userId);
+    if (!j) throw new ApiError(404, "NOT_FOUND", "发布单没找到");
+    const items=repository.jobItems(id);
+    const actor=getUser(db,userId)!;
+    if(checkAccounts)for(const item of items)if(item.result==='pending')publishingAccount(db,actor,item.account_id);
+    const withIntros=!!deviceId&&introDeviceSupports(db,userId,deviceId);
+    let talentResolver:ReturnType<typeof introTalentResolver>|undefined;
+    return {
+      id: j.id,
+      publishAttempt: 1,
+      ...(items.some(item=>item.qihao_auto===1)?{qihaoAuto:1}:{}),
+      introCheck: 1,
+      renameAfter: !!j.rename_after,
+      items:items.map(item=>{
+        let intro=null;
+        if(withIntros&&item.intro_id&&item.intro_error_code!=='intro_talent_mismatch'){
+          talentResolver??=introTalentResolver(db,actor.demo);
+          if(!publishIntroMismatch(db,actor.demo,item,talentResolver))intro=introPayload(db,config,item.intro_id,now());
+        }
+        return {...item,...(withIntros?{intro}:{}),can_retry:item.result==='failed'&&item.not_started===1,
+          can_confirm_absent:canConfirmAbsent(db,item,now()),legacy_capture_device:legacyCaptureDevice(db,userId,deviceId),
+          ...publicationAutoCheck(db,item,now())};
+      }),
+    };
+  }
+  function resolvePublishIntro(item:{videoId:string;accountId:string;introId?:string|null},user:UserRow,talentFor:(videoId:string,accountId:string)=>string|null){
+    const introId=item.introId===undefined
+      ? repository.videoIntro(item.videoId)?.intro_id??null
+      : item.introId;
+    const intro=introId?findIntro(db,introId,user.demo):undefined;
+    const missing=!!introId&&introUnavailable(intro);
+    const mismatch=intro?.kind==='talent'?introTalentError(intro,talentFor(item.videoId,item.accountId)):null;
+    return {introId:intro?.id??null,mismatch,missing};
+  }
+  const previewLookup=videoPreviewLookup(db);
+  const generatedPreview=(videoId:string)=>{
+    if(!config.videoStorage)return;
+    // Match previewLookup's direct-then-active-merge order. A hot viewer may
+    // read another owner's video, but its source and job must belong to that owner.
+    const merged=repository.mergedPreviewVideo(videoId);
+    for(const id of [videoId,...(merged?[merged.id]:[])]){
+      const job=repository.generatedPreviewJob(id);
+      if(!job)continue;
+      let result;
+      try{result=JSON.parse(job.result_json||'{}');}catch{continue;}
+      const key=[result?.burnedKey,result?.videoKey].find(key=>typeof key==='string'&&key.trim());
+      if(key)return {url:signVideoPlay(config.videoStorage!,key,now()),pending:false};
+    }
+  };
+  const storedPreview=(videoId:string,user:UserRow,key?:string)=>{
+    if(!config.videoStorage||!videoPreviewEnabled(config,user.phone))return;
+    key=key||previewLookup(videoId,'','');
+    if(key)return {url:signVideoPlay(config.videoStorage!,key,now()),pending:false};
+  };
+  const runProductRead=async(operation:NativeAiOperation)=>{
+    const {product,shotId,messages}=operation.input;
+    const shots=photos(db,operation.userId,product);
+    if(operation.contextHash!==hash(shots.map((s:any)=>s.id))){ai.jobs.discard(operation);throw new ApiError(409,'PRODUCT_SHOTS_CHANGED','产品截图刚变过，请重新试一次');}
+    try{
+      const result=await ai.forOperation(operation).chat(operation.userId,'认产品',messages,v=>productOutput.parse(v));
+      const response={id:shotId,product,shots,provider:'auto',detected:result.product,facts:result.facts};
+      db.transaction(()=>{
+        if(operation.contextHash!==hash(photos(db,operation.userId,product).map((s:any)=>s.id)))throw new ApiError(409,'PRODUCT_SHOTS_CHANGED','产品截图刚变过，请重新试一次');
+        repository.saveProductFacts(operation.userId,product,result.product,JSON.stringify(result.facts),now());
+        ai.jobs.complete(operation,response);
+      })();return response;
+    }catch(e){if(e instanceof NativeModelRequired)return {needModel:e.needModel};ai.jobs.discard(operation);return memberAiFailure(e,'这次没认出产品，请再试一次，或者找管理员');}
+  };
   return {
     reviewMarks(user: UserRow, body: unknown) {
       return saveReviewMarks(db, user, body, now());
@@ -717,6 +823,758 @@ export function createWorkspaceService(deps: {
           );
         }
       })();
+      return { ok: true };
+    },
+
+    /* ---------- 仿写对话 ---------- */
+    chatOpen(user: UserRow, i: {
+      benchmarkId?: string; videoId?: string; videoData?: boolean; sourceKey?: string; text?: string;
+      sourceProduct?: string; product?: string; from?: 'link'|'video'|'shots'|'text';
+      platform?: 'douyin'|'wechat'; author?: string; title?: string; coverUrl?: string; coverId?: string;
+    }) {
+      if(i.benchmarkId&&i.videoId)throw new ApiError(400,'SOURCE_CONFLICT','一次只能打开一条来源');
+      const benchmark=i.benchmarkId?benchmarkRow(db,i.benchmarkId,user):null;
+      if(benchmark){i.text=benchmark.text;i.sourceProduct=benchmark.category;i.title=benchmark.title;i.author=benchmark.author;i.platform=benchmark.platform==='file'?undefined:benchmark.platform;}
+      const hot = i.videoId
+        ? (i.videoData?videoDataRewriteSource(db,user,now(),i.videoId):visibleHot(db,user,now(),i.videoId))
+        : undefined;
+      if (i.videoId && !hot)
+        throw new ApiError(403, "HOT_SCOPE", "只能打开本组或全公司近7天榜单里的爆款");
+      // A ranked video can have no copy at all; without text there is nothing to write from (and source_text must not be undefined).
+      if (hot && !String(hot.text || "").trim() && !i.text)
+        throw new ApiError(400, "SOURCE_TEXT_MISSING", "这条爆款没登记文案，没法照着写");
+      if(i.coverId&&(hot||!repository.hotCoverOwned(i.coverId,user.id)))throw new ApiError(403,'COVER_SCOPE','只能使用自己上传的外来爆款封面');
+      if (!hot && !i.text)
+        throw new ApiError(
+          400,
+          "SOURCE_REQUIRED",
+          "先贴爆款原文，截图或视频请由好麦提取文字",
+        );
+      const key = benchmark?'benchmark:'+benchmark.id:hot?.id || i.sourceKey || "external-" + hash(JSON.stringify([i.from||"text",i.platform||"",i.author||"",i.title||"",i.text])),
+        sourceProduct = editorialProduct(hot?.product || i.sourceProduct);
+      const existing = activeChat(db,user.id,key,i.product);
+      if (existing) return chatDto(db, existing);
+      const id = randomUUID(),
+        product = editorialProduct(i.product || sourceProduct);
+      const state = {
+        sourceKey:key,
+        videoData:!!i.videoData,
+        mode: null,
+        product,
+        detected: product,
+        talent: "安然",
+        cards: [],
+        facts: [],
+        sourceProductOverride:benchmark?sourceProduct:undefined,
+        from:benchmark?'benchmark':hot?"group":i.from||"text",
+        platform:i.platform||"",author:i.author||"",title:i.title||"",
+        msgs: [
+          {
+            role: "ai",
+            text: "爆款文案已经放在左边了。\n换产品：把产品截图拖进左边，点“仿写 3 篇”。\n不换产品：直接点“改写 3 篇”。",
+          },
+        ],
+      };
+      const recent = repository.lastConversationAt(user.id),
+        at = Math.max(now(), (recent.t || 0) + 1);
+      repository.insertConversation([
+        id,
+        user.id,
+        key+'#'+id,
+        hot?.id || null,
+        sourceProduct,
+        hot?.text || i.text,
+        benchmark?.cover_id?'/api/benchmark-covers/'+benchmark.cover_id:hot?.img || (i.coverId?'/api/hot-source-covers/'+i.coverId:'') || i.coverUrl || emptyImage,
+        product,
+        JSON.stringify(state),
+        at,
+        at,
+        user.demo,
+      ]);
+      if(benchmark)repository.setConversationBenchmark(benchmark.id,id);
+      log(user, "open_editorial", id);
+      return chatDto(db, repository.conversationById(id));
+    },
+    chatDelete(user: UserRow, id: string) {
+      const row=repository.conversationByUser(id,user.id);
+      if(!row)throw new ApiError(404,"NOT_FOUND","对话没找到");
+      if(JSON.parse(row.state_json).hiddenAt==null){
+        repository.hideConversation(now(),id,user.id);
+        log(user,"hide_editorial",id);
+      }
+      return {ok:true};
+    },
+    // 模型回执解析与普通入参解析都晚于归属校验，故以 thunk 传入，保持原有检查顺序。
+    async chatAction(user: UserRow, id: string, request: {
+      isModelResult: boolean;
+      modelResult: () => ReturnType<typeof modelResultAction.parse>;
+      action: () => ReturnType<typeof chatAction.parse>;
+    }, bridge: () => AiActor) {
+      let row = repository.conversationByUser(id,user.id);
+      if(!row)throw new ApiError(404,"NOT_FOUND","对话没找到");
+      const hidden=JSON.parse(row.state_json).hiddenAt!=null;
+      const sourceKey=chatSource(row),originId=row.id,originVersion=row.version;
+      let flow:NativeAiOperation|undefined;
+      let input;
+      if(request.isModelResult){
+        const result=request.modelResult(),actor=bridge();
+        flow=ai.jobs.acceptResult(actor,result.jobId,result.raw,result.error?.code,{kind:'chat-action',subjectId:id});
+        if(flow.kind!=='chat-action'||flow.subjectId!==id)throw new ApiError(404,'AI_JOB_NOT_FOUND','这次请求没找到');
+        if(hidden){if(flow.cached===undefined)ai.jobs.discard(flow);throw new ApiError(404,'NOT_FOUND','对话没找到');}
+        if(flow.cached!==undefined)return flow.cached;
+        input=chatAction.parse(flow.input);
+      }else {if(hidden)throw new ApiError(404,'NOT_FOUND','对话没找到');input=request.action();}
+      if (row.version !== input.expectedVersion){
+        if(flow)ai.jobs.discard(flow);
+        throw new ApiError(409, "CHAT_CHANGED", "这篇刚在别处改过，请重新打开");
+      }
+      const contextHash=chatContext(db,user.id,sourceKey);
+      if(flow&&flow.contextHash!==contextHash){ai.jobs.discard(flow);throw new ApiError(409,'CHAT_CHANGED','这篇刚在别处改过，请重新打开');}
+      if(!flow&&ai.settings.ready()&&['generate','revise','clone-lines'].includes(input.action))flow=ai.jobs.begin(bridge(),'chat-action',id,contextHash,input,'/workspace/chats/'+id+'/action');
+      const actionAi=flow?ai.forOperation(flow):ai;
+      if(input.action==='clone-lines'){
+        if(!flow)throw new ApiError(503,'AI_NOT_READY','模型还没准备好，请找管理员');
+        try{
+          const product=input.product??(input.cloneRequestId?'':row.product);let facts=JSON.parse(productFacts(db,user.id,product)?.facts_json||'[]'),detected:string|undefined;
+          if(input.productImages?.length&&!facts.length){const recognized=await actionAi.chat(user.id,'认产品',[{role:'user',content:withImages(PRODUCT+'\n目标产品：'+product,input.productImages)}],v=>productOutput.parse(v));facts=recognized.facts;detected=recognized.product;}
+          const review=input.cloneRequestId?readClonePriceReview(db,user.id,input.cloneRequestId,now()):undefined;
+          const cents=review?review.price_cents:libraryProduct(db,product,user.demo)?.price_cents;
+          const result=await rewriteCloneLines(actionAi,user.id,{...input,facts,price:cents==null?null:cents/100,sourceLines:cloneSourceLines.parse(input.sourceLines)});
+          // Native results replay the complete operation. Persisting earlier skips
+          // recognition on replay and changes the request occupying its first slot.
+          if(detected!==undefined)repository.saveProductFacts(user.id,product,detected,JSON.stringify(facts),now());
+          return ai.jobs.complete(flow,{...result,facts});
+        }
+        catch(e){if(e instanceof NativeModelRequired)return {needModel:e.needModel};ai.jobs.discard(flow);throw e;}
+      }
+      let state = JSON.parse(row.state_json);
+      if(input.supplement!==undefined){state.supplement=input.supplement;if(input.action==="talent")state.msgs.push({role:"me",text:input.supplement},{role:"ai",text:"补充的信息记住了，准备好后点左边出稿。"});}
+      const known=productFacts(db,user.id,input.action==="product"?row.product:input.product||row.product);
+      if(known){state.facts=JSON.parse(known.facts_json);state.detected=known.detected;}
+      const images=()=>photos(db,user.id,input.product||row.product).map((p:any)=>{
+        const shot=repository.shotFile(p.id,user.id);
+        return /^[-a-f0-9]{36}\.(?:jpg|png)$/.test(shot.filename)?`data:${shot.mime};base64,${readFileSync(resolve(config.dataDir,"media",shot.filename)).toString("base64")}`:"";
+      }).filter(Boolean);
+      const makeProvider=()=>ai.settings.ready()?new RelayEditorialProvider(actionAi,user.id,{source:row.source_text,facts:(input.mode||state.mode)==='rewrite'?[]:state.facts||[],rewriteProduct:row.source_video_id?editorialProduct(row.source_product):editorialProduct(state.sourceProductOverride),supplement:input.supplement||state.supplement,images:input.action==="generate"&&!state.realGeneratedOnce?images():[],msgs:state.msgs,cards:state.cards,talent:state.talent}):new MockEditorialProvider();
+      let provider=makeProvider();
+      let renamedFrom="";
+      let failed=false;
+      let newConversation:any[]|undefined;
+      let recognizedToSave:{product:string;detected:string;facts:string[]}|undefined;
+      try {
+      if (input.action === "generate") {
+        const mode = input.mode || "rewrite";
+        let product =
+            mode === "rewrite"
+              ? editorialProduct(state.sourceProductOverride || row.source_product)
+              : input.product || row.product;
+        if (mode === "imitate" && !photos(db, user.id, product).length)
+          throw new ApiError(
+            400,
+            "SHOTS_REQUIRED",
+            "先把要仿写的产品截图拖进左边",
+          );
+        if (product !== row.product) {
+          const found = activeChat(db,user.id,sourceKey,product);
+          if (found) {
+            row = found;
+            state = JSON.parse(row.state_json);
+          } else {
+            const nextId = randomUUID();
+            newConversation=[
+              nextId,
+              user.id,
+              sourceKey+'#'+nextId,
+              row.source_video_id,
+              row.source_product,
+              row.source_text,
+              row.source_img,
+              product,
+              JSON.stringify({...state,sourceKey,product,cards:[],generatedOnce:false,realGeneratedOnce:false}),
+              now(),
+              now(),
+              user.demo,
+            ];
+            row = { ...row, id: nextId, source_key:sourceKey+'#'+nextId, product, version: 0 };
+            state={...state,sourceKey,product,cards:[],generatedOnce:false,realGeneratedOnce:false};
+          }
+        }
+        const recognized=productFacts(db,user.id,product);
+        if(recognized?.detected){state.facts=JSON.parse(recognized.facts_json);state.detected=recognized.detected;}
+        if(mode==="imitate"&&ai.settings.ready()&&!recognized?.detected&&!state.realGeneratedOnce){
+          const result=await actionAi.chat(user.id,"认产品",[{role:'user',content:withImages(PRODUCT,images())}],v=>productOutput.parse(v));
+          state.facts=result.facts;state.detected=result.product;
+          recognizedToSave={product,detected:result.product,facts:result.facts};
+        }
+        provider=makeProvider();
+        const drafts = await provider.generate({
+          source: row.source_text,
+          sourceProduct: row.source_product,
+          product,
+          mode,
+          talent: input.talent || state.talent,
+        });
+        if(mode==='rewrite'&&!row.source_video_id){
+          product=editorialProduct(state.sourceProductOverride ?? provider.lastProduct ?? row.source_product);
+          const conflict=activeChat(db,user.id,sourceKey,product,row.id);
+          if(conflict)throw new ApiError(409,'PRODUCT_CHAT_EXISTS','这个产品已有对话，请从我的仿写里接着改');
+          row.product=product;row.source_product=product;
+        }
+        state = {
+          ...state,
+          mode,
+          product,
+          detected: mode==='rewrite'?product:state.detected || product,
+          generatedOnce:true,
+          realGeneratedOnce:provider instanceof RelayEditorialProvider || !!state.realGeneratedOnce,
+          supplement:input.supplement || state.supplement || "",
+          draftDays:{...state.draftDays,[String(beijingDay(now()))]:(state.draftDays?.[String(beijingDay(now()))]||0)+3},
+          talent: input.talent || state.talent,
+          cards: drafts.map((d, k) => ({
+            n: k + 1,
+            label: d.label,
+            versions: [d.text],
+            v: 0,
+            checks: checkDraft(d.text, row.source_text, product),
+          })),
+          msgs: [
+            ...state.msgs.map((m: any) => ({ ...m, cards: false })),
+            {
+              role: "me",
+              text:
+                (mode === "imitate" ? "仿写" : "改写") +
+                " 3 篇 · " +
+                [product,input.talent || state.talent].filter(Boolean).join(' · '),
+            },
+            {
+              role: "ai",
+              text: provider instanceof MockEditorialProvider?"写好了3篇示例稿，开头各不一样。点哪一句，就只改那一句。":((provider as RelayEditorialProvider).lastNote || "写好了3篇，开头各不一样。点哪一句，就只改那一句。"),
+              cards: true,
+            },
+          ],
+        };
+      } else if (input.action === "talent") {
+        state.talent = input.talent || state.talent;
+      } else if(input.action === "source") {
+        if(row.source_video_id || !sourceKey.startsWith("external-"))throw new ApiError(403,"SOURCE_READ_ONLY","本组爆款的原文不能改");
+        if(!input.text)throw new ApiError(400,"SOURCE_REQUIRED","先把爆款原文给我");
+        row.source_text=input.text;
+        state.cards.forEach((card:Draft)=>card.checks=checkDraft(card.versions[card.v],row.source_text,row.product));
+      } else if (input.action === "product") {
+        if(!submitProduct(input.product))throw new ApiError(400,"PRODUCT_REQUIRED","先填产品全名");
+        const sourceRole=input.productRole==='source'||input.productRole===undefined&&state.mode==='rewrite'&&!row.source_video_id;
+        if(sourceRole&&row.source_video_id)throw new ApiError(403,'SOURCE_READ_ONLY','本组爆款使用已知的产品名');
+        const other=activeChat(db,user.id,sourceKey,input.product,row.id);
+        if(other)throw new ApiError(409,"PRODUCT_CHAT_EXISTS","这个产品已有对话，请从我的仿写里接着改");
+        if(!sourceRole)renamedFrom=row.product;
+        row.product=input.product;state.product=input.product;state.detected=input.product;
+        if(sourceRole){row.source_product=input.product;state.sourceProductOverride=input.product;}
+        state.cards.forEach((card:Draft)=>card.checks=checkDraft(card.versions[card.v],row.source_text,row.product));
+      } else {
+        const m = input.instruction.match(/第\s*([123一二三])\s*篇/),
+          index = m
+            ? (Number(m[1]) || ({ 一: 1, 二: 2, 三: 3 } as any)[m[1]]) - 1
+            : input.card || 0;
+        const card = state.cards[index] as Draft | undefined;
+        if (!card)
+          throw new ApiError(400, "DRAFT_REQUIRED", "先点“仿写3篇”或“改写3篇”");
+        if (input.action === "undo") {
+          card.v = Math.max(0, card.v - 1);
+          card.checks = checkDraft(
+            card.versions[card.v],
+            row.source_text,
+            row.product,
+          );
+        } else {
+          if (!input.instruction.trim())
+            throw new ApiError(400, "INSTRUCTION_REQUIRED", "先说说哪里要改");
+          const kind =
+            input.sentence !== undefined
+              ? "sent"
+              : input.kind ||
+                (/开头|狠|钩子/.test(input.instruction)
+                  ? "hook"
+                  : /短|精简|删/.test(input.instruction)
+                    ? "short"
+                    : "oral");
+          let revised;
+          try {
+            revised = await provider.revise({
+              text: card.versions[card.v],
+              sourceProduct: row.source_product,
+              product: row.product,
+              mode: state.mode,
+              index,
+              kind,
+              sentence: input.sentence,
+              instruction: input.instruction,
+            });
+          } catch (e) { throw e; }
+          card.versions = card.versions
+            .slice(0, card.v + 1)
+            .concat(revised.text)
+            .slice(-30);
+          card.v = card.versions.length - 1;
+          card.checks = checkDraft(revised.text, row.source_text, row.product);
+          state.revisionCount=(state.revisionCount||0)+1;
+          state.msgs.push(
+            { role: "me", text: input.instruction },
+            { role: "ai", text: revised.note },
+          );
+        }
+      }
+      } catch(e) {
+        if(e instanceof NativeModelRequired)return {needModel:e.needModel};
+        if(e instanceof ApiError && (e.status<500 || e.code==="AI_DAILY_LIMIT")){if(flow)ai.jobs.discard(flow);throw e;}
+        if(!["generate","revise"].includes(input.action))throw e;
+        failed=true;
+        state.msgs.push({role:"me",text:input.instruction||(input.action==="generate"?"出 3 篇":"改稿")},{role:"ai",text:e instanceof ApiError&&['AI_NETWORK','AI_TIMEOUT','AI_CANCELED','AI_FORMAT'].includes(e.code)?e.message:"这次没写出来，再点一次"});
+      }
+      const recent = repository.lastConversationAt(user.id);
+      let nativeResponse:unknown;
+      const saved = db.transaction(()=>{
+        if(!repository.visibleConversationVersion(originId,user.id,originVersion))throw new ApiError(409,'CHAT_CHANGED','这篇刚在别处改过，请重新打开');
+        if(flow&&flow.contextHash!==chatContext(db,user.id,sourceKey))throw new ApiError(409,'CHAT_CHANGED','这篇刚在别处改过，请重新打开');
+        if(newConversation){repository.insertConversation(newConversation);if(row.benchmark_id)repository.setConversationBenchmark(row.benchmark_id,row.id);}
+        if(repository.conversationKeyConflict(user.id,row.source_key,row.product,row.id)){
+          row.source_key=sourceKey+'#'+row.id;state.sourceKey=sourceKey;
+        }
+        if(recognizedToSave)repository.saveProductFacts(user.id,recognizedToSave.product,recognizedToSave.detected,JSON.stringify(recognizedToSave.facts),now());
+        const result = repository.updateConversation([
+          JSON.stringify(state),
+          row.source_key,
+          row.source_text,
+          row.product,
+          row.source_product,
+          Math.max(now(), (recent.t || 0) + 1),
+          row.id,
+          user.id,
+          row.version,
+        ]);
+        if(!result.changes)throw new ApiError(409,"CHAT_CHANGED","这篇刚在别处改过，请重新打开");
+        if(row.benchmark_id&&state.cards?.length){repository.markFirstGenerated(now(),row.id);repository.removeBenchmarkAssignment(now(),row.benchmark_id,user.id);}
+        if(renamedFrom && known){
+          repository.renameProductFacts(row.product,now(),user.id,renamedFrom);
+          repository.saveProductFacts(user.id,row.product,row.product,known.facts_json,now());
+        }
+        if(flow)nativeResponse=ai.jobs.complete(flow,{...chatDto(db,repository.conversationById(row.id)),provider:ai.settings.ready()?'auto':'mock',failed});
+        return result;
+      })();
+      if (!saved.changes)
+        throw new ApiError(409, "CHAT_CHANGED", "这篇刚在别处改过，请重新打开");
+      log(user, "edit_editorial", row.id, { action: input.action });
+      if(nativeResponse!==undefined)return nativeResponse;
+      return {
+        ...chatDto(db, repository.conversationById(row.id)),
+        provider: ai.settings.ready()?"auto":"mock", failed,
+      };
+    },
+
+    /* ---------- 发布单 ---------- */
+    jobDto,
+    recoverUnstarted(user: UserRow, input: {publicationIds: string[]; message: string; notStarted?: boolean}) {
+      return failUnstarted(db, user, input.publicationIds, input.message, now(), input.notStarted);
+    },
+    async preparePublishJob(user: UserRow, jobId: string, itemId: string, deviceId: string) {
+      const missing=await missingPublishIntroObject(db,config.videoStorage,user,jobId,itemId,deviceId,now());
+      return preparePublish(db,user,jobId,itemId,deviceId,now(),undefined,missing);
+    },
+    async recheckPublishIntroJob(user: UserRow, jobId: string, itemId: string, introId: string, deviceId: string) {
+      const missing=await missingPublishIntroObject(db,config.videoStorage,user,jobId,itemId,deviceId,now(),introId);
+      return recheckPublishIntro(db,user,jobId,itemId,introId,deviceId,now(),missing);
+    },
+    async publishAttempt(user: UserRow, jobId: string, input:
+      | {action:'begin';attemptId:string}
+      | {action:'prepare';attemptId:string;itemId:string}
+      | {action:'recover';attemptId:string;publicationIds:string[];message:string},
+      deviceId: string, sessionId: string) {
+      const at=now();
+      const attempt={attemptId:input.attemptId,deviceId};
+      if(input.action==='begin')return beginPublishAttempt(db,user,jobId,attempt,at);
+      if(input.action==='prepare'){
+        const missing=await missingPublishIntroObject(db,config.videoStorage,user,jobId,input.itemId,deviceId,at);
+        return preparePublish(db,user,jobId,input.itemId,deviceId,now(),input.attemptId,missing,sessionId);
+      }
+      return recoverPublishAttempt(db,user,jobId,attempt,input.publicationIds,input.message,at);
+    },
+    createPublishJobs(user: UserRow, plan: ReturnType<typeof publishingPlan.parse>, request: {
+      session: {id:string;kind:string;deviceId?:string|null};
+      requireBridge: () => void;
+      withIntros: () => boolean;
+    }) {
+      const digest = hash(plan);
+      const qihaoSessionId=plan.qihaoPreparation===1&&request.session.kind==='token'&&request.session.deviceId?request.session.id:undefined;
+      if(plan.qihaoAuto){
+        request.requireBridge();
+        if(!qihaoSessionId||plan.items.length!==1)throw new ApiError(403,'QIHAO_AUTO','好麦一次只能自动发一条起号片');
+      }
+      const requestedAccounts=plan.items.map(i=>({videoId:i.videoId,accountId:i.accountId,canonical:resolveAccountId(db,i.accountId)}));
+      const echo=(job:WorkspaceJobDto)=>({...job,items:job.items.map((i:any)=>({...i,account_id:requestedAccounts.find(a=>a.videoId===i.video_id&&a.canonical===i.account_id)?.accountId||i.account_id}))});
+      const existing = repository.jobByRequest(user.id, plan.requestId);
+      if (existing) {
+        for (const item of plan.items) {
+          ownVideo(db, user, item.videoId);
+          item.accountId=resolveAccountId(db,item.accountId);publishingAccount(db, user, item.accountId);
+        }
+        if (existing.payload_hash !== digest)
+          throw new ApiError(409, "PLAN_CONFLICT", "同一个发布编号不能改内容");
+        return echo(jobDto(existing.id, user.id, request.session.deviceId));
+      }
+      const id = randomUUID(),withIntros=request.withIntros(),createdAt=now();
+      db.transaction(() => {
+        const pairs = new Set();
+        const slots=new Map<string,string>();
+        let dedupCatalog:Catalog|undefined,dedupAccounts:string[]|undefined;
+        for (const i of plan.items) {
+          const v = ownVideo(db, user, i.videoId);
+          if(v.line==='dedup'||v.line==='autoedit'){
+            const file=repository.dedupSourceFile(v.id,user.id,v.line);
+            if(file&&dedupOutput(v.line,file.file_key,file.filename)){
+              const source=JSON.parse(file.source_json||'{}');
+              const repeat=i.repeatId?JSON.parse(ownedRepeat(db,user,i.repeatId).metadata_json):undefined;
+              if(!(repeat?.traffic??source.traffic)){
+                if(!dedupCatalog){const group=productCatalog(db,user);dedupCatalog={names:group.names.filter(productChoice),aliases:group.aliases};}
+                dedupAccounts??=repository.ownedAccountNames(user.id) as string[];
+                const product=file.product_confirmed===0?'':v.product;
+                const clue=dedupFileProduct(file.filename,source.folderName||'',product,dedupCatalog,dedupAccounts,v.copy,source.reviewedDedupProduct===product);
+                if(!product||clue!==undefined&&clue!==product)
+                  throw new ApiError(409,'DEDUP_PRODUCT_REVIEW','这条去重片的产品还要确认，请先在原片的发布单选对产品，再核对挂车');
+                if(repeat?.product!==undefined&&!sameProduct(product,repeat.product,dedupCatalog.aliases))
+                  throw new ApiError(409,'DEDUP_PRODUCT_REVIEW','这条重发安排的产品和原片对不上，请选原片实际卖的产品，再核对挂车');
+              }
+            }
+          }
+          i.accountId=resolveAccountId(db,i.accountId);
+          publishingAccount(db, user, i.accountId);
+          if(i.repeatId){
+            const repeat=editableRepeat(db,user,i.repeatId);
+            if(repeat.video_id!==i.videoId)throw new ApiError(409,'PUBLISH_ROW_CONFLICT','这条发布安排对应另一条片子');
+            if(pairs.has(i.repeatId))throw new ApiError(400,'DUPLICATE_FILE','同一行发布安排只能提交一次');
+            pairs.add(i.repeatId);
+          }
+          if (pairs.has(i.videoId + ":" + i.accountId))
+            throw new ApiError(400, "DUPLICATE_FILE", "同一个文件和号只能放一次");
+          pairs.add(i.videoId + ":" + i.accountId);
+          if (v.status !== "ready" && !(i.repeatId && v.status==='published'))
+            throw new ApiError(409, "STATE_CHANGED", "只能发可以发的片子");
+          if(repository.recutActive(v.id))
+            throw new ApiError(409,'EDIT_RECUT_ACTIVE','这条正在重剪，请等新版收件');
+          const slotId=checkQihaoPublish(db,user,createdAt,i,plan.qihaoAuto===1);
+          if(plan.qihaoAuto&&!slotId)throw new ApiError(403,'QIHAO_AUTO','只有起号片可以自动发');
+          if(slotId&&!qihaoSessionId)
+            throw new ApiError(409,'QIHAO_HOST_OLD','请用支持起号排片的好麦发布这条片子');
+          if(slotId)slots.set(i.videoId,slotId);
+          if(repository.scheduledDuplicate(i.videoId,i.accountId,Number.isSafeInteger(i.scheduledAt)?i.scheduledAt:null,Number(!!i.repeatId)))
+            throw new ApiError(409,"ALREADY_QUEUED","同一个片子已经在这个号排了同一时间");
+          if(i.repeatId)continue;
+          const publication=repository.publicationConflict(i.videoId, i.accountId);
+          const queued=repository.queuedConflict(i.videoId, i.accountId);
+          if(publication||queued)
+            throw new ApiError(
+              409,
+              "ALREADY_QUEUED",
+              [publication?.result,queued?.result].some(result=>['published','scheduled'].includes(result))?'这条已经在这个号上发过了（或定好时了）':'这条已经开始过，先到视频号看一下有没有发出',
+            );
+        }
+        repository.insertJob([
+          id,
+          user.id,
+          plan.requestId,
+          digest,
+          plan.renameAfter ? 1 : 0,
+          createdAt,
+          user.demo,
+        ]);
+        let talentResolver:ReturnType<typeof introTalentResolver>|undefined;
+        const talentFor=(videoId:string,accountId:string)=>{
+          talentResolver??=introTalentResolver(db,user.demo);
+          return talentResolver.forVideo(videoId,accountId);
+        };
+        for (const i of plan.items) {
+          const qihaoSlot=slots.get(i.videoId)??null;
+          const repeat=i.repeatId?editableRepeat(db,user,i.repeatId):undefined;
+          const repeatTraffic=repeat?JSON.parse(repeat.metadata_json).traffic:undefined;
+          const traffic = !!qihaoSlot||(repeatTraffic??!!repository.trafficSource(i.videoId)),itemId=randomUUID();
+          const {introId,mismatch,missing}=withIntros&&!qihaoSlot?resolvePublishIntro(i,user,talentFor):{introId:null,mismatch:null,missing:false};
+          repository.insertItem([
+            itemId,
+            id,
+            i.videoId,
+            i.accountId,
+            randomUUID(),
+            Number.isSafeInteger(i.scheduledAt)?i.scheduledAt:null,
+            traffic ? null : i.productLink,
+            traffic ? "" : i.productName,
+            i.isOriginal ? 1 : 0,
+            i.description,
+            i.shortTitle,
+            i.aiLabel,
+            now(),
+            user.demo,
+            i.commentSelection ? 1 : 0,
+            introId,
+            qihaoSlot,
+            plan.qihaoAuto??0,
+            i.repeatId??null,
+          ]);
+          if(missing)failPublishIntro(db,itemId,INTRO_ERRORS.intro_missing,createdAt,'intro_missing');
+          else if(mismatch)failPublishIntro(db,itemId,mismatch,createdAt);
+          else {
+            const schedule=publishScheduleProblem(i.scheduledAt,createdAt);
+            if(schedule)failPublishPreflight(db,itemId,schedule.message,createdAt);
+          }
+        }
+        // The attempt header predates Qihao. Keep the bridge opt-in on the creating login.
+        if(slots.size) audit(db,user,"qihao_publish_session",id,{sessionId:qihaoSessionId},createdAt);
+        log(user, "prepare_publish", id, { count: plan.items.length });
+      }).immediate();
+      return echo(jobDto(id, user.id, request.session.deviceId));
+    },
+    publishJob(user: UserRow, jobId: string, client: {
+      deviceId: string|null; sessionId: string; native: boolean; legacy: boolean;
+      introVersion: () => string|null;
+    }) {
+      const job=jobDto(jobId,user.id,client.deviceId);
+      if(client.native&&job.items.some(item=>item.result==='pending'&&item.qihao_slot_id)&&
+          (client.legacy||!hasQihaoPublishSession(db,job.id,client.sessionId))){
+        job.items=job.items.filter(item=>!item.qihao_slot_id);
+        if(!job.items.some(item=>item.result==='pending'))
+          throw new ApiError(409,'QIHAO_HOST_OLD','请用支持起号排片的好麦发布这条片子');
+      }
+      if(client.native&&
+          job.items.some(item=>item.result==='pending'&&item.intro_id)&&!hasRemotePrepare(client.introVersion()??null)&&!supportsIntro(client.introVersion()))
+        throw new ApiError(409,'INTRO_HOST_OLD','请更新好麦');
+      // Old native publishers throw if they see a server-rejected row in a live
+      // batch. The web sheet still receives the whole job and each failed reason.
+      if(client.legacy&&job.items.some(item=>item.result==='pending'))
+        return {...job,items:job.items.filter(item=>item.result!=='failed'||item.not_started!==1)};
+      return job;
+    },
+    // 结果体解析在发布单存在性校验之后，故以 thunk 传入。
+    publishResults(user: UserRow, jobId: string, read: () => {results: any[]}, deviceId: string|null|undefined) {
+      jobDto(jobId, user.id, null, false);
+      const input = read();
+      const submittedResults=new Map(input.results.map(result=>[result.itemId,{...result}]));
+      db.transaction(() => {
+        for (const r of input.results) {
+          const p = repository.itemById(r.itemId, jobId);
+          if (!p) throw new ApiError(403, "ITEM_SCOPE", "这行不属于这个发布单");
+          if(p.intro_error_code==='intro_talent_mismatch'&&p.not_started===1&&!r.externalId&&['failed','uncertain'].includes(r.result))continue;
+          if(r.introId!==undefined&&r.introId!==p.intro_id)throw new ApiError(409,'INTRO_RESULT_MISMATCH','开头和发布任务不一致');
+          if(r.code){if(r.result!=='failed'||!p.intro_id)throw new ApiError(400,'INTRO_RESULT_INVALID','开头失败结果不对');r.notStarted=true;r.message=r.message||INTRO_ERRORS[r.code as keyof typeof INTRO_ERRORS];}
+          if(r.externalId&&!platformIdentityAvailable(db,p.account_id,p.publication_id,r.externalId))throw new ApiError(409,'PLATFORM_WORK_CLAIMED','这个作品编号已经属于另一条发布记录，正在核对');
+          if(p.result==='failed'&&p.not_started===1&&!r.externalId&&['failed','uncertain'].includes(r.result)&&repository.absentConfirmed(p.publication_id)){
+            audit(db,user,'publish_stale_result_ack',p.publication_id,{eventId:r.eventId,result:r.result,afterAbsenceConfirmation:true},now());continue;
+          }
+          // A stale outbox entry must be acknowledged without undoing a later
+          // confirmed publication. Old hosts require the submitted result in ACK.
+          if((p.result==='published'&&r.result!=='published')||(p.result==='scheduled'&&!['scheduled','published'].includes(r.result))){
+            if(r.result==='scheduled')audit(db,user,'publish_stale_result_ack',p.publication_id,{eventId:r.eventId,result:r.result},now());
+            else appendWorkspaceEvent(db,user,p.video_id,'publication_result',{publicationId:p.publication_id,accountId:p.account_id,result:r.result,isOriginal:!!p.is_original,description:p.description,message:r.message},now(),r.eventId);
+            continue;
+          }
+          // A failed outbox report cannot release a row already awaiting review.
+          if(p.result==='uncertain'&&r.result==='failed'){
+            audit(db,user,'publish_stale_result_ack',p.publication_id,{eventId:r.eventId,result:r.result},now());
+            continue;
+          }
+          if(r.result==='failed'){
+            if(!r.code&&failedNeedsReview(db,p.publication_id,r.notStarted,r.message,now())){
+              r.result='uncertain';r.message='正在去作品列表核对；未确认前不会重复发布';
+            }else r.notStarted=true;
+          }
+          if(r.result==='published')r.message='已发';
+          if (r.publishedAt !== undefined && r.result !== "published")
+            throw new ApiError(
+              400,
+              "PUBLICATION_TIME",
+              "只有实际已发才带发出时间",
+            );
+          if (p.result_event_key === r.eventId) {
+            const event = repository.eventPayload(r.eventId);
+            if (
+              p.result !== r.result || p.message !== r.message ||
+              (event &&
+                r.publishedAt !== undefined &&
+                JSON.parse(event.payload_json).data.publishedAt !==
+                  r.publishedAt) || (event && r.externalId!==undefined&&JSON.parse(event.payload_json).data.externalId!==r.externalId)
+            )
+              throw new ApiError(
+                409,
+                "EVENT_CONFLICT",
+                "同一结果编号不能改内容",
+              );
+            continue;
+          }
+          if (p.result === "published" && r.result !== "published")
+            throw new ApiError(409, "PUBLISHED", "已经发布的记录不能倒退");
+          if(p.result==='scheduled'&&!['published','scheduled'].includes(r.result))
+            throw new ApiError(409,'SCHEDULED','已经排好的记录不能改成可重发，请先核对平台');
+          if (r.result === "scheduled" && p.scheduled_at === null)
+            throw new ApiError(400, "SCHEDULE_REQUIRED", "这行没有定时时间");
+          const publishedAt = r.publishedAt ?? now();
+          if (publishedAt > now() + 300000)
+            throw new ApiError(
+              400,
+              "FUTURE_TIME",
+              "实际发布成功时间不能在未来",
+            );
+          if (r.result !== "scheduled")
+            appendWorkspaceEvent(
+              db,
+              user,
+              p.video_id,
+              "publication_result",
+              {
+                publicationId: p.publication_id,
+                externalId: r.externalId,
+                notStarted: r.notStarted,
+                accountId: p.account_id,
+                result: r.result,
+                publishedAt: r.result === "published" ? publishedAt : undefined,
+                scheduledAt: p.scheduled_at,
+                productLink: p.product_link,
+                productName: p.product_name,
+                isOriginal: !!p.is_original,
+                description: p.description,
+                shortTitle: p.short_title,
+                aiLabel: p.ai_label,
+                message: r.message,
+              },
+              now(),
+              r.eventId,
+            );
+          repository.updateItemResult([r.result, r.eventId, r.result==='published'?'已发':r.message, now(),r.externalId||null,r.result==='published'?publishedAt:null,r.result==='failed'&&r.notStarted?1:0, p.id]);
+          if(r.code)repository.setItemIntroError(r.code,p.id);
+          if(p.intro_id&&r.result==='published'&&!repository.publicationPublished(p.publication_id))
+            recordIntroUse(db,p,publishedAt);
+          if (r.result === "scheduled") refreshCommentSelectionHabit(db, p.account_id);
+        }
+        log(user, "publish_results", jobId, { count: input.results.length });
+      })();
+      const current=jobDto(jobId,user.id,deviceId,false);
+      return {...current,items:current.items.map(item=>{
+        const submitted=submittedResults.get(item.id);return submitted?{...item,effective_result:item.result,result:submitted.result,result_event_key:submitted.eventId}:item;
+      })};
+    },
+
+    /* ---------- 预览、别名、挂车、截图 ---------- */
+    videoPreview(user: UserRow, videoId: string) {
+      const v = ownVideo(db, user, videoId);
+      const generated=generatedPreview(videoId);if(generated)return generated;
+      const stored=storedPreview(videoId,user);if(stored)return stored;
+      if (!v.preview_path)
+        repository.requestPreview(now(), videoId);
+      return { url: v.preview_path, pending: !v.preview_path };
+    },
+    hotPreview(user: UserRow, videoId: string) {
+      if (!visibleHot(db,user,now(),videoId))
+        throw new ApiError(403, "HOT_SCOPE", "只能看本组或全公司近7天榜单里的爆款");
+      const generated=generatedPreview(videoId);if(generated)return generated;
+      const key=config.videoStorage&&videoPreviewEnabled(config,user.phone)?hotPreviewLookup(db,now())(videoId):undefined;
+      const stored=storedPreview(videoId,user,key);if(stored)return stored;
+      const video = repository.previewPath(videoId);
+      if (!video.preview_path)
+        repository.requestPreview(now(), videoId);
+      return { url: video.preview_path, pending: !video.preview_path };
+    },
+    saveAlias(user: UserRow, i: {alias:string;product:string}) {
+      if (!user.group_id)
+        throw new ApiError(403, "GROUP_REQUIRED", "需要归属一个组");
+      // 11-03: talent names (contained in a group account name) and dates are not product aliases. Skip quietly so old pages keep working.
+      if (aliasLooksWrong(i.alias, i.product) || repository.accountNameMentions(user.group_id, i.alias))
+        return { ok: true, skipped: true };
+      repository.saveAlias([user.group_id, i.alias, i.product, user.id, now(), user.demo]);
+      log(user, "product_alias", i.alias, i);
+      return { ok: true };
+    },
+    saveProductLink(user: UserRow, i: {product:string;name:string;url:string}) {
+      repository.saveProductLink([randomUUID(), user.id, i.product, i.url, i.name, now(), user.demo]);
+      log(user, "paste_product_link", null, { product: i.product });
+      return links(db, user);
+    },
+    async productShotModelResult(actor: AiActor, result: ReturnType<typeof modelResultAction.parse>) {
+      const operation=ai.jobs.acceptResult(actor,result.jobId,result.raw,result.error?.code,{kind:'product-shots',subjectId:actor.userId});
+      return operation.cached!==undefined?operation.cached:runProductRead(operation);
+    },
+    // 大小/跨平台校验（AI 桥、张数上限）先于 multipart 读取，故文件读取以 thunk 传入。
+    async uploadProductShot(user: UserRow, product: string, readFile: () => Promise<{
+      filename: string; mimetype: string; buffer: Buffer;
+    }>, bridge: () => AiActor) {
+      if(ai.settings.ready())bridge();
+      if (photos(db, user.id, product).length >= 6)
+        throw new ApiError(400, "SHOT_LIMIT", "每个产品最多6张截图");
+      const {filename:originalFilename,mimetype,buffer}=await readFile();
+      if (!["image/jpeg", "image/png"].includes(mimetype))
+        throw new ApiError(400, "IMAGE_REQUIRED", "产品截图只能是jpg或png");
+      let format: string;
+      try {
+        const image = sharp(buffer, {
+          limitInputPixels: 24_000_000,
+          failOn: "error",
+        });
+        const meta = await image.metadata();
+        format = meta.format!;
+        if (!["jpeg", "png"].includes(format)) throw new Error();
+        await image.clone().raw().toBuffer();
+      } catch {
+        throw new ApiError(400, "BAD_IMAGE", "截图不是有效的jpg或png");
+      }
+      const id = randomUUID(),
+        filename = id + (format === "jpeg" ? ".jpg" : ".png"),
+        dir = resolve(config.dataDir, "media");
+      mkdirSync(dir, { recursive: true });
+      writeFileSync(resolve(dir, filename), buffer, { flag: "wx" });
+      try {
+        db.transaction(() => {
+          if (photos(db, user.id, product).length >= 6)
+            throw new ApiError(400, "SHOT_LIMIT", "每个产品最多6张截图");
+          repository.insertShot([
+            id,
+            user.id,
+            product,
+            originalFilename.slice(0, 200),
+            filename,
+            format === "jpeg" ? "image/jpeg" : "image/png",
+            buffer.length,
+            now(),
+            user.demo,
+          ]);
+          log(user, "upload_product_shot", id, { product });
+        })();
+      } catch (e) {
+        unlinkSync(resolve(dir, filename));
+        throw e;
+      }
+      let detected="", facts:string[]=[];
+      if(ai.settings.ready()) {
+        const allImages=photos(db,user.id,product).map((p:any)=>{const shot=repository.shotFile(p.id,user.id);return `data:${shot.mime};base64,${readFileSync(resolve(config.dataDir,"media",shot.filename)).toString("base64")}`;});
+        const messages=[{role:'user',content:withImages(PRODUCT,allImages)}],shots=photos(db,user.id,product);
+        const operation=ai.jobs.begin(bridge(),'product-shots',user.id,hash(shots.map((s:any)=>s.id)),{product,shotId:id,messages},'/workspace/product-shots/model-result');
+        return runProductRead(operation);
+      }
+      repository.saveProductFacts(user.id,product,detected,JSON.stringify(facts),now());
+      return {
+        id,
+        product,
+        shots: photos(db, user.id, product),
+        provider: ai.settings.ready()?"auto":"mock",
+        detected,facts,
+      };
+    },
+    productShotFile(user: UserRow, id: string) {
+      const p = repository.shotById(id, user.id);
+      if (!p || !/^[-a-f0-9]{36}\.(jpg|png)$/.test(p.filename))
+        throw new ApiError(404, "NOT_FOUND", "截图没找到");
+      const file = resolve(config.dataDir, "media", p.filename);
+      if (!existsSync(file)) throw new ApiError(404, "NOT_FOUND", "截图没找到");
+      return { mime: p.mime, file };
+    },
+    deleteProductShot(user: UserRow, id: string) {
+      const p = repository.shotById(id, user.id);
+      if (!p) throw new ApiError(404, "NOT_FOUND", "截图没找到");
+      repository.deleteShot(id);
+      log(user, "remove_product_shot", id);
       return { ok: true };
     },
 
