@@ -7,7 +7,7 @@ import type {Config} from '../../infra/config.js';
 import {permissionFlags,isolatedParams} from '../../auth/permission-flags.js';
 import {adDate} from '../ads/ads-ad-data.js';
 import type {LauncherLeaseBusy,LauncherPrecheck} from '../../../shared/core/launcher.js';
-import {LEASE,MINUTE,codeFor,createLauncher,forbidden,hash,type Machine} from './launcher-launcher.js';
+import {LEASE,MINUTE,codeFor,createLauncher,forbidden,hash,type Machine} from './launcher-domain.js';
 
 const text=z.string().max(200),names=z.array(text.min(1)).max(200);
 const fen=z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER);

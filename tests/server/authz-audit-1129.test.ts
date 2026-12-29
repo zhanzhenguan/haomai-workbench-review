@@ -12,7 +12,7 @@ import {audit,COOKIE,createSession,DAY,getUser,hashPassword} from '../../src/ser
 import {adDate} from '../../src/server/modules/ads/ads-ad-data';
 import {readConfig} from '../../src/server/infra/config';
 import {openDatabase,migrations} from '../../src/server/db';
-import {appendWorkspaceEvent} from '../../src/server/modules/workspace/workspace-workspace';
+import {appendWorkspaceEvent} from '../../src/server/modules/workspace/workspace-entry';
 
 async function fixture(t:TestContext){
   const dir=mkdtempSync(join(tmpdir(),'authz-1129-')),db=openDatabase(':memory:');

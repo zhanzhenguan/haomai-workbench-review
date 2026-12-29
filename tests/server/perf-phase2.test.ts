@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
 import {PerfBuffer} from '../../src/web/lib/perf';
-import {PerfStore,perfBatchSchema} from '../../src/server/modules/perf/perf-perf';
+import {PerfStore,perfBatchSchema} from '../../src/server/modules/perf/perf-service';
 import {openDatabase} from '../../src/server/db';
 import {addHistogram,type PerfRow,type PerfBatch} from '../../src/shared/core/perf';
 const at=Date.parse('2026-11-06T12:00:00+08:00');

@@ -10,7 +10,7 @@ import { COOKIE, DAY, createSession, getUser } from '../../src/server/auth/auth'
 import { readConfig } from '../../src/server/infra/config';
 import { getDashboard, dayStart } from '../../src/server/modules/dashboard/dashboard-service';
 import { migrations, openDatabase } from '../../src/server/db';
-import { openStaffReader } from '../../src/server/modules/staff/staff-staff';
+import { openStaffReader } from '../../src/server/modules/staff/staff-access';
 import { manageFixture, manageNow } from '../helpers/manage-fixture.js';
 
 const dir = mkdtempSync(join(tmpdir(), 'staff-routes-'));

@@ -12,7 +12,7 @@ import {coverCache} from '../media/media-cover-cache.js';
 import {styleLayer,ensureStyleNames,bumpStyleVersion,cancelStyleSamples} from '../review/review-talent-style-domain.js';
 import {imageKinds,libraryManager,libraryAdmin,libraryTalent,libraryOutfit,requireLibraryProduct,type LibraryRow as Row} from './library-domain.js';
 import {startClonePriceReview} from '../clone/clone-price-review.js';
-import {planQihao} from '../qihao/qihao-qihao.js';
+import {planQihao} from '../qihao/qihao-domain.js';
 import {copyProductCatalog} from '../product/product-names.js';
 
 type Guard=(req:FastifyRequest)=>Promise<void>;

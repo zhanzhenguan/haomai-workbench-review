@@ -15,7 +15,7 @@ import {createSession,getUser} from '../../src/server/auth/auth';
 import {introList,suggestIntro,cleanupIntros,introProduct} from '../../src/server/modules/intro/intro-service';
 import {INTRO_ERRORS,WORKSPACE_INTRO_BATCH_SIZE,supportsIntro} from '../../src/shared/intro';
 import {IntroSha256} from '../../src/web/lib/intro-hash.worker';
-import {appendWorkspaceEvent} from '../../src/server/modules/workspace/workspace-workspace';
+import {appendWorkspaceEvent} from '../../src/server/modules/workspace/workspace-entry';
 import {projectVideo} from '../../src/server/modules/ingest/ingest-service';
 import {accountReferences} from '../../src/server/modules/account/account-merge';
 

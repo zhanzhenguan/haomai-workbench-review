@@ -22,7 +22,7 @@ import {wantedVideoShares} from '../video/video-service.js';
 import {canReadPersonalVideoCover} from '../video/video-service.js';
 import {visibleHot} from '../hot/hot-ranking.js';
 import {accountOwnerDevice,captureCandidates,failedNeedsReview,hasPublishRepeats,platformIdentityAvailable,preparedOnDevice,publicationMatcher,publishingAccount,requireStatsAccount,type CaptureItem,type StatsAccount as Account} from '../publish/publish-service.js';
-import {appendWorkspaceEvent} from '../workspace/workspace-workspace.js';
+import {appendWorkspaceEvent} from '../workspace/workspace-entry.js';
 import {recordIntroUse} from '../intro/intro-service.js';
 import {groupProductAliases} from '../product/product-names.js';
 import {statsCarry,comparableStatsExtra} from '../account/account-stats-carry.js';

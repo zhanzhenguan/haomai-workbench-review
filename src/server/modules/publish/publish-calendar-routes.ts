@@ -1,7 +1,7 @@
 import type {FastifyPluginAsync, FastifyRequest} from 'fastify';
 import {ApiError, getUser, type UserRow} from '../../auth/auth.js';
 import type {LedgerDatabase} from '../../db.js';
-import {openStaffReader} from '../staff/staff-staff.js';
+import {openStaffReader} from '../staff/staff-access.js';
 import {calendarDayQuery, calendarMonthQuery} from './publish-schema.js';
 import {readCalendarDay, readCalendarMonth} from './publish-service.js';
 

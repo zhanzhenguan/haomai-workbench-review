@@ -4,7 +4,7 @@ import type {LedgerDatabase} from '../../db.js';
 import type {Config} from '../../infra/config.js';
 import type {RelayClient} from '../ai/ai-client.js';
 import {ApiError} from '../../auth/auth.js';
-import {CopyLibrary} from './library-copy-library.js';
+import {CopyLibrary} from './library-copy.js';
 import {fingerprint} from '../benchmark/benchmark-service.js';
 import {NativeModelRequired,requireAiBridge,type NativeAiOperation} from '../ai/ai-native-ai.js';
 import {RelayEditorialProvider} from '../ai/ai-relay-editorial.js';

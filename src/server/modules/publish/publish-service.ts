@@ -11,7 +11,7 @@ import {dayStart} from '../dashboard/dashboard-service.js';
 import {findIntro} from '../intro/intro-service.js';
 import {introTalentError, introTalentResolver} from '../intro/intro-talent.js';
 import {verifyIntroObject, type IntroObject} from '../intro/intro-object.js';
-import {qihaoAutoAllowed} from '../qihao/qihao-qihao.js';
+import {qihaoAutoAllowed} from '../qihao/qihao-domain.js';
 import {isProductLink} from '../../../shared/workspace/product-link.js';
 import {publishNeedsReimport} from '../../../shared/publish-failure.js';
 import {legacyFailureClass} from '../../utils/publish-failure-evidence.js';

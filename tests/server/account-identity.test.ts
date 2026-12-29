@@ -1,4 +1,4 @@
-import {appendWorkspaceEvent} from '../../src/server/modules/workspace/workspace-workspace';
+import {appendWorkspaceEvent} from '../../src/server/modules/workspace/workspace-entry';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';

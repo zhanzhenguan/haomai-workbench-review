@@ -4,7 +4,7 @@ import type {VideoStorage} from '../../infra/config.js';
 import type {LedgerDatabase} from '../../db.js';
 import {shareLinks} from '../../../shared/extract.js';
 import {qihaoPreviewQuality} from '../../../shared/core/qihao.js';
-import {scopedTalent,planQihao,invalidateQihaoStock} from './qihao-qihao.js';
+import {scopedTalent,planQihao,invalidateQihaoStock} from './qihao-domain.js';
 import {qihaoCoverKey} from './qihao-covers.js';
 import {signCos} from '../video/video-preview-storage.js';
 import {createQihaoSourcesRepository,type QihaoSourcesRepository,type UploadRow} from './qihao-repository.js';

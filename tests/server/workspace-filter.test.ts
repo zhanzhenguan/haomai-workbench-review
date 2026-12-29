@@ -8,7 +8,7 @@ import {getUser} from '../../src/server/auth/auth';
 import {readConfig} from '../../src/server/infra/config';
 import {openDatabase} from '../../src/server/db';
 import {readStaffWorkspace} from '../../src/server/modules/staff/staff-workspace';
-import {appendWorkspaceEvent, getWorkspace} from '../../src/server/modules/workspace/workspace-workspace';
+import {appendWorkspaceEvent, getWorkspace} from '../../src/server/modules/workspace/workspace-entry';
 import {groupPublishDates} from '../../src/web/lib/publish-dates';
 import {reviewedDates,publishReviewDates} from '../../src/web/features/publish/review-dates';
 import {

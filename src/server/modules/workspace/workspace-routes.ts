@@ -1,1 +1,0 @@
-export { registerWorkspaceRoutes as registerWorkspace } from './routes/workspace-routes.js';

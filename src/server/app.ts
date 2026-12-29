@@ -11,7 +11,7 @@ import { type Config } from "./infra/config.js";
 import { type RelayFetch } from "./modules/ai/ai-client.js";
 import { DashboardWorkers } from "./modules/dashboard/dashboard-workers.js";
 import { createServerModules } from "./modules/index.js";
-import { installPerfHooks, registerPerf } from "./modules/perf/perf-perf.js";
+import { installPerfHooks, registerPerf } from "./modules/perf/perf-service.js";
 import { workflowMediaOrigins } from "./modules/review/review-workflow-cos.js";
 import { primeVideoHistory } from "./modules/video/video-data-history.js";
 import { signStableImage } from "./modules/video/video-preview-storage.js";

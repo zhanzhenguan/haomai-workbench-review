@@ -10,7 +10,7 @@ import {dayStart} from '../../src/server/modules/dashboard/dashboard-service';
 import {openDatabase, type LedgerDatabase} from '../../src/server/db';
 import {dashboardPublishDay, readCalendarDay, readCalendarMonth} from '../../src/server/modules/publish/publish-service';
 import register from '../../src/server/modules/publish/publish-calendar-routes';
-import {openStaffReader} from '../../src/server/modules/staff/staff-staff';
+import {openStaffReader} from '../../src/server/modules/staff/staff-access';
 
 const midnight = Date.parse('2026-12-01T00:00:00+08:00');
 const now = midnight + 3600_000;

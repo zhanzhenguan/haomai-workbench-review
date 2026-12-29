@@ -20,7 +20,7 @@ import { registerLauncher } from "./launcher/launcher-routes.js";
 import { registerAiRoutes } from "./ai/ai-routes.js";
 import { registerCoverRoutes } from "./media/media-cover-routes.js";
 import { registerMobilePublish } from "./publish/publish-mobile-publish-routes.js";
-import { registerWorkspace } from "./workspace/workspace-workspace.js";
+import { registerWorkspace } from "./workspace/workspace-entry.js";
 import { registerMake } from "./producer/producer-make-routes.js";
 import { registerProducerJobs } from "./producer/producer-jobs-routes.js";
 import { registerAd } from "./ads/ads-ad-routes.js";

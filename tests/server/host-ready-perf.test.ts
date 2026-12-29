@@ -5,7 +5,7 @@ import {PerfBuffer} from '../../src/web/lib/perf';
 import {ingestHostPerf,hostPerfLabel} from '../../src/web/lib/host-perf';
 import {restoreBatch} from '../../src/web/lib/perf-pending';
 import {WORKFLOW_PERF_NAMES} from '../../src/shared/editing/workflow-perf';
-import {perfBatchSchema,PerfStore} from '../../src/server/modules/perf/perf-perf';
+import {perfBatchSchema,PerfStore} from '../../src/server/modules/perf/perf-service';
 import {openDatabase} from '../../src/server/db';
 
 test('交件诊断沿体验缓冲、白名单、重放到服务器入库，不保留额外内容',()=>{
